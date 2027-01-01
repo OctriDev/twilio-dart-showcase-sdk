@@ -38,7 +38,8 @@ Future<ListAddressesDependentPhoneNumbersResponse>
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListAddressesDependentPhoneNumbersResponse>('GET',
+  return (await sdkRequest<ListAddressesDependentPhoneNumbersResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Addresses'
               '/${SdkUtils.pathSegment('AddressSid', addressSid)}'
@@ -46,7 +47,9 @@ Future<ListAddressesDependentPhoneNumbersResponse>
           config: config,
           query: {'PageSize': pageSize, 'Page': page, 'PageToken': pageToken},
           operationId: 'listAddressesDependentPhoneNumbers',
-          fromJsonRaw: (value) => ListAddressesDependentPhoneNumbersResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListAddressesDependentPhoneNumbersResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }

@@ -79,34 +79,36 @@ import '../types.dart';
 ///   phone number. Some regions require addresses to meet local regulations.
 /// [bundleSid] The SID of the Bundle resource that you associate with the phone
 ///   number. Some regions require a Bundle to meet local Regulations.
-Future<ApiV2010AccountIncomingPhoneNumber>
-    updateIncomingPhoneNumbers(ClientConfig config,
-        {required String accountSid,
-        required String sid,
-        String? accountSid_2,
-        String? apiVersion,
-        String? friendlyName,
-        String? smsApplicationSid,
-        UpdateIncomingPhoneNumbersRequestBodySmsFallbackMethod? smsFallbackMethod,
-        String? smsFallbackUrl,
-        UpdateIncomingPhoneNumbersRequestBodySmsMethod? smsMethod,
-        String? smsUrl,
-        String? statusCallback,
-        UpdateIncomingPhoneNumbersRequestBodyStatusCallbackMethod? statusCallbackMethod,
-        String? voiceApplicationSid,
-        bool? voiceCallerIdLookup,
-        UpdateIncomingPhoneNumbersRequestBodyVoiceFallbackMethod? voiceFallbackMethod,
-        String? voiceFallbackUrl,
-        UpdateIncomingPhoneNumbersRequestBodyVoiceMethod? voiceMethod,
-        String? voiceUrl,
-        IncomingPhoneNumberEnumEmergencyStatus? emergencyStatus,
-        String? emergencyAddressSid,
-        String? trunkSid,
-        IncomingPhoneNumberEnumVoiceReceiveMode? voiceReceiveMode,
-        String? identitySid,
-        String? addressSid,
-        String? bundleSid,
-        RequestOptions? requestOptions}) async {
+Future<ApiV2010AccountIncomingPhoneNumber> updateIncomingPhoneNumbers(
+    ClientConfig config,
+    {required String accountSid,
+    required String sid,
+    String? accountSid_2,
+    String? apiVersion,
+    String? friendlyName,
+    String? smsApplicationSid,
+    UpdateIncomingPhoneNumbersRequestBodySmsFallbackMethod? smsFallbackMethod,
+    String? smsFallbackUrl,
+    UpdateIncomingPhoneNumbersRequestBodySmsMethod? smsMethod,
+    String? smsUrl,
+    String? statusCallback,
+    UpdateIncomingPhoneNumbersRequestBodyStatusCallbackMethod?
+        statusCallbackMethod,
+    String? voiceApplicationSid,
+    bool? voiceCallerIdLookup,
+    UpdateIncomingPhoneNumbersRequestBodyVoiceFallbackMethod?
+        voiceFallbackMethod,
+    String? voiceFallbackUrl,
+    UpdateIncomingPhoneNumbersRequestBodyVoiceMethod? voiceMethod,
+    String? voiceUrl,
+    IncomingPhoneNumberEnumEmergencyStatus? emergencyStatus,
+    String? emergencyAddressSid,
+    String? trunkSid,
+    IncomingPhoneNumberEnumVoiceReceiveMode? voiceReceiveMode,
+    String? identitySid,
+    String? addressSid,
+    String? bundleSid,
+    RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   validateLength('Sid', sid, min: 34, max: 34);
@@ -117,7 +119,8 @@ Future<ApiV2010AccountIncomingPhoneNumber>
   }
   if (smsApplicationSid != null) {
     validateLength('SmsApplicationSid', smsApplicationSid, min: 34, max: 34);
-    sdkValidatePattern('SmsApplicationSid', smsApplicationSid, '^AP[0-9a-fA-F]{32}\$');
+    sdkValidatePattern(
+        'SmsApplicationSid', smsApplicationSid, '^AP[0-9a-fA-F]{32}\$');
   }
   if (smsFallbackUrl != null) {
     sdkValidateUri('SmsFallbackUrl', smsFallbackUrl);
@@ -129,8 +132,10 @@ Future<ApiV2010AccountIncomingPhoneNumber>
     sdkValidateUri('StatusCallback', statusCallback);
   }
   if (voiceApplicationSid != null) {
-    validateLength('VoiceApplicationSid', voiceApplicationSid, min: 34, max: 34);
-    sdkValidatePattern('VoiceApplicationSid', voiceApplicationSid, '^AP[0-9a-fA-F]{32}\$');
+    validateLength('VoiceApplicationSid', voiceApplicationSid,
+        min: 34, max: 34);
+    sdkValidatePattern(
+        'VoiceApplicationSid', voiceApplicationSid, '^AP[0-9a-fA-F]{32}\$');
   }
   if (voiceFallbackUrl != null) {
     sdkValidateUri('VoiceFallbackUrl', voiceFallbackUrl);
@@ -139,8 +144,10 @@ Future<ApiV2010AccountIncomingPhoneNumber>
     sdkValidateUri('VoiceUrl', voiceUrl);
   }
   if (emergencyAddressSid != null) {
-    validateLength('EmergencyAddressSid', emergencyAddressSid, min: 34, max: 34);
-    sdkValidatePattern('EmergencyAddressSid', emergencyAddressSid, '^AD[0-9a-fA-F]{32}\$');
+    validateLength('EmergencyAddressSid', emergencyAddressSid,
+        min: 34, max: 34);
+    sdkValidatePattern(
+        'EmergencyAddressSid', emergencyAddressSid, '^AD[0-9a-fA-F]{32}\$');
   }
   if (trunkSid != null) {
     validateLength('TrunkSid', trunkSid, min: 34, max: 34);
@@ -159,7 +166,8 @@ Future<ApiV2010AccountIncomingPhoneNumber>
     sdkValidatePattern('BundleSid', bundleSid, '^BU[0-9a-fA-F]{32}\$');
   }
 
-  return (await sdkRequest<ApiV2010AccountIncomingPhoneNumber>('POST',
+  return (await sdkRequest<ApiV2010AccountIncomingPhoneNumber>(
+          'POST',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}'
               '/IncomingPhoneNumbers/${SdkUtils.pathSegment('Sid', sid)}.json',
@@ -191,7 +199,8 @@ Future<ApiV2010AccountIncomingPhoneNumber>
           },
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'updateIncomingPhoneNumbers',
-          fromJsonRaw: (value) => ApiV2010AccountIncomingPhoneNumber.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiV2010AccountIncomingPhoneNumber.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -206,23 +215,25 @@ Future<ApiV2010AccountIncomingPhoneNumber>
 ///   IncomingPhoneNumber resource to fetch.
 /// [sid] The Twilio-provided string that uniquely identifies the
 ///   IncomingPhoneNumber resource to fetch.
-Future<ApiV2010AccountIncomingPhoneNumber>
-    fetchIncomingPhoneNumbers(ClientConfig config,
-        {required String accountSid,
-        required String sid,
-        RequestOptions? requestOptions}) async {
+Future<ApiV2010AccountIncomingPhoneNumber> fetchIncomingPhoneNumbers(
+    ClientConfig config,
+    {required String accountSid,
+    required String sid,
+    RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^PN[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountIncomingPhoneNumber>('GET',
+  return (await sdkRequest<ApiV2010AccountIncomingPhoneNumber>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}'
               '/IncomingPhoneNumbers/${SdkUtils.pathSegment('Sid', sid)}.json',
           config: config,
           operationId: 'fetchIncomingPhoneNumbers',
-          fromJsonRaw: (value) => ApiV2010AccountIncomingPhoneNumber.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiV2010AccountIncomingPhoneNumber.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -243,7 +254,8 @@ Future<void> deleteIncomingPhoneNumbers(ClientConfig config,
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^PN[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}'
               '/IncomingPhoneNumbers/${SdkUtils.pathSegment('Sid', sid)}.json',
@@ -275,17 +287,17 @@ Future<void> deleteIncomingPhoneNumbers(ClientConfig config,
 ///   50, and the maximum is 1000.
 /// [page] The page index. This value is simply for client state.
 /// [pageToken] The page token. This is provided by the API.
-Future<ListIncomingPhoneNumbersResponse>
-    listIncomingPhoneNumbers(ClientConfig config,
-        {required String accountSid,
-        bool? beta,
-        String? friendlyName,
-        String? phoneNumber,
-        String? origin,
-        int? pageSize,
-        int? page,
-        String? pageToken,
-        RequestOptions? requestOptions}) async {
+Future<ListIncomingPhoneNumbersResponse> listIncomingPhoneNumbers(
+    ClientConfig config,
+    {required String accountSid,
+    bool? beta,
+    String? friendlyName,
+    String? phoneNumber,
+    String? origin,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   if (pageSize != null) {
@@ -295,7 +307,8 @@ Future<ListIncomingPhoneNumbersResponse>
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListIncomingPhoneNumbersResponse>('GET',
+  return (await sdkRequest<ListIncomingPhoneNumbersResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}'
               '/IncomingPhoneNumbers.json',
@@ -310,7 +323,8 @@ Future<ListIncomingPhoneNumbersResponse>
             'PageToken': pageToken
           },
           operationId: 'listIncomingPhoneNumbers',
-          fromJsonRaw: (value) => ListIncomingPhoneNumbersResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListIncomingPhoneNumbersResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -386,39 +400,42 @@ Future<ListIncomingPhoneNumbersResponse>
 ///   any three-digit, US or Canada area code. We will provision an available
 ///   phone number within this area code for you. **You must provide an
 ///   `area_code` or a `phone_number`.** (US and Canada only).
-Future<ApiV2010AccountIncomingPhoneNumber>
-    createIncomingPhoneNumbers(ClientConfig config,
-        {required String accountSid,
-        String? apiVersion,
-        String? friendlyName,
-        String? smsApplicationSid,
-        CreateIncomingPhoneNumbersRequestBodySmsFallbackMethod? smsFallbackMethod,
-        String? smsFallbackUrl,
-        CreateIncomingPhoneNumbersRequestBodySmsMethod? smsMethod,
-        String? smsUrl,
-        String? statusCallback,
-        CreateIncomingPhoneNumbersRequestBodyStatusCallbackMethod? statusCallbackMethod,
-        String? voiceApplicationSid,
-        bool? voiceCallerIdLookup,
-        CreateIncomingPhoneNumbersRequestBodyVoiceFallbackMethod? voiceFallbackMethod,
-        String? voiceFallbackUrl,
-        CreateIncomingPhoneNumbersRequestBodyVoiceMethod? voiceMethod,
-        String? voiceUrl,
-        IncomingPhoneNumberEnumEmergencyStatus? emergencyStatus,
-        String? emergencyAddressSid,
-        String? trunkSid,
-        String? identitySid,
-        String? addressSid,
-        IncomingPhoneNumberEnumVoiceReceiveMode? voiceReceiveMode,
-        String? bundleSid,
-        String? phoneNumber,
-        String? areaCode,
-        RequestOptions? requestOptions}) async {
+Future<ApiV2010AccountIncomingPhoneNumber> createIncomingPhoneNumbers(
+    ClientConfig config,
+    {required String accountSid,
+    String? apiVersion,
+    String? friendlyName,
+    String? smsApplicationSid,
+    CreateIncomingPhoneNumbersRequestBodySmsFallbackMethod? smsFallbackMethod,
+    String? smsFallbackUrl,
+    CreateIncomingPhoneNumbersRequestBodySmsMethod? smsMethod,
+    String? smsUrl,
+    String? statusCallback,
+    CreateIncomingPhoneNumbersRequestBodyStatusCallbackMethod?
+        statusCallbackMethod,
+    String? voiceApplicationSid,
+    bool? voiceCallerIdLookup,
+    CreateIncomingPhoneNumbersRequestBodyVoiceFallbackMethod?
+        voiceFallbackMethod,
+    String? voiceFallbackUrl,
+    CreateIncomingPhoneNumbersRequestBodyVoiceMethod? voiceMethod,
+    String? voiceUrl,
+    IncomingPhoneNumberEnumEmergencyStatus? emergencyStatus,
+    String? emergencyAddressSid,
+    String? trunkSid,
+    String? identitySid,
+    String? addressSid,
+    IncomingPhoneNumberEnumVoiceReceiveMode? voiceReceiveMode,
+    String? bundleSid,
+    String? phoneNumber,
+    String? areaCode,
+    RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   if (smsApplicationSid != null) {
     validateLength('SmsApplicationSid', smsApplicationSid, min: 34, max: 34);
-    sdkValidatePattern('SmsApplicationSid', smsApplicationSid, '^AP[0-9a-fA-F]{32}\$');
+    sdkValidatePattern(
+        'SmsApplicationSid', smsApplicationSid, '^AP[0-9a-fA-F]{32}\$');
   }
   if (smsFallbackUrl != null) {
     sdkValidateUri('SmsFallbackUrl', smsFallbackUrl);
@@ -430,8 +447,10 @@ Future<ApiV2010AccountIncomingPhoneNumber>
     sdkValidateUri('StatusCallback', statusCallback);
   }
   if (voiceApplicationSid != null) {
-    validateLength('VoiceApplicationSid', voiceApplicationSid, min: 34, max: 34);
-    sdkValidatePattern('VoiceApplicationSid', voiceApplicationSid, '^AP[0-9a-fA-F]{32}\$');
+    validateLength('VoiceApplicationSid', voiceApplicationSid,
+        min: 34, max: 34);
+    sdkValidatePattern(
+        'VoiceApplicationSid', voiceApplicationSid, '^AP[0-9a-fA-F]{32}\$');
   }
   if (voiceFallbackUrl != null) {
     sdkValidateUri('VoiceFallbackUrl', voiceFallbackUrl);
@@ -440,8 +459,10 @@ Future<ApiV2010AccountIncomingPhoneNumber>
     sdkValidateUri('VoiceUrl', voiceUrl);
   }
   if (emergencyAddressSid != null) {
-    validateLength('EmergencyAddressSid', emergencyAddressSid, min: 34, max: 34);
-    sdkValidatePattern('EmergencyAddressSid', emergencyAddressSid, '^AD[0-9a-fA-F]{32}\$');
+    validateLength('EmergencyAddressSid', emergencyAddressSid,
+        min: 34, max: 34);
+    sdkValidatePattern(
+        'EmergencyAddressSid', emergencyAddressSid, '^AD[0-9a-fA-F]{32}\$');
   }
   if (trunkSid != null) {
     validateLength('TrunkSid', trunkSid, min: 34, max: 34);
@@ -460,7 +481,8 @@ Future<ApiV2010AccountIncomingPhoneNumber>
     sdkValidatePattern('BundleSid', bundleSid, '^BU[0-9a-fA-F]{32}\$');
   }
 
-  return (await sdkRequest<ApiV2010AccountIncomingPhoneNumber>('POST',
+  return (await sdkRequest<ApiV2010AccountIncomingPhoneNumber>(
+          'POST',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}'
               '/IncomingPhoneNumbers.json',
@@ -493,7 +515,8 @@ Future<ApiV2010AccountIncomingPhoneNumber>
           },
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'createIncomingPhoneNumbers',
-          fromJsonRaw: (value) => ApiV2010AccountIncomingPhoneNumber.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiV2010AccountIncomingPhoneNumber.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -516,17 +539,17 @@ Future<ApiV2010AccountIncomingPhoneNumber>
 ///   50, and the maximum is 1000.
 /// [page] The page index. This value is simply for client state.
 /// [pageToken] The page token. This is provided by the API.
-Future<ListIncomingPhoneNumbersLocalResponse>
-    listIncomingPhoneNumbersLocal(ClientConfig config,
-        {required String accountSid,
-        bool? beta,
-        String? friendlyName,
-        String? phoneNumber,
-        String? origin,
-        int? pageSize,
-        int? page,
-        String? pageToken,
-        RequestOptions? requestOptions}) async {
+Future<ListIncomingPhoneNumbersLocalResponse> listIncomingPhoneNumbersLocal(
+    ClientConfig config,
+    {required String accountSid,
+    bool? beta,
+    String? friendlyName,
+    String? phoneNumber,
+    String? origin,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   if (pageSize != null) {
@@ -536,7 +559,8 @@ Future<ListIncomingPhoneNumbersLocalResponse>
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListIncomingPhoneNumbersLocalResponse>('GET',
+  return (await sdkRequest<ListIncomingPhoneNumbersLocalResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}'
               '/IncomingPhoneNumbers/Local.json',
@@ -551,7 +575,9 @@ Future<ListIncomingPhoneNumbersLocalResponse>
             'PageToken': pageToken
           },
           operationId: 'listIncomingPhoneNumbersLocal',
-          fromJsonRaw: (value) => ListIncomingPhoneNumbersLocalResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListIncomingPhoneNumbersLocalResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -628,15 +654,18 @@ Future<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberLocal>
         String? apiVersion,
         String? friendlyName,
         String? smsApplicationSid,
-        CreateIncomingPhoneNumbersLocalRequestBodySmsFallbackMethod? smsFallbackMethod,
+        CreateIncomingPhoneNumbersLocalRequestBodySmsFallbackMethod?
+            smsFallbackMethod,
         String? smsFallbackUrl,
         CreateIncomingPhoneNumbersLocalRequestBodySmsMethod? smsMethod,
         String? smsUrl,
         String? statusCallback,
-        CreateIncomingPhoneNumbersLocalRequestBodyStatusCallbackMethod? statusCallbackMethod,
+        CreateIncomingPhoneNumbersLocalRequestBodyStatusCallbackMethod?
+            statusCallbackMethod,
         String? voiceApplicationSid,
         bool? voiceCallerIdLookup,
-        CreateIncomingPhoneNumbersLocalRequestBodyVoiceFallbackMethod? voiceFallbackMethod,
+        CreateIncomingPhoneNumbersLocalRequestBodyVoiceFallbackMethod?
+            voiceFallbackMethod,
         String? voiceFallbackUrl,
         CreateIncomingPhoneNumbersLocalRequestBodyVoiceMethod? voiceMethod,
         String? voiceUrl,
@@ -652,7 +681,8 @@ Future<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberLocal>
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   if (smsApplicationSid != null) {
     validateLength('SmsApplicationSid', smsApplicationSid, min: 34, max: 34);
-    sdkValidatePattern('SmsApplicationSid', smsApplicationSid, '^AP[0-9a-fA-F]{32}\$');
+    sdkValidatePattern(
+        'SmsApplicationSid', smsApplicationSid, '^AP[0-9a-fA-F]{32}\$');
   }
   if (smsFallbackUrl != null) {
     sdkValidateUri('SmsFallbackUrl', smsFallbackUrl);
@@ -664,8 +694,10 @@ Future<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberLocal>
     sdkValidateUri('StatusCallback', statusCallback);
   }
   if (voiceApplicationSid != null) {
-    validateLength('VoiceApplicationSid', voiceApplicationSid, min: 34, max: 34);
-    sdkValidatePattern('VoiceApplicationSid', voiceApplicationSid, '^AP[0-9a-fA-F]{32}\$');
+    validateLength('VoiceApplicationSid', voiceApplicationSid,
+        min: 34, max: 34);
+    sdkValidatePattern(
+        'VoiceApplicationSid', voiceApplicationSid, '^AP[0-9a-fA-F]{32}\$');
   }
   if (voiceFallbackUrl != null) {
     sdkValidateUri('VoiceFallbackUrl', voiceFallbackUrl);
@@ -682,8 +714,10 @@ Future<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberLocal>
     sdkValidatePattern('AddressSid', addressSid, '^AD[0-9a-fA-F]{32}\$');
   }
   if (emergencyAddressSid != null) {
-    validateLength('EmergencyAddressSid', emergencyAddressSid, min: 34, max: 34);
-    sdkValidatePattern('EmergencyAddressSid', emergencyAddressSid, '^AD[0-9a-fA-F]{32}\$');
+    validateLength('EmergencyAddressSid', emergencyAddressSid,
+        min: 34, max: 34);
+    sdkValidatePattern(
+        'EmergencyAddressSid', emergencyAddressSid, '^AD[0-9a-fA-F]{32}\$');
   }
   if (trunkSid != null) {
     validateLength('TrunkSid', trunkSid, min: 34, max: 34);
@@ -694,7 +728,9 @@ Future<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberLocal>
     sdkValidatePattern('BundleSid', bundleSid, '^BU[0-9a-fA-F]{32}\$');
   }
 
-  return (await sdkRequest<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberLocal>('POST',
+  return (await sdkRequest<
+              ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberLocal>(
+          'POST',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}'
               '/IncomingPhoneNumbers/Local.json',
@@ -726,7 +762,9 @@ Future<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberLocal>
           },
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'createIncomingPhoneNumbersLocal',
-          fromJsonRaw: (value) => ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberLocal.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberLocal
+                  .fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -749,17 +787,17 @@ Future<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberLocal>
 ///   50, and the maximum is 1000.
 /// [page] The page index. This value is simply for client state.
 /// [pageToken] The page token. This is provided by the API.
-Future<ListIncomingPhoneNumbersMobileResponse>
-    listIncomingPhoneNumbersMobile(ClientConfig config,
-        {required String accountSid,
-        bool? beta,
-        String? friendlyName,
-        String? phoneNumber,
-        String? origin,
-        int? pageSize,
-        int? page,
-        String? pageToken,
-        RequestOptions? requestOptions}) async {
+Future<ListIncomingPhoneNumbersMobileResponse> listIncomingPhoneNumbersMobile(
+    ClientConfig config,
+    {required String accountSid,
+    bool? beta,
+    String? friendlyName,
+    String? phoneNumber,
+    String? origin,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   if (pageSize != null) {
@@ -769,7 +807,8 @@ Future<ListIncomingPhoneNumbersMobileResponse>
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListIncomingPhoneNumbersMobileResponse>('GET',
+  return (await sdkRequest<ListIncomingPhoneNumbersMobileResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}'
               '/IncomingPhoneNumbers/Mobile.json',
@@ -784,7 +823,9 @@ Future<ListIncomingPhoneNumbersMobileResponse>
             'PageToken': pageToken
           },
           operationId: 'listIncomingPhoneNumbersMobile',
-          fromJsonRaw: (value) => ListIncomingPhoneNumbersMobileResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListIncomingPhoneNumbersMobileResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -861,15 +902,18 @@ Future<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberMobile>
         String? apiVersion,
         String? friendlyName,
         String? smsApplicationSid,
-        CreateIncomingPhoneNumbersMobileRequestBodySmsFallbackMethod? smsFallbackMethod,
+        CreateIncomingPhoneNumbersMobileRequestBodySmsFallbackMethod?
+            smsFallbackMethod,
         String? smsFallbackUrl,
         CreateIncomingPhoneNumbersMobileRequestBodySmsMethod? smsMethod,
         String? smsUrl,
         String? statusCallback,
-        CreateIncomingPhoneNumbersMobileRequestBodyStatusCallbackMethod? statusCallbackMethod,
+        CreateIncomingPhoneNumbersMobileRequestBodyStatusCallbackMethod?
+            statusCallbackMethod,
         String? voiceApplicationSid,
         bool? voiceCallerIdLookup,
-        CreateIncomingPhoneNumbersMobileRequestBodyVoiceFallbackMethod? voiceFallbackMethod,
+        CreateIncomingPhoneNumbersMobileRequestBodyVoiceFallbackMethod?
+            voiceFallbackMethod,
         String? voiceFallbackUrl,
         CreateIncomingPhoneNumbersMobileRequestBodyVoiceMethod? voiceMethod,
         String? voiceUrl,
@@ -885,7 +929,8 @@ Future<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberMobile>
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   if (smsApplicationSid != null) {
     validateLength('SmsApplicationSid', smsApplicationSid, min: 34, max: 34);
-    sdkValidatePattern('SmsApplicationSid', smsApplicationSid, '^AP[0-9a-fA-F]{32}\$');
+    sdkValidatePattern(
+        'SmsApplicationSid', smsApplicationSid, '^AP[0-9a-fA-F]{32}\$');
   }
   if (smsFallbackUrl != null) {
     sdkValidateUri('SmsFallbackUrl', smsFallbackUrl);
@@ -897,8 +942,10 @@ Future<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberMobile>
     sdkValidateUri('StatusCallback', statusCallback);
   }
   if (voiceApplicationSid != null) {
-    validateLength('VoiceApplicationSid', voiceApplicationSid, min: 34, max: 34);
-    sdkValidatePattern('VoiceApplicationSid', voiceApplicationSid, '^AP[0-9a-fA-F]{32}\$');
+    validateLength('VoiceApplicationSid', voiceApplicationSid,
+        min: 34, max: 34);
+    sdkValidatePattern(
+        'VoiceApplicationSid', voiceApplicationSid, '^AP[0-9a-fA-F]{32}\$');
   }
   if (voiceFallbackUrl != null) {
     sdkValidateUri('VoiceFallbackUrl', voiceFallbackUrl);
@@ -915,8 +962,10 @@ Future<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberMobile>
     sdkValidatePattern('AddressSid', addressSid, '^AD[0-9a-fA-F]{32}\$');
   }
   if (emergencyAddressSid != null) {
-    validateLength('EmergencyAddressSid', emergencyAddressSid, min: 34, max: 34);
-    sdkValidatePattern('EmergencyAddressSid', emergencyAddressSid, '^AD[0-9a-fA-F]{32}\$');
+    validateLength('EmergencyAddressSid', emergencyAddressSid,
+        min: 34, max: 34);
+    sdkValidatePattern(
+        'EmergencyAddressSid', emergencyAddressSid, '^AD[0-9a-fA-F]{32}\$');
   }
   if (trunkSid != null) {
     validateLength('TrunkSid', trunkSid, min: 34, max: 34);
@@ -927,7 +976,9 @@ Future<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberMobile>
     sdkValidatePattern('BundleSid', bundleSid, '^BU[0-9a-fA-F]{32}\$');
   }
 
-  return (await sdkRequest<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberMobile>('POST',
+  return (await sdkRequest<
+              ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberMobile>(
+          'POST',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}'
               '/IncomingPhoneNumbers/Mobile.json',
@@ -959,7 +1010,9 @@ Future<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberMobile>
           },
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'createIncomingPhoneNumbersMobile',
-          fromJsonRaw: (value) => ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberMobile.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberMobile
+                  .fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -1002,7 +1055,8 @@ Future<ListIncomingPhoneNumbersTollFreeResponse>
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListIncomingPhoneNumbersTollFreeResponse>('GET',
+  return (await sdkRequest<ListIncomingPhoneNumbersTollFreeResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}'
               '/IncomingPhoneNumbers/TollFree.json',
@@ -1017,7 +1071,9 @@ Future<ListIncomingPhoneNumbersTollFreeResponse>
             'PageToken': pageToken
           },
           operationId: 'listIncomingPhoneNumbersTollFree',
-          fromJsonRaw: (value) => ListIncomingPhoneNumbersTollFreeResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListIncomingPhoneNumbersTollFreeResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -1094,15 +1150,18 @@ Future<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberTollFree>
         String? apiVersion,
         String? friendlyName,
         String? smsApplicationSid,
-        CreateIncomingPhoneNumbersTollFreeRequestBodySmsFallbackMethod? smsFallbackMethod,
+        CreateIncomingPhoneNumbersTollFreeRequestBodySmsFallbackMethod?
+            smsFallbackMethod,
         String? smsFallbackUrl,
         CreateIncomingPhoneNumbersTollFreeRequestBodySmsMethod? smsMethod,
         String? smsUrl,
         String? statusCallback,
-        CreateIncomingPhoneNumbersTollFreeRequestBodyStatusCallbackMethod? statusCallbackMethod,
+        CreateIncomingPhoneNumbersTollFreeRequestBodyStatusCallbackMethod?
+            statusCallbackMethod,
         String? voiceApplicationSid,
         bool? voiceCallerIdLookup,
-        CreateIncomingPhoneNumbersTollFreeRequestBodyVoiceFallbackMethod? voiceFallbackMethod,
+        CreateIncomingPhoneNumbersTollFreeRequestBodyVoiceFallbackMethod?
+            voiceFallbackMethod,
         String? voiceFallbackUrl,
         CreateIncomingPhoneNumbersTollFreeRequestBodyVoiceMethod? voiceMethod,
         String? voiceUrl,
@@ -1118,7 +1177,8 @@ Future<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberTollFree>
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   if (smsApplicationSid != null) {
     validateLength('SmsApplicationSid', smsApplicationSid, min: 34, max: 34);
-    sdkValidatePattern('SmsApplicationSid', smsApplicationSid, '^AP[0-9a-fA-F]{32}\$');
+    sdkValidatePattern(
+        'SmsApplicationSid', smsApplicationSid, '^AP[0-9a-fA-F]{32}\$');
   }
   if (smsFallbackUrl != null) {
     sdkValidateUri('SmsFallbackUrl', smsFallbackUrl);
@@ -1130,8 +1190,10 @@ Future<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberTollFree>
     sdkValidateUri('StatusCallback', statusCallback);
   }
   if (voiceApplicationSid != null) {
-    validateLength('VoiceApplicationSid', voiceApplicationSid, min: 34, max: 34);
-    sdkValidatePattern('VoiceApplicationSid', voiceApplicationSid, '^AP[0-9a-fA-F]{32}\$');
+    validateLength('VoiceApplicationSid', voiceApplicationSid,
+        min: 34, max: 34);
+    sdkValidatePattern(
+        'VoiceApplicationSid', voiceApplicationSid, '^AP[0-9a-fA-F]{32}\$');
   }
   if (voiceFallbackUrl != null) {
     sdkValidateUri('VoiceFallbackUrl', voiceFallbackUrl);
@@ -1148,8 +1210,10 @@ Future<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberTollFree>
     sdkValidatePattern('AddressSid', addressSid, '^AD[0-9a-fA-F]{32}\$');
   }
   if (emergencyAddressSid != null) {
-    validateLength('EmergencyAddressSid', emergencyAddressSid, min: 34, max: 34);
-    sdkValidatePattern('EmergencyAddressSid', emergencyAddressSid, '^AD[0-9a-fA-F]{32}\$');
+    validateLength('EmergencyAddressSid', emergencyAddressSid,
+        min: 34, max: 34);
+    sdkValidatePattern(
+        'EmergencyAddressSid', emergencyAddressSid, '^AD[0-9a-fA-F]{32}\$');
   }
   if (trunkSid != null) {
     validateLength('TrunkSid', trunkSid, min: 34, max: 34);
@@ -1160,7 +1224,9 @@ Future<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberTollFree>
     sdkValidatePattern('BundleSid', bundleSid, '^BU[0-9a-fA-F]{32}\$');
   }
 
-  return (await sdkRequest<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberTollFree>('POST',
+  return (await sdkRequest<
+              ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberTollFree>(
+          'POST',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}'
               '/IncomingPhoneNumbers/TollFree.json',
@@ -1192,7 +1258,9 @@ Future<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberTollFree>
           },
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'createIncomingPhoneNumbersTollFree',
-          fromJsonRaw: (value) => ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberTollFree.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberTollFree
+                  .fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }

@@ -5,18 +5,27 @@ part of '../twilio.dart';
 
 class SipDomainsNamespace {
   final ClientConfig _config;
-  late final SipDomainsAuthCallsCredentialListMappingsNamespace authCallsCredentialListMappings;
-  late final SipDomainsAuthCallsIpAccessControlListMappingsNamespace authCallsIpAccessControlListMappings;
-  late final SipDomainsAuthRegistrationsCredentialListMappingsNamespace authRegistrationsCredentialListMappings;
+  late final SipDomainsAuthCallsCredentialListMappingsNamespace
+      authCallsCredentialListMappings;
+  late final SipDomainsAuthCallsIpAccessControlListMappingsNamespace
+      authCallsIpAccessControlListMappings;
+  late final SipDomainsAuthRegistrationsCredentialListMappingsNamespace
+      authRegistrationsCredentialListMappings;
   late final SipDomainsCredentialListMappingsNamespace credentialListMappings;
-  late final SipDomainsIpAccessControlListMappingsNamespace ipAccessControlListMappings;
+  late final SipDomainsIpAccessControlListMappingsNamespace
+      ipAccessControlListMappings;
   SipDomainsNamespace(ClientConfig config) : _config = config {
-    authCallsCredentialListMappings = SipDomainsAuthCallsCredentialListMappingsNamespace(config);
-    authCallsIpAccessControlListMappings = SipDomainsAuthCallsIpAccessControlListMappingsNamespace(config);
-    authRegistrationsCredentialListMappings = SipDomainsAuthRegistrationsCredentialListMappingsNamespace(config);
+    authCallsCredentialListMappings =
+        SipDomainsAuthCallsCredentialListMappingsNamespace(config);
+    authCallsIpAccessControlListMappings =
+        SipDomainsAuthCallsIpAccessControlListMappingsNamespace(config);
+    authRegistrationsCredentialListMappings =
+        SipDomainsAuthRegistrationsCredentialListMappingsNamespace(config);
     credentialListMappings = SipDomainsCredentialListMappingsNamespace(config);
-    ipAccessControlListMappings = SipDomainsIpAccessControlListMappingsNamespace(config);
+    ipAccessControlListMappings =
+        SipDomainsIpAccessControlListMappingsNamespace(config);
   }
+
   /// Lists SIP domains belonging to an account. Use the page parameters to control which results you retrieve and how
   /// many domains appear in each page.
   ///
@@ -50,7 +59,8 @@ class SipDomainsNamespace {
       String? voiceFallbackUrl,
       CreateSipDomainsRequestBodyVoiceFallbackMethod? voiceFallbackMethod,
       String? voiceStatusCallbackUrl,
-      CreateSipDomainsRequestBodyVoiceStatusCallbackMethod? voiceStatusCallbackMethod,
+      CreateSipDomainsRequestBodyVoiceStatusCallbackMethod?
+          voiceStatusCallbackMethod,
       bool? sipRegistration,
       bool? emergencyCallingEnabled,
       bool? secure,
@@ -85,7 +95,8 @@ class SipDomainsNamespace {
       {required String accountSid,
       required String sid,
       RequestOptions? requestOptions}) async {
-    return domains_methods.fetchSipDomains(_config, accountSid: accountSid, sid: sid, requestOptions: requestOptions);
+    return domains_methods.fetchSipDomains(_config,
+        accountSid: accountSid, sid: sid, requestOptions: requestOptions);
   }
 
   /// Updates the configuration of a SIP domain. Supply only the attributes you want to change; method fields accept
@@ -99,7 +110,8 @@ class SipDomainsNamespace {
       UpdateSipDomainsRequestBodyVoiceFallbackMethod? voiceFallbackMethod,
       String? voiceFallbackUrl,
       UpdateSipDomainsRequestBodyVoiceMethod? voiceMethod,
-      UpdateSipDomainsRequestBodyVoiceStatusCallbackMethod? voiceStatusCallbackMethod,
+      UpdateSipDomainsRequestBodyVoiceStatusCallbackMethod?
+          voiceStatusCallbackMethod,
       String? voiceStatusCallbackUrl,
       String? voiceUrl,
       bool? sipRegistration,
@@ -137,7 +149,7 @@ class SipDomainsNamespace {
       {required String accountSid,
       required String sid,
       RequestOptions? requestOptions}) async {
-    return domains_methods.deleteSipDomains(_config, accountSid: accountSid, sid: sid, requestOptions: requestOptions);
+    return domains_methods.deleteSipDomains(_config,
+        accountSid: accountSid, sid: sid, requestOptions: requestOptions);
   }
-
 }

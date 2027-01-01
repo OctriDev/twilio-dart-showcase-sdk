@@ -18,7 +18,8 @@ Future<ApiV2010Account> createAccounts(ClientConfig config,
           body: {'FriendlyName': SdkUtils.optional(friendlyName)},
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'createAccounts',
-          fromJsonRaw: (value) => ApiV2010Account.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010Account.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -61,7 +62,8 @@ Future<ListAccountsResponse> listAccounts(ClientConfig config,
             'PageToken': pageToken
           },
           operationId: 'listAccounts',
-          fromJsonRaw: (value) => ListAccountsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListAccountsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -81,7 +83,8 @@ Future<ApiV2010Account> fetchAccounts(ClientConfig config,
           '/2010-04-01/Accounts/${SdkUtils.pathSegment('Sid', sid)}.json',
           config: config,
           operationId: 'fetchAccounts',
-          fromJsonRaw: (value) => ApiV2010Account.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010Account.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -112,8 +115,12 @@ Future<ApiV2010Account> updateAccounts(ClientConfig config,
           },
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'updateAccounts',
-          fromJsonRaw: (value) => ApiV2010Account.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010Account.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'409': (value) => UpdateAccountsConflictError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '409': (value) => UpdateAccountsConflictError.fromJson(
+                value as Map<String, dynamic>)
+          }))
       .data;
 }

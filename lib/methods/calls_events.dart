@@ -36,14 +36,16 @@ Future<ListCallsEventsResponse> listCallsEvents(ClientConfig config,
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListCallsEventsResponse>('GET',
+  return (await sdkRequest<ListCallsEventsResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Calls'
               '/${SdkUtils.pathSegment('CallSid', callSid)}/Events.json',
           config: config,
           query: {'PageSize': pageSize, 'Page': page, 'PageToken': pageToken},
           operationId: 'listCallsEvents',
-          fromJsonRaw: (value) => ListCallsEventsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListCallsEventsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }

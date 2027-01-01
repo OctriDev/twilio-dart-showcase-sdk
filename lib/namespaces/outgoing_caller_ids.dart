@@ -6,6 +6,7 @@ part of '../twilio.dart';
 class OutgoingCallerIdsNamespace {
   final ClientConfig _config;
   OutgoingCallerIdsNamespace(ClientConfig config) : _config = config;
+
   /// Retrieves an outgoing caller ID belonging to an account. Supply the account SID and outgoing caller ID SID to
   /// identify the resource. The response includes the caller ID's phone number, friendly name, and resource metadata.
   ///
@@ -80,5 +81,4 @@ class OutgoingCallerIdsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

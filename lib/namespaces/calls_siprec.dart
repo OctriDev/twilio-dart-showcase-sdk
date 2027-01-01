@@ -6,6 +6,7 @@ part of '../twilio.dart';
 class CallsSiprecNamespace {
   final ClientConfig _config;
   CallsSiprecNamespace(ClientConfig config) : _config = config;
+
   /// Creates a SIPREC resource associated with a call. Use `Track` to choose which audio tracks to record, and
   /// optionally provide a connector name and status callback settings.
   ///
@@ -447,5 +448,4 @@ class CallsSiprecNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

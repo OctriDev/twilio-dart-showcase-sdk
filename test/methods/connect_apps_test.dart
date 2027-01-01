@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_twilio/octridev_twilio.dart';
-import 'package:octridev_twilio/methods/connect_apps.dart' as connect_apps_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_twilio/methods/connect_apps.dart'
+    as connect_apps_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -47,7 +49,9 @@ void main() {
         sid: 'CNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
         authorizeRedirectUrl: 'https://example.com',
         companyName: 'company_name',
-        deauthorizeCallbackMethod: UpdateConnectAppsRequestBodyDeauthorizeCallbackMethod.fromJson('GET'),
+        deauthorizeCallbackMethod:
+            UpdateConnectAppsRequestBodyDeauthorizeCallbackMethod.fromJson(
+                'GET'),
         deauthorizeCallbackUrl: 'https://example.com',
         description: 'description',
         friendlyName: 'friendly_name',

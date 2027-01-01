@@ -5,7 +5,8 @@ part of 'api20100401_shared_cost.dart';
 
 /// The set of Boolean properties that indicate whether a phone number can receive calls or messages. Capabilities are:
 /// `Voice`, `SMS`, and `MMS` and each capability can be: `true` or `false`.
-class ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberSharedCostCapabilities implements SdkJsonModel {
+class ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberSharedCostCapabilities
+    implements SdkJsonModel {
   final bool? mms;
   final bool? sms;
   final bool? voice;
@@ -18,77 +19,98 @@ class ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberSharedCostCa
     this.fax,
   });
 
-  ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberSharedCostCapabilities Function({
+  ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberSharedCostCapabilities
+      Function({
     bool? mms,
     bool? sms,
     bool? voice,
     bool? fax,
   }) get copyWith => _copyWith;
 
-  ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberSharedCostCapabilities _copyWith({
+  ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberSharedCostCapabilities
+      _copyWith({
     Object? mms = sdkOmittedValue,
     Object? sms = sdkOmittedValue,
     Object? voice = sdkOmittedValue,
     Object? fax = sdkOmittedValue,
-  }) => ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberSharedCostCapabilities(
-    mms: identical(mms, sdkOmittedValue) ? this.mms : mms as bool?,
-    sms: identical(sms, sdkOmittedValue) ? this.sms : sms as bool?,
-    voice: identical(voice, sdkOmittedValue) ? this.voice : voice as bool?,
-    fax: identical(fax, sdkOmittedValue) ? this.fax : fax as bool?,
-  );
+  }) =>
+          ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberSharedCostCapabilities(
+            mms: identical(mms, sdkOmittedValue) ? this.mms : mms as bool?,
+            sms: identical(sms, sdkOmittedValue) ? this.sms : sms as bool?,
+            voice:
+                identical(voice, sdkOmittedValue) ? this.voice : voice as bool?,
+            fax: identical(fax, sdkOmittedValue) ? this.fax : fax as bool?,
+          );
 
-  factory ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberSharedCostCapabilities.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberSharedCostCapabilities(
-    mms: json['mms'] as bool?,
-    sms: json['sms'] as bool?,
-    voice: json['voice'] as bool?,
-    fax: json['fax'] as bool?,
-  ), json);
+  factory ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberSharedCostCapabilities.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberSharedCostCapabilities(
+            mms: json['mms'] as bool?,
+            sms: json['sms'] as bool?,
+            voice: json['voice'] as bool?,
+            fax: json['fax'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (mms case final value?) 'mms': value,
-    if (sms case final value?) 'sms': value,
-    if (voice case final value?) 'voice': value,
-    if (fax case final value?) 'fax': value,
-  };
+        if (mms case final value?) 'mms': value,
+        if (sms case final value?) 'sms': value,
+        if (voice case final value?) 'voice': value,
+        if (fax case final value?) 'fax': value,
+      };
 }
 
-class ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberSharedCost implements SdkJsonModel {
+class ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberSharedCost
+    implements SdkJsonModel {
   /// A formatted version of the phone number.
   final String? friendlyName;
+
   /// The phone number in [E.164](https://www.twilio.com/docs/glossary/what-e164) format, which consists of a + followed
   /// by the country code and subscriber number.
   final String? phoneNumber;
+
   /// The [LATA](https://en.wikipedia.org/wiki/Local_access_and_transport_area) of this phone number. Available for only
   /// phone numbers from the US and Canada.
   final String? lata;
+
   /// The locality or city of this phone number's location.
   final String? locality;
+
   /// The [rate center](https://en.wikipedia.org/wiki/Telephone_exchange) of this phone number. Available for only phone
   /// numbers from the US and Canada.
   final String? rateCenter;
+
   /// The latitude of this phone number's location. Available for only phone numbers from the US and Canada.
   final double? latitude;
+
   /// The longitude of this phone number's location. Available for only phone numbers from the US and Canada.
   final double? longitude;
+
   /// The two-letter state or province abbreviation of this phone number's location. Available for only phone numbers
   /// from the US and Canada.
   final String? region;
+
   /// The postal or ZIP code of this phone number's location. Available for only phone numbers from the US and Canada.
   final String? postalCode;
+
   /// The [ISO country code](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) of this phone number.
   final String? isoCountry;
+
   /// The type of [Address](https://www.twilio.com/docs/usage/api/address) resource the phone number requires. Can be:
   /// `none`, `any`, `local`, or `foreign`. `none` means no address is required. `any` means an address is required, but
   /// it can be anywhere in the world. `local` means an address in the phone number's country is required. `foreign`
   /// means an address outside of the phone number's country is required.
   final String? addressRequirements;
+
   /// Whether the phone number is new to the Twilio platform. Can be: `true` or `false`.
   final bool? beta;
+
   /// The set of Boolean properties that indicate whether a phone number can receive calls or messages. Capabilities
   /// are: `Voice`, `SMS`, and `MMS` and each capability can be: `true` or `false`.
-  final ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberSharedCostCapabilities? capabilities;
+  final ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberSharedCostCapabilities?
+      capabilities;
 
   const ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberSharedCost({
     this.friendlyName,
@@ -106,7 +128,8 @@ class ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberSharedCost i
     this.capabilities,
   });
 
-  ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberSharedCost Function({
+  ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberSharedCost
+      Function({
     String? friendlyName,
     String? phoneNumber,
     String? lata,
@@ -119,10 +142,12 @@ class ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberSharedCost i
     String? isoCountry,
     String? addressRequirements,
     bool? beta,
-    ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberSharedCostCapabilities? capabilities,
+    ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberSharedCostCapabilities?
+        capabilities,
   }) get copyWith => _copyWith;
 
-  ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberSharedCost _copyWith({
+  ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberSharedCost
+      _copyWith({
     Object? friendlyName = sdkOmittedValue,
     Object? phoneNumber = sdkOmittedValue,
     Object? lata = sdkOmittedValue,
@@ -136,64 +161,91 @@ class ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberSharedCost i
     Object? addressRequirements = sdkOmittedValue,
     Object? beta = sdkOmittedValue,
     Object? capabilities = sdkOmittedValue,
-  }) => ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberSharedCost(
-    friendlyName: identical(friendlyName, sdkOmittedValue) ? this.friendlyName : friendlyName as String?,
-    phoneNumber: identical(phoneNumber, sdkOmittedValue) ? this.phoneNumber : phoneNumber as String?,
-    lata: identical(lata, sdkOmittedValue) ? this.lata : lata as String?,
-    locality: identical(locality, sdkOmittedValue) ? this.locality : locality as String?,
-    rateCenter: identical(rateCenter, sdkOmittedValue) ? this.rateCenter : rateCenter as String?,
-    latitude: identical(latitude, sdkOmittedValue) ? this.latitude : latitude as double?,
-    longitude: identical(longitude, sdkOmittedValue) ? this.longitude : longitude as double?,
-    region: identical(region, sdkOmittedValue) ? this.region : region as String?,
-    postalCode: identical(postalCode, sdkOmittedValue) ? this.postalCode : postalCode as String?,
-    isoCountry: identical(isoCountry, sdkOmittedValue) ? this.isoCountry : isoCountry as String?,
-    addressRequirements: identical(
-      addressRequirements,
-      sdkOmittedValue,
-    ) ? this.addressRequirements : addressRequirements as String?,
-    beta: identical(beta, sdkOmittedValue) ? this.beta : beta as bool?,
-    capabilities: identical(
-      capabilities,
-      sdkOmittedValue,
-    )
-      ? this.capabilities
-      : capabilities as ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberSharedCostCapabilities?,
-  );
+  }) =>
+          ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberSharedCost(
+            friendlyName: identical(friendlyName, sdkOmittedValue)
+                ? this.friendlyName
+                : friendlyName as String?,
+            phoneNumber: identical(phoneNumber, sdkOmittedValue)
+                ? this.phoneNumber
+                : phoneNumber as String?,
+            lata:
+                identical(lata, sdkOmittedValue) ? this.lata : lata as String?,
+            locality: identical(locality, sdkOmittedValue)
+                ? this.locality
+                : locality as String?,
+            rateCenter: identical(rateCenter, sdkOmittedValue)
+                ? this.rateCenter
+                : rateCenter as String?,
+            latitude: identical(latitude, sdkOmittedValue)
+                ? this.latitude
+                : latitude as double?,
+            longitude: identical(longitude, sdkOmittedValue)
+                ? this.longitude
+                : longitude as double?,
+            region: identical(region, sdkOmittedValue)
+                ? this.region
+                : region as String?,
+            postalCode: identical(postalCode, sdkOmittedValue)
+                ? this.postalCode
+                : postalCode as String?,
+            isoCountry: identical(isoCountry, sdkOmittedValue)
+                ? this.isoCountry
+                : isoCountry as String?,
+            addressRequirements: identical(
+              addressRequirements,
+              sdkOmittedValue,
+            )
+                ? this.addressRequirements
+                : addressRequirements as String?,
+            beta: identical(beta, sdkOmittedValue) ? this.beta : beta as bool?,
+            capabilities: identical(
+              capabilities,
+              sdkOmittedValue,
+            )
+                ? this.capabilities
+                : capabilities
+                    as ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberSharedCostCapabilities?,
+          );
 
-  factory ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberSharedCost.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberSharedCost(
-    friendlyName: json['friendly_name'] as String?,
-    phoneNumber: json['phone_number'] as String?,
-    lata: json['lata'] as String?,
-    locality: json['locality'] as String?,
-    rateCenter: json['rate_center'] as String?,
-    latitude: (json['latitude'] as num?)?.toDouble(),
-    longitude: (json['longitude'] as num?)?.toDouble(),
-    region: json['region'] as String?,
-    postalCode: json['postal_code'] as String?,
-    isoCountry: json['iso_country'] as String?,
-    addressRequirements: json['address_requirements'] as String?,
-    beta: json['beta'] as bool?,
-    capabilities: json['capabilities'] != null
-      ? ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberSharedCostCapabilities.fromJson(
-      json['capabilities'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberSharedCost.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberSharedCost(
+            friendlyName: json['friendly_name'] as String?,
+            phoneNumber: json['phone_number'] as String?,
+            lata: json['lata'] as String?,
+            locality: json['locality'] as String?,
+            rateCenter: json['rate_center'] as String?,
+            latitude: (json['latitude'] as num?)?.toDouble(),
+            longitude: (json['longitude'] as num?)?.toDouble(),
+            region: json['region'] as String?,
+            postalCode: json['postal_code'] as String?,
+            isoCountry: json['iso_country'] as String?,
+            addressRequirements: json['address_requirements'] as String?,
+            beta: json['beta'] as bool?,
+            capabilities: json['capabilities'] != null
+                ? ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberSharedCostCapabilities
+                    .fromJson(json['capabilities'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (friendlyName case final value?) 'friendly_name': value,
-    if (phoneNumber case final value?) 'phone_number': value,
-    if (lata case final value?) 'lata': value,
-    if (locality case final value?) 'locality': value,
-    if (rateCenter case final value?) 'rate_center': value,
-    if (latitude case final value?) 'latitude': value,
-    if (longitude case final value?) 'longitude': value,
-    if (region case final value?) 'region': value,
-    if (postalCode case final value?) 'postal_code': value,
-    if (isoCountry case final value?) 'iso_country': value,
-    if (addressRequirements case final value?) 'address_requirements': value,
-    if (beta case final value?) 'beta': value,
-    if (capabilities case final value?) 'capabilities': value.toJson(),
-  };
+        if (friendlyName case final value?) 'friendly_name': value,
+        if (phoneNumber case final value?) 'phone_number': value,
+        if (lata case final value?) 'lata': value,
+        if (locality case final value?) 'locality': value,
+        if (rateCenter case final value?) 'rate_center': value,
+        if (latitude case final value?) 'latitude': value,
+        if (longitude case final value?) 'longitude': value,
+        if (region case final value?) 'region': value,
+        if (postalCode case final value?) 'postal_code': value,
+        if (isoCountry case final value?) 'iso_country': value,
+        if (addressRequirements case final value?)
+          'address_requirements': value,
+        if (beta case final value?) 'beta': value,
+        if (capabilities case final value?) 'capabilities': value.toJson(),
+      };
 }

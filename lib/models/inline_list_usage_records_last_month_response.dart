@@ -49,48 +49,65 @@ class ListUsageRecordsLastMonthResponse implements SdkJsonModel {
     Object? start = sdkOmittedValue,
     Object? uri = sdkOmittedValue,
     Object? usageRecords = sdkOmittedValue,
-  }) => ListUsageRecordsLastMonthResponse(
-    end: identical(end, sdkOmittedValue) ? this.end : end as int?,
-    firstPageUri: identical(firstPageUri, sdkOmittedValue) ? this.firstPageUri : firstPageUri as String?,
-    nextPageUri: identical(nextPageUri, sdkOmittedValue) ? this.nextPageUri : nextPageUri as String?,
-    page: identical(page, sdkOmittedValue) ? this.page : page as int?,
-    pageSize: identical(pageSize, sdkOmittedValue) ? this.pageSize : pageSize as int?,
-    previousPageUri: identical(previousPageUri, sdkOmittedValue) ? this.previousPageUri : previousPageUri as String?,
-    start: identical(start, sdkOmittedValue) ? this.start : start as int?,
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-    usageRecords: identical(
-      usageRecords,
-      sdkOmittedValue,
-    ) ? this.usageRecords : usageRecords as List<ApiV2010AccountUsageUsageRecordUsageRecordLastMonth>?,
-  );
+  }) =>
+      ListUsageRecordsLastMonthResponse(
+        end: identical(end, sdkOmittedValue) ? this.end : end as int?,
+        firstPageUri: identical(firstPageUri, sdkOmittedValue)
+            ? this.firstPageUri
+            : firstPageUri as String?,
+        nextPageUri: identical(nextPageUri, sdkOmittedValue)
+            ? this.nextPageUri
+            : nextPageUri as String?,
+        page: identical(page, sdkOmittedValue) ? this.page : page as int?,
+        pageSize: identical(pageSize, sdkOmittedValue)
+            ? this.pageSize
+            : pageSize as int?,
+        previousPageUri: identical(previousPageUri, sdkOmittedValue)
+            ? this.previousPageUri
+            : previousPageUri as String?,
+        start: identical(start, sdkOmittedValue) ? this.start : start as int?,
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+        usageRecords: identical(
+          usageRecords,
+          sdkOmittedValue,
+        )
+            ? this.usageRecords
+            : usageRecords
+                as List<ApiV2010AccountUsageUsageRecordUsageRecordLastMonth>?,
+      );
 
-  factory ListUsageRecordsLastMonthResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListUsageRecordsLastMonthResponse(
-    end: (json['end'] as num?)?.toInt(),
-    firstPageUri: json['first_page_uri'] as String?,
-    nextPageUri: json['next_page_uri'] as String?,
-    page: (json['page'] as num?)?.toInt(),
-    pageSize: (json['page_size'] as num?)?.toInt(),
-    previousPageUri: json['previous_page_uri'] as String?,
-    start: (json['start'] as num?)?.toInt(),
-    uri: json['uri'] as String?,
-    usageRecords: (json['usage_records'] as List?)?.map(
-      (e) => ApiV2010AccountUsageUsageRecordUsageRecordLastMonth.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ListUsageRecordsLastMonthResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListUsageRecordsLastMonthResponse(
+            end: (json['end'] as num?)?.toInt(),
+            firstPageUri: json['first_page_uri'] as String?,
+            nextPageUri: json['next_page_uri'] as String?,
+            page: (json['page'] as num?)?.toInt(),
+            pageSize: (json['page_size'] as num?)?.toInt(),
+            previousPageUri: json['previous_page_uri'] as String?,
+            start: (json['start'] as num?)?.toInt(),
+            uri: json['uri'] as String?,
+            usageRecords: (json['usage_records'] as List?)
+                ?.map((e) => ApiV2010AccountUsageUsageRecordUsageRecordLastMonth
+                    .fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (end case final value?) 'end': value,
-    if (firstPageUri case final value?) 'first_page_uri': value,
-    if (nextPageUri case final value?) 'next_page_uri': value,
-    if (page case final value?) 'page': value,
-    if (pageSize case final value?) 'page_size': value,
-    if (previousPageUri case final value?) 'previous_page_uri': value,
-    if (start case final value?) 'start': value,
-    if (uri case final value?) 'uri': value,
-    if (usageRecords case final value?) 'usage_records': value.map((item) => item.toJson()).toList(),
-  };
+        if (end case final value?) 'end': value,
+        if (firstPageUri case final value?) 'first_page_uri': value,
+        if (nextPageUri case final value?) 'next_page_uri': value,
+        if (page case final value?) 'page': value,
+        if (pageSize case final value?) 'page_size': value,
+        if (previousPageUri case final value?) 'previous_page_uri': value,
+        if (start case final value?) 'start': value,
+        if (uri case final value?) 'uri': value,
+        if (usageRecords case final value?)
+          'usage_records': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class ListUsageRecordsMonthlyResponse implements SdkJsonModel {
@@ -138,48 +155,65 @@ class ListUsageRecordsMonthlyResponse implements SdkJsonModel {
     Object? start = sdkOmittedValue,
     Object? uri = sdkOmittedValue,
     Object? usageRecords = sdkOmittedValue,
-  }) => ListUsageRecordsMonthlyResponse(
-    end: identical(end, sdkOmittedValue) ? this.end : end as int?,
-    firstPageUri: identical(firstPageUri, sdkOmittedValue) ? this.firstPageUri : firstPageUri as String?,
-    nextPageUri: identical(nextPageUri, sdkOmittedValue) ? this.nextPageUri : nextPageUri as String?,
-    page: identical(page, sdkOmittedValue) ? this.page : page as int?,
-    pageSize: identical(pageSize, sdkOmittedValue) ? this.pageSize : pageSize as int?,
-    previousPageUri: identical(previousPageUri, sdkOmittedValue) ? this.previousPageUri : previousPageUri as String?,
-    start: identical(start, sdkOmittedValue) ? this.start : start as int?,
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-    usageRecords: identical(
-      usageRecords,
-      sdkOmittedValue,
-    ) ? this.usageRecords : usageRecords as List<ApiV2010AccountUsageUsageRecordUsageRecordMonthly>?,
-  );
+  }) =>
+      ListUsageRecordsMonthlyResponse(
+        end: identical(end, sdkOmittedValue) ? this.end : end as int?,
+        firstPageUri: identical(firstPageUri, sdkOmittedValue)
+            ? this.firstPageUri
+            : firstPageUri as String?,
+        nextPageUri: identical(nextPageUri, sdkOmittedValue)
+            ? this.nextPageUri
+            : nextPageUri as String?,
+        page: identical(page, sdkOmittedValue) ? this.page : page as int?,
+        pageSize: identical(pageSize, sdkOmittedValue)
+            ? this.pageSize
+            : pageSize as int?,
+        previousPageUri: identical(previousPageUri, sdkOmittedValue)
+            ? this.previousPageUri
+            : previousPageUri as String?,
+        start: identical(start, sdkOmittedValue) ? this.start : start as int?,
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+        usageRecords: identical(
+          usageRecords,
+          sdkOmittedValue,
+        )
+            ? this.usageRecords
+            : usageRecords
+                as List<ApiV2010AccountUsageUsageRecordUsageRecordMonthly>?,
+      );
 
   factory ListUsageRecordsMonthlyResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListUsageRecordsMonthlyResponse(
-    end: (json['end'] as num?)?.toInt(),
-    firstPageUri: json['first_page_uri'] as String?,
-    nextPageUri: json['next_page_uri'] as String?,
-    page: (json['page'] as num?)?.toInt(),
-    pageSize: (json['page_size'] as num?)?.toInt(),
-    previousPageUri: json['previous_page_uri'] as String?,
-    start: (json['start'] as num?)?.toInt(),
-    uri: json['uri'] as String?,
-    usageRecords: (json['usage_records'] as List?)?.map(
-      (e) => ApiV2010AccountUsageUsageRecordUsageRecordMonthly.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+      sdkKeepRawJson(
+          ListUsageRecordsMonthlyResponse(
+            end: (json['end'] as num?)?.toInt(),
+            firstPageUri: json['first_page_uri'] as String?,
+            nextPageUri: json['next_page_uri'] as String?,
+            page: (json['page'] as num?)?.toInt(),
+            pageSize: (json['page_size'] as num?)?.toInt(),
+            previousPageUri: json['previous_page_uri'] as String?,
+            start: (json['start'] as num?)?.toInt(),
+            uri: json['uri'] as String?,
+            usageRecords: (json['usage_records'] as List?)
+                ?.map((e) =>
+                    ApiV2010AccountUsageUsageRecordUsageRecordMonthly.fromJson(
+                        e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (end case final value?) 'end': value,
-    if (firstPageUri case final value?) 'first_page_uri': value,
-    if (nextPageUri case final value?) 'next_page_uri': value,
-    if (page case final value?) 'page': value,
-    if (pageSize case final value?) 'page_size': value,
-    if (previousPageUri case final value?) 'previous_page_uri': value,
-    if (start case final value?) 'start': value,
-    if (uri case final value?) 'uri': value,
-    if (usageRecords case final value?) 'usage_records': value.map((item) => item.toJson()).toList(),
-  };
+        if (end case final value?) 'end': value,
+        if (firstPageUri case final value?) 'first_page_uri': value,
+        if (nextPageUri case final value?) 'next_page_uri': value,
+        if (page case final value?) 'page': value,
+        if (pageSize case final value?) 'page_size': value,
+        if (previousPageUri case final value?) 'previous_page_uri': value,
+        if (start case final value?) 'start': value,
+        if (uri case final value?) 'uri': value,
+        if (usageRecords case final value?)
+          'usage_records': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class ListUsageRecordsThisMonthResponse implements SdkJsonModel {
@@ -227,48 +261,65 @@ class ListUsageRecordsThisMonthResponse implements SdkJsonModel {
     Object? start = sdkOmittedValue,
     Object? uri = sdkOmittedValue,
     Object? usageRecords = sdkOmittedValue,
-  }) => ListUsageRecordsThisMonthResponse(
-    end: identical(end, sdkOmittedValue) ? this.end : end as int?,
-    firstPageUri: identical(firstPageUri, sdkOmittedValue) ? this.firstPageUri : firstPageUri as String?,
-    nextPageUri: identical(nextPageUri, sdkOmittedValue) ? this.nextPageUri : nextPageUri as String?,
-    page: identical(page, sdkOmittedValue) ? this.page : page as int?,
-    pageSize: identical(pageSize, sdkOmittedValue) ? this.pageSize : pageSize as int?,
-    previousPageUri: identical(previousPageUri, sdkOmittedValue) ? this.previousPageUri : previousPageUri as String?,
-    start: identical(start, sdkOmittedValue) ? this.start : start as int?,
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-    usageRecords: identical(
-      usageRecords,
-      sdkOmittedValue,
-    ) ? this.usageRecords : usageRecords as List<ApiV2010AccountUsageUsageRecordUsageRecordThisMonth>?,
-  );
+  }) =>
+      ListUsageRecordsThisMonthResponse(
+        end: identical(end, sdkOmittedValue) ? this.end : end as int?,
+        firstPageUri: identical(firstPageUri, sdkOmittedValue)
+            ? this.firstPageUri
+            : firstPageUri as String?,
+        nextPageUri: identical(nextPageUri, sdkOmittedValue)
+            ? this.nextPageUri
+            : nextPageUri as String?,
+        page: identical(page, sdkOmittedValue) ? this.page : page as int?,
+        pageSize: identical(pageSize, sdkOmittedValue)
+            ? this.pageSize
+            : pageSize as int?,
+        previousPageUri: identical(previousPageUri, sdkOmittedValue)
+            ? this.previousPageUri
+            : previousPageUri as String?,
+        start: identical(start, sdkOmittedValue) ? this.start : start as int?,
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+        usageRecords: identical(
+          usageRecords,
+          sdkOmittedValue,
+        )
+            ? this.usageRecords
+            : usageRecords
+                as List<ApiV2010AccountUsageUsageRecordUsageRecordThisMonth>?,
+      );
 
-  factory ListUsageRecordsThisMonthResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListUsageRecordsThisMonthResponse(
-    end: (json['end'] as num?)?.toInt(),
-    firstPageUri: json['first_page_uri'] as String?,
-    nextPageUri: json['next_page_uri'] as String?,
-    page: (json['page'] as num?)?.toInt(),
-    pageSize: (json['page_size'] as num?)?.toInt(),
-    previousPageUri: json['previous_page_uri'] as String?,
-    start: (json['start'] as num?)?.toInt(),
-    uri: json['uri'] as String?,
-    usageRecords: (json['usage_records'] as List?)?.map(
-      (e) => ApiV2010AccountUsageUsageRecordUsageRecordThisMonth.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ListUsageRecordsThisMonthResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListUsageRecordsThisMonthResponse(
+            end: (json['end'] as num?)?.toInt(),
+            firstPageUri: json['first_page_uri'] as String?,
+            nextPageUri: json['next_page_uri'] as String?,
+            page: (json['page'] as num?)?.toInt(),
+            pageSize: (json['page_size'] as num?)?.toInt(),
+            previousPageUri: json['previous_page_uri'] as String?,
+            start: (json['start'] as num?)?.toInt(),
+            uri: json['uri'] as String?,
+            usageRecords: (json['usage_records'] as List?)
+                ?.map((e) => ApiV2010AccountUsageUsageRecordUsageRecordThisMonth
+                    .fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (end case final value?) 'end': value,
-    if (firstPageUri case final value?) 'first_page_uri': value,
-    if (nextPageUri case final value?) 'next_page_uri': value,
-    if (page case final value?) 'page': value,
-    if (pageSize case final value?) 'page_size': value,
-    if (previousPageUri case final value?) 'previous_page_uri': value,
-    if (start case final value?) 'start': value,
-    if (uri case final value?) 'uri': value,
-    if (usageRecords case final value?) 'usage_records': value.map((item) => item.toJson()).toList(),
-  };
+        if (end case final value?) 'end': value,
+        if (firstPageUri case final value?) 'first_page_uri': value,
+        if (nextPageUri case final value?) 'next_page_uri': value,
+        if (page case final value?) 'page': value,
+        if (pageSize case final value?) 'page_size': value,
+        if (previousPageUri case final value?) 'previous_page_uri': value,
+        if (start case final value?) 'start': value,
+        if (uri case final value?) 'uri': value,
+        if (usageRecords case final value?)
+          'usage_records': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class ListUsageRecordsTodayResponse implements SdkJsonModel {
@@ -316,48 +367,65 @@ class ListUsageRecordsTodayResponse implements SdkJsonModel {
     Object? start = sdkOmittedValue,
     Object? uri = sdkOmittedValue,
     Object? usageRecords = sdkOmittedValue,
-  }) => ListUsageRecordsTodayResponse(
-    end: identical(end, sdkOmittedValue) ? this.end : end as int?,
-    firstPageUri: identical(firstPageUri, sdkOmittedValue) ? this.firstPageUri : firstPageUri as String?,
-    nextPageUri: identical(nextPageUri, sdkOmittedValue) ? this.nextPageUri : nextPageUri as String?,
-    page: identical(page, sdkOmittedValue) ? this.page : page as int?,
-    pageSize: identical(pageSize, sdkOmittedValue) ? this.pageSize : pageSize as int?,
-    previousPageUri: identical(previousPageUri, sdkOmittedValue) ? this.previousPageUri : previousPageUri as String?,
-    start: identical(start, sdkOmittedValue) ? this.start : start as int?,
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-    usageRecords: identical(
-      usageRecords,
-      sdkOmittedValue,
-    ) ? this.usageRecords : usageRecords as List<ApiV2010AccountUsageUsageRecordUsageRecordToday>?,
-  );
+  }) =>
+      ListUsageRecordsTodayResponse(
+        end: identical(end, sdkOmittedValue) ? this.end : end as int?,
+        firstPageUri: identical(firstPageUri, sdkOmittedValue)
+            ? this.firstPageUri
+            : firstPageUri as String?,
+        nextPageUri: identical(nextPageUri, sdkOmittedValue)
+            ? this.nextPageUri
+            : nextPageUri as String?,
+        page: identical(page, sdkOmittedValue) ? this.page : page as int?,
+        pageSize: identical(pageSize, sdkOmittedValue)
+            ? this.pageSize
+            : pageSize as int?,
+        previousPageUri: identical(previousPageUri, sdkOmittedValue)
+            ? this.previousPageUri
+            : previousPageUri as String?,
+        start: identical(start, sdkOmittedValue) ? this.start : start as int?,
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+        usageRecords: identical(
+          usageRecords,
+          sdkOmittedValue,
+        )
+            ? this.usageRecords
+            : usageRecords
+                as List<ApiV2010AccountUsageUsageRecordUsageRecordToday>?,
+      );
 
   factory ListUsageRecordsTodayResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListUsageRecordsTodayResponse(
-    end: (json['end'] as num?)?.toInt(),
-    firstPageUri: json['first_page_uri'] as String?,
-    nextPageUri: json['next_page_uri'] as String?,
-    page: (json['page'] as num?)?.toInt(),
-    pageSize: (json['page_size'] as num?)?.toInt(),
-    previousPageUri: json['previous_page_uri'] as String?,
-    start: (json['start'] as num?)?.toInt(),
-    uri: json['uri'] as String?,
-    usageRecords: (json['usage_records'] as List?)?.map(
-      (e) => ApiV2010AccountUsageUsageRecordUsageRecordToday.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+      sdkKeepRawJson(
+          ListUsageRecordsTodayResponse(
+            end: (json['end'] as num?)?.toInt(),
+            firstPageUri: json['first_page_uri'] as String?,
+            nextPageUri: json['next_page_uri'] as String?,
+            page: (json['page'] as num?)?.toInt(),
+            pageSize: (json['page_size'] as num?)?.toInt(),
+            previousPageUri: json['previous_page_uri'] as String?,
+            start: (json['start'] as num?)?.toInt(),
+            uri: json['uri'] as String?,
+            usageRecords: (json['usage_records'] as List?)
+                ?.map((e) =>
+                    ApiV2010AccountUsageUsageRecordUsageRecordToday.fromJson(
+                        e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (end case final value?) 'end': value,
-    if (firstPageUri case final value?) 'first_page_uri': value,
-    if (nextPageUri case final value?) 'next_page_uri': value,
-    if (page case final value?) 'page': value,
-    if (pageSize case final value?) 'page_size': value,
-    if (previousPageUri case final value?) 'previous_page_uri': value,
-    if (start case final value?) 'start': value,
-    if (uri case final value?) 'uri': value,
-    if (usageRecords case final value?) 'usage_records': value.map((item) => item.toJson()).toList(),
-  };
+        if (end case final value?) 'end': value,
+        if (firstPageUri case final value?) 'first_page_uri': value,
+        if (nextPageUri case final value?) 'next_page_uri': value,
+        if (page case final value?) 'page': value,
+        if (pageSize case final value?) 'page_size': value,
+        if (previousPageUri case final value?) 'previous_page_uri': value,
+        if (start case final value?) 'start': value,
+        if (uri case final value?) 'uri': value,
+        if (usageRecords case final value?)
+          'usage_records': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class ListUsageRecordsYearlyResponse implements SdkJsonModel {
@@ -405,46 +473,63 @@ class ListUsageRecordsYearlyResponse implements SdkJsonModel {
     Object? start = sdkOmittedValue,
     Object? uri = sdkOmittedValue,
     Object? usageRecords = sdkOmittedValue,
-  }) => ListUsageRecordsYearlyResponse(
-    end: identical(end, sdkOmittedValue) ? this.end : end as int?,
-    firstPageUri: identical(firstPageUri, sdkOmittedValue) ? this.firstPageUri : firstPageUri as String?,
-    nextPageUri: identical(nextPageUri, sdkOmittedValue) ? this.nextPageUri : nextPageUri as String?,
-    page: identical(page, sdkOmittedValue) ? this.page : page as int?,
-    pageSize: identical(pageSize, sdkOmittedValue) ? this.pageSize : pageSize as int?,
-    previousPageUri: identical(previousPageUri, sdkOmittedValue) ? this.previousPageUri : previousPageUri as String?,
-    start: identical(start, sdkOmittedValue) ? this.start : start as int?,
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-    usageRecords: identical(
-      usageRecords,
-      sdkOmittedValue,
-    ) ? this.usageRecords : usageRecords as List<ApiV2010AccountUsageUsageRecordUsageRecordYearly>?,
-  );
+  }) =>
+      ListUsageRecordsYearlyResponse(
+        end: identical(end, sdkOmittedValue) ? this.end : end as int?,
+        firstPageUri: identical(firstPageUri, sdkOmittedValue)
+            ? this.firstPageUri
+            : firstPageUri as String?,
+        nextPageUri: identical(nextPageUri, sdkOmittedValue)
+            ? this.nextPageUri
+            : nextPageUri as String?,
+        page: identical(page, sdkOmittedValue) ? this.page : page as int?,
+        pageSize: identical(pageSize, sdkOmittedValue)
+            ? this.pageSize
+            : pageSize as int?,
+        previousPageUri: identical(previousPageUri, sdkOmittedValue)
+            ? this.previousPageUri
+            : previousPageUri as String?,
+        start: identical(start, sdkOmittedValue) ? this.start : start as int?,
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+        usageRecords: identical(
+          usageRecords,
+          sdkOmittedValue,
+        )
+            ? this.usageRecords
+            : usageRecords
+                as List<ApiV2010AccountUsageUsageRecordUsageRecordYearly>?,
+      );
 
   factory ListUsageRecordsYearlyResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListUsageRecordsYearlyResponse(
-    end: (json['end'] as num?)?.toInt(),
-    firstPageUri: json['first_page_uri'] as String?,
-    nextPageUri: json['next_page_uri'] as String?,
-    page: (json['page'] as num?)?.toInt(),
-    pageSize: (json['page_size'] as num?)?.toInt(),
-    previousPageUri: json['previous_page_uri'] as String?,
-    start: (json['start'] as num?)?.toInt(),
-    uri: json['uri'] as String?,
-    usageRecords: (json['usage_records'] as List?)?.map(
-      (e) => ApiV2010AccountUsageUsageRecordUsageRecordYearly.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+      sdkKeepRawJson(
+          ListUsageRecordsYearlyResponse(
+            end: (json['end'] as num?)?.toInt(),
+            firstPageUri: json['first_page_uri'] as String?,
+            nextPageUri: json['next_page_uri'] as String?,
+            page: (json['page'] as num?)?.toInt(),
+            pageSize: (json['page_size'] as num?)?.toInt(),
+            previousPageUri: json['previous_page_uri'] as String?,
+            start: (json['start'] as num?)?.toInt(),
+            uri: json['uri'] as String?,
+            usageRecords: (json['usage_records'] as List?)
+                ?.map((e) =>
+                    ApiV2010AccountUsageUsageRecordUsageRecordYearly.fromJson(
+                        e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (end case final value?) 'end': value,
-    if (firstPageUri case final value?) 'first_page_uri': value,
-    if (nextPageUri case final value?) 'next_page_uri': value,
-    if (page case final value?) 'page': value,
-    if (pageSize case final value?) 'page_size': value,
-    if (previousPageUri case final value?) 'previous_page_uri': value,
-    if (start case final value?) 'start': value,
-    if (uri case final value?) 'uri': value,
-    if (usageRecords case final value?) 'usage_records': value.map((item) => item.toJson()).toList(),
-  };
+        if (end case final value?) 'end': value,
+        if (firstPageUri case final value?) 'first_page_uri': value,
+        if (nextPageUri case final value?) 'next_page_uri': value,
+        if (page case final value?) 'page': value,
+        if (pageSize case final value?) 'page_size': value,
+        if (previousPageUri case final value?) 'previous_page_uri': value,
+        if (start case final value?) 'start': value,
+        if (uri case final value?) 'uri': value,
+        if (usageRecords case final value?)
+          'usage_records': value.map((item) => item.toJson()).toList(),
+      };
 }

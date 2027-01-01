@@ -3,7 +3,8 @@
 
 import 'package:octridev_twilio/octridev_twilio.dart';
 import 'package:octridev_twilio/methods/accounts.dart' as accounts_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,13 +12,15 @@ void main() {
   groupMethodTests('accounts', (config) {
     test('createAccounts', () async {
       final example = MethodExample('createAccounts');
-      final actual = await accounts_methods.createAccounts(config, friendlyName: 'friendly_name');
+      final actual = await accounts_methods.createAccounts(config,
+          friendlyName: 'friendly_name');
       example.expectAnswer(actual);
     });
 
     test('fetchAccounts', () async {
       final example = MethodExample('fetchAccounts');
-      final actual = await accounts_methods.fetchAccounts(config, sid: 'ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa');
+      final actual = await accounts_methods.fetchAccounts(config,
+          sid: 'ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa');
       example.expectAnswer(actual);
     });
 

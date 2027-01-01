@@ -37,7 +37,9 @@ Future<ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayload>
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^XH[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayload>('GET',
+  return (await sdkRequest<
+              ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayload>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Recordings'
               '/${SdkUtils.pathSegment('ReferenceSid', referenceSid)}/AddOnResults'
@@ -45,7 +47,9 @@ Future<ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayload>
               '/${SdkUtils.pathSegment('Sid', sid)}.json',
           config: config,
           operationId: 'fetchRecordingsAddOnResultsPayloads',
-          fromJsonRaw: (value) => ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayload.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayload
+                  .fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -76,7 +80,8 @@ Future<void> deleteRecordingsAddOnResultsPayloads(ClientConfig config,
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^XH[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Recordings'
               '/${SdkUtils.pathSegment('ReferenceSid', referenceSid)}/AddOnResults'
@@ -127,7 +132,8 @@ Future<ListRecordingsAddOnResultsPayloadsResponse>
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListRecordingsAddOnResultsPayloadsResponse>('GET',
+  return (await sdkRequest<ListRecordingsAddOnResultsPayloadsResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Recordings'
               '/${SdkUtils.pathSegment('ReferenceSid', referenceSid)}/AddOnResults'
@@ -136,7 +142,9 @@ Future<ListRecordingsAddOnResultsPayloadsResponse>
           config: config,
           query: {'PageSize': pageSize, 'Page': page, 'PageToken': pageToken},
           operationId: 'listRecordingsAddOnResultsPayloads',
-          fromJsonRaw: (value) => ListRecordingsAddOnResultsPayloadsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListRecordingsAddOnResultsPayloadsResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -170,7 +178,8 @@ Future<void> fetchRecordingsAddOnResultsPayloadsData(ClientConfig config,
   validateLength('PayloadSid', payloadSid, min: 34, max: 34);
   sdkValidatePattern('PayloadSid', payloadSid, '^XH[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<void>('GET',
+  return (await sdkRequest<void>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Recordings'
               '/${SdkUtils.pathSegment('ReferenceSid', referenceSid)}/AddOnResults'
@@ -181,7 +190,9 @@ Future<void> fetchRecordingsAddOnResultsPayloadsData(ClientConfig config,
           operationId: 'fetchRecordingsAddOnResultsPayloadsData',
           options: requestOptions,
           errors: {
-            '307': (value) => ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayloadRecordingAddOnResultPayloadData.fromJson(value as Map<String, dynamic>)
-          }))
+        '307': (value) =>
+            ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayloadRecordingAddOnResultPayloadData
+                .fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }

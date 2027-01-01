@@ -9,6 +9,7 @@ class SipCredentialListsNamespace {
   SipCredentialListsNamespace(ClientConfig config) : _config = config {
     credentials = SipCredentialListsCredentialsNamespace(config);
   }
+
   /// Lists SIP credential lists for the specified account. Use `PageSize` to control the number of resources on a page
   /// and `PageToken` to request a page identified by a token from the API. The response includes page metadata and a
   /// `credential_lists` array.
@@ -99,5 +100,4 @@ class SipCredentialListsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

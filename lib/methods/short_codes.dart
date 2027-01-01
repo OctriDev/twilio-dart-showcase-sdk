@@ -26,13 +26,15 @@ Future<ApiV2010AccountShortCode> fetchShortCodes(ClientConfig config,
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^SC[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountShortCode>('GET',
+  return (await sdkRequest<ApiV2010AccountShortCode>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/SMS/ShortCodes'
               '/${SdkUtils.pathSegment('Sid', sid)}.json',
           config: config,
           operationId: 'fetchShortCodes',
-          fromJsonRaw: (value) => ApiV2010AccountShortCode.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountShortCode.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -82,7 +84,8 @@ Future<ApiV2010AccountShortCode> updateShortCodes(ClientConfig config,
     sdkValidateUri('SmsFallbackUrl', smsFallbackUrl);
   }
 
-  return (await sdkRequest<ApiV2010AccountShortCode>('POST',
+  return (await sdkRequest<ApiV2010AccountShortCode>(
+          'POST',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/SMS/ShortCodes'
               '/${SdkUtils.pathSegment('Sid', sid)}.json',
@@ -97,7 +100,8 @@ Future<ApiV2010AccountShortCode> updateShortCodes(ClientConfig config,
           },
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'updateShortCodes',
-          fromJsonRaw: (value) => ApiV2010AccountShortCode.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountShortCode.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -134,7 +138,8 @@ Future<ListShortCodesResponse> listShortCodes(ClientConfig config,
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListShortCodesResponse>('GET',
+  return (await sdkRequest<ListShortCodesResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/SMS'
               '/ShortCodes.json',
@@ -147,7 +152,8 @@ Future<ListShortCodesResponse> listShortCodes(ClientConfig config,
             'PageToken': pageToken
           },
           operationId: 'listShortCodes',
-          fromJsonRaw: (value) => ListShortCodesResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListShortCodesResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }

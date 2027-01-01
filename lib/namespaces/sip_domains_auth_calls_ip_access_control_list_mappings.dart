@@ -5,7 +5,9 @@ part of '../twilio.dart';
 
 class SipDomainsAuthCallsIpAccessControlListMappingsNamespace {
   final ClientConfig _config;
-  SipDomainsAuthCallsIpAccessControlListMappingsNamespace(ClientConfig config) : _config = config;
+  SipDomainsAuthCallsIpAccessControlListMappingsNamespace(ClientConfig config)
+      : _config = config;
+
   /// Creates an IP Access Control List mapping for a SIP domain. Submit the `IpAccessControlListSid` of the IP Access
   /// Control List to associate with the domain, using form-encoded request data.
   ///
@@ -16,7 +18,8 @@ class SipDomainsAuthCallsIpAccessControlListMappingsNamespace {
           required String domainSid,
           required String ipAccessControlListSid,
           RequestOptions? requestOptions}) async {
-    return auth_calls_ip_access_control_list_mappings_methods.createSipDomainsAuthCallsIpAccessControlListMappings(
+    return auth_calls_ip_access_control_list_mappings_methods
+        .createSipDomainsAuthCallsIpAccessControlListMappings(
       _config,
       accountSid: accountSid,
       domainSid: domainSid,
@@ -29,15 +32,15 @@ class SipDomainsAuthCallsIpAccessControlListMappingsNamespace {
   /// control pagination through the results.
   ///
   /// Retrieve a list of IP Access Control List mappings belonging to the domain used in the request
-  Future<ListSipDomainsAuthCallsIpAccessControlListMappingsResponse>
-      list(
-          {required String accountSid,
-          required String domainSid,
-          int? pageSize,
-          int? page,
-          String? pageToken,
-          RequestOptions? requestOptions}) async {
-    return auth_calls_ip_access_control_list_mappings_methods.listSipDomainsAuthCallsIpAccessControlListMappings(
+  Future<ListSipDomainsAuthCallsIpAccessControlListMappingsResponse> list(
+      {required String accountSid,
+      required String domainSid,
+      int? pageSize,
+      int? page,
+      String? pageToken,
+      RequestOptions? requestOptions}) async {
+    return auth_calls_ip_access_control_list_mappings_methods
+        .listSipDomainsAuthCallsIpAccessControlListMappings(
       _config,
       accountSid: accountSid,
       domainSid: domainSid,
@@ -58,7 +61,8 @@ class SipDomainsAuthCallsIpAccessControlListMappingsNamespace {
           required String domainSid,
           required String sid,
           RequestOptions? requestOptions}) async {
-    return auth_calls_ip_access_control_list_mappings_methods.fetchSipDomainsAuthCallsIpAccessControlListMappings(
+    return auth_calls_ip_access_control_list_mappings_methods
+        .fetchSipDomainsAuthCallsIpAccessControlListMappings(
       _config,
       accountSid: accountSid,
       domainSid: domainSid,
@@ -73,7 +77,8 @@ class SipDomainsAuthCallsIpAccessControlListMappingsNamespace {
       required String domainSid,
       required String sid,
       RequestOptions? requestOptions}) async {
-    return auth_calls_ip_access_control_list_mappings_methods.deleteSipDomainsAuthCallsIpAccessControlListMappings(
+    return auth_calls_ip_access_control_list_mappings_methods
+        .deleteSipDomainsAuthCallsIpAccessControlListMappings(
       _config,
       accountSid: accountSid,
       domainSid: domainSid,
@@ -81,5 +86,4 @@ class SipDomainsAuthCallsIpAccessControlListMappingsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

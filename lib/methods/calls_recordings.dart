@@ -46,18 +46,19 @@ import '../types.dart';
 ///   Twilio.
 /// [recordingConfigurationId] The identifier of the configuration to be used
 ///   when creating and processing the recording
-Future<ApiV2010AccountCallCallRecording>
-    createCallsRecordings(ClientConfig config,
-        {required String accountSid,
-        required String callSid,
-        List<String>? recordingStatusCallbackEvent,
-        String? recordingStatusCallback,
-        CreateCallsRecordingsRequestBodyRecordingStatusCallbackMethod? recordingStatusCallbackMethod,
-        String? trim,
-        String? recordingChannels,
-        String? recordingTrack,
-        String? recordingConfigurationId,
-        RequestOptions? requestOptions}) async {
+Future<ApiV2010AccountCallCallRecording> createCallsRecordings(
+    ClientConfig config,
+    {required String accountSid,
+    required String callSid,
+    List<String>? recordingStatusCallbackEvent,
+    String? recordingStatusCallback,
+    CreateCallsRecordingsRequestBodyRecordingStatusCallbackMethod?
+        recordingStatusCallbackMethod,
+    String? trim,
+    String? recordingChannels,
+    String? recordingTrack,
+    String? recordingConfigurationId,
+    RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   validateLength('CallSid', callSid, min: 34, max: 34);
@@ -66,23 +67,29 @@ Future<ApiV2010AccountCallCallRecording>
     sdkValidateUri('RecordingStatusCallback', recordingStatusCallback);
   }
 
-  return (await sdkRequest<ApiV2010AccountCallCallRecording>('POST',
+  return (await sdkRequest<ApiV2010AccountCallCallRecording>(
+          'POST',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Calls'
               '/${SdkUtils.pathSegment('CallSid', callSid)}/Recordings.json',
           config: config,
           body: {
-            'RecordingStatusCallbackEvent': SdkUtils.optional(recordingStatusCallbackEvent),
-            'RecordingStatusCallback': SdkUtils.optional(recordingStatusCallback),
-            'RecordingStatusCallbackMethod': SdkUtils.optional(recordingStatusCallbackMethod),
+            'RecordingStatusCallbackEvent':
+                SdkUtils.optional(recordingStatusCallbackEvent),
+            'RecordingStatusCallback':
+                SdkUtils.optional(recordingStatusCallback),
+            'RecordingStatusCallbackMethod':
+                SdkUtils.optional(recordingStatusCallbackMethod),
             'Trim': SdkUtils.optional(trim),
             'RecordingChannels': SdkUtils.optional(recordingChannels),
             'RecordingTrack': SdkUtils.optional(recordingTrack),
-            'RecordingConfigurationId': SdkUtils.optional(recordingConfigurationId)
+            'RecordingConfigurationId':
+                SdkUtils.optional(recordingConfigurationId)
           },
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'createCallsRecordings',
-          fromJsonRaw: (value) => ApiV2010AccountCallCallRecording.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiV2010AccountCallCallRecording.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -146,7 +153,8 @@ Future<ListCallsRecordingsResponse> listCallsRecordings(ClientConfig config,
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListCallsRecordingsResponse>('GET',
+  return (await sdkRequest<ListCallsRecordingsResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Calls'
               '/${SdkUtils.pathSegment('CallSid', callSid)}/Recordings.json',
@@ -160,7 +168,8 @@ Future<ListCallsRecordingsResponse> listCallsRecordings(ClientConfig config,
             'PageToken': pageToken
           },
           operationId: 'listCallsRecordings',
-          fromJsonRaw: (value) => ListCallsRecordingsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListCallsRecordingsResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -188,20 +197,21 @@ Future<ListCallsRecordingsResponse> listCallsRecordings(ClientConfig config,
 ///   pause period, while `silence` will replace the actual audio of the call with
 ///   silence during the pause period. This parameter only applies when setting
 ///   `status` is set to `paused`.
-Future<ApiV2010AccountCallCallRecording>
-    updateCallsRecordings(ClientConfig config,
-        {required String accountSid,
-        required String callSid,
-        required String sid,
-        required CallRecordingEnumStatus status,
-        String? pauseBehavior,
-        RequestOptions? requestOptions}) async {
+Future<ApiV2010AccountCallCallRecording> updateCallsRecordings(
+    ClientConfig config,
+    {required String accountSid,
+    required String callSid,
+    required String sid,
+    required CallRecordingEnumStatus status,
+    String? pauseBehavior,
+    RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   validateLength('CallSid', callSid, min: 34, max: 34);
   sdkValidatePattern('CallSid', callSid, '^CA[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountCallCallRecording>('POST',
+  return (await sdkRequest<ApiV2010AccountCallCallRecording>(
+          'POST',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Calls'
               '/${SdkUtils.pathSegment('CallSid', callSid)}/Recordings'
@@ -213,9 +223,13 @@ Future<ApiV2010AccountCallCallRecording>
           },
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'updateCallsRecordings',
-          fromJsonRaw: (value) => ApiV2010AccountCallCallRecording.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiV2010AccountCallCallRecording.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'408': (value) => UpdateCallsRecordingsStatus408Error.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '408': (value) => UpdateCallsRecordingsStatus408Error.fromJson(
+                value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -231,12 +245,12 @@ Future<ApiV2010AccountCallCallRecording>
 ///   SID of the resource to fetch.
 /// [sid] The Twilio-provided string that uniquely identifies the Recording
 ///   resource to fetch.
-Future<ApiV2010AccountCallCallRecording>
-    fetchCallsRecordings(ClientConfig config,
-        {required String accountSid,
-        required String callSid,
-        required String sid,
-        RequestOptions? requestOptions}) async {
+Future<ApiV2010AccountCallCallRecording> fetchCallsRecordings(
+    ClientConfig config,
+    {required String accountSid,
+    required String callSid,
+    required String sid,
+    RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   validateLength('CallSid', callSid, min: 34, max: 34);
@@ -244,14 +258,16 @@ Future<ApiV2010AccountCallCallRecording>
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^RE[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountCallCallRecording>('GET',
+  return (await sdkRequest<ApiV2010AccountCallCallRecording>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Calls'
               '/${SdkUtils.pathSegment('CallSid', callSid)}/Recordings'
               '/${SdkUtils.pathSegment('Sid', sid)}.json',
           config: config,
           operationId: 'fetchCallsRecordings',
-          fromJsonRaw: (value) => ApiV2010AccountCallCallRecording.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiV2010AccountCallCallRecording.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -280,7 +296,8 @@ Future<void> deleteCallsRecordings(ClientConfig config,
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^RE[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Calls'
               '/${SdkUtils.pathSegment('CallSid', callSid)}/Recordings'

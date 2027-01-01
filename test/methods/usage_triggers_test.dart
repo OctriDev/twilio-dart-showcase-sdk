@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_twilio/octridev_twilio.dart';
-import 'package:octridev_twilio/methods/usage_triggers.dart' as usage_triggers_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_twilio/methods/usage_triggers.dart'
+    as usage_triggers_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -17,7 +19,8 @@ void main() {
         callbackUrl: 'https://example.com',
         triggerValue: 'trigger_value',
         usageCategory: 'calleridlookups',
-        callbackMethod: CreateUsageTriggersRequestBodyCallbackMethod.fromJson('GET'),
+        callbackMethod:
+            CreateUsageTriggersRequestBodyCallbackMethod.fromJson('GET'),
         friendlyName: 'friendly_name',
         recurring: UsageTriggerEnumRecurring.fromJson('daily'),
         triggerBy: UsageTriggerEnumTriggerField.fromJson('count'),
@@ -64,7 +67,8 @@ void main() {
         config,
         accountSid: 'ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
         sid: 'UTaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
-        callbackMethod: UpdateUsageTriggersRequestBodyCallbackMethod.fromJson('GET'),
+        callbackMethod:
+            UpdateUsageTriggersRequestBodyCallbackMethod.fromJson('GET'),
         callbackUrl: 'https://example.com',
         friendlyName: 'friendly_name',
       );

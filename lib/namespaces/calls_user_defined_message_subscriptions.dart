@@ -5,17 +5,19 @@ part of '../twilio.dart';
 
 class CallsUserDefinedMessageSubscriptionsNamespace {
   final ClientConfig _config;
-  CallsUserDefinedMessageSubscriptionsNamespace(ClientConfig config) : _config = config;
+  CallsUserDefinedMessageSubscriptionsNamespace(ClientConfig config)
+      : _config = config;
+
   /// Subscribe to User Defined Messages for a given Call SID.
-  Future<ApiV2010AccountCallUserDefinedMessageSubscription>
-      create(
-          {required String accountSid,
-          required String callSid,
-          required String callback,
-          String? idempotencyKey,
-          CreateCallUserDefinedMessageSubscriptionRequestBodyMethod? method,
-          RequestOptions? requestOptions}) async {
-    return user_defined_message_subscriptions_methods.createCallUserDefinedMessageSubscription(
+  Future<ApiV2010AccountCallUserDefinedMessageSubscription> create(
+      {required String accountSid,
+      required String callSid,
+      required String callback,
+      String? idempotencyKey,
+      CreateCallUserDefinedMessageSubscriptionRequestBodyMethod? method,
+      RequestOptions? requestOptions}) async {
+    return user_defined_message_subscriptions_methods
+        .createCallUserDefinedMessageSubscription(
       _config,
       accountSid: accountSid,
       callSid: callSid,
@@ -32,7 +34,8 @@ class CallsUserDefinedMessageSubscriptionsNamespace {
       required String callSid,
       required String sid,
       RequestOptions? requestOptions}) async {
-    return user_defined_message_subscriptions_methods.deleteCallsUserDefinedMessageSubscriptions(
+    return user_defined_message_subscriptions_methods
+        .deleteCallsUserDefinedMessageSubscriptions(
       _config,
       accountSid: accountSid,
       callSid: callSid,
@@ -40,5 +43,4 @@ class CallsUserDefinedMessageSubscriptionsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

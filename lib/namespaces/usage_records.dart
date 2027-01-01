@@ -6,6 +6,7 @@ part of '../twilio.dart';
 class UsageRecordsNamespace {
   final ClientConfig _config;
   UsageRecordsNamespace(ClientConfig config) : _config = config;
+
   /// Lists usage records for the account identified by `AccountSid`. Use `Category`, `StartDate`, and `EndDate` to
   /// filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is included.
   ///
@@ -245,5 +246,4 @@ class UsageRecordsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

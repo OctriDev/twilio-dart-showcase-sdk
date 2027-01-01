@@ -17,13 +17,13 @@ import '../types.dart';
 ///   50, and the maximum is 1000.
 /// [page] The page index. This value is simply for client state.
 /// [pageToken] The page token. This is provided by the API.
-Future<ListAvailablePhoneNumbersResponse>
-    listAvailablePhoneNumbers(ClientConfig config,
-        {required String accountSid,
-        int? pageSize,
-        int? page,
-        String? pageToken,
-        RequestOptions? requestOptions}) async {
+Future<ListAvailablePhoneNumbersResponse> listAvailablePhoneNumbers(
+    ClientConfig config,
+    {required String accountSid,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   if (pageSize != null) {
@@ -33,14 +33,16 @@ Future<ListAvailablePhoneNumbersResponse>
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListAvailablePhoneNumbersResponse>('GET',
+  return (await sdkRequest<ListAvailablePhoneNumbersResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}'
               '/AvailablePhoneNumbers.json',
           config: config,
           query: {'PageSize': pageSize, 'Page': page, 'PageToken': pageToken},
           operationId: 'listAvailablePhoneNumbers',
-          fromJsonRaw: (value) => ListAvailablePhoneNumbersResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListAvailablePhoneNumbersResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -54,22 +56,25 @@ Future<ListAvailablePhoneNumbersResponse>
 /// [countryCode] The
 ///   [ISO-3166-1](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) country code
 ///   of the country to fetch available phone number information about.
-Future<ApiV2010AccountAvailablePhoneNumberCountry>
-    fetchAvailablePhoneNumbers(ClientConfig config,
-        {required String accountSid,
-        required String countryCode,
-        RequestOptions? requestOptions}) async {
+Future<ApiV2010AccountAvailablePhoneNumberCountry> fetchAvailablePhoneNumbers(
+    ClientConfig config,
+    {required String accountSid,
+    required String countryCode,
+    RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountAvailablePhoneNumberCountry>('GET',
+  return (await sdkRequest<ApiV2010AccountAvailablePhoneNumberCountry>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}'
               '/AvailablePhoneNumbers'
               '/${SdkUtils.pathSegment('CountryCode', countryCode)}.json',
           config: config,
           operationId: 'fetchAvailablePhoneNumbers',
-          fromJsonRaw: (value) => ApiV2010AccountAvailablePhoneNumberCountry.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountAvailablePhoneNumberCountry.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -144,32 +149,32 @@ Future<ApiV2010AccountAvailablePhoneNumberCountry>
 ///   50, and the maximum is 1000.
 /// [page] The page index. This value is simply for client state.
 /// [pageToken] The page token. This is provided by the API.
-Future<ListAvailablePhoneNumbersLocalResponse>
-    listAvailablePhoneNumbersLocal(ClientConfig config,
-        {required String accountSid,
-        required String countryCode,
-        int? areaCode,
-        String? contains,
-        bool? smsEnabled,
-        bool? mmsEnabled,
-        bool? voiceEnabled,
-        bool? excludeAllAddressRequired,
-        bool? excludeLocalAddressRequired,
-        bool? excludeForeignAddressRequired,
-        bool? beta,
-        String? nearNumber,
-        String? nearLatLong,
-        int? distance,
-        String? inPostalCode,
-        String? inRegion,
-        String? inRateCenter,
-        String? inLata,
-        String? inLocality,
-        bool? faxEnabled,
-        int? pageSize,
-        int? page,
-        String? pageToken,
-        RequestOptions? requestOptions}) async {
+Future<ListAvailablePhoneNumbersLocalResponse> listAvailablePhoneNumbersLocal(
+    ClientConfig config,
+    {required String accountSid,
+    required String countryCode,
+    int? areaCode,
+    String? contains,
+    bool? smsEnabled,
+    bool? mmsEnabled,
+    bool? voiceEnabled,
+    bool? excludeAllAddressRequired,
+    bool? excludeLocalAddressRequired,
+    bool? excludeForeignAddressRequired,
+    bool? beta,
+    String? nearNumber,
+    String? nearLatLong,
+    int? distance,
+    String? inPostalCode,
+    String? inRegion,
+    String? inRateCenter,
+    String? inLata,
+    String? inLocality,
+    bool? faxEnabled,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   if (pageSize != null) {
@@ -179,7 +184,8 @@ Future<ListAvailablePhoneNumbersLocalResponse>
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListAvailablePhoneNumbersLocalResponse>('GET',
+  return (await sdkRequest<ListAvailablePhoneNumbersLocalResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}'
               '/AvailablePhoneNumbers'
@@ -209,7 +215,9 @@ Future<ListAvailablePhoneNumbersLocalResponse>
             'PageToken': pageToken
           },
           operationId: 'listAvailablePhoneNumbersLocal',
-          fromJsonRaw: (value) => ListAvailablePhoneNumbersLocalResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListAvailablePhoneNumbersLocalResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -319,7 +327,8 @@ Future<ListAvailablePhoneNumbersMachineToMachineResponse>
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListAvailablePhoneNumbersMachineToMachineResponse>('GET',
+  return (await sdkRequest<ListAvailablePhoneNumbersMachineToMachineResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}'
               '/AvailablePhoneNumbers'
@@ -350,7 +359,9 @@ Future<ListAvailablePhoneNumbersMachineToMachineResponse>
             'PageToken': pageToken
           },
           operationId: 'listAvailablePhoneNumbersMachineToMachine',
-          fromJsonRaw: (value) => ListAvailablePhoneNumbersMachineToMachineResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListAvailablePhoneNumbersMachineToMachineResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -425,32 +436,32 @@ Future<ListAvailablePhoneNumbersMachineToMachineResponse>
 ///   50, and the maximum is 1000.
 /// [page] The page index. This value is simply for client state.
 /// [pageToken] The page token. This is provided by the API.
-Future<ListAvailablePhoneNumbersMobileResponse>
-    listAvailablePhoneNumbersMobile(ClientConfig config,
-        {required String accountSid,
-        required String countryCode,
-        int? areaCode,
-        String? contains,
-        bool? smsEnabled,
-        bool? mmsEnabled,
-        bool? voiceEnabled,
-        bool? excludeAllAddressRequired,
-        bool? excludeLocalAddressRequired,
-        bool? excludeForeignAddressRequired,
-        bool? beta,
-        String? nearNumber,
-        String? nearLatLong,
-        int? distance,
-        String? inPostalCode,
-        String? inRegion,
-        String? inRateCenter,
-        String? inLata,
-        String? inLocality,
-        bool? faxEnabled,
-        int? pageSize,
-        int? page,
-        String? pageToken,
-        RequestOptions? requestOptions}) async {
+Future<ListAvailablePhoneNumbersMobileResponse> listAvailablePhoneNumbersMobile(
+    ClientConfig config,
+    {required String accountSid,
+    required String countryCode,
+    int? areaCode,
+    String? contains,
+    bool? smsEnabled,
+    bool? mmsEnabled,
+    bool? voiceEnabled,
+    bool? excludeAllAddressRequired,
+    bool? excludeLocalAddressRequired,
+    bool? excludeForeignAddressRequired,
+    bool? beta,
+    String? nearNumber,
+    String? nearLatLong,
+    int? distance,
+    String? inPostalCode,
+    String? inRegion,
+    String? inRateCenter,
+    String? inLata,
+    String? inLocality,
+    bool? faxEnabled,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   if (pageSize != null) {
@@ -460,7 +471,8 @@ Future<ListAvailablePhoneNumbersMobileResponse>
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListAvailablePhoneNumbersMobileResponse>('GET',
+  return (await sdkRequest<ListAvailablePhoneNumbersMobileResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}'
               '/AvailablePhoneNumbers'
@@ -490,7 +502,9 @@ Future<ListAvailablePhoneNumbersMobileResponse>
             'PageToken': pageToken
           },
           operationId: 'listAvailablePhoneNumbersMobile',
-          fromJsonRaw: (value) => ListAvailablePhoneNumbersMobileResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListAvailablePhoneNumbersMobileResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -600,7 +614,8 @@ Future<ListAvailablePhoneNumbersNationalResponse>
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListAvailablePhoneNumbersNationalResponse>('GET',
+  return (await sdkRequest<ListAvailablePhoneNumbersNationalResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}'
               '/AvailablePhoneNumbers'
@@ -630,7 +645,9 @@ Future<ListAvailablePhoneNumbersNationalResponse>
             'PageToken': pageToken
           },
           operationId: 'listAvailablePhoneNumbersNational',
-          fromJsonRaw: (value) => ListAvailablePhoneNumbersNationalResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListAvailablePhoneNumbersNationalResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -740,7 +757,8 @@ Future<ListAvailablePhoneNumbersSharedCostResponse>
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListAvailablePhoneNumbersSharedCostResponse>('GET',
+  return (await sdkRequest<ListAvailablePhoneNumbersSharedCostResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}'
               '/AvailablePhoneNumbers'
@@ -770,7 +788,9 @@ Future<ListAvailablePhoneNumbersSharedCostResponse>
             'PageToken': pageToken
           },
           operationId: 'listAvailablePhoneNumbersSharedCost',
-          fromJsonRaw: (value) => ListAvailablePhoneNumbersSharedCostResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListAvailablePhoneNumbersSharedCostResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -880,7 +900,8 @@ Future<ListAvailablePhoneNumbersTollFreeResponse>
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListAvailablePhoneNumbersTollFreeResponse>('GET',
+  return (await sdkRequest<ListAvailablePhoneNumbersTollFreeResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}'
               '/AvailablePhoneNumbers'
@@ -910,7 +931,9 @@ Future<ListAvailablePhoneNumbersTollFreeResponse>
             'PageToken': pageToken
           },
           operationId: 'listAvailablePhoneNumbersTollFree',
-          fromJsonRaw: (value) => ListAvailablePhoneNumbersTollFreeResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListAvailablePhoneNumbersTollFreeResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -985,32 +1008,32 @@ Future<ListAvailablePhoneNumbersTollFreeResponse>
 ///   50, and the maximum is 1000.
 /// [page] The page index. This value is simply for client state.
 /// [pageToken] The page token. This is provided by the API.
-Future<ListAvailablePhoneNumbersVoipResponse>
-    listAvailablePhoneNumbersVoip(ClientConfig config,
-        {required String accountSid,
-        required String countryCode,
-        int? areaCode,
-        String? contains,
-        bool? smsEnabled,
-        bool? mmsEnabled,
-        bool? voiceEnabled,
-        bool? excludeAllAddressRequired,
-        bool? excludeLocalAddressRequired,
-        bool? excludeForeignAddressRequired,
-        bool? beta,
-        String? nearNumber,
-        String? nearLatLong,
-        int? distance,
-        String? inPostalCode,
-        String? inRegion,
-        String? inRateCenter,
-        String? inLata,
-        String? inLocality,
-        bool? faxEnabled,
-        int? pageSize,
-        int? page,
-        String? pageToken,
-        RequestOptions? requestOptions}) async {
+Future<ListAvailablePhoneNumbersVoipResponse> listAvailablePhoneNumbersVoip(
+    ClientConfig config,
+    {required String accountSid,
+    required String countryCode,
+    int? areaCode,
+    String? contains,
+    bool? smsEnabled,
+    bool? mmsEnabled,
+    bool? voiceEnabled,
+    bool? excludeAllAddressRequired,
+    bool? excludeLocalAddressRequired,
+    bool? excludeForeignAddressRequired,
+    bool? beta,
+    String? nearNumber,
+    String? nearLatLong,
+    int? distance,
+    String? inPostalCode,
+    String? inRegion,
+    String? inRateCenter,
+    String? inLata,
+    String? inLocality,
+    bool? faxEnabled,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   if (pageSize != null) {
@@ -1020,7 +1043,8 @@ Future<ListAvailablePhoneNumbersVoipResponse>
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListAvailablePhoneNumbersVoipResponse>('GET',
+  return (await sdkRequest<ListAvailablePhoneNumbersVoipResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}'
               '/AvailablePhoneNumbers'
@@ -1050,7 +1074,9 @@ Future<ListAvailablePhoneNumbersVoipResponse>
             'PageToken': pageToken
           },
           operationId: 'listAvailablePhoneNumbersVoip',
-          fromJsonRaw: (value) => ListAvailablePhoneNumbersVoipResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListAvailablePhoneNumbersVoipResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }

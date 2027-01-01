@@ -32,14 +32,17 @@ Future<ApiV2010AccountRecordingRecordingAddOnResult>
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^XR[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountRecordingRecordingAddOnResult>('GET',
+  return (await sdkRequest<ApiV2010AccountRecordingRecordingAddOnResult>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Recordings'
               '/${SdkUtils.pathSegment('ReferenceSid', referenceSid)}/AddOnResults'
               '/${SdkUtils.pathSegment('Sid', sid)}.json',
           config: config,
           operationId: 'fetchRecordingsAddOnResults',
-          fromJsonRaw: (value) => ApiV2010AccountRecordingRecordingAddOnResult.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountRecordingRecordingAddOnResult.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -68,7 +71,8 @@ Future<void> deleteRecordingsAddOnResults(ClientConfig config,
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^XR[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Recordings'
               '/${SdkUtils.pathSegment('ReferenceSid', referenceSid)}/AddOnResults'
@@ -93,14 +97,14 @@ Future<void> deleteRecordingsAddOnResults(ClientConfig config,
 ///   50, and the maximum is 1000.
 /// [page] The page index. This value is simply for client state.
 /// [pageToken] The page token. This is provided by the API.
-Future<ListRecordingsAddOnResultsResponse>
-    listRecordingsAddOnResults(ClientConfig config,
-        {required String accountSid,
-        required String referenceSid,
-        int? pageSize,
-        int? page,
-        String? pageToken,
-        RequestOptions? requestOptions}) async {
+Future<ListRecordingsAddOnResultsResponse> listRecordingsAddOnResults(
+    ClientConfig config,
+    {required String accountSid,
+    required String referenceSid,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   validateLength('ReferenceSid', referenceSid, min: 34, max: 34);
@@ -112,7 +116,8 @@ Future<ListRecordingsAddOnResultsResponse>
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListRecordingsAddOnResultsResponse>('GET',
+  return (await sdkRequest<ListRecordingsAddOnResultsResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Recordings'
               '/${SdkUtils.pathSegment('ReferenceSid', referenceSid)}'
@@ -120,7 +125,8 @@ Future<ListRecordingsAddOnResultsResponse>
           config: config,
           query: {'PageSize': pageSize, 'Page': page, 'PageToken': pageToken},
           operationId: 'listRecordingsAddOnResults',
-          fromJsonRaw: (value) => ListRecordingsAddOnResultsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListRecordingsAddOnResultsResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }

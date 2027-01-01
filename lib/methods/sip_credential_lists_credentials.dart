@@ -31,7 +31,8 @@ Future<ListSipCredentialListsCredentialsResponse>
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   validateLength('CredentialListSid', credentialListSid, min: 34, max: 34);
-  sdkValidatePattern('CredentialListSid', credentialListSid, '^CL[0-9a-fA-F]{32}\$');
+  sdkValidatePattern(
+      'CredentialListSid', credentialListSid, '^CL[0-9a-fA-F]{32}\$');
   if (pageSize != null) {
     validateRange('PageSize', pageSize, min: 1, max: 1000);
   }
@@ -39,7 +40,8 @@ Future<ListSipCredentialListsCredentialsResponse>
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListSipCredentialListsCredentialsResponse>('GET',
+  return (await sdkRequest<ListSipCredentialListsCredentialsResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/SIP'
               '/CredentialLists'
@@ -48,7 +50,9 @@ Future<ListSipCredentialListsCredentialsResponse>
           config: config,
           query: {'PageSize': pageSize, 'Page': page, 'PageToken': pageToken},
           operationId: 'listSipCredentialListsCredentials',
-          fromJsonRaw: (value) => ListSipCredentialListsCredentialsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListSipCredentialListsCredentialsResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -79,9 +83,11 @@ Future<ApiV2010AccountSipSipCredentialListSipCredential>
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   validateLength('CredentialListSid', credentialListSid, min: 34, max: 34);
-  sdkValidatePattern('CredentialListSid', credentialListSid, '^CL[0-9a-fA-F]{32}\$');
+  sdkValidatePattern(
+      'CredentialListSid', credentialListSid, '^CL[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountSipSipCredentialListSipCredential>('POST',
+  return (await sdkRequest<ApiV2010AccountSipSipCredentialListSipCredential>(
+          'POST',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/SIP'
               '/CredentialLists'
@@ -91,7 +97,9 @@ Future<ApiV2010AccountSipSipCredentialListSipCredential>
           body: {'Username': username, 'Password': password},
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'createSipCredentialListsCredentials',
-          fromJsonRaw: (value) => ApiV2010AccountSipSipCredentialListSipCredential.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountSipSipCredentialListSipCredential.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -115,11 +123,13 @@ Future<ApiV2010AccountSipSipCredentialListSipCredential>
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   validateLength('CredentialListSid', credentialListSid, min: 34, max: 34);
-  sdkValidatePattern('CredentialListSid', credentialListSid, '^CL[0-9a-fA-F]{32}\$');
+  sdkValidatePattern(
+      'CredentialListSid', credentialListSid, '^CL[0-9a-fA-F]{32}\$');
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^CR[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountSipSipCredentialListSipCredential>('GET',
+  return (await sdkRequest<ApiV2010AccountSipSipCredentialListSipCredential>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/SIP'
               '/CredentialLists'
@@ -127,7 +137,9 @@ Future<ApiV2010AccountSipSipCredentialListSipCredential>
               '/Credentials/${SdkUtils.pathSegment('Sid', sid)}.json',
           config: config,
           operationId: 'fetchSipCredentialListsCredentials',
-          fromJsonRaw: (value) => ApiV2010AccountSipSipCredentialListSipCredential.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountSipSipCredentialListSipCredential.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -156,11 +168,13 @@ Future<ApiV2010AccountSipSipCredentialListSipCredential>
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   validateLength('CredentialListSid', credentialListSid, min: 34, max: 34);
-  sdkValidatePattern('CredentialListSid', credentialListSid, '^CL[0-9a-fA-F]{32}\$');
+  sdkValidatePattern(
+      'CredentialListSid', credentialListSid, '^CL[0-9a-fA-F]{32}\$');
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^CR[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountSipSipCredentialListSipCredential>('POST',
+  return (await sdkRequest<ApiV2010AccountSipSipCredentialListSipCredential>(
+          'POST',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/SIP'
               '/CredentialLists'
@@ -170,7 +184,9 @@ Future<ApiV2010AccountSipSipCredentialListSipCredential>
           body: {'Password': SdkUtils.optional(password)},
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'updateSipCredentialListsCredentials',
-          fromJsonRaw: (value) => ApiV2010AccountSipSipCredentialListSipCredential.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountSipSipCredentialListSipCredential.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -194,11 +210,13 @@ Future<void> deleteSipCredentialListsCredentials(ClientConfig config,
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   validateLength('CredentialListSid', credentialListSid, min: 34, max: 34);
-  sdkValidatePattern('CredentialListSid', credentialListSid, '^CL[0-9a-fA-F]{32}\$');
+  sdkValidatePattern(
+      'CredentialListSid', credentialListSid, '^CL[0-9a-fA-F]{32}\$');
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^CR[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/SIP'
               '/CredentialLists'

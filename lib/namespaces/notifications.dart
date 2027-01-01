@@ -6,6 +6,7 @@ part of '../twilio.dart';
 class NotificationsNamespace {
   final ClientConfig _config;
   NotificationsNamespace(ClientConfig config) : _config = config;
+
   /// Retrieves a notification belonging to an account. Supply the account SID and notification SID to identify the
   /// resource. The response includes notification details such as the message, error information, and originating
   /// request data.
@@ -50,5 +51,4 @@ class NotificationsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

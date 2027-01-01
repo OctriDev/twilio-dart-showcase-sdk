@@ -6,6 +6,7 @@ part of '../twilio.dart';
 class CallsTranscriptionsNamespace {
   final ClientConfig _config;
   CallsTranscriptionsNamespace(ClientConfig config) : _config = config;
+
   /// Creates a realtime transcription for a call. Use `Track` to select which audio tracks to transcribe, and configure
   /// callback, language, or transcription options as needed. The response includes the transcription SID, associated
   /// call and account SIDs, and status.
@@ -17,7 +18,8 @@ class CallsTranscriptionsNamespace {
       String? name,
       RealtimeTranscriptionEnumTrack? track,
       String? statusCallbackUrl,
-      CreateCallsTranscriptionsRequestBodyStatusCallbackMethod? statusCallbackMethod,
+      CreateCallsTranscriptionsRequestBodyStatusCallbackMethod?
+          statusCallbackMethod,
       String? inboundTrackLabel,
       String? outboundTrackLabel,
       bool? partialResults,
@@ -80,5 +82,4 @@ class CallsTranscriptionsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

@@ -17,12 +17,12 @@ import '../types.dart';
 ///   SID of the Call Notification resource to fetch.
 /// [sid] The Twilio-provided string that uniquely identifies the Call
 ///   Notification resource to fetch.
-Future<ApiV2010AccountCallCallNotificationInstance>
-    fetchCallsNotifications(ClientConfig config,
-        {required String accountSid,
-        required String callSid,
-        required String sid,
-        RequestOptions? requestOptions}) async {
+Future<ApiV2010AccountCallCallNotificationInstance> fetchCallsNotifications(
+    ClientConfig config,
+    {required String accountSid,
+    required String callSid,
+    required String sid,
+    RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   validateLength('CallSid', callSid, min: 34, max: 34);
@@ -30,14 +30,17 @@ Future<ApiV2010AccountCallCallNotificationInstance>
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^NO[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountCallCallNotificationInstance>('GET',
+  return (await sdkRequest<ApiV2010AccountCallCallNotificationInstance>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Calls'
               '/${SdkUtils.pathSegment('CallSid', callSid)}/Notifications'
               '/${SdkUtils.pathSegment('Sid', sid)}.json',
           config: config,
           operationId: 'fetchCallsNotifications',
-          fromJsonRaw: (value) => ApiV2010AccountCallCallNotificationInstance.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountCallCallNotificationInstance.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -69,18 +72,18 @@ Future<ApiV2010AccountCallCallNotificationInstance>
 ///   50, and the maximum is 1000.
 /// [page] The page index. This value is simply for client state.
 /// [pageToken] The page token. This is provided by the API.
-Future<ListCallsNotificationsResponse>
-    listCallsNotifications(ClientConfig config,
-        {required String accountSid,
-        required String callSid,
-        int? log,
-        String? messageDate,
-        String? messageDate_,
-        String? messageDate_2,
-        int? pageSize,
-        int? page,
-        String? pageToken,
-        RequestOptions? requestOptions}) async {
+Future<ListCallsNotificationsResponse> listCallsNotifications(
+    ClientConfig config,
+    {required String accountSid,
+    required String callSid,
+    int? log,
+    String? messageDate,
+    String? messageDate_,
+    String? messageDate_2,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   validateLength('CallSid', callSid, min: 34, max: 34);
@@ -101,7 +104,8 @@ Future<ListCallsNotificationsResponse>
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListCallsNotificationsResponse>('GET',
+  return (await sdkRequest<ListCallsNotificationsResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Calls'
               '/${SdkUtils.pathSegment('CallSid', callSid)}/Notifications.json',
@@ -116,7 +120,8 @@ Future<ListCallsNotificationsResponse>
             'PageToken': pageToken
           },
           operationId: 'listCallsNotifications',
-          fromJsonRaw: (value) => ListCallsNotificationsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListCallsNotificationsResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }

@@ -9,6 +9,7 @@ class IncomingPhoneNumbersNamespace {
   IncomingPhoneNumbersNamespace(ClientConfig config) : _config = config {
     assignedAddOns = IncomingPhoneNumbersAssignedAddOnsNamespace(config);
   }
+
   /// Updates the configuration of an incoming phone number. Supply only the settings you want to change, such as the
   /// SMS or voice handlers and their callback methods. An application SID takes precedence over the corresponding URL
   /// settings.
@@ -26,10 +27,12 @@ class IncomingPhoneNumbersNamespace {
       UpdateIncomingPhoneNumbersRequestBodySmsMethod? smsMethod,
       String? smsUrl,
       String? statusCallback,
-      UpdateIncomingPhoneNumbersRequestBodyStatusCallbackMethod? statusCallbackMethod,
+      UpdateIncomingPhoneNumbersRequestBodyStatusCallbackMethod?
+          statusCallbackMethod,
       String? voiceApplicationSid,
       bool? voiceCallerIdLookup,
-      UpdateIncomingPhoneNumbersRequestBodyVoiceFallbackMethod? voiceFallbackMethod,
+      UpdateIncomingPhoneNumbersRequestBodyVoiceFallbackMethod?
+          voiceFallbackMethod,
       String? voiceFallbackUrl,
       UpdateIncomingPhoneNumbersRequestBodyVoiceMethod? voiceMethod,
       String? voiceUrl,
@@ -143,10 +146,12 @@ class IncomingPhoneNumbersNamespace {
       CreateIncomingPhoneNumbersRequestBodySmsMethod? smsMethod,
       String? smsUrl,
       String? statusCallback,
-      CreateIncomingPhoneNumbersRequestBodyStatusCallbackMethod? statusCallbackMethod,
+      CreateIncomingPhoneNumbersRequestBodyStatusCallbackMethod?
+          statusCallbackMethod,
       String? voiceApplicationSid,
       bool? voiceCallerIdLookup,
-      CreateIncomingPhoneNumbersRequestBodyVoiceFallbackMethod? voiceFallbackMethod,
+      CreateIncomingPhoneNumbersRequestBodyVoiceFallbackMethod?
+          voiceFallbackMethod,
       String? voiceFallbackUrl,
       CreateIncomingPhoneNumbersRequestBodyVoiceMethod? voiceMethod,
       String? voiceUrl,
@@ -226,15 +231,18 @@ class IncomingPhoneNumbersNamespace {
           String? apiVersion,
           String? friendlyName,
           String? smsApplicationSid,
-          CreateIncomingPhoneNumbersLocalRequestBodySmsFallbackMethod? smsFallbackMethod,
+          CreateIncomingPhoneNumbersLocalRequestBodySmsFallbackMethod?
+              smsFallbackMethod,
           String? smsFallbackUrl,
           CreateIncomingPhoneNumbersLocalRequestBodySmsMethod? smsMethod,
           String? smsUrl,
           String? statusCallback,
-          CreateIncomingPhoneNumbersLocalRequestBodyStatusCallbackMethod? statusCallbackMethod,
+          CreateIncomingPhoneNumbersLocalRequestBodyStatusCallbackMethod?
+              statusCallbackMethod,
           String? voiceApplicationSid,
           bool? voiceCallerIdLookup,
-          CreateIncomingPhoneNumbersLocalRequestBodyVoiceFallbackMethod? voiceFallbackMethod,
+          CreateIncomingPhoneNumbersLocalRequestBodyVoiceFallbackMethod?
+              voiceFallbackMethod,
           String? voiceFallbackUrl,
           CreateIncomingPhoneNumbersLocalRequestBodyVoiceMethod? voiceMethod,
           String? voiceUrl,
@@ -311,15 +319,18 @@ class IncomingPhoneNumbersNamespace {
           String? apiVersion,
           String? friendlyName,
           String? smsApplicationSid,
-          CreateIncomingPhoneNumbersMobileRequestBodySmsFallbackMethod? smsFallbackMethod,
+          CreateIncomingPhoneNumbersMobileRequestBodySmsFallbackMethod?
+              smsFallbackMethod,
           String? smsFallbackUrl,
           CreateIncomingPhoneNumbersMobileRequestBodySmsMethod? smsMethod,
           String? smsUrl,
           String? statusCallback,
-          CreateIncomingPhoneNumbersMobileRequestBodyStatusCallbackMethod? statusCallbackMethod,
+          CreateIncomingPhoneNumbersMobileRequestBodyStatusCallbackMethod?
+              statusCallbackMethod,
           String? voiceApplicationSid,
           bool? voiceCallerIdLookup,
-          CreateIncomingPhoneNumbersMobileRequestBodyVoiceFallbackMethod? voiceFallbackMethod,
+          CreateIncomingPhoneNumbersMobileRequestBodyVoiceFallbackMethod?
+              voiceFallbackMethod,
           String? voiceFallbackUrl,
           CreateIncomingPhoneNumbersMobileRequestBodyVoiceMethod? voiceMethod,
           String? voiceUrl,
@@ -363,17 +374,16 @@ class IncomingPhoneNumbersNamespace {
 
   /// Lists toll-free incoming phone numbers available to an account. Use the filters to narrow results by name, phone
   /// number, or origin, and the paging parameters to select a page of results.
-  Future<ListIncomingPhoneNumbersTollFreeResponse>
-      listTollFree(
-          {required String accountSid,
-          bool? beta,
-          String? friendlyName,
-          String? phoneNumber,
-          String? origin,
-          int? pageSize,
-          int? page,
-          String? pageToken,
-          RequestOptions? requestOptions}) async {
+  Future<ListIncomingPhoneNumbersTollFreeResponse> listTollFree(
+      {required String accountSid,
+      bool? beta,
+      String? friendlyName,
+      String? phoneNumber,
+      String? origin,
+      int? pageSize,
+      int? page,
+      String? pageToken,
+      RequestOptions? requestOptions}) async {
     return incoming_phone_numbers_methods.listIncomingPhoneNumbersTollFree(
       _config,
       accountSid: accountSid,
@@ -398,15 +408,18 @@ class IncomingPhoneNumbersNamespace {
           String? apiVersion,
           String? friendlyName,
           String? smsApplicationSid,
-          CreateIncomingPhoneNumbersTollFreeRequestBodySmsFallbackMethod? smsFallbackMethod,
+          CreateIncomingPhoneNumbersTollFreeRequestBodySmsFallbackMethod?
+              smsFallbackMethod,
           String? smsFallbackUrl,
           CreateIncomingPhoneNumbersTollFreeRequestBodySmsMethod? smsMethod,
           String? smsUrl,
           String? statusCallback,
-          CreateIncomingPhoneNumbersTollFreeRequestBodyStatusCallbackMethod? statusCallbackMethod,
+          CreateIncomingPhoneNumbersTollFreeRequestBodyStatusCallbackMethod?
+              statusCallbackMethod,
           String? voiceApplicationSid,
           bool? voiceCallerIdLookup,
-          CreateIncomingPhoneNumbersTollFreeRequestBodyVoiceFallbackMethod? voiceFallbackMethod,
+          CreateIncomingPhoneNumbersTollFreeRequestBodyVoiceFallbackMethod?
+              voiceFallbackMethod,
           String? voiceFallbackUrl,
           CreateIncomingPhoneNumbersTollFreeRequestBodyVoiceMethod? voiceMethod,
           String? voiceUrl,
@@ -447,5 +460,4 @@ class IncomingPhoneNumbersNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

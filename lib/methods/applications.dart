@@ -93,7 +93,8 @@ Future<ApiV2010AccountApplication> createApplications(ClientConfig config,
     sdkValidateUri('MessageStatusCallback', messageStatusCallback);
   }
 
-  return (await sdkRequest<ApiV2010AccountApplication>('POST',
+  return (await sdkRequest<ApiV2010AccountApplication>(
+          'POST',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Applications.json',
           config: config,
@@ -113,11 +114,13 @@ Future<ApiV2010AccountApplication> createApplications(ClientConfig config,
             'SmsStatusCallback': SdkUtils.optional(smsStatusCallback),
             'MessageStatusCallback': SdkUtils.optional(messageStatusCallback),
             'FriendlyName': SdkUtils.optional(friendlyName),
-            'PublicApplicationConnectEnabled': SdkUtils.optional(publicApplicationConnectEnabled)
+            'PublicApplicationConnectEnabled':
+                SdkUtils.optional(publicApplicationConnectEnabled)
           },
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'createApplications',
-          fromJsonRaw: (value) => ApiV2010AccountApplication.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiV2010AccountApplication.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -151,7 +154,8 @@ Future<ListApplicationsResponse> listApplications(ClientConfig config,
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListApplicationsResponse>('GET',
+  return (await sdkRequest<ListApplicationsResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Applications.json',
           config: config,
@@ -162,7 +166,8 @@ Future<ListApplicationsResponse> listApplications(ClientConfig config,
             'PageToken': pageToken
           },
           operationId: 'listApplications',
-          fromJsonRaw: (value) => ListApplicationsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListApplicationsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -183,7 +188,8 @@ Future<void> deleteApplications(ClientConfig config,
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^AP[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Applications'
               '/${SdkUtils.pathSegment('Sid', sid)}.json',
@@ -213,13 +219,15 @@ Future<ApiV2010AccountApplication> fetchApplications(ClientConfig config,
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^AP[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountApplication>('GET',
+  return (await sdkRequest<ApiV2010AccountApplication>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Applications'
               '/${SdkUtils.pathSegment('Sid', sid)}.json',
           config: config,
           operationId: 'fetchApplications',
-          fromJsonRaw: (value) => ApiV2010AccountApplication.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiV2010AccountApplication.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -315,7 +323,8 @@ Future<ApiV2010AccountApplication> updateApplications(ClientConfig config,
     sdkValidateUri('MessageStatusCallback', messageStatusCallback);
   }
 
-  return (await sdkRequest<ApiV2010AccountApplication>('POST',
+  return (await sdkRequest<ApiV2010AccountApplication>(
+          'POST',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Applications'
               '/${SdkUtils.pathSegment('Sid', sid)}.json',
@@ -336,11 +345,13 @@ Future<ApiV2010AccountApplication> updateApplications(ClientConfig config,
             'SmsFallbackMethod': SdkUtils.optional(smsFallbackMethod),
             'SmsStatusCallback': SdkUtils.optional(smsStatusCallback),
             'MessageStatusCallback': SdkUtils.optional(messageStatusCallback),
-            'PublicApplicationConnectEnabled': SdkUtils.optional(publicApplicationConnectEnabled)
+            'PublicApplicationConnectEnabled':
+                SdkUtils.optional(publicApplicationConnectEnabled)
           },
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'updateApplications',
-          fromJsonRaw: (value) => ApiV2010AccountApplication.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiV2010AccountApplication.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }

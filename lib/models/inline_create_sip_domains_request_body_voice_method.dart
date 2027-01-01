@@ -6,216 +6,240 @@ part of 'inline.dart';
 // Inline operation models
 /// The HTTP method we should use to call `voice_url`. Can be: `GET` or `POST`.
 final class CreateSipDomainsRequestBodyVoiceMethod {
-
   final String value;
 
   const CreateSipDomainsRequestBodyVoiceMethod._(this.value);
 
   factory CreateSipDomainsRequestBodyVoiceMethod.fromJson(String value) =>
-    CreateSipDomainsRequestBodyVoiceMethod._(value);
+      CreateSipDomainsRequestBodyVoiceMethod._(value);
 
   static const get = CreateSipDomainsRequestBodyVoiceMethod._('GET');
   static const post = CreateSipDomainsRequestBodyVoiceMethod._('POST');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CreateSipDomainsRequestBodyVoiceMethod && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CreateSipDomainsRequestBodyVoiceMethod && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The HTTP method we should use to call `voice_status_callback_url`. Can be: `GET` or `POST`.
 final class CreateSipDomainsRequestBodyVoiceStatusCallbackMethod {
-
   final String value;
 
   const CreateSipDomainsRequestBodyVoiceStatusCallbackMethod._(this.value);
 
-  factory CreateSipDomainsRequestBodyVoiceStatusCallbackMethod.fromJson(String value) =>
-    CreateSipDomainsRequestBodyVoiceStatusCallbackMethod._(value);
+  factory CreateSipDomainsRequestBodyVoiceStatusCallbackMethod.fromJson(
+          String value) =>
+      CreateSipDomainsRequestBodyVoiceStatusCallbackMethod._(value);
 
-  static const get = CreateSipDomainsRequestBodyVoiceStatusCallbackMethod._('GET');
-  static const post = CreateSipDomainsRequestBodyVoiceStatusCallbackMethod._('POST');
+  static const get =
+      CreateSipDomainsRequestBodyVoiceStatusCallbackMethod._('GET');
+  static const post =
+      CreateSipDomainsRequestBodyVoiceStatusCallbackMethod._('POST');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is CreateSipDomainsRequestBodyVoiceStatusCallbackMethod && other.value == value;
+      other is CreateSipDomainsRequestBodyVoiceStatusCallbackMethod &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The HTTP method we should use to call `voice_fallback_url`. Can be: `GET` or `POST`.
 final class UpdateSipDomainsRequestBodyVoiceFallbackMethod {
-
   final String value;
 
   const UpdateSipDomainsRequestBodyVoiceFallbackMethod._(this.value);
 
-  factory UpdateSipDomainsRequestBodyVoiceFallbackMethod.fromJson(String value) =>
-    UpdateSipDomainsRequestBodyVoiceFallbackMethod._(value);
+  factory UpdateSipDomainsRequestBodyVoiceFallbackMethod.fromJson(
+          String value) =>
+      UpdateSipDomainsRequestBodyVoiceFallbackMethod._(value);
 
   static const get = UpdateSipDomainsRequestBodyVoiceFallbackMethod._('GET');
   static const post = UpdateSipDomainsRequestBodyVoiceFallbackMethod._('POST');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is UpdateSipDomainsRequestBodyVoiceFallbackMethod && other.value == value;
+  bool operator ==(Object other) =>
+      other is UpdateSipDomainsRequestBodyVoiceFallbackMethod &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The HTTP method we should use to call `voice_url`
 final class UpdateSipDomainsRequestBodyVoiceMethod {
-
   final String value;
 
   const UpdateSipDomainsRequestBodyVoiceMethod._(this.value);
 
   factory UpdateSipDomainsRequestBodyVoiceMethod.fromJson(String value) =>
-    UpdateSipDomainsRequestBodyVoiceMethod._(value);
+      UpdateSipDomainsRequestBodyVoiceMethod._(value);
 
   static const get = UpdateSipDomainsRequestBodyVoiceMethod._('GET');
   static const post = UpdateSipDomainsRequestBodyVoiceMethod._('POST');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UpdateSipDomainsRequestBodyVoiceMethod && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UpdateSipDomainsRequestBodyVoiceMethod && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The HTTP method we should use to call `voice_status_callback_url`. Can be: `GET` or `POST`.
 final class UpdateSipDomainsRequestBodyVoiceStatusCallbackMethod {
-
   final String value;
 
   const UpdateSipDomainsRequestBodyVoiceStatusCallbackMethod._(this.value);
 
-  factory UpdateSipDomainsRequestBodyVoiceStatusCallbackMethod.fromJson(String value) =>
-    UpdateSipDomainsRequestBodyVoiceStatusCallbackMethod._(value);
+  factory UpdateSipDomainsRequestBodyVoiceStatusCallbackMethod.fromJson(
+          String value) =>
+      UpdateSipDomainsRequestBodyVoiceStatusCallbackMethod._(value);
 
-  static const get = UpdateSipDomainsRequestBodyVoiceStatusCallbackMethod._('GET');
-  static const post = UpdateSipDomainsRequestBodyVoiceStatusCallbackMethod._('POST');
+  static const get =
+      UpdateSipDomainsRequestBodyVoiceStatusCallbackMethod._('GET');
+  static const post =
+      UpdateSipDomainsRequestBodyVoiceStatusCallbackMethod._('POST');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is UpdateSipDomainsRequestBodyVoiceStatusCallbackMethod && other.value == value;
+      other is UpdateSipDomainsRequestBodyVoiceStatusCallbackMethod &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The HTTP method that we should use to call the `sms_fallback_url`. Can be: `GET` or `POST`.
 final class UpdateShortCodesRequestBodySmsFallbackMethod {
-
   final String value;
 
   const UpdateShortCodesRequestBodySmsFallbackMethod._(this.value);
 
   factory UpdateShortCodesRequestBodySmsFallbackMethod.fromJson(String value) =>
-    UpdateShortCodesRequestBodySmsFallbackMethod._(value);
+      UpdateShortCodesRequestBodySmsFallbackMethod._(value);
 
   static const get = UpdateShortCodesRequestBodySmsFallbackMethod._('GET');
   static const post = UpdateShortCodesRequestBodySmsFallbackMethod._('POST');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is UpdateShortCodesRequestBodySmsFallbackMethod && other.value == value;
+  bool operator ==(Object other) =>
+      other is UpdateShortCodesRequestBodySmsFallbackMethod &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The HTTP method we should use when calling the `sms_url`. Can be: `GET` or `POST`.
 final class UpdateShortCodesRequestBodySmsMethod {
-
   final String value;
 
   const UpdateShortCodesRequestBodySmsMethod._(this.value);
 
-  factory UpdateShortCodesRequestBodySmsMethod.fromJson(String value) => UpdateShortCodesRequestBodySmsMethod._(value);
+  factory UpdateShortCodesRequestBodySmsMethod.fromJson(String value) =>
+      UpdateShortCodesRequestBodySmsMethod._(value);
 
   static const get = UpdateShortCodesRequestBodySmsMethod._('GET');
   static const post = UpdateShortCodesRequestBodySmsMethod._('POST');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UpdateShortCodesRequestBodySmsMethod && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UpdateShortCodesRequestBodySmsMethod && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The HTTP method we should use to call `callback_url`. Can be: `GET` or `POST` and the default is `POST`.
 final class CreateUsageTriggersRequestBodyCallbackMethod {
-
   final String value;
 
   const CreateUsageTriggersRequestBodyCallbackMethod._(this.value);
 
   factory CreateUsageTriggersRequestBodyCallbackMethod.fromJson(String value) =>
-    CreateUsageTriggersRequestBodyCallbackMethod._(value);
+      CreateUsageTriggersRequestBodyCallbackMethod._(value);
 
   static const get = CreateUsageTriggersRequestBodyCallbackMethod._('GET');
   static const post = CreateUsageTriggersRequestBodyCallbackMethod._('POST');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is CreateUsageTriggersRequestBodyCallbackMethod && other.value == value;
+  bool operator ==(Object other) =>
+      other is CreateUsageTriggersRequestBodyCallbackMethod &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The HTTP method we should use to call `callback_url`. Can be: `GET` or `POST` and the default is `POST`.
 final class UpdateUsageTriggersRequestBodyCallbackMethod {
-
   final String value;
 
   const UpdateUsageTriggersRequestBodyCallbackMethod._(this.value);
 
   factory UpdateUsageTriggersRequestBodyCallbackMethod.fromJson(String value) =>
-    UpdateUsageTriggersRequestBodyCallbackMethod._(value);
+      UpdateUsageTriggersRequestBodyCallbackMethod._(value);
 
   static const get = UpdateUsageTriggersRequestBodyCallbackMethod._('GET');
   static const post = UpdateUsageTriggersRequestBodyCallbackMethod._('POST');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is UpdateUsageTriggersRequestBodyCallbackMethod && other.value == value;
+  bool operator ==(Object other) =>
+      other is UpdateUsageTriggersRequestBodyCallbackMethod &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 class CreateAccountsRequestBody implements SdkJsonModel {
@@ -225,20 +249,28 @@ class CreateAccountsRequestBody implements SdkJsonModel {
 
   const CreateAccountsRequestBody({this.friendlyName});
 
-  CreateAccountsRequestBody Function({String? friendlyName}) get copyWith => _copyWith;
+  CreateAccountsRequestBody Function({String? friendlyName}) get copyWith =>
+      _copyWith;
 
-  CreateAccountsRequestBody _copyWith({Object? friendlyName = sdkOmittedValue}) => CreateAccountsRequestBody(
-    friendlyName: identical(friendlyName, sdkOmittedValue) ? this.friendlyName : friendlyName as String?,
-  );
+  CreateAccountsRequestBody _copyWith(
+          {Object? friendlyName = sdkOmittedValue}) =>
+      CreateAccountsRequestBody(
+        friendlyName: identical(friendlyName, sdkOmittedValue)
+            ? this.friendlyName
+            : friendlyName as String?,
+      );
 
-  factory CreateAccountsRequestBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateAccountsRequestBody(
-    friendlyName: json['FriendlyName'] as String?,
-  ), json);
+  factory CreateAccountsRequestBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateAccountsRequestBody(
+            friendlyName: json['FriendlyName'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (friendlyName case final value?) 'FriendlyName': value,
-  };
+        if (friendlyName case final value?) 'FriendlyName': value,
+      };
 }
 
 class ListAccountsResponse implements SdkJsonModel {
@@ -286,40 +318,58 @@ class ListAccountsResponse implements SdkJsonModel {
     Object? start = sdkOmittedValue,
     Object? uri = sdkOmittedValue,
     Object? accounts = sdkOmittedValue,
-  }) => ListAccountsResponse(
-    end: identical(end, sdkOmittedValue) ? this.end : end as int?,
-    firstPageUri: identical(firstPageUri, sdkOmittedValue) ? this.firstPageUri : firstPageUri as String?,
-    nextPageUri: identical(nextPageUri, sdkOmittedValue) ? this.nextPageUri : nextPageUri as String?,
-    page: identical(page, sdkOmittedValue) ? this.page : page as int?,
-    pageSize: identical(pageSize, sdkOmittedValue) ? this.pageSize : pageSize as int?,
-    previousPageUri: identical(previousPageUri, sdkOmittedValue) ? this.previousPageUri : previousPageUri as String?,
-    start: identical(start, sdkOmittedValue) ? this.start : start as int?,
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-    accounts: identical(accounts, sdkOmittedValue) ? this.accounts : accounts as List<ApiV2010Account>?,
-  );
+  }) =>
+      ListAccountsResponse(
+        end: identical(end, sdkOmittedValue) ? this.end : end as int?,
+        firstPageUri: identical(firstPageUri, sdkOmittedValue)
+            ? this.firstPageUri
+            : firstPageUri as String?,
+        nextPageUri: identical(nextPageUri, sdkOmittedValue)
+            ? this.nextPageUri
+            : nextPageUri as String?,
+        page: identical(page, sdkOmittedValue) ? this.page : page as int?,
+        pageSize: identical(pageSize, sdkOmittedValue)
+            ? this.pageSize
+            : pageSize as int?,
+        previousPageUri: identical(previousPageUri, sdkOmittedValue)
+            ? this.previousPageUri
+            : previousPageUri as String?,
+        start: identical(start, sdkOmittedValue) ? this.start : start as int?,
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+        accounts: identical(accounts, sdkOmittedValue)
+            ? this.accounts
+            : accounts as List<ApiV2010Account>?,
+      );
 
-  factory ListAccountsResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListAccountsResponse(
-    end: (json['end'] as num?)?.toInt(),
-    firstPageUri: json['first_page_uri'] as String?,
-    nextPageUri: json['next_page_uri'] as String?,
-    page: (json['page'] as num?)?.toInt(),
-    pageSize: (json['page_size'] as num?)?.toInt(),
-    previousPageUri: json['previous_page_uri'] as String?,
-    start: (json['start'] as num?)?.toInt(),
-    uri: json['uri'] as String?,
-    accounts: (json['accounts'] as List?)?.map((e) => ApiV2010Account.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory ListAccountsResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListAccountsResponse(
+            end: (json['end'] as num?)?.toInt(),
+            firstPageUri: json['first_page_uri'] as String?,
+            nextPageUri: json['next_page_uri'] as String?,
+            page: (json['page'] as num?)?.toInt(),
+            pageSize: (json['page_size'] as num?)?.toInt(),
+            previousPageUri: json['previous_page_uri'] as String?,
+            start: (json['start'] as num?)?.toInt(),
+            uri: json['uri'] as String?,
+            accounts: (json['accounts'] as List?)
+                ?.map(
+                    (e) => ApiV2010Account.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (end case final value?) 'end': value,
-    if (firstPageUri case final value?) 'first_page_uri': value,
-    if (nextPageUri case final value?) 'next_page_uri': value,
-    if (page case final value?) 'page': value,
-    if (pageSize case final value?) 'page_size': value,
-    if (previousPageUri case final value?) 'previous_page_uri': value,
-    if (start case final value?) 'start': value,
-    if (uri case final value?) 'uri': value,
-    if (accounts case final value?) 'accounts': value.map((item) => item.toJson()).toList(),
-  };
+        if (end case final value?) 'end': value,
+        if (firstPageUri case final value?) 'first_page_uri': value,
+        if (nextPageUri case final value?) 'next_page_uri': value,
+        if (page case final value?) 'page': value,
+        if (pageSize case final value?) 'page_size': value,
+        if (previousPageUri case final value?) 'previous_page_uri': value,
+        if (start case final value?) 'start': value,
+        if (uri case final value?) 'uri': value,
+        if (accounts case final value?)
+          'accounts': value.map((item) => item.toJson()).toList(),
+      };
 }

@@ -4,24 +4,27 @@
 part of 'api20100401_incoming_phone_number_mobile.dart';
 
 final class IncomingPhoneNumberMobileEnumVoiceReceiveMode {
-
   final String value;
 
   const IncomingPhoneNumberMobileEnumVoiceReceiveMode._(this.value);
 
-  factory IncomingPhoneNumberMobileEnumVoiceReceiveMode.fromJson(String value) =>
-    IncomingPhoneNumberMobileEnumVoiceReceiveMode._(value);
+  factory IncomingPhoneNumberMobileEnumVoiceReceiveMode.fromJson(
+          String value) =>
+      IncomingPhoneNumberMobileEnumVoiceReceiveMode._(value);
 
   static const voice = IncomingPhoneNumberMobileEnumVoiceReceiveMode._('voice');
   static const fax = IncomingPhoneNumberMobileEnumVoiceReceiveMode._('fax');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is IncomingPhoneNumberMobileEnumVoiceReceiveMode && other.value == value;
+  bool operator ==(Object other) =>
+      other is IncomingPhoneNumberMobileEnumVoiceReceiveMode &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

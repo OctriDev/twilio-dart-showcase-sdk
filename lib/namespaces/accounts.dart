@@ -6,10 +6,12 @@ part of '../twilio.dart';
 class AccountsNamespace {
   final ClientConfig _config;
   AccountsNamespace(ClientConfig config) : _config = config;
+
   /// Create a new Twilio Subaccount from the account making the request
   Future<ApiV2010Account> create(
       {String? friendlyName, RequestOptions? requestOptions}) async {
-    return accounts_methods.createAccounts(_config, friendlyName: friendlyName, requestOptions: requestOptions);
+    return accounts_methods.createAccounts(_config,
+        friendlyName: friendlyName, requestOptions: requestOptions);
   }
 
   /// Lists account resources associated with the account used to make the request. Filter by exact `FriendlyName` or by
@@ -40,7 +42,8 @@ class AccountsNamespace {
   /// Fetch the account specified by the provided Account Sid
   Future<ApiV2010Account> fetch(
       {required String sid, RequestOptions? requestOptions}) async {
-    return accounts_methods.fetchAccounts(_config, sid: sid, requestOptions: requestOptions);
+    return accounts_methods.fetchAccounts(_config,
+        sid: sid, requestOptions: requestOptions);
   }
 
   /// Updates properties of a specific account. Supply `FriendlyName`, `Status`, or both to change the account; a 409
@@ -60,5 +63,4 @@ class AccountsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

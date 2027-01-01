@@ -7,8 +7,10 @@ import 'types.dart';
 import 'methods/accounts.dart' as accounts_methods;
 import 'methods/addresses.dart' as addresses_methods;
 import 'methods/applications.dart' as applications_methods;
-import 'methods/authorized_connect_apps.dart' as authorized_connect_apps_methods;
-import 'methods/available_phone_numbers.dart' as available_phone_numbers_methods;
+import 'methods/authorized_connect_apps.dart'
+    as authorized_connect_apps_methods;
+import 'methods/available_phone_numbers.dart'
+    as available_phone_numbers_methods;
 import 'methods/balance.dart' as balance_methods;
 import 'methods/calls.dart' as calls_methods;
 import 'methods/calls_events.dart' as events_methods;
@@ -17,10 +19,13 @@ import 'methods/calls_recordings.dart' as recordings_methods;
 import 'methods/conferences.dart' as conferences_methods;
 import 'methods/conferences_recordings.dart' as recordings_methods_import;
 import 'methods/connect_apps.dart' as connect_apps_methods;
-import 'methods/addresses_dependent_phone_numbers.dart' as dependent_phone_numbers_methods;
+import 'methods/addresses_dependent_phone_numbers.dart'
+    as dependent_phone_numbers_methods;
 import 'methods/incoming_phone_numbers.dart' as incoming_phone_numbers_methods;
-import 'methods/incoming_phone_numbers_assigned_add_ons.dart' as assigned_add_ons_methods;
-import 'methods/incoming_phone_numbers_assigned_add_ons_extensions.dart' as extensions_methods;
+import 'methods/incoming_phone_numbers_assigned_add_ons.dart'
+    as assigned_add_ons_methods;
+import 'methods/incoming_phone_numbers_assigned_add_ons_extensions.dart'
+    as extensions_methods;
 import 'methods/keys.dart' as keys_methods;
 import 'methods/messages_media.dart' as media_methods;
 import 'methods/queues_members.dart' as members_methods;
@@ -37,26 +42,36 @@ import 'methods/calls_transcriptions.dart' as transcriptions_methods;
 import 'methods/recordings.dart' as recordings_methods_2;
 import 'methods/recordings_add_on_results.dart' as add_on_results_methods;
 import 'methods/recordings_add_on_results_payloads.dart' as payloads_methods;
-import 'methods/recordings_transcriptions.dart' as transcriptions_methods_import;
+import 'methods/recordings_transcriptions.dart'
+    as transcriptions_methods_import;
 import 'methods/short_codes.dart' as short_codes_methods;
-import 'methods/sip_domains_auth_calls_credential_list_mappings.dart' as auth_calls_credential_list_mappings_methods;
-import 'methods/sip_domains_auth_calls_ip_access_control_list_mappings.dart' as auth_calls_ip_access_control_list_mappings_methods;
-import 'methods/sip_domains_auth_registrations_credential_list_mappings.dart' as auth_registrations_credential_list_mappings_methods;
+import 'methods/sip_domains_auth_calls_credential_list_mappings.dart'
+    as auth_calls_credential_list_mappings_methods;
+import 'methods/sip_domains_auth_calls_ip_access_control_list_mappings.dart'
+    as auth_calls_ip_access_control_list_mappings_methods;
+import 'methods/sip_domains_auth_registrations_credential_list_mappings.dart'
+    as auth_registrations_credential_list_mappings_methods;
 import 'methods/sip_credential_lists_credentials.dart' as credentials_methods;
 import 'methods/sip_credential_lists.dart' as credential_lists_methods;
-import 'methods/sip_domains_credential_list_mappings.dart' as credential_list_mappings_methods;
+import 'methods/sip_domains_credential_list_mappings.dart'
+    as credential_list_mappings_methods;
 import 'methods/sip_domains.dart' as domains_methods;
-import 'methods/sip_ip_access_control_lists.dart' as ip_access_control_lists_methods;
-import 'methods/sip_domains_ip_access_control_list_mappings.dart' as ip_access_control_list_mappings_methods;
-import 'methods/sip_ip_access_control_lists_ip_addresses.dart' as ip_addresses_methods;
+import 'methods/sip_ip_access_control_lists.dart'
+    as ip_access_control_lists_methods;
+import 'methods/sip_domains_ip_access_control_list_mappings.dart'
+    as ip_access_control_list_mappings_methods;
+import 'methods/sip_ip_access_control_lists_ip_addresses.dart'
+    as ip_addresses_methods;
 import 'methods/calls_siprec.dart' as siprec_methods;
 import 'methods/calls_streams.dart' as streams_methods;
 import 'methods/tokens.dart' as tokens_methods;
 import 'methods/transcriptions.dart' as transcriptions_methods_2;
 import 'methods/usage_records.dart' as usage_records_methods;
 import 'methods/usage_triggers.dart' as usage_triggers_methods;
-import 'methods/calls_user_defined_messages.dart' as user_defined_messages_methods;
-import 'methods/calls_user_defined_message_subscriptions.dart' as user_defined_message_subscriptions_methods;
+import 'methods/calls_user_defined_messages.dart'
+    as user_defined_messages_methods;
+import 'methods/calls_user_defined_message_subscriptions.dart'
+    as user_defined_message_subscriptions_methods;
 
 part 'namespaces/accounts.dart';
 part 'namespaces/addresses_dependent_phone_numbers.dart';
@@ -192,5 +207,4 @@ class Twilio {
     logging.enabled = enabled ?? true;
     return logging;
   }
-
 }

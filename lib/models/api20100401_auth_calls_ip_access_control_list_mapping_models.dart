@@ -3,18 +3,23 @@
 
 part of 'api20100401_auth_calls_ip_access_control_list_mapping.dart';
 
-class ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsIpAccessControlListMapping implements SdkJsonModel {
+class ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsIpAccessControlListMapping
+    implements SdkJsonModel {
   /// The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created the IpAccessControlListMapping
   /// resource.
   final String? accountSid;
+
   /// The date and time in GMT that the resource was created specified in [RFC
   /// 2822](https://www.ietf.org/rfc/rfc2822.txt) format.
   final String? dateCreated;
+
   /// The date and time in GMT that the resource was last updated specified in [RFC
   /// 2822](https://www.ietf.org/rfc/rfc2822.txt) format.
   final String? dateUpdated;
+
   /// The string that you assigned to describe the resource.
   final String? friendlyName;
+
   /// The unique string that that we created to identify the IpAccessControlListMapping resource.
   final String? sid;
 
@@ -26,7 +31,8 @@ class ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsIpAccessControlL
     this.sid,
   });
 
-  ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsIpAccessControlListMapping Function({
+  ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsIpAccessControlListMapping
+      Function({
     String? accountSid,
     String? dateCreated,
     String? dateUpdated,
@@ -34,35 +40,48 @@ class ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsIpAccessControlL
     String? sid,
   }) get copyWith => _copyWith;
 
-  ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsIpAccessControlListMapping _copyWith({
+  ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsIpAccessControlListMapping
+      _copyWith({
     Object? accountSid = sdkOmittedValue,
     Object? dateCreated = sdkOmittedValue,
     Object? dateUpdated = sdkOmittedValue,
     Object? friendlyName = sdkOmittedValue,
     Object? sid = sdkOmittedValue,
-  }) => ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsIpAccessControlListMapping(
-    accountSid: identical(accountSid, sdkOmittedValue) ? this.accountSid : accountSid as String?,
-    dateCreated: identical(dateCreated, sdkOmittedValue) ? this.dateCreated : dateCreated as String?,
-    dateUpdated: identical(dateUpdated, sdkOmittedValue) ? this.dateUpdated : dateUpdated as String?,
-    friendlyName: identical(friendlyName, sdkOmittedValue) ? this.friendlyName : friendlyName as String?,
-    sid: identical(sid, sdkOmittedValue) ? this.sid : sid as String?,
-  );
+  }) =>
+          ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsIpAccessControlListMapping(
+            accountSid: identical(accountSid, sdkOmittedValue)
+                ? this.accountSid
+                : accountSid as String?,
+            dateCreated: identical(dateCreated, sdkOmittedValue)
+                ? this.dateCreated
+                : dateCreated as String?,
+            dateUpdated: identical(dateUpdated, sdkOmittedValue)
+                ? this.dateUpdated
+                : dateUpdated as String?,
+            friendlyName: identical(friendlyName, sdkOmittedValue)
+                ? this.friendlyName
+                : friendlyName as String?,
+            sid: identical(sid, sdkOmittedValue) ? this.sid : sid as String?,
+          );
 
-  factory ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsIpAccessControlListMapping.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsIpAccessControlListMapping(
-    accountSid: json['account_sid'] as String?,
-    dateCreated: json['date_created'] as String?,
-    dateUpdated: json['date_updated'] as String?,
-    friendlyName: json['friendly_name'] as String?,
-    sid: json['sid'] as String?,
-  ), json);
+  factory ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsIpAccessControlListMapping.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsIpAccessControlListMapping(
+            accountSid: json['account_sid'] as String?,
+            dateCreated: json['date_created'] as String?,
+            dateUpdated: json['date_updated'] as String?,
+            friendlyName: json['friendly_name'] as String?,
+            sid: json['sid'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (accountSid case final value?) 'account_sid': value,
-    if (dateCreated case final value?) 'date_created': value,
-    if (dateUpdated case final value?) 'date_updated': value,
-    if (friendlyName case final value?) 'friendly_name': value,
-    if (sid case final value?) 'sid': value,
-  };
+        if (accountSid case final value?) 'account_sid': value,
+        if (dateCreated case final value?) 'date_created': value,
+        if (dateUpdated case final value?) 'date_updated': value,
+        if (friendlyName case final value?) 'friendly_name': value,
+        if (sid case final value?) 'sid': value,
+      };
 }

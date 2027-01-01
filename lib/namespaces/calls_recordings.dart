@@ -6,6 +6,7 @@ part of '../twilio.dart';
 class CallsRecordingsNamespace {
   final ClientConfig _config;
   CallsRecordingsNamespace(ClientConfig config) : _config = config;
+
   /// Creates a recording for a specific call. Configure callback events, recording channels, and audio tracks with the
   /// form fields; omitted options use their documented defaults. A successful response includes the recording resource
   /// and its current status.
@@ -16,7 +17,8 @@ class CallsRecordingsNamespace {
       required String callSid,
       List<String>? recordingStatusCallbackEvent,
       String? recordingStatusCallback,
-      CreateCallsRecordingsRequestBodyRecordingStatusCallbackMethod? recordingStatusCallbackMethod,
+      CreateCallsRecordingsRequestBodyRecordingStatusCallbackMethod?
+          recordingStatusCallbackMethod,
       String? trim,
       String? recordingChannels,
       String? recordingTrack,
@@ -124,5 +126,4 @@ class CallsRecordingsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

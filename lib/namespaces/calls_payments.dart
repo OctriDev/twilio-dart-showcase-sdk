@@ -6,6 +6,7 @@ part of '../twilio.dart';
 class CallsPaymentsNamespace {
   final ClientConfig _config;
   CallsPaymentsNamespace(ClientConfig config) : _config = config;
+
   /// create an instance of payments. This will start a new payments session
   Future<ApiV2010AccountCallPayments> create(
       {required String accountSid,
@@ -77,5 +78,4 @@ class CallsPaymentsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

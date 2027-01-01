@@ -6,6 +6,7 @@ part of '../twilio.dart';
 class AuthorizedConnectAppsNamespace {
   final ClientConfig _config;
   AuthorizedConnectAppsNamespace(ClientConfig config) : _config = config;
+
   /// Retrieves an authorized Connect App for an account. Use the account SID and Connect App SID to identify the
   /// authorization and review the app details and permissions granted to it.
   ///
@@ -41,5 +42,4 @@ class AuthorizedConnectAppsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

@@ -49,42 +49,60 @@ class ListKeysResponse implements SdkJsonModel {
     Object? start = sdkOmittedValue,
     Object? uri = sdkOmittedValue,
     Object? keys = sdkOmittedValue,
-  }) => ListKeysResponse(
-    end: identical(end, sdkOmittedValue) ? this.end : end as int?,
-    firstPageUri: identical(firstPageUri, sdkOmittedValue) ? this.firstPageUri : firstPageUri as String?,
-    nextPageUri: identical(nextPageUri, sdkOmittedValue) ? this.nextPageUri : nextPageUri as String?,
-    page: identical(page, sdkOmittedValue) ? this.page : page as int?,
-    pageSize: identical(pageSize, sdkOmittedValue) ? this.pageSize : pageSize as int?,
-    previousPageUri: identical(previousPageUri, sdkOmittedValue) ? this.previousPageUri : previousPageUri as String?,
-    start: identical(start, sdkOmittedValue) ? this.start : start as int?,
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-    keys: identical(keys, sdkOmittedValue) ? this.keys : keys as List<ApiV2010AccountKey>?,
-  );
+  }) =>
+      ListKeysResponse(
+        end: identical(end, sdkOmittedValue) ? this.end : end as int?,
+        firstPageUri: identical(firstPageUri, sdkOmittedValue)
+            ? this.firstPageUri
+            : firstPageUri as String?,
+        nextPageUri: identical(nextPageUri, sdkOmittedValue)
+            ? this.nextPageUri
+            : nextPageUri as String?,
+        page: identical(page, sdkOmittedValue) ? this.page : page as int?,
+        pageSize: identical(pageSize, sdkOmittedValue)
+            ? this.pageSize
+            : pageSize as int?,
+        previousPageUri: identical(previousPageUri, sdkOmittedValue)
+            ? this.previousPageUri
+            : previousPageUri as String?,
+        start: identical(start, sdkOmittedValue) ? this.start : start as int?,
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+        keys: identical(keys, sdkOmittedValue)
+            ? this.keys
+            : keys as List<ApiV2010AccountKey>?,
+      );
 
-  factory ListKeysResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListKeysResponse(
-    end: (json['end'] as num?)?.toInt(),
-    firstPageUri: json['first_page_uri'] as String?,
-    nextPageUri: json['next_page_uri'] as String?,
-    page: (json['page'] as num?)?.toInt(),
-    pageSize: (json['page_size'] as num?)?.toInt(),
-    previousPageUri: json['previous_page_uri'] as String?,
-    start: (json['start'] as num?)?.toInt(),
-    uri: json['uri'] as String?,
-    keys: (json['keys'] as List?)?.map((e) => ApiV2010AccountKey.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory ListKeysResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListKeysResponse(
+            end: (json['end'] as num?)?.toInt(),
+            firstPageUri: json['first_page_uri'] as String?,
+            nextPageUri: json['next_page_uri'] as String?,
+            page: (json['page'] as num?)?.toInt(),
+            pageSize: (json['page_size'] as num?)?.toInt(),
+            previousPageUri: json['previous_page_uri'] as String?,
+            start: (json['start'] as num?)?.toInt(),
+            uri: json['uri'] as String?,
+            keys: (json['keys'] as List?)
+                ?.map((e) =>
+                    ApiV2010AccountKey.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (end case final value?) 'end': value,
-    if (firstPageUri case final value?) 'first_page_uri': value,
-    if (nextPageUri case final value?) 'next_page_uri': value,
-    if (page case final value?) 'page': value,
-    if (pageSize case final value?) 'page_size': value,
-    if (previousPageUri case final value?) 'previous_page_uri': value,
-    if (start case final value?) 'start': value,
-    if (uri case final value?) 'uri': value,
-    if (keys case final value?) 'keys': value.map((item) => item.toJson()).toList(),
-  };
+        if (end case final value?) 'end': value,
+        if (firstPageUri case final value?) 'first_page_uri': value,
+        if (nextPageUri case final value?) 'next_page_uri': value,
+        if (page case final value?) 'page': value,
+        if (pageSize case final value?) 'page_size': value,
+        if (previousPageUri case final value?) 'previous_page_uri': value,
+        if (start case final value?) 'start': value,
+        if (uri case final value?) 'uri': value,
+        if (keys case final value?)
+          'keys': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class CreateKeysRequestBody implements SdkJsonModel {
@@ -93,20 +111,27 @@ class CreateKeysRequestBody implements SdkJsonModel {
 
   const CreateKeysRequestBody({this.friendlyName});
 
-  CreateKeysRequestBody Function({String? friendlyName}) get copyWith => _copyWith;
+  CreateKeysRequestBody Function({String? friendlyName}) get copyWith =>
+      _copyWith;
 
-  CreateKeysRequestBody _copyWith({Object? friendlyName = sdkOmittedValue}) => CreateKeysRequestBody(
-    friendlyName: identical(friendlyName, sdkOmittedValue) ? this.friendlyName : friendlyName as String?,
-  );
+  CreateKeysRequestBody _copyWith({Object? friendlyName = sdkOmittedValue}) =>
+      CreateKeysRequestBody(
+        friendlyName: identical(friendlyName, sdkOmittedValue)
+            ? this.friendlyName
+            : friendlyName as String?,
+      );
 
-  factory CreateKeysRequestBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateKeysRequestBody(
-    friendlyName: json['FriendlyName'] as String?,
-  ), json);
+  factory CreateKeysRequestBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateKeysRequestBody(
+            friendlyName: json['FriendlyName'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (friendlyName case final value?) 'FriendlyName': value,
-  };
+        if (friendlyName case final value?) 'FriendlyName': value,
+      };
 }
 
 class ListMessagesMediaResponse implements SdkJsonModel {
@@ -154,49 +179,66 @@ class ListMessagesMediaResponse implements SdkJsonModel {
     Object? start = sdkOmittedValue,
     Object? uri = sdkOmittedValue,
     Object? mediaList = sdkOmittedValue,
-  }) => ListMessagesMediaResponse(
-    end: identical(end, sdkOmittedValue) ? this.end : end as int?,
-    firstPageUri: identical(firstPageUri, sdkOmittedValue) ? this.firstPageUri : firstPageUri as String?,
-    nextPageUri: identical(nextPageUri, sdkOmittedValue) ? this.nextPageUri : nextPageUri as String?,
-    page: identical(page, sdkOmittedValue) ? this.page : page as int?,
-    pageSize: identical(pageSize, sdkOmittedValue) ? this.pageSize : pageSize as int?,
-    previousPageUri: identical(previousPageUri, sdkOmittedValue) ? this.previousPageUri : previousPageUri as String?,
-    start: identical(start, sdkOmittedValue) ? this.start : start as int?,
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-    mediaList: identical(mediaList, sdkOmittedValue) ? this.mediaList : mediaList as List<ApiV2010AccountMessageMedia>?,
-  );
+  }) =>
+      ListMessagesMediaResponse(
+        end: identical(end, sdkOmittedValue) ? this.end : end as int?,
+        firstPageUri: identical(firstPageUri, sdkOmittedValue)
+            ? this.firstPageUri
+            : firstPageUri as String?,
+        nextPageUri: identical(nextPageUri, sdkOmittedValue)
+            ? this.nextPageUri
+            : nextPageUri as String?,
+        page: identical(page, sdkOmittedValue) ? this.page : page as int?,
+        pageSize: identical(pageSize, sdkOmittedValue)
+            ? this.pageSize
+            : pageSize as int?,
+        previousPageUri: identical(previousPageUri, sdkOmittedValue)
+            ? this.previousPageUri
+            : previousPageUri as String?,
+        start: identical(start, sdkOmittedValue) ? this.start : start as int?,
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+        mediaList: identical(mediaList, sdkOmittedValue)
+            ? this.mediaList
+            : mediaList as List<ApiV2010AccountMessageMedia>?,
+      );
 
-  factory ListMessagesMediaResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListMessagesMediaResponse(
-    end: (json['end'] as num?)?.toInt(),
-    firstPageUri: json['first_page_uri'] as String?,
-    nextPageUri: json['next_page_uri'] as String?,
-    page: (json['page'] as num?)?.toInt(),
-    pageSize: (json['page_size'] as num?)?.toInt(),
-    previousPageUri: json['previous_page_uri'] as String?,
-    start: (json['start'] as num?)?.toInt(),
-    uri: json['uri'] as String?,
-    mediaList: (json['media_list'] as List?)?.map(
-      (e) => ApiV2010AccountMessageMedia.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ListMessagesMediaResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListMessagesMediaResponse(
+            end: (json['end'] as num?)?.toInt(),
+            firstPageUri: json['first_page_uri'] as String?,
+            nextPageUri: json['next_page_uri'] as String?,
+            page: (json['page'] as num?)?.toInt(),
+            pageSize: (json['page_size'] as num?)?.toInt(),
+            previousPageUri: json['previous_page_uri'] as String?,
+            start: (json['start'] as num?)?.toInt(),
+            uri: json['uri'] as String?,
+            mediaList: (json['media_list'] as List?)
+                ?.map((e) => ApiV2010AccountMessageMedia.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (end case final value?) 'end': value,
-    if (firstPageUri case final value?) 'first_page_uri': value,
-    if (nextPageUri case final value?) 'next_page_uri': value,
-    if (page case final value?) 'page': value,
-    if (pageSize case final value?) 'page_size': value,
-    if (previousPageUri case final value?) 'previous_page_uri': value,
-    if (start case final value?) 'start': value,
-    if (uri case final value?) 'uri': value,
-    if (mediaList case final value?) 'media_list': value.map((item) => item.toJson()).toList(),
-  };
+        if (end case final value?) 'end': value,
+        if (firstPageUri case final value?) 'first_page_uri': value,
+        if (nextPageUri case final value?) 'next_page_uri': value,
+        if (page case final value?) 'page': value,
+        if (pageSize case final value?) 'page_size': value,
+        if (previousPageUri case final value?) 'previous_page_uri': value,
+        if (start case final value?) 'start': value,
+        if (uri case final value?) 'uri': value,
+        if (mediaList case final value?)
+          'media_list': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class UpdateQueuesMembersRequestBody implements SdkJsonModel {
   /// The absolute URL of the Queue resource.
   final String url;
+
   /// How to pass the update request data. Can be `GET` or `POST` and the default is `POST`. `POST` sends the data as
   /// encoded form data and `GET` sends the data as query parameters.
   final UpdateQueuesMembersRequestBodyMethod? method;
@@ -211,22 +253,30 @@ class UpdateQueuesMembersRequestBody implements SdkJsonModel {
   UpdateQueuesMembersRequestBody _copyWith({
     Object? url = sdkOmittedValue,
     Object? method = sdkOmittedValue,
-  }) => UpdateQueuesMembersRequestBody(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    method: identical(method, sdkOmittedValue) ? this.method : method as UpdateQueuesMembersRequestBodyMethod?,
-  );
+  }) =>
+      UpdateQueuesMembersRequestBody(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        method: identical(method, sdkOmittedValue)
+            ? this.method
+            : method as UpdateQueuesMembersRequestBodyMethod?,
+      );
 
   factory UpdateQueuesMembersRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UpdateQueuesMembersRequestBody(
-    url: sdkRequired<String>(json['Url'] as String?, 'Url'),
-    method: json['Method'] != null ? UpdateQueuesMembersRequestBodyMethod.fromJson(json['Method'] as String) : null,
-  ), json);
+      sdkKeepRawJson(
+          UpdateQueuesMembersRequestBody(
+            url: sdkRequired<String>(json['Url'] as String?, 'Url'),
+            method: json['Method'] != null
+                ? UpdateQueuesMembersRequestBodyMethod.fromJson(
+                    json['Method'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'Url': url,
-    if (method case final value?) 'Method': value.toJson(),
-  };
+        'Url': url,
+        if (method case final value?) 'Method': value.toJson(),
+      };
 }
 
 class ListQueuesMembersResponse implements SdkJsonModel {
@@ -274,45 +324,61 @@ class ListQueuesMembersResponse implements SdkJsonModel {
     Object? start = sdkOmittedValue,
     Object? uri = sdkOmittedValue,
     Object? queueMembers = sdkOmittedValue,
-  }) => ListQueuesMembersResponse(
-    end: identical(end, sdkOmittedValue) ? this.end : end as int?,
-    firstPageUri: identical(firstPageUri, sdkOmittedValue) ? this.firstPageUri : firstPageUri as String?,
-    nextPageUri: identical(nextPageUri, sdkOmittedValue) ? this.nextPageUri : nextPageUri as String?,
-    page: identical(page, sdkOmittedValue) ? this.page : page as int?,
-    pageSize: identical(pageSize, sdkOmittedValue) ? this.pageSize : pageSize as int?,
-    previousPageUri: identical(previousPageUri, sdkOmittedValue) ? this.previousPageUri : previousPageUri as String?,
-    start: identical(start, sdkOmittedValue) ? this.start : start as int?,
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-    queueMembers: identical(
-      queueMembers,
-      sdkOmittedValue,
-    ) ? this.queueMembers : queueMembers as List<ApiV2010AccountQueueMember>?,
-  );
+  }) =>
+      ListQueuesMembersResponse(
+        end: identical(end, sdkOmittedValue) ? this.end : end as int?,
+        firstPageUri: identical(firstPageUri, sdkOmittedValue)
+            ? this.firstPageUri
+            : firstPageUri as String?,
+        nextPageUri: identical(nextPageUri, sdkOmittedValue)
+            ? this.nextPageUri
+            : nextPageUri as String?,
+        page: identical(page, sdkOmittedValue) ? this.page : page as int?,
+        pageSize: identical(pageSize, sdkOmittedValue)
+            ? this.pageSize
+            : pageSize as int?,
+        previousPageUri: identical(previousPageUri, sdkOmittedValue)
+            ? this.previousPageUri
+            : previousPageUri as String?,
+        start: identical(start, sdkOmittedValue) ? this.start : start as int?,
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+        queueMembers: identical(
+          queueMembers,
+          sdkOmittedValue,
+        )
+            ? this.queueMembers
+            : queueMembers as List<ApiV2010AccountQueueMember>?,
+      );
 
-  factory ListQueuesMembersResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListQueuesMembersResponse(
-    end: (json['end'] as num?)?.toInt(),
-    firstPageUri: json['first_page_uri'] as String?,
-    nextPageUri: json['next_page_uri'] as String?,
-    page: (json['page'] as num?)?.toInt(),
-    pageSize: (json['page_size'] as num?)?.toInt(),
-    previousPageUri: json['previous_page_uri'] as String?,
-    start: (json['start'] as num?)?.toInt(),
-    uri: json['uri'] as String?,
-    queueMembers: (json['queue_members'] as List?)?.map(
-      (e) => ApiV2010AccountQueueMember.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ListQueuesMembersResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListQueuesMembersResponse(
+            end: (json['end'] as num?)?.toInt(),
+            firstPageUri: json['first_page_uri'] as String?,
+            nextPageUri: json['next_page_uri'] as String?,
+            page: (json['page'] as num?)?.toInt(),
+            pageSize: (json['page_size'] as num?)?.toInt(),
+            previousPageUri: json['previous_page_uri'] as String?,
+            start: (json['start'] as num?)?.toInt(),
+            uri: json['uri'] as String?,
+            queueMembers: (json['queue_members'] as List?)
+                ?.map((e) => ApiV2010AccountQueueMember.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (end case final value?) 'end': value,
-    if (firstPageUri case final value?) 'first_page_uri': value,
-    if (nextPageUri case final value?) 'next_page_uri': value,
-    if (page case final value?) 'page': value,
-    if (pageSize case final value?) 'page_size': value,
-    if (previousPageUri case final value?) 'previous_page_uri': value,
-    if (start case final value?) 'start': value,
-    if (uri case final value?) 'uri': value,
-    if (queueMembers case final value?) 'queue_members': value.map((item) => item.toJson()).toList(),
-  };
+        if (end case final value?) 'end': value,
+        if (firstPageUri case final value?) 'first_page_uri': value,
+        if (nextPageUri case final value?) 'next_page_uri': value,
+        if (page case final value?) 'page': value,
+        if (pageSize case final value?) 'page_size': value,
+        if (previousPageUri case final value?) 'previous_page_uri': value,
+        if (start case final value?) 'start': value,
+        if (uri case final value?) 'uri': value,
+        if (queueMembers case final value?)
+          'queue_members': value.map((item) => item.toJson()).toList(),
+      };
 }

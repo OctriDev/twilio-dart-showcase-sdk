@@ -6,6 +6,7 @@ part of '../twilio.dart';
 class TranscriptionsNamespace {
   final ClientConfig _config;
   TranscriptionsNamespace(ClientConfig config) : _config = config;
+
   /// Retrieves a transcription resource belonging to an account. Use the account and transcription SIDs to identify the
   /// resource and review its status, transcript text, and associated recording.
   ///
@@ -54,5 +55,4 @@ class TranscriptionsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

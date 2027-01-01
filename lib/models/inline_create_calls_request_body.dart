@@ -7,23 +7,29 @@ part of 'inline.dart';
 class CreateCallsRequestBody implements SdkJsonModel {
   /// The phone number, SIP address, or client identifier to call.
   final String to;
+
   /// The phone number or client identifier to use as the caller id. If using a phone number, it must be a Twilio number
   /// or a Verified [outgoing caller id](https://www.twilio.com/docs/voice/api/outgoing-caller-ids) for your account. If
   /// the `to` parameter is a phone number, `From` must also be a phone number.
   final String from;
+
   /// The HTTP method we should use when calling the `url` parameter's value. Can be: `GET` or `POST` and the default is
   /// `POST`. If an `application_sid` parameter is present, this parameter is ignored.
   final CreateCallsRequestBodyMethod? method;
+
   /// The URL that we call using the `fallback_method` if an error occurs when requesting or executing the TwiML at
   /// `url`. If an `application_sid` parameter is present, this parameter is ignored.
   final String? fallbackUrl;
+
   /// The HTTP method that we should use to request the `fallback_url`. Can be: `GET` or `POST` and the default is
   /// `POST`. If an `application_sid` parameter is present, this parameter is ignored.
   final CreateCallsRequestBodyFallbackMethod? fallbackMethod;
+
   /// The URL we should call using the `status_callback_method` to send status information to your application. If no
   /// `status_callback_event` is specified, we will send the `completed` status. If an `application_sid` parameter is
   /// present, this parameter is ignored. URLs must contain a valid hostname (underscores are not permitted).
   final String? statusCallback;
+
   /// The call progress events that we will send to the `status_callback` URL. Can be: `initiated`, `ringing`,
   /// `answered`, and `completed`. If no event is specified, we send the `completed` status. If you want to receive
   /// multiple events, specify each one in a separate `status_callback_event` parameter. See the code sample for
@@ -31,9 +37,11 @@ class CreateCallsRequestBody implements SdkJsonModel {
   /// progress](https://www.twilio.com/docs/voice/api/call-resource?code-sample=code-create-a-call-resource-and-specify-a-statuscallbackevent&code-sdk-version=json).
   /// If an `application_sid` is present, this parameter is ignored.
   final List<String>? statusCallbackEvent;
+
   /// The HTTP method we should use when calling the `status_callback` URL. Can be: `GET` or `POST` and the default is
   /// `POST`. If an `application_sid` parameter is present, this parameter is ignored.
   final CreateCallsRequestBodyStatusCallbackMethod? statusCallbackMethod;
+
   /// The string of keys to dial after connecting to the number, with a maximum length of 32 digits. Valid digits in the
   /// string include any digit (`0`-`9`), '`A`', '`B`', '`C`', '`D`', '`#`', and '`*`'. You can also use '`w`' to insert
   /// a half-second pause and '`W`' to insert a one-second pause. For example, to pause for one second after connecting
@@ -41,98 +49,129 @@ class CreateCallsRequestBody implements SdkJsonModel {
   /// string because the '`#`' character has special meaning in a URL. If both `SendDigits` and `MachineDetection`
   /// parameters are provided, then `MachineDetection` will be ignored.
   final String? sendDigits;
+
   /// The integer number of seconds that we should allow the phone to ring before assuming there is no answer. The
   /// default is `60` seconds and the maximum is `600` seconds. For some call flows, we will add a 5-second buffer to
   /// the timeout value you provide. For this reason, a timeout value of 10 seconds could result in an actual timeout
   /// closer to 15 seconds. You can set this to a short time, such as `15` seconds, to hang up before reaching an
   /// answering machine or voicemail.
   final int? timeout;
+
   /// Whether to record the call. Can be `true` to record the phone call, or `false` to not. The default is `false`. The
   /// `recording_url` is sent to the `status_callback` URL.
   final bool? record;
+
   /// The number of channels in the final recording. Can be: `mono` or `dual`. The default is `mono`. `mono` records
   /// both legs of the call in a single channel of the recording file. `dual` records each leg to a separate channel of
   /// the recording file. The first channel of a dual-channel recording contains the parent call and the second channel
   /// contains the child call.
   final String? recordingChannels;
+
   /// The URL that we call when the recording is available to be accessed.
   final String? recordingStatusCallback;
+
   /// The HTTP method we should use when calling the `recording_status_callback` URL. Can be: `GET` or `POST` and the
   /// default is `POST`.
-  final CreateCallsRequestBodyRecordingStatusCallbackMethod? recordingStatusCallbackMethod;
+  final CreateCallsRequestBodyRecordingStatusCallbackMethod?
+      recordingStatusCallbackMethod;
+
   /// The identifier of the configuration to be used when creating and processing the recording
   final String? recordingConfigurationId;
+
   /// The username used to authenticate the caller making a SIP call.
   final String? sipAuthUsername;
+
   /// The password required to authenticate the user account specified in `sip_auth_username`.
   final String? sipAuthPassword;
+
   /// Whether to detect if a human, answering machine, or fax has picked up the call. Can be: `Enable` or
   /// `DetectMessageEnd`. Use `Enable` if you would like us to return `AnsweredBy` as soon as the called party is
   /// identified. Use `DetectMessageEnd`, if you would like to leave a message on an answering machine. If `send_digits`
   /// is provided, this parameter is ignored. For more information, see [Answering Machine
   /// Detection](https://www.twilio.com/docs/voice/answering-machine-detection).
   final String? machineDetection;
+
   /// The number of seconds that we should attempt to detect an answering machine before timing out and sending a voice
   /// request with `AnsweredBy` of `unknown`. The default timeout is 30 seconds.
   final int? machineDetectionTimeout;
+
   /// The recording status events that will trigger calls to the URL specified in `recording_status_callback`. Can be:
   /// `in-progress`, `completed` and `absent`. Defaults to `completed`. Separate multiple values with a space.
   final List<String>? recordingStatusCallbackEvent;
+
   /// Whether to trim any leading and trailing silence from the recording. Can be: `trim-silence` or `do-not-trim` and
   /// the default is `trim-silence`.
   final String? trim;
+
   /// The phone number, SIP address, or Client identifier that made this call. Phone numbers are in [E.164
   /// format](https://wwnw.twilio.com/docs/glossary/what-e164) (e.g., +16175551212). SIP addresses are formatted as
   /// `name@company.com`.
   final String? callerId;
+
   /// The number of milliseconds that is used as the measuring stick for the length of the speech activity, where
   /// durations lower than this value will be interpreted as a human and longer than this value as a machine. Possible
   /// Values: 1000-6000. Default: 2400.
   final int? machineDetectionSpeechThreshold;
+
   /// The number of milliseconds of silence after speech activity at which point the speech activity is considered
   /// complete. Possible Values: 500-5000. Default: 1200.
   final int? machineDetectionSpeechEndThreshold;
+
   /// The number of milliseconds of initial silence after which an `unknown` AnsweredBy result will be returned.
   /// Possible Values: 2000-10000. Default: 5000.
   final int? machineDetectionSilenceTimeout;
+
   /// Select whether to perform answering machine detection in the background. Default, blocks the execution of the call
   /// until Answering Machine Detection is completed. Can be: `true` or `false`.
   final String? asyncAmd;
+
   /// The URL that we should call using the `async_amd_status_callback_method` to notify customer application whether
   /// the call was answered by human, machine or fax.
   final String? asyncAmdStatusCallback;
+
   /// The HTTP method we should use when calling the `async_amd_status_callback` URL. Can be: `GET` or `POST` and the
   /// default is `POST`.
-  final CreateCallsRequestBodyAsyncAmdStatusCallbackMethod? asyncAmdStatusCallbackMethod;
+  final CreateCallsRequestBodyAsyncAmdStatusCallbackMethod?
+      asyncAmdStatusCallbackMethod;
+
   /// The STIR/SHAKEN passport for this call, provided as a base64 encoded string. Multiple passports (at max 5) are
   /// comma separated and provided as base64 encoded string
   final String? passports;
+
   /// The SID of a BYOC (Bring Your Own Carrier) trunk to route this call with. Note that `byoc` is only meaningful when
   /// `to` is a phone number; it will otherwise be ignored. (Beta)
   final String? byoc;
+
   /// The Reason for the outgoing call. Use it to specify the purpose of the call that is presented on the called
   /// party's phone. (Branded Calls Beta)
   final String? callReason;
+
   /// A token string needed to invoke a forwarded call. A call_token is generated when an incoming call is received on a
   /// Twilio number. Pass an incoming call's call_token value to a forwarded call via the call_token parameter when
   /// creating a new call. A forwarded call should bear the same CallerID of the original incoming call.
   final String? callToken;
+
   /// The audio track to record for the call. Can be: `inbound`, `outbound` or `both`. The default is `both`. `inbound`
   /// records the audio that is received by Twilio. `outbound` records the audio that is generated from Twilio. `both`
   /// records the audio that is received and generated by Twilio.
   final String? recordingTrack;
+
   /// The maximum duration of the call in seconds. Constraints depend on account and configuration.
   final int? timeLimit;
+
   /// The URL that we should use to deliver `push call notification`.
   final String? clientNotificationUrl;
+
   /// The absolute URL that returns the TwiML instructions for the call. We will call this URL using the `method` when
   /// the call connects. For more information, see the [Url
   /// Parameter](https://www.twilio.com/docs/voice/make-calls#specify-a-url-parameter) section in [Making
   /// Calls](https://www.twilio.com/docs/voice/make-calls).
   final String? url;
+
   /// TwiML instructions for the call Twilio will use without fetching Twiml from url parameter. If both `twiml` and
   /// `url` are provided then `twiml` parameter will be ignored. Max 4000 characters.
   final String? twiml;
+
   /// The SID of the Application resource that will handle the call, if the call will be handled by an application.
   final String? applicationSid;
 
@@ -191,7 +230,8 @@ class CreateCallsRequestBody implements SdkJsonModel {
     bool? record,
     String? recordingChannels,
     String? recordingStatusCallback,
-    CreateCallsRequestBodyRecordingStatusCallbackMethod? recordingStatusCallbackMethod,
+    CreateCallsRequestBodyRecordingStatusCallbackMethod?
+        recordingStatusCallbackMethod,
     String? recordingConfigurationId,
     String? sipAuthUsername,
     String? sipAuthPassword,
@@ -205,7 +245,8 @@ class CreateCallsRequestBody implements SdkJsonModel {
     int? machineDetectionSilenceTimeout,
     String? asyncAmd,
     String? asyncAmdStatusCallback,
-    CreateCallsRequestBodyAsyncAmdStatusCallbackMethod? asyncAmdStatusCallbackMethod,
+    CreateCallsRequestBodyAsyncAmdStatusCallbackMethod?
+        asyncAmdStatusCallbackMethod,
     String? passports,
     String? byoc,
     String? callReason,
@@ -257,191 +298,289 @@ class CreateCallsRequestBody implements SdkJsonModel {
     Object? url = sdkOmittedValue,
     Object? twiml = sdkOmittedValue,
     Object? applicationSid = sdkOmittedValue,
-  }) => CreateCallsRequestBody(
-    to: identical(to, sdkOmittedValue) ? this.to : to as String,
-    from: identical(from, sdkOmittedValue) ? this.from : from as String,
-    method: identical(method, sdkOmittedValue) ? this.method : method as CreateCallsRequestBodyMethod?,
-    fallbackUrl: identical(fallbackUrl, sdkOmittedValue) ? this.fallbackUrl : fallbackUrl as String?,
-    fallbackMethod: identical(
-      fallbackMethod,
-      sdkOmittedValue,
-    ) ? this.fallbackMethod : fallbackMethod as CreateCallsRequestBodyFallbackMethod?,
-    statusCallback: identical(statusCallback, sdkOmittedValue) ? this.statusCallback : statusCallback as String?,
-    statusCallbackEvent: identical(
-      statusCallbackEvent,
-      sdkOmittedValue,
-    ) ? this.statusCallbackEvent : statusCallbackEvent as List<String>?,
-    statusCallbackMethod: identical(
-      statusCallbackMethod,
-      sdkOmittedValue,
-    ) ? this.statusCallbackMethod : statusCallbackMethod as CreateCallsRequestBodyStatusCallbackMethod?,
-    sendDigits: identical(sendDigits, sdkOmittedValue) ? this.sendDigits : sendDigits as String?,
-    timeout: identical(timeout, sdkOmittedValue) ? this.timeout : timeout as int?,
-    record: identical(record, sdkOmittedValue) ? this.record : record as bool?,
-    recordingChannels: identical(
-      recordingChannels,
-      sdkOmittedValue,
-    ) ? this.recordingChannels : recordingChannels as String?,
-    recordingStatusCallback: identical(
-      recordingStatusCallback,
-      sdkOmittedValue,
-    ) ? this.recordingStatusCallback : recordingStatusCallback as String?,
-    recordingStatusCallbackMethod: identical(
-      recordingStatusCallbackMethod,
-      sdkOmittedValue,
-    )
-      ? this.recordingStatusCallbackMethod
-      : recordingStatusCallbackMethod as CreateCallsRequestBodyRecordingStatusCallbackMethod?,
-    recordingConfigurationId: identical(
-      recordingConfigurationId,
-      sdkOmittedValue,
-    ) ? this.recordingConfigurationId : recordingConfigurationId as String?,
-    sipAuthUsername: identical(sipAuthUsername, sdkOmittedValue) ? this.sipAuthUsername : sipAuthUsername as String?,
-    sipAuthPassword: identical(sipAuthPassword, sdkOmittedValue) ? this.sipAuthPassword : sipAuthPassword as String?,
-    machineDetection: identical(
-      machineDetection,
-      sdkOmittedValue,
-    ) ? this.machineDetection : machineDetection as String?,
-    machineDetectionTimeout: identical(
-      machineDetectionTimeout,
-      sdkOmittedValue,
-    ) ? this.machineDetectionTimeout : machineDetectionTimeout as int?,
-    recordingStatusCallbackEvent: identical(
-      recordingStatusCallbackEvent,
-      sdkOmittedValue,
-    ) ? this.recordingStatusCallbackEvent : recordingStatusCallbackEvent as List<String>?,
-    trim: identical(trim, sdkOmittedValue) ? this.trim : trim as String?,
-    callerId: identical(callerId, sdkOmittedValue) ? this.callerId : callerId as String?,
-    machineDetectionSpeechThreshold: identical(
-      machineDetectionSpeechThreshold,
-      sdkOmittedValue,
-    ) ? this.machineDetectionSpeechThreshold : machineDetectionSpeechThreshold as int?,
-    machineDetectionSpeechEndThreshold: identical(
-      machineDetectionSpeechEndThreshold,
-      sdkOmittedValue,
-    ) ? this.machineDetectionSpeechEndThreshold : machineDetectionSpeechEndThreshold as int?,
-    machineDetectionSilenceTimeout: identical(
-      machineDetectionSilenceTimeout,
-      sdkOmittedValue,
-    ) ? this.machineDetectionSilenceTimeout : machineDetectionSilenceTimeout as int?,
-    asyncAmd: identical(asyncAmd, sdkOmittedValue) ? this.asyncAmd : asyncAmd as String?,
-    asyncAmdStatusCallback: identical(
-      asyncAmdStatusCallback,
-      sdkOmittedValue,
-    ) ? this.asyncAmdStatusCallback : asyncAmdStatusCallback as String?,
-    asyncAmdStatusCallbackMethod: identical(
-      asyncAmdStatusCallbackMethod,
-      sdkOmittedValue,
-    )
-      ? this.asyncAmdStatusCallbackMethod
-      : asyncAmdStatusCallbackMethod as CreateCallsRequestBodyAsyncAmdStatusCallbackMethod?,
-    passports: identical(passports, sdkOmittedValue) ? this.passports : passports as String?,
-    byoc: identical(byoc, sdkOmittedValue) ? this.byoc : byoc as String?,
-    callReason: identical(callReason, sdkOmittedValue) ? this.callReason : callReason as String?,
-    callToken: identical(callToken, sdkOmittedValue) ? this.callToken : callToken as String?,
-    recordingTrack: identical(recordingTrack, sdkOmittedValue) ? this.recordingTrack : recordingTrack as String?,
-    timeLimit: identical(timeLimit, sdkOmittedValue) ? this.timeLimit : timeLimit as int?,
-    clientNotificationUrl: identical(
-      clientNotificationUrl,
-      sdkOmittedValue,
-    ) ? this.clientNotificationUrl : clientNotificationUrl as String?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    twiml: identical(twiml, sdkOmittedValue) ? this.twiml : twiml as String?,
-    applicationSid: identical(applicationSid, sdkOmittedValue) ? this.applicationSid : applicationSid as String?,
-  );
+  }) =>
+      CreateCallsRequestBody(
+        to: identical(to, sdkOmittedValue) ? this.to : to as String,
+        from: identical(from, sdkOmittedValue) ? this.from : from as String,
+        method: identical(method, sdkOmittedValue)
+            ? this.method
+            : method as CreateCallsRequestBodyMethod?,
+        fallbackUrl: identical(fallbackUrl, sdkOmittedValue)
+            ? this.fallbackUrl
+            : fallbackUrl as String?,
+        fallbackMethod: identical(
+          fallbackMethod,
+          sdkOmittedValue,
+        )
+            ? this.fallbackMethod
+            : fallbackMethod as CreateCallsRequestBodyFallbackMethod?,
+        statusCallback: identical(statusCallback, sdkOmittedValue)
+            ? this.statusCallback
+            : statusCallback as String?,
+        statusCallbackEvent: identical(
+          statusCallbackEvent,
+          sdkOmittedValue,
+        )
+            ? this.statusCallbackEvent
+            : statusCallbackEvent as List<String>?,
+        statusCallbackMethod: identical(
+          statusCallbackMethod,
+          sdkOmittedValue,
+        )
+            ? this.statusCallbackMethod
+            : statusCallbackMethod
+                as CreateCallsRequestBodyStatusCallbackMethod?,
+        sendDigits: identical(sendDigits, sdkOmittedValue)
+            ? this.sendDigits
+            : sendDigits as String?,
+        timeout: identical(timeout, sdkOmittedValue)
+            ? this.timeout
+            : timeout as int?,
+        record:
+            identical(record, sdkOmittedValue) ? this.record : record as bool?,
+        recordingChannels: identical(
+          recordingChannels,
+          sdkOmittedValue,
+        )
+            ? this.recordingChannels
+            : recordingChannels as String?,
+        recordingStatusCallback: identical(
+          recordingStatusCallback,
+          sdkOmittedValue,
+        )
+            ? this.recordingStatusCallback
+            : recordingStatusCallback as String?,
+        recordingStatusCallbackMethod: identical(
+          recordingStatusCallbackMethod,
+          sdkOmittedValue,
+        )
+            ? this.recordingStatusCallbackMethod
+            : recordingStatusCallbackMethod
+                as CreateCallsRequestBodyRecordingStatusCallbackMethod?,
+        recordingConfigurationId: identical(
+          recordingConfigurationId,
+          sdkOmittedValue,
+        )
+            ? this.recordingConfigurationId
+            : recordingConfigurationId as String?,
+        sipAuthUsername: identical(sipAuthUsername, sdkOmittedValue)
+            ? this.sipAuthUsername
+            : sipAuthUsername as String?,
+        sipAuthPassword: identical(sipAuthPassword, sdkOmittedValue)
+            ? this.sipAuthPassword
+            : sipAuthPassword as String?,
+        machineDetection: identical(
+          machineDetection,
+          sdkOmittedValue,
+        )
+            ? this.machineDetection
+            : machineDetection as String?,
+        machineDetectionTimeout: identical(
+          machineDetectionTimeout,
+          sdkOmittedValue,
+        )
+            ? this.machineDetectionTimeout
+            : machineDetectionTimeout as int?,
+        recordingStatusCallbackEvent: identical(
+          recordingStatusCallbackEvent,
+          sdkOmittedValue,
+        )
+            ? this.recordingStatusCallbackEvent
+            : recordingStatusCallbackEvent as List<String>?,
+        trim: identical(trim, sdkOmittedValue) ? this.trim : trim as String?,
+        callerId: identical(callerId, sdkOmittedValue)
+            ? this.callerId
+            : callerId as String?,
+        machineDetectionSpeechThreshold: identical(
+          machineDetectionSpeechThreshold,
+          sdkOmittedValue,
+        )
+            ? this.machineDetectionSpeechThreshold
+            : machineDetectionSpeechThreshold as int?,
+        machineDetectionSpeechEndThreshold: identical(
+          machineDetectionSpeechEndThreshold,
+          sdkOmittedValue,
+        )
+            ? this.machineDetectionSpeechEndThreshold
+            : machineDetectionSpeechEndThreshold as int?,
+        machineDetectionSilenceTimeout: identical(
+          machineDetectionSilenceTimeout,
+          sdkOmittedValue,
+        )
+            ? this.machineDetectionSilenceTimeout
+            : machineDetectionSilenceTimeout as int?,
+        asyncAmd: identical(asyncAmd, sdkOmittedValue)
+            ? this.asyncAmd
+            : asyncAmd as String?,
+        asyncAmdStatusCallback: identical(
+          asyncAmdStatusCallback,
+          sdkOmittedValue,
+        )
+            ? this.asyncAmdStatusCallback
+            : asyncAmdStatusCallback as String?,
+        asyncAmdStatusCallbackMethod: identical(
+          asyncAmdStatusCallbackMethod,
+          sdkOmittedValue,
+        )
+            ? this.asyncAmdStatusCallbackMethod
+            : asyncAmdStatusCallbackMethod
+                as CreateCallsRequestBodyAsyncAmdStatusCallbackMethod?,
+        passports: identical(passports, sdkOmittedValue)
+            ? this.passports
+            : passports as String?,
+        byoc: identical(byoc, sdkOmittedValue) ? this.byoc : byoc as String?,
+        callReason: identical(callReason, sdkOmittedValue)
+            ? this.callReason
+            : callReason as String?,
+        callToken: identical(callToken, sdkOmittedValue)
+            ? this.callToken
+            : callToken as String?,
+        recordingTrack: identical(recordingTrack, sdkOmittedValue)
+            ? this.recordingTrack
+            : recordingTrack as String?,
+        timeLimit: identical(timeLimit, sdkOmittedValue)
+            ? this.timeLimit
+            : timeLimit as int?,
+        clientNotificationUrl: identical(
+          clientNotificationUrl,
+          sdkOmittedValue,
+        )
+            ? this.clientNotificationUrl
+            : clientNotificationUrl as String?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        twiml:
+            identical(twiml, sdkOmittedValue) ? this.twiml : twiml as String?,
+        applicationSid: identical(applicationSid, sdkOmittedValue)
+            ? this.applicationSid
+            : applicationSid as String?,
+      );
 
-  factory CreateCallsRequestBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateCallsRequestBody(
-    to: sdkRequired<String>(json['To'] as String?, 'To'),
-    from: sdkRequired<String>(json['From'] as String?, 'From'),
-    method: json['Method'] != null ? CreateCallsRequestBodyMethod.fromJson(json['Method'] as String) : null,
-    fallbackUrl: json['FallbackUrl'] as String?,
-    fallbackMethod: json['FallbackMethod'] != null
-      ? CreateCallsRequestBodyFallbackMethod.fromJson(json['FallbackMethod'] as String)
-      : null,
-    statusCallback: json['StatusCallback'] as String?,
-    statusCallbackEvent: (json['StatusCallbackEvent'] as List?)?.map((e) => e as String).toList(),
-    statusCallbackMethod: json['StatusCallbackMethod'] != null
-      ? CreateCallsRequestBodyStatusCallbackMethod.fromJson(json['StatusCallbackMethod'] as String)
-      : null,
-    sendDigits: json['SendDigits'] as String?,
-    timeout: (json['Timeout'] as num?)?.toInt(),
-    record: json['Record'] as bool?,
-    recordingChannels: json['RecordingChannels'] as String?,
-    recordingStatusCallback: json['RecordingStatusCallback'] as String?,
-    recordingStatusCallbackMethod: json['RecordingStatusCallbackMethod'] != null
-      ? CreateCallsRequestBodyRecordingStatusCallbackMethod.fromJson(
-      json['RecordingStatusCallbackMethod'] as String
-    ) : null,
-    recordingConfigurationId: json['RecordingConfigurationId'] as String?,
-    sipAuthUsername: json['SipAuthUsername'] as String?,
-    sipAuthPassword: json['SipAuthPassword'] as String?,
-    machineDetection: json['MachineDetection'] as String?,
-    machineDetectionTimeout: (json['MachineDetectionTimeout'] as num?)?.toInt(),
-    recordingStatusCallbackEvent: (json['RecordingStatusCallbackEvent'] as List?)?.map((e) => e as String).toList(),
-    trim: json['Trim'] as String?,
-    callerId: json['CallerId'] as String?,
-    machineDetectionSpeechThreshold: (json['MachineDetectionSpeechThreshold'] as num?)?.toInt(),
-    machineDetectionSpeechEndThreshold: (json['MachineDetectionSpeechEndThreshold'] as num?)?.toInt(),
-    machineDetectionSilenceTimeout: (json['MachineDetectionSilenceTimeout'] as num?)?.toInt(),
-    asyncAmd: json['AsyncAmd'] as String?,
-    asyncAmdStatusCallback: json['AsyncAmdStatusCallback'] as String?,
-    asyncAmdStatusCallbackMethod: json['AsyncAmdStatusCallbackMethod'] != null
-      ? CreateCallsRequestBodyAsyncAmdStatusCallbackMethod.fromJson(
-      json['AsyncAmdStatusCallbackMethod'] as String
-    ) : null,
-    passports: json['Passports'] as String?,
-    byoc: json['Byoc'] as String?,
-    callReason: json['CallReason'] as String?,
-    callToken: json['CallToken'] as String?,
-    recordingTrack: json['RecordingTrack'] as String?,
-    timeLimit: (json['TimeLimit'] as num?)?.toInt(),
-    clientNotificationUrl: json['ClientNotificationUrl'] as String?,
-    url: json['Url'] as String?,
-    twiml: json['Twiml'] as String?,
-    applicationSid: json['ApplicationSid'] as String?,
-  ), json);
+  factory CreateCallsRequestBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateCallsRequestBody(
+            to: sdkRequired<String>(json['To'] as String?, 'To'),
+            from: sdkRequired<String>(json['From'] as String?, 'From'),
+            method: json['Method'] != null
+                ? CreateCallsRequestBodyMethod.fromJson(
+                    json['Method'] as String)
+                : null,
+            fallbackUrl: json['FallbackUrl'] as String?,
+            fallbackMethod: json['FallbackMethod'] != null
+                ? CreateCallsRequestBodyFallbackMethod.fromJson(
+                    json['FallbackMethod'] as String)
+                : null,
+            statusCallback: json['StatusCallback'] as String?,
+            statusCallbackEvent: (json['StatusCallbackEvent'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            statusCallbackMethod: json['StatusCallbackMethod'] != null
+                ? CreateCallsRequestBodyStatusCallbackMethod.fromJson(
+                    json['StatusCallbackMethod'] as String)
+                : null,
+            sendDigits: json['SendDigits'] as String?,
+            timeout: (json['Timeout'] as num?)?.toInt(),
+            record: json['Record'] as bool?,
+            recordingChannels: json['RecordingChannels'] as String?,
+            recordingStatusCallback: json['RecordingStatusCallback'] as String?,
+            recordingStatusCallbackMethod:
+                json['RecordingStatusCallbackMethod'] != null
+                    ? CreateCallsRequestBodyRecordingStatusCallbackMethod
+                        .fromJson(
+                            json['RecordingStatusCallbackMethod'] as String)
+                    : null,
+            recordingConfigurationId:
+                json['RecordingConfigurationId'] as String?,
+            sipAuthUsername: json['SipAuthUsername'] as String?,
+            sipAuthPassword: json['SipAuthPassword'] as String?,
+            machineDetection: json['MachineDetection'] as String?,
+            machineDetectionTimeout:
+                (json['MachineDetectionTimeout'] as num?)?.toInt(),
+            recordingStatusCallbackEvent:
+                (json['RecordingStatusCallbackEvent'] as List?)
+                    ?.map((e) => e as String)
+                    .toList(),
+            trim: json['Trim'] as String?,
+            callerId: json['CallerId'] as String?,
+            machineDetectionSpeechThreshold:
+                (json['MachineDetectionSpeechThreshold'] as num?)?.toInt(),
+            machineDetectionSpeechEndThreshold:
+                (json['MachineDetectionSpeechEndThreshold'] as num?)?.toInt(),
+            machineDetectionSilenceTimeout:
+                (json['MachineDetectionSilenceTimeout'] as num?)?.toInt(),
+            asyncAmd: json['AsyncAmd'] as String?,
+            asyncAmdStatusCallback: json['AsyncAmdStatusCallback'] as String?,
+            asyncAmdStatusCallbackMethod:
+                json['AsyncAmdStatusCallbackMethod'] != null
+                    ? CreateCallsRequestBodyAsyncAmdStatusCallbackMethod
+                        .fromJson(
+                            json['AsyncAmdStatusCallbackMethod'] as String)
+                    : null,
+            passports: json['Passports'] as String?,
+            byoc: json['Byoc'] as String?,
+            callReason: json['CallReason'] as String?,
+            callToken: json['CallToken'] as String?,
+            recordingTrack: json['RecordingTrack'] as String?,
+            timeLimit: (json['TimeLimit'] as num?)?.toInt(),
+            clientNotificationUrl: json['ClientNotificationUrl'] as String?,
+            url: json['Url'] as String?,
+            twiml: json['Twiml'] as String?,
+            applicationSid: json['ApplicationSid'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'To': to,
-    'From': from,
-    if (method case final value?) 'Method': value.toJson(),
-    if (fallbackUrl case final value?) 'FallbackUrl': value,
-    if (fallbackMethod case final value?) 'FallbackMethod': value.toJson(),
-    if (statusCallback case final value?) 'StatusCallback': value,
-    if (statusCallbackEvent case final value?) 'StatusCallbackEvent': value,
-    if (statusCallbackMethod case final value?) 'StatusCallbackMethod': value.toJson(),
-    if (sendDigits case final value?) 'SendDigits': value,
-    if (timeout case final value?) 'Timeout': value,
-    if (record case final value?) 'Record': value,
-    if (recordingChannels case final value?) 'RecordingChannels': value,
-    if (recordingStatusCallback case final value?) 'RecordingStatusCallback': value,
-    if (recordingStatusCallbackMethod case final value?) 'RecordingStatusCallbackMethod': value.toJson(),
-    if (recordingConfigurationId case final value?) 'RecordingConfigurationId': value,
-    if (sipAuthUsername case final value?) 'SipAuthUsername': value,
-    if (sipAuthPassword case final value?) 'SipAuthPassword': value,
-    if (machineDetection case final value?) 'MachineDetection': value,
-    if (machineDetectionTimeout case final value?) 'MachineDetectionTimeout': value,
-    if (recordingStatusCallbackEvent case final value?) 'RecordingStatusCallbackEvent': value,
-    if (trim case final value?) 'Trim': value,
-    if (callerId case final value?) 'CallerId': value,
-    if (machineDetectionSpeechThreshold case final value?) 'MachineDetectionSpeechThreshold': value,
-    if (machineDetectionSpeechEndThreshold case final value?) 'MachineDetectionSpeechEndThreshold': value,
-    if (machineDetectionSilenceTimeout case final value?) 'MachineDetectionSilenceTimeout': value,
-    if (asyncAmd case final value?) 'AsyncAmd': value,
-    if (asyncAmdStatusCallback case final value?) 'AsyncAmdStatusCallback': value,
-    if (asyncAmdStatusCallbackMethod case final value?) 'AsyncAmdStatusCallbackMethod': value.toJson(),
-    if (passports case final value?) 'Passports': value,
-    if (byoc case final value?) 'Byoc': value,
-    if (callReason case final value?) 'CallReason': value,
-    if (callToken case final value?) 'CallToken': value,
-    if (recordingTrack case final value?) 'RecordingTrack': value,
-    if (timeLimit case final value?) 'TimeLimit': value,
-    if (clientNotificationUrl case final value?) 'ClientNotificationUrl': value,
-    if (url case final value?) 'Url': value,
-    if (twiml case final value?) 'Twiml': value,
-    if (applicationSid case final value?) 'ApplicationSid': value,
-  };
+        'To': to,
+        'From': from,
+        if (method case final value?) 'Method': value.toJson(),
+        if (fallbackUrl case final value?) 'FallbackUrl': value,
+        if (fallbackMethod case final value?) 'FallbackMethod': value.toJson(),
+        if (statusCallback case final value?) 'StatusCallback': value,
+        if (statusCallbackEvent case final value?) 'StatusCallbackEvent': value,
+        if (statusCallbackMethod case final value?)
+          'StatusCallbackMethod': value.toJson(),
+        if (sendDigits case final value?) 'SendDigits': value,
+        if (timeout case final value?) 'Timeout': value,
+        if (record case final value?) 'Record': value,
+        if (recordingChannels case final value?) 'RecordingChannels': value,
+        if (recordingStatusCallback case final value?)
+          'RecordingStatusCallback': value,
+        if (recordingStatusCallbackMethod case final value?)
+          'RecordingStatusCallbackMethod': value.toJson(),
+        if (recordingConfigurationId case final value?)
+          'RecordingConfigurationId': value,
+        if (sipAuthUsername case final value?) 'SipAuthUsername': value,
+        if (sipAuthPassword case final value?) 'SipAuthPassword': value,
+        if (machineDetection case final value?) 'MachineDetection': value,
+        if (machineDetectionTimeout case final value?)
+          'MachineDetectionTimeout': value,
+        if (recordingStatusCallbackEvent case final value?)
+          'RecordingStatusCallbackEvent': value,
+        if (trim case final value?) 'Trim': value,
+        if (callerId case final value?) 'CallerId': value,
+        if (machineDetectionSpeechThreshold case final value?)
+          'MachineDetectionSpeechThreshold': value,
+        if (machineDetectionSpeechEndThreshold case final value?)
+          'MachineDetectionSpeechEndThreshold': value,
+        if (machineDetectionSilenceTimeout case final value?)
+          'MachineDetectionSilenceTimeout': value,
+        if (asyncAmd case final value?) 'AsyncAmd': value,
+        if (asyncAmdStatusCallback case final value?)
+          'AsyncAmdStatusCallback': value,
+        if (asyncAmdStatusCallbackMethod case final value?)
+          'AsyncAmdStatusCallbackMethod': value.toJson(),
+        if (passports case final value?) 'Passports': value,
+        if (byoc case final value?) 'Byoc': value,
+        if (callReason case final value?) 'CallReason': value,
+        if (callToken case final value?) 'CallToken': value,
+        if (recordingTrack case final value?) 'RecordingTrack': value,
+        if (timeLimit case final value?) 'TimeLimit': value,
+        if (clientNotificationUrl case final value?)
+          'ClientNotificationUrl': value,
+        if (url case final value?) 'Url': value,
+        if (twiml case final value?) 'Twiml': value,
+        if (applicationSid case final value?) 'ApplicationSid': value,
+      };
 }
 
 class ListCallsResponse implements SdkJsonModel {
@@ -489,40 +628,58 @@ class ListCallsResponse implements SdkJsonModel {
     Object? start = sdkOmittedValue,
     Object? uri = sdkOmittedValue,
     Object? calls = sdkOmittedValue,
-  }) => ListCallsResponse(
-    end: identical(end, sdkOmittedValue) ? this.end : end as int?,
-    firstPageUri: identical(firstPageUri, sdkOmittedValue) ? this.firstPageUri : firstPageUri as String?,
-    nextPageUri: identical(nextPageUri, sdkOmittedValue) ? this.nextPageUri : nextPageUri as String?,
-    page: identical(page, sdkOmittedValue) ? this.page : page as int?,
-    pageSize: identical(pageSize, sdkOmittedValue) ? this.pageSize : pageSize as int?,
-    previousPageUri: identical(previousPageUri, sdkOmittedValue) ? this.previousPageUri : previousPageUri as String?,
-    start: identical(start, sdkOmittedValue) ? this.start : start as int?,
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-    calls: identical(calls, sdkOmittedValue) ? this.calls : calls as List<ApiV2010AccountCall>?,
-  );
+  }) =>
+      ListCallsResponse(
+        end: identical(end, sdkOmittedValue) ? this.end : end as int?,
+        firstPageUri: identical(firstPageUri, sdkOmittedValue)
+            ? this.firstPageUri
+            : firstPageUri as String?,
+        nextPageUri: identical(nextPageUri, sdkOmittedValue)
+            ? this.nextPageUri
+            : nextPageUri as String?,
+        page: identical(page, sdkOmittedValue) ? this.page : page as int?,
+        pageSize: identical(pageSize, sdkOmittedValue)
+            ? this.pageSize
+            : pageSize as int?,
+        previousPageUri: identical(previousPageUri, sdkOmittedValue)
+            ? this.previousPageUri
+            : previousPageUri as String?,
+        start: identical(start, sdkOmittedValue) ? this.start : start as int?,
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+        calls: identical(calls, sdkOmittedValue)
+            ? this.calls
+            : calls as List<ApiV2010AccountCall>?,
+      );
 
-  factory ListCallsResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListCallsResponse(
-    end: (json['end'] as num?)?.toInt(),
-    firstPageUri: json['first_page_uri'] as String?,
-    nextPageUri: json['next_page_uri'] as String?,
-    page: (json['page'] as num?)?.toInt(),
-    pageSize: (json['page_size'] as num?)?.toInt(),
-    previousPageUri: json['previous_page_uri'] as String?,
-    start: (json['start'] as num?)?.toInt(),
-    uri: json['uri'] as String?,
-    calls: (json['calls'] as List?)?.map((e) => ApiV2010AccountCall.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory ListCallsResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListCallsResponse(
+            end: (json['end'] as num?)?.toInt(),
+            firstPageUri: json['first_page_uri'] as String?,
+            nextPageUri: json['next_page_uri'] as String?,
+            page: (json['page'] as num?)?.toInt(),
+            pageSize: (json['page_size'] as num?)?.toInt(),
+            previousPageUri: json['previous_page_uri'] as String?,
+            start: (json['start'] as num?)?.toInt(),
+            uri: json['uri'] as String?,
+            calls: (json['calls'] as List?)
+                ?.map((e) =>
+                    ApiV2010AccountCall.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (end case final value?) 'end': value,
-    if (firstPageUri case final value?) 'first_page_uri': value,
-    if (nextPageUri case final value?) 'next_page_uri': value,
-    if (page case final value?) 'page': value,
-    if (pageSize case final value?) 'page_size': value,
-    if (previousPageUri case final value?) 'previous_page_uri': value,
-    if (start case final value?) 'start': value,
-    if (uri case final value?) 'uri': value,
-    if (calls case final value?) 'calls': value.map((item) => item.toJson()).toList(),
-  };
+        if (end case final value?) 'end': value,
+        if (firstPageUri case final value?) 'first_page_uri': value,
+        if (nextPageUri case final value?) 'next_page_uri': value,
+        if (page case final value?) 'page': value,
+        if (pageSize case final value?) 'page_size': value,
+        if (previousPageUri case final value?) 'previous_page_uri': value,
+        if (start case final value?) 'start': value,
+        if (uri case final value?) 'uri': value,
+        if (calls case final value?)
+          'calls': value.map((item) => item.toJson()).toList(),
+      };
 }

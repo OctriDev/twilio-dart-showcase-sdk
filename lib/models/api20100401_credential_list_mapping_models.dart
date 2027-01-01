@@ -3,21 +3,28 @@
 
 part of 'api20100401_credential_list_mapping.dart';
 
-class ApiV2010AccountSipSipDomainSipCredentialListMapping implements SdkJsonModel {
+class ApiV2010AccountSipSipDomainSipCredentialListMapping
+    implements SdkJsonModel {
   /// The unique id of the Account that is responsible for this resource.
   final String? accountSid;
+
   /// The date that this resource was created, given as GMT in [RFC
   /// 2822](https://www.php.net/manual/en/class.datetime.php#datetime.constants.rfc2822) format.
   final String? dateCreated;
+
   /// The date that this resource was last updated, given as GMT in [RFC
   /// 2822](https://www.php.net/manual/en/class.datetime.php#datetime.constants.rfc2822) format.
   final String? dateUpdated;
+
   /// The unique string that is created to identify the SipDomain resource.
   final String? domainSid;
+
   /// A human readable descriptive text for this resource, up to 64 characters long.
   final String? friendlyName;
+
   /// A 34 character string that uniquely identifies this resource.
   final String? sid;
+
   /// The URI for this resource, relative to `https://api.twilio.com`
   final String? uri;
 
@@ -49,35 +56,49 @@ class ApiV2010AccountSipSipDomainSipCredentialListMapping implements SdkJsonMode
     Object? friendlyName = sdkOmittedValue,
     Object? sid = sdkOmittedValue,
     Object? uri = sdkOmittedValue,
-  }) => ApiV2010AccountSipSipDomainSipCredentialListMapping(
-    accountSid: identical(accountSid, sdkOmittedValue) ? this.accountSid : accountSid as String?,
-    dateCreated: identical(dateCreated, sdkOmittedValue) ? this.dateCreated : dateCreated as String?,
-    dateUpdated: identical(dateUpdated, sdkOmittedValue) ? this.dateUpdated : dateUpdated as String?,
-    domainSid: identical(domainSid, sdkOmittedValue) ? this.domainSid : domainSid as String?,
-    friendlyName: identical(friendlyName, sdkOmittedValue) ? this.friendlyName : friendlyName as String?,
-    sid: identical(sid, sdkOmittedValue) ? this.sid : sid as String?,
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-  );
+  }) =>
+      ApiV2010AccountSipSipDomainSipCredentialListMapping(
+        accountSid: identical(accountSid, sdkOmittedValue)
+            ? this.accountSid
+            : accountSid as String?,
+        dateCreated: identical(dateCreated, sdkOmittedValue)
+            ? this.dateCreated
+            : dateCreated as String?,
+        dateUpdated: identical(dateUpdated, sdkOmittedValue)
+            ? this.dateUpdated
+            : dateUpdated as String?,
+        domainSid: identical(domainSid, sdkOmittedValue)
+            ? this.domainSid
+            : domainSid as String?,
+        friendlyName: identical(friendlyName, sdkOmittedValue)
+            ? this.friendlyName
+            : friendlyName as String?,
+        sid: identical(sid, sdkOmittedValue) ? this.sid : sid as String?,
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+      );
 
-  factory ApiV2010AccountSipSipDomainSipCredentialListMapping.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiV2010AccountSipSipDomainSipCredentialListMapping(
-    accountSid: json['account_sid'] as String?,
-    dateCreated: json['date_created'] as String?,
-    dateUpdated: json['date_updated'] as String?,
-    domainSid: json['domain_sid'] as String?,
-    friendlyName: json['friendly_name'] as String?,
-    sid: json['sid'] as String?,
-    uri: json['uri'] as String?,
-  ), json);
+  factory ApiV2010AccountSipSipDomainSipCredentialListMapping.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiV2010AccountSipSipDomainSipCredentialListMapping(
+            accountSid: json['account_sid'] as String?,
+            dateCreated: json['date_created'] as String?,
+            dateUpdated: json['date_updated'] as String?,
+            domainSid: json['domain_sid'] as String?,
+            friendlyName: json['friendly_name'] as String?,
+            sid: json['sid'] as String?,
+            uri: json['uri'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (accountSid case final value?) 'account_sid': value,
-    if (dateCreated case final value?) 'date_created': value,
-    if (dateUpdated case final value?) 'date_updated': value,
-    if (domainSid case final value?) 'domain_sid': value,
-    if (friendlyName case final value?) 'friendly_name': value,
-    if (sid case final value?) 'sid': value,
-    if (uri case final value?) 'uri': value,
-  };
+        if (accountSid case final value?) 'account_sid': value,
+        if (dateCreated case final value?) 'date_created': value,
+        if (dateUpdated case final value?) 'date_updated': value,
+        if (domainSid case final value?) 'domain_sid': value,
+        if (friendlyName case final value?) 'friendly_name': value,
+        if (sid case final value?) 'sid': value,
+        if (uri case final value?) 'uri': value,
+      };
 }

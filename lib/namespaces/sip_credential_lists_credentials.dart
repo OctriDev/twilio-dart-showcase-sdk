@@ -5,19 +5,20 @@ part of '../twilio.dart';
 
 class SipCredentialListsCredentialsNamespace {
   final ClientConfig _config;
-  SipCredentialListsCredentialsNamespace(ClientConfig config) : _config = config;
+  SipCredentialListsCredentialsNamespace(ClientConfig config)
+      : _config = config;
+
   /// Lists the credentials in a specified SIP credential list. Use `PageSize`, `Page`, and `PageToken` to control
   /// pagination through the results.
   ///
   /// Retrieve a list of credentials.
-  Future<ListSipCredentialListsCredentialsResponse>
-      list(
-          {required String accountSid,
-          required String credentialListSid,
-          int? pageSize,
-          int? page,
-          String? pageToken,
-          RequestOptions? requestOptions}) async {
+  Future<ListSipCredentialListsCredentialsResponse> list(
+      {required String accountSid,
+      required String credentialListSid,
+      int? pageSize,
+      int? page,
+      String? pageToken,
+      RequestOptions? requestOptions}) async {
     return credentials_methods.listSipCredentialListsCredentials(
       _config,
       accountSid: accountSid,
@@ -34,13 +35,12 @@ class SipCredentialListsCredentialsNamespace {
   /// includes the credential identifier and username, but not the password.
   ///
   /// Create a new credential resource.
-  Future<ApiV2010AccountSipSipCredentialListSipCredential>
-      create(
-          {required String accountSid,
-          required String credentialListSid,
-          required String username,
-          required String password,
-          RequestOptions? requestOptions}) async {
+  Future<ApiV2010AccountSipSipCredentialListSipCredential> create(
+      {required String accountSid,
+      required String credentialListSid,
+      required String username,
+      required String password,
+      RequestOptions? requestOptions}) async {
     return credentials_methods.createSipCredentialListsCredentials(
       _config,
       accountSid: accountSid,
@@ -55,12 +55,11 @@ class SipCredentialListsCredentialsNamespace {
   /// identifiers to select the resource. The response includes the credential's username and resource metadata.
   ///
   /// Fetch a single credential.
-  Future<ApiV2010AccountSipSipCredentialListSipCredential>
-      fetch(
-          {required String accountSid,
-          required String credentialListSid,
-          required String sid,
-          RequestOptions? requestOptions}) async {
+  Future<ApiV2010AccountSipSipCredentialListSipCredential> fetch(
+      {required String accountSid,
+      required String credentialListSid,
+      required String sid,
+      RequestOptions? requestOptions}) async {
     return credentials_methods.fetchSipCredentialListsCredentials(
       _config,
       accountSid: accountSid,
@@ -75,13 +74,12 @@ class SipCredentialListsCredentialsNamespace {
   /// characters and contain at least one digit and mixed case.
   ///
   /// Update a credential resource.
-  Future<ApiV2010AccountSipSipCredentialListSipCredential>
-      update(
-          {required String accountSid,
-          required String credentialListSid,
-          required String sid,
-          String? password,
-          RequestOptions? requestOptions}) async {
+  Future<ApiV2010AccountSipSipCredentialListSipCredential> update(
+      {required String accountSid,
+      required String credentialListSid,
+      required String sid,
+      String? password,
+      RequestOptions? requestOptions}) async {
     return credentials_methods.updateSipCredentialListsCredentials(
       _config,
       accountSid: accountSid,
@@ -110,5 +108,4 @@ class SipCredentialListsCredentialsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

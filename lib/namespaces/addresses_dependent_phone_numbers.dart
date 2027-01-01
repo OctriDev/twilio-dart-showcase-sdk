@@ -5,17 +5,18 @@ part of '../twilio.dart';
 
 class AddressesDependentPhoneNumbersNamespace {
   final ClientConfig _config;
-  AddressesDependentPhoneNumbersNamespace(ClientConfig config) : _config = config;
+  AddressesDependentPhoneNumbersNamespace(ClientConfig config)
+      : _config = config;
+
   /// Lists phone numbers that depend on a specified address in an account. Use the account and address SIDs to scope
   /// the results, and use the page parameters to navigate the list.
-  Future<ListAddressesDependentPhoneNumbersResponse>
-      list(
-          {required String accountSid,
-          required String addressSid,
-          int? pageSize,
-          int? page,
-          String? pageToken,
-          RequestOptions? requestOptions}) async {
+  Future<ListAddressesDependentPhoneNumbersResponse> list(
+      {required String accountSid,
+      required String addressSid,
+      int? pageSize,
+      int? page,
+      String? pageToken,
+      RequestOptions? requestOptions}) async {
     return dependent_phone_numbers_methods.listAddressesDependentPhoneNumbers(
       _config,
       accountSid: accountSid,
@@ -26,5 +27,4 @@ class AddressesDependentPhoneNumbersNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

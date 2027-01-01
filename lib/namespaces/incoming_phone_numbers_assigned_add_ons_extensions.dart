@@ -5,7 +5,9 @@ part of '../twilio.dart';
 
 class IncomingPhoneNumbersAssignedAddOnsExtensionsNamespace {
   final ClientConfig _config;
-  IncomingPhoneNumbersAssignedAddOnsExtensionsNamespace(ClientConfig config) : _config = config;
+  IncomingPhoneNumbersAssignedAddOnsExtensionsNamespace(ClientConfig config)
+      : _config = config;
+
   /// Retrieves an Extension for an assigned Add-on on an incoming phone number. Use the account, phone number, assigned
   /// Add-on, and Extension SIDs to identify the resource.
   ///
@@ -31,15 +33,14 @@ class IncomingPhoneNumbersAssignedAddOnsExtensionsNamespace {
   /// Add-on SIDs to scope the list, and the paging parameters to select a page of results.
   ///
   /// Retrieve a list of Extensions for the Assigned Add-on.
-  Future<ListIncomingPhoneNumbersAssignedAddOnsExtensionsResponse>
-      list(
-          {required String accountSid,
-          required String resourceSid,
-          required String assignedAddOnSid,
-          int? pageSize,
-          int? page,
-          String? pageToken,
-          RequestOptions? requestOptions}) async {
+  Future<ListIncomingPhoneNumbersAssignedAddOnsExtensionsResponse> list(
+      {required String accountSid,
+      required String resourceSid,
+      required String assignedAddOnSid,
+      int? pageSize,
+      int? page,
+      String? pageToken,
+      RequestOptions? requestOptions}) async {
     return extensions_methods.listIncomingPhoneNumbersAssignedAddOnsExtensions(
       _config,
       accountSid: accountSid,
@@ -51,5 +52,4 @@ class IncomingPhoneNumbersAssignedAddOnsExtensionsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

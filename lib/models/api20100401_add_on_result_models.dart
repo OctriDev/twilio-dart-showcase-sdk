@@ -6,27 +6,36 @@ part of 'api20100401_add_on_result.dart';
 class ApiV2010AccountRecordingRecordingAddOnResult implements SdkJsonModel {
   /// The unique string that that we created to identify the Recording AddOnResult resource.
   final String? sid;
+
   /// The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created the Recording AddOnResult
   /// resource.
   final String? accountSid;
+
   /// The status of the result. Can be: `canceled`, `completed`, `deleted`, `failed`, `in-progress`, `init`,
   /// `processing`, `queued`.
   final RecordingAddOnResultEnumStatus? status;
+
   /// The SID of the Add-on to which the result belongs.
   final String? addOnSid;
+
   /// The SID of the Add-on configuration.
   final String? addOnConfigurationSid;
+
   /// The date and time in GMT that the resource was created specified in [RFC
   /// 2822](https://www.ietf.org/rfc/rfc2822.txt) format.
   final String? dateCreated;
+
   /// The date and time in GMT that the resource was last updated specified in [RFC
   /// 2822](https://www.ietf.org/rfc/rfc2822.txt) format.
   final String? dateUpdated;
+
   /// The date and time in GMT that the result was completed specified in [RFC
   /// 2822](https://www.ietf.org/rfc/rfc2822.txt) format.
   final String? dateCompleted;
+
   /// The SID of the recording to which the AddOnResult resource belongs.
   final String? referenceSid;
+
   /// A list of related resources identified by their relative URIs.
   final Map<String, dynamic>? subresourceUris;
 
@@ -67,63 +76,91 @@ class ApiV2010AccountRecordingRecordingAddOnResult implements SdkJsonModel {
     Object? dateCompleted = sdkOmittedValue,
     Object? referenceSid = sdkOmittedValue,
     Object? subresourceUris = sdkOmittedValue,
-  }) => ApiV2010AccountRecordingRecordingAddOnResult(
-    sid: identical(sid, sdkOmittedValue) ? this.sid : sid as String?,
-    accountSid: identical(accountSid, sdkOmittedValue) ? this.accountSid : accountSid as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as RecordingAddOnResultEnumStatus?,
-    addOnSid: identical(addOnSid, sdkOmittedValue) ? this.addOnSid : addOnSid as String?,
-    addOnConfigurationSid: identical(
-      addOnConfigurationSid,
-      sdkOmittedValue,
-    ) ? this.addOnConfigurationSid : addOnConfigurationSid as String?,
-    dateCreated: identical(dateCreated, sdkOmittedValue) ? this.dateCreated : dateCreated as String?,
-    dateUpdated: identical(dateUpdated, sdkOmittedValue) ? this.dateUpdated : dateUpdated as String?,
-    dateCompleted: identical(dateCompleted, sdkOmittedValue) ? this.dateCompleted : dateCompleted as String?,
-    referenceSid: identical(referenceSid, sdkOmittedValue) ? this.referenceSid : referenceSid as String?,
-    subresourceUris: identical(
-      subresourceUris,
-      sdkOmittedValue,
-    ) ? this.subresourceUris : subresourceUris as Map<String, dynamic>?,
-  );
+  }) =>
+      ApiV2010AccountRecordingRecordingAddOnResult(
+        sid: identical(sid, sdkOmittedValue) ? this.sid : sid as String?,
+        accountSid: identical(accountSid, sdkOmittedValue)
+            ? this.accountSid
+            : accountSid as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as RecordingAddOnResultEnumStatus?,
+        addOnSid: identical(addOnSid, sdkOmittedValue)
+            ? this.addOnSid
+            : addOnSid as String?,
+        addOnConfigurationSid: identical(
+          addOnConfigurationSid,
+          sdkOmittedValue,
+        )
+            ? this.addOnConfigurationSid
+            : addOnConfigurationSid as String?,
+        dateCreated: identical(dateCreated, sdkOmittedValue)
+            ? this.dateCreated
+            : dateCreated as String?,
+        dateUpdated: identical(dateUpdated, sdkOmittedValue)
+            ? this.dateUpdated
+            : dateUpdated as String?,
+        dateCompleted: identical(dateCompleted, sdkOmittedValue)
+            ? this.dateCompleted
+            : dateCompleted as String?,
+        referenceSid: identical(referenceSid, sdkOmittedValue)
+            ? this.referenceSid
+            : referenceSid as String?,
+        subresourceUris: identical(
+          subresourceUris,
+          sdkOmittedValue,
+        )
+            ? this.subresourceUris
+            : subresourceUris as Map<String, dynamic>?,
+      );
 
-  factory ApiV2010AccountRecordingRecordingAddOnResult.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiV2010AccountRecordingRecordingAddOnResult(
-    sid: json['sid'] as String?,
-    accountSid: json['account_sid'] as String?,
-    status: json['status'] != null ? RecordingAddOnResultEnumStatus.fromJson(json['status'] as String) : null,
-    addOnSid: json['add_on_sid'] as String?,
-    addOnConfigurationSid: json['add_on_configuration_sid'] as String?,
-    dateCreated: json['date_created'] as String?,
-    dateUpdated: json['date_updated'] as String?,
-    dateCompleted: json['date_completed'] as String?,
-    referenceSid: json['reference_sid'] as String?,
-    subresourceUris: json['subresource_uris'] == null ? null : json['subresource_uris'] as Map<String, dynamic>,
-  ), json);
+  factory ApiV2010AccountRecordingRecordingAddOnResult.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiV2010AccountRecordingRecordingAddOnResult(
+            sid: json['sid'] as String?,
+            accountSid: json['account_sid'] as String?,
+            status: json['status'] != null
+                ? RecordingAddOnResultEnumStatus.fromJson(
+                    json['status'] as String)
+                : null,
+            addOnSid: json['add_on_sid'] as String?,
+            addOnConfigurationSid: json['add_on_configuration_sid'] as String?,
+            dateCreated: json['date_created'] as String?,
+            dateUpdated: json['date_updated'] as String?,
+            dateCompleted: json['date_completed'] as String?,
+            referenceSid: json['reference_sid'] as String?,
+            subresourceUris: json['subresource_uris'] == null
+                ? null
+                : json['subresource_uris'] as Map<String, dynamic>,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (sid case final value?) 'sid': value,
-    if (accountSid case final value?) 'account_sid': value,
-    if (status case final value?) 'status': value.toJson(),
-    if (addOnSid case final value?) 'add_on_sid': value,
-    if (addOnConfigurationSid case final value?) 'add_on_configuration_sid': value,
-    if (dateCreated case final value?) 'date_created': value,
-    if (dateUpdated case final value?) 'date_updated': value,
-    if (dateCompleted case final value?) 'date_completed': value,
-    if (referenceSid case final value?) 'reference_sid': value,
-    if (subresourceUris case final value?) 'subresource_uris': value,
-  };
+        if (sid case final value?) 'sid': value,
+        if (accountSid case final value?) 'account_sid': value,
+        if (status case final value?) 'status': value.toJson(),
+        if (addOnSid case final value?) 'add_on_sid': value,
+        if (addOnConfigurationSid case final value?)
+          'add_on_configuration_sid': value,
+        if (dateCreated case final value?) 'date_created': value,
+        if (dateUpdated case final value?) 'date_updated': value,
+        if (dateCompleted case final value?) 'date_completed': value,
+        if (referenceSid case final value?) 'reference_sid': value,
+        if (subresourceUris case final value?) 'subresource_uris': value,
+      };
 }
 
 /// The status of the result. Can be: `canceled`, `completed`, `deleted`, `failed`, `in-progress`, `init`, `processing`,
 /// `queued`.
 final class RecordingAddOnResultEnumStatus {
-
   final String value;
 
   const RecordingAddOnResultEnumStatus._(this.value);
 
-  factory RecordingAddOnResultEnumStatus.fromJson(String value) => RecordingAddOnResultEnumStatus._(value);
+  factory RecordingAddOnResultEnumStatus.fromJson(String value) =>
+      RecordingAddOnResultEnumStatus._(value);
 
   static const canceled = RecordingAddOnResultEnumStatus._('canceled');
   static const completed = RecordingAddOnResultEnumStatus._('completed');
@@ -136,10 +173,13 @@ final class RecordingAddOnResultEnumStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RecordingAddOnResultEnumStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RecordingAddOnResultEnumStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

@@ -28,10 +28,14 @@ Future<ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsIpAccessControl
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   validateLength('DomainSid', domainSid, min: 34, max: 34);
   sdkValidatePattern('DomainSid', domainSid, '^SD[0-9a-fA-F]{32}\$');
-  validateLength('IpAccessControlListSid', ipAccessControlListSid, min: 34, max: 34);
-  sdkValidatePattern('IpAccessControlListSid', ipAccessControlListSid, '^AL[0-9a-fA-F]{32}\$');
+  validateLength('IpAccessControlListSid', ipAccessControlListSid,
+      min: 34, max: 34);
+  sdkValidatePattern(
+      'IpAccessControlListSid', ipAccessControlListSid, '^AL[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsIpAccessControlListMapping>('POST',
+  return (await sdkRequest<
+              ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsIpAccessControlListMapping>(
+          'POST',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/SIP/Domains'
               '/${SdkUtils.pathSegment('DomainSid', domainSid)}/Auth/Calls'
@@ -40,7 +44,9 @@ Future<ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsIpAccessControl
           body: {'IpAccessControlListSid': ipAccessControlListSid},
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'createSipDomainsAuthCallsIpAccessControlListMappings',
-          fromJsonRaw: (value) => ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsIpAccessControlListMapping.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsIpAccessControlListMapping
+                  .fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -77,7 +83,9 @@ Future<ListSipDomainsAuthCallsIpAccessControlListMappingsResponse>
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListSipDomainsAuthCallsIpAccessControlListMappingsResponse>('GET',
+  return (await sdkRequest<
+              ListSipDomainsAuthCallsIpAccessControlListMappingsResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/SIP/Domains'
               '/${SdkUtils.pathSegment('DomainSid', domainSid)}/Auth/Calls'
@@ -85,7 +93,9 @@ Future<ListSipDomainsAuthCallsIpAccessControlListMappingsResponse>
           config: config,
           query: {'PageSize': pageSize, 'Page': page, 'PageToken': pageToken},
           operationId: 'listSipDomainsAuthCallsIpAccessControlListMappings',
-          fromJsonRaw: (value) => ListSipDomainsAuthCallsIpAccessControlListMappingsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListSipDomainsAuthCallsIpAccessControlListMappingsResponse
+                  .fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -114,7 +124,9 @@ Future<ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsIpAccessControl
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^AL[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsIpAccessControlListMapping>('GET',
+  return (await sdkRequest<
+              ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsIpAccessControlListMapping>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/SIP/Domains'
               '/${SdkUtils.pathSegment('DomainSid', domainSid)}/Auth/Calls'
@@ -122,7 +134,9 @@ Future<ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsIpAccessControl
               '/${SdkUtils.pathSegment('Sid', sid)}.json',
           config: config,
           operationId: 'fetchSipDomainsAuthCallsIpAccessControlListMappings',
-          fromJsonRaw: (value) => ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsIpAccessControlListMapping.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsIpAccessControlListMapping
+                  .fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -135,12 +149,12 @@ Future<ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsIpAccessControl
 /// [domainSid] The SID of the SIP domain that contains the resources to delete.
 /// [sid] The Twilio-provided string that uniquely identifies the
 ///   IpAccessControlListMapping resource to delete.
-Future<void>
-    deleteSipDomainsAuthCallsIpAccessControlListMappings(ClientConfig config,
-        {required String accountSid,
-        required String domainSid,
-        required String sid,
-        RequestOptions? requestOptions}) async {
+Future<void> deleteSipDomainsAuthCallsIpAccessControlListMappings(
+    ClientConfig config,
+    {required String accountSid,
+    required String domainSid,
+    required String sid,
+    RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   validateLength('DomainSid', domainSid, min: 34, max: 34);
@@ -148,7 +162,8 @@ Future<void>
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^AL[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/SIP/Domains'
               '/${SdkUtils.pathSegment('DomainSid', domainSid)}/Auth/Calls'

@@ -46,7 +46,8 @@ Future<ApiV2010AccountAddress> createAddresses(ClientConfig config,
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountAddress>('POST',
+  return (await sdkRequest<ApiV2010AccountAddress>(
+          'POST',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Addresses.json',
           config: config,
@@ -64,7 +65,8 @@ Future<ApiV2010AccountAddress> createAddresses(ClientConfig config,
           },
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'createAddresses',
-          fromJsonRaw: (value) => ApiV2010AccountAddress.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountAddress.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -103,7 +105,8 @@ Future<ListAddressesResponse> listAddresses(ClientConfig config,
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListAddressesResponse>('GET',
+  return (await sdkRequest<ListAddressesResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Addresses.json',
           config: config,
@@ -117,7 +120,8 @@ Future<ListAddressesResponse> listAddresses(ClientConfig config,
             'PageToken': pageToken
           },
           operationId: 'listAddresses',
-          fromJsonRaw: (value) => ListAddressesResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListAddressesResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -139,7 +143,8 @@ Future<void> deleteAddresses(ClientConfig config,
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^AD[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Addresses'
               '/${SdkUtils.pathSegment('Sid', sid)}.json',
@@ -167,13 +172,15 @@ Future<ApiV2010AccountAddress> fetchAddresses(ClientConfig config,
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^AD[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountAddress>('GET',
+  return (await sdkRequest<ApiV2010AccountAddress>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Addresses'
               '/${SdkUtils.pathSegment('Sid', sid)}.json',
           config: config,
           operationId: 'fetchAddresses',
-          fromJsonRaw: (value) => ApiV2010AccountAddress.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountAddress.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -219,7 +226,8 @@ Future<ApiV2010AccountAddress> updateAddresses(ClientConfig config,
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^AD[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountAddress>('POST',
+  return (await sdkRequest<ApiV2010AccountAddress>(
+          'POST',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Addresses'
               '/${SdkUtils.pathSegment('Sid', sid)}.json',
@@ -237,7 +245,8 @@ Future<ApiV2010AccountAddress> updateAddresses(ClientConfig config,
           },
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'updateAddresses',
-          fromJsonRaw: (value) => ApiV2010AccountAddress.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountAddress.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }

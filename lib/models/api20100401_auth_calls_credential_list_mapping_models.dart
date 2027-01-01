@@ -3,18 +3,23 @@
 
 part of 'api20100401_auth_calls_credential_list_mapping.dart';
 
-class ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsCredentialListMapping implements SdkJsonModel {
+class ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsCredentialListMapping
+    implements SdkJsonModel {
   /// The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created the CredentialListMapping
   /// resource.
   final String? accountSid;
+
   /// The date and time in GMT that the resource was created specified in [RFC
   /// 2822](https://www.ietf.org/rfc/rfc2822.txt) format.
   final String? dateCreated;
+
   /// The date and time in GMT that the resource was last updated specified in [RFC
   /// 2822](https://www.ietf.org/rfc/rfc2822.txt) format.
   final String? dateUpdated;
+
   /// The string that you assigned to describe the resource.
   final String? friendlyName;
+
   /// The unique string that that we created to identify the CredentialListMapping resource.
   final String? sid;
 
@@ -26,7 +31,8 @@ class ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsCredentialListMa
     this.sid,
   });
 
-  ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsCredentialListMapping Function({
+  ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsCredentialListMapping
+      Function({
     String? accountSid,
     String? dateCreated,
     String? dateUpdated,
@@ -34,35 +40,48 @@ class ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsCredentialListMa
     String? sid,
   }) get copyWith => _copyWith;
 
-  ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsCredentialListMapping _copyWith({
+  ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsCredentialListMapping
+      _copyWith({
     Object? accountSid = sdkOmittedValue,
     Object? dateCreated = sdkOmittedValue,
     Object? dateUpdated = sdkOmittedValue,
     Object? friendlyName = sdkOmittedValue,
     Object? sid = sdkOmittedValue,
-  }) => ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsCredentialListMapping(
-    accountSid: identical(accountSid, sdkOmittedValue) ? this.accountSid : accountSid as String?,
-    dateCreated: identical(dateCreated, sdkOmittedValue) ? this.dateCreated : dateCreated as String?,
-    dateUpdated: identical(dateUpdated, sdkOmittedValue) ? this.dateUpdated : dateUpdated as String?,
-    friendlyName: identical(friendlyName, sdkOmittedValue) ? this.friendlyName : friendlyName as String?,
-    sid: identical(sid, sdkOmittedValue) ? this.sid : sid as String?,
-  );
+  }) =>
+          ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsCredentialListMapping(
+            accountSid: identical(accountSid, sdkOmittedValue)
+                ? this.accountSid
+                : accountSid as String?,
+            dateCreated: identical(dateCreated, sdkOmittedValue)
+                ? this.dateCreated
+                : dateCreated as String?,
+            dateUpdated: identical(dateUpdated, sdkOmittedValue)
+                ? this.dateUpdated
+                : dateUpdated as String?,
+            friendlyName: identical(friendlyName, sdkOmittedValue)
+                ? this.friendlyName
+                : friendlyName as String?,
+            sid: identical(sid, sdkOmittedValue) ? this.sid : sid as String?,
+          );
 
-  factory ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsCredentialListMapping.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsCredentialListMapping(
-    accountSid: json['account_sid'] as String?,
-    dateCreated: json['date_created'] as String?,
-    dateUpdated: json['date_updated'] as String?,
-    friendlyName: json['friendly_name'] as String?,
-    sid: json['sid'] as String?,
-  ), json);
+  factory ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsCredentialListMapping.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsCredentialListMapping(
+            accountSid: json['account_sid'] as String?,
+            dateCreated: json['date_created'] as String?,
+            dateUpdated: json['date_updated'] as String?,
+            friendlyName: json['friendly_name'] as String?,
+            sid: json['sid'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (accountSid case final value?) 'account_sid': value,
-    if (dateCreated case final value?) 'date_created': value,
-    if (dateUpdated case final value?) 'date_updated': value,
-    if (friendlyName case final value?) 'friendly_name': value,
-    if (sid case final value?) 'sid': value,
-  };
+        if (accountSid case final value?) 'account_sid': value,
+        if (dateCreated case final value?) 'date_created': value,
+        if (dateUpdated case final value?) 'date_updated': value,
+        if (friendlyName case final value?) 'friendly_name': value,
+        if (sid case final value?) 'sid': value,
+      };
 }

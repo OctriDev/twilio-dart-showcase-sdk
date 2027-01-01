@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_twilio/octridev_twilio.dart';
-import 'package:octridev_twilio/methods/conferences_recordings.dart' as conferences_recordings_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_twilio/methods/conferences_recordings.dart'
+    as conferences_recordings_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -20,7 +22,8 @@ void main() {
 
     test('fetchConferencesRecordings', () async {
       final example = MethodExample('fetchConferencesRecordings');
-      final actual = await conferences_recordings_methods.fetchConferencesRecordings(
+      final actual =
+          await conferences_recordings_methods.fetchConferencesRecordings(
         config,
         accountSid: 'ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
         conferenceSid: 'CFaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
@@ -31,7 +34,8 @@ void main() {
 
     test('listConferencesRecordings', () async {
       final example = MethodExample('listConferencesRecordings');
-      final actual = await conferences_recordings_methods.listConferencesRecordings(
+      final actual =
+          await conferences_recordings_methods.listConferencesRecordings(
         config,
         accountSid: 'ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
         conferenceSid: 'CFaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
@@ -47,7 +51,8 @@ void main() {
 
     test('updateConferencesRecordings', () async {
       final example = MethodExample('updateConferencesRecordings');
-      final actual = await conferences_recordings_methods.updateConferencesRecordings(
+      final actual =
+          await conferences_recordings_methods.updateConferencesRecordings(
         config,
         accountSid: 'ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
         conferenceSid: 'CFaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',

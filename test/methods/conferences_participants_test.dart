@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_twilio/octridev_twilio.dart';
-import 'package:octridev_twilio/methods/conferences_participants.dart' as conferences_participants_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_twilio/methods/conferences_participants.dart'
+    as conferences_participants_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,14 +13,17 @@ void main() {
   groupMethodTests('conferences_participants', (config) {
     test('createConferencesParticipants', () async {
       final example = MethodExample('createConferencesParticipants');
-      final actual = await conferences_participants_methods.createConferencesParticipants(
+      final actual =
+          await conferences_participants_methods.createConferencesParticipants(
         config,
         accountSid: 'ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
         conferenceSid: 'ConferenceS-1',
         from: '+17736774757',
         to: '+14157663747',
         statusCallback: 'https://myapp.com/events',
-        statusCallbackMethod: CreateConferencesParticipantsRequestBodyStatusCallbackMethod.fromJson('POST'),
+        statusCallbackMethod:
+            CreateConferencesParticipantsRequestBodyStatusCallbackMethod
+                .fromJson('POST'),
         statusCallbackEvent: ['active'],
         label: 'customer',
         timeout: null,
@@ -61,7 +66,9 @@ void main() {
         machineDetectionSpeechEndThreshold: 3000,
         machineDetectionSilenceTimeout: 3000,
         amdStatusCallback: 'http://statuscallback.com',
-        amdStatusCallbackMethod: CreateConferencesParticipantsRequestBodyAmdStatusCallbackMethod.fromJson('POST'),
+        amdStatusCallbackMethod:
+            CreateConferencesParticipantsRequestBodyAmdStatusCallbackMethod
+                .fromJson('POST'),
         trim: 'do-not-trim',
         callToken: 'call-token-string',
         passports: null,
@@ -90,7 +97,8 @@ void main() {
 
     test('fetchConferencesParticipants', () async {
       final example = MethodExample('fetchConferencesParticipants');
-      final actual = await conferences_participants_methods.fetchConferencesParticipants(
+      final actual =
+          await conferences_participants_methods.fetchConferencesParticipants(
         config,
         accountSid: 'ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
         conferenceSid: 'CFaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
@@ -101,7 +109,8 @@ void main() {
 
     test('listConferencesParticipants', () async {
       final example = MethodExample('listConferencesParticipants');
-      final actual = await conferences_participants_methods.listConferencesParticipants(
+      final actual =
+          await conferences_participants_methods.listConferencesParticipants(
         config,
         accountSid: 'ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
         conferenceSid: 'CFaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
@@ -117,7 +126,8 @@ void main() {
 
     test('updateConferencesParticipants', () async {
       final example = MethodExample('updateConferencesParticipants');
-      final actual = await conferences_participants_methods.updateConferencesParticipants(
+      final actual =
+          await conferences_participants_methods.updateConferencesParticipants(
         config,
         accountSid: 'ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
         conferenceSid: 'CFaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',

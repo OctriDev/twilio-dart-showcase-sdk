@@ -24,13 +24,15 @@ Future<ApiV2010AccountKey> fetchKeys(ClientConfig config,
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^SK[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountKey>('GET',
+  return (await sdkRequest<ApiV2010AccountKey>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Keys'
               '/${SdkUtils.pathSegment('Sid', sid)}.json',
           config: config,
           operationId: 'fetchKeys',
-          fromJsonRaw: (value) => ApiV2010AccountKey.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountKey.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -55,7 +57,8 @@ Future<ApiV2010AccountKey> updateKeys(ClientConfig config,
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^SK[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountKey>('POST',
+  return (await sdkRequest<ApiV2010AccountKey>(
+          'POST',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Keys'
               '/${SdkUtils.pathSegment('Sid', sid)}.json',
@@ -63,7 +66,8 @@ Future<ApiV2010AccountKey> updateKeys(ClientConfig config,
           body: {'FriendlyName': SdkUtils.optional(friendlyName)},
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'updateKeys',
-          fromJsonRaw: (value) => ApiV2010AccountKey.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountKey.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -84,7 +88,8 @@ Future<void> deleteKeys(ClientConfig config,
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^SK[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Keys'
               '/${SdkUtils.pathSegment('Sid', sid)}.json',
@@ -120,13 +125,15 @@ Future<ListKeysResponse> listKeys(ClientConfig config,
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListKeysResponse>('GET',
+  return (await sdkRequest<ListKeysResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Keys.json',
           config: config,
           query: {'PageSize': pageSize, 'Page': page, 'PageToken': pageToken},
           operationId: 'listKeys',
-          fromJsonRaw: (value) => ListKeysResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListKeysResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -146,14 +153,16 @@ Future<ApiV2010AccountNewKey> createKeys(ClientConfig config,
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountNewKey>('POST',
+  return (await sdkRequest<ApiV2010AccountNewKey>(
+          'POST',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Keys.json',
           config: config,
           body: {'FriendlyName': SdkUtils.optional(friendlyName)},
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'createKeys',
-          fromJsonRaw: (value) => ApiV2010AccountNewKey.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountNewKey.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }

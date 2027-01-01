@@ -34,13 +34,15 @@ Future<ListSipDomainsResponse> listSipDomains(ClientConfig config,
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListSipDomainsResponse>('GET',
+  return (await sdkRequest<ListSipDomainsResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/SIP/Domains.json',
           config: config,
           query: {'PageSize': pageSize, 'Page': page, 'PageToken': pageToken},
           operationId: 'listSipDomains',
-          fromJsonRaw: (value) => ListSipDomainsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListSipDomainsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -92,7 +94,8 @@ Future<ApiV2010AccountSipSipDomain> createSipDomains(ClientConfig config,
     String? voiceFallbackUrl,
     CreateSipDomainsRequestBodyVoiceFallbackMethod? voiceFallbackMethod,
     String? voiceStatusCallbackUrl,
-    CreateSipDomainsRequestBodyVoiceStatusCallbackMethod? voiceStatusCallbackMethod,
+    CreateSipDomainsRequestBodyVoiceStatusCallbackMethod?
+        voiceStatusCallbackMethod,
     bool? sipRegistration,
     bool? emergencyCallingEnabled,
     bool? secure,
@@ -116,10 +119,12 @@ Future<ApiV2010AccountSipSipDomain> createSipDomains(ClientConfig config,
   }
   if (emergencyCallerSid != null) {
     validateLength('EmergencyCallerSid', emergencyCallerSid, min: 34, max: 34);
-    sdkValidatePattern('EmergencyCallerSid', emergencyCallerSid, '^PN[0-9a-fA-F]{32}\$');
+    sdkValidatePattern(
+        'EmergencyCallerSid', emergencyCallerSid, '^PN[0-9a-fA-F]{32}\$');
   }
 
-  return (await sdkRequest<ApiV2010AccountSipSipDomain>('POST',
+  return (await sdkRequest<ApiV2010AccountSipSipDomain>(
+          'POST',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/SIP/Domains.json',
           config: config,
@@ -131,16 +136,19 @@ Future<ApiV2010AccountSipSipDomain> createSipDomains(ClientConfig config,
             'VoiceFallbackUrl': SdkUtils.optional(voiceFallbackUrl),
             'VoiceFallbackMethod': SdkUtils.optional(voiceFallbackMethod),
             'VoiceStatusCallbackUrl': SdkUtils.optional(voiceStatusCallbackUrl),
-            'VoiceStatusCallbackMethod': SdkUtils.optional(voiceStatusCallbackMethod),
+            'VoiceStatusCallbackMethod':
+                SdkUtils.optional(voiceStatusCallbackMethod),
             'SipRegistration': SdkUtils.optional(sipRegistration),
-            'EmergencyCallingEnabled': SdkUtils.optional(emergencyCallingEnabled),
+            'EmergencyCallingEnabled':
+                SdkUtils.optional(emergencyCallingEnabled),
             'Secure': SdkUtils.optional(secure),
             'ByocTrunkSid': SdkUtils.optional(byocTrunkSid),
             'EmergencyCallerSid': SdkUtils.optional(emergencyCallerSid)
           },
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'createSipDomains',
-          fromJsonRaw: (value) => ApiV2010AccountSipSipDomain.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiV2010AccountSipSipDomain.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -164,13 +172,15 @@ Future<ApiV2010AccountSipSipDomain> fetchSipDomains(ClientConfig config,
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^SD[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountSipSipDomain>('GET',
+  return (await sdkRequest<ApiV2010AccountSipSipDomain>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/SIP/Domains'
               '/${SdkUtils.pathSegment('Sid', sid)}.json',
           config: config,
           operationId: 'fetchSipDomains',
-          fromJsonRaw: (value) => ApiV2010AccountSipSipDomain.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiV2010AccountSipSipDomain.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -221,7 +231,8 @@ Future<ApiV2010AccountSipSipDomain> updateSipDomains(ClientConfig config,
     UpdateSipDomainsRequestBodyVoiceFallbackMethod? voiceFallbackMethod,
     String? voiceFallbackUrl,
     UpdateSipDomainsRequestBodyVoiceMethod? voiceMethod,
-    UpdateSipDomainsRequestBodyVoiceStatusCallbackMethod? voiceStatusCallbackMethod,
+    UpdateSipDomainsRequestBodyVoiceStatusCallbackMethod?
+        voiceStatusCallbackMethod,
     String? voiceStatusCallbackUrl,
     String? voiceUrl,
     bool? sipRegistration,
@@ -250,10 +261,12 @@ Future<ApiV2010AccountSipSipDomain> updateSipDomains(ClientConfig config,
   }
   if (emergencyCallerSid != null) {
     validateLength('EmergencyCallerSid', emergencyCallerSid, min: 34, max: 34);
-    sdkValidatePattern('EmergencyCallerSid', emergencyCallerSid, '^PN[0-9a-fA-F]{32}\$');
+    sdkValidatePattern(
+        'EmergencyCallerSid', emergencyCallerSid, '^PN[0-9a-fA-F]{32}\$');
   }
 
-  return (await sdkRequest<ApiV2010AccountSipSipDomain>('POST',
+  return (await sdkRequest<ApiV2010AccountSipSipDomain>(
+          'POST',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/SIP/Domains'
               '/${SdkUtils.pathSegment('Sid', sid)}.json',
@@ -263,19 +276,22 @@ Future<ApiV2010AccountSipSipDomain> updateSipDomains(ClientConfig config,
             'VoiceFallbackMethod': SdkUtils.optional(voiceFallbackMethod),
             'VoiceFallbackUrl': SdkUtils.optional(voiceFallbackUrl),
             'VoiceMethod': SdkUtils.optional(voiceMethod),
-            'VoiceStatusCallbackMethod': SdkUtils.optional(voiceStatusCallbackMethod),
+            'VoiceStatusCallbackMethod':
+                SdkUtils.optional(voiceStatusCallbackMethod),
             'VoiceStatusCallbackUrl': SdkUtils.optional(voiceStatusCallbackUrl),
             'VoiceUrl': SdkUtils.optional(voiceUrl),
             'SipRegistration': SdkUtils.optional(sipRegistration),
             'DomainName': SdkUtils.optional(domainName),
-            'EmergencyCallingEnabled': SdkUtils.optional(emergencyCallingEnabled),
+            'EmergencyCallingEnabled':
+                SdkUtils.optional(emergencyCallingEnabled),
             'Secure': SdkUtils.optional(secure),
             'ByocTrunkSid': SdkUtils.optional(byocTrunkSid),
             'EmergencyCallerSid': SdkUtils.optional(emergencyCallerSid)
           },
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'updateSipDomains',
-          fromJsonRaw: (value) => ApiV2010AccountSipSipDomain.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiV2010AccountSipSipDomain.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -298,7 +314,8 @@ Future<void> deleteSipDomains(ClientConfig config,
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^SD[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/SIP/Domains'
               '/${SdkUtils.pathSegment('Sid', sid)}.json',

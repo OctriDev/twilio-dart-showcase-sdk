@@ -4,31 +4,34 @@
 part of 'api20100401_data.dart';
 
 class ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayloadRecordingAddOnResultPayloadData
-  implements SdkJsonModel {
+    implements SdkJsonModel {
   /// The URL to redirect to to get the data returned by the AddOn that was previously stored.
   final String? redirectTo;
 
   const ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayloadRecordingAddOnResultPayloadData(
-    {this.redirectTo}
-  );
+      {this.redirectTo});
 
-  ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayloadRecordingAddOnResultPayloadData Function(
-    {String? redirectTo}
-  ) get copyWith => _copyWith;
+  ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayloadRecordingAddOnResultPayloadData
+      Function({String? redirectTo}) get copyWith => _copyWith;
 
-  ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayloadRecordingAddOnResultPayloadData _copyWith(
-    {Object? redirectTo = sdkOmittedValue}
-  ) => ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayloadRecordingAddOnResultPayloadData(
-    redirectTo: identical(redirectTo, sdkOmittedValue) ? this.redirectTo : redirectTo as String?,
-  );
+  ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayloadRecordingAddOnResultPayloadData
+      _copyWith({Object? redirectTo = sdkOmittedValue}) =>
+          ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayloadRecordingAddOnResultPayloadData(
+            redirectTo: identical(redirectTo, sdkOmittedValue)
+                ? this.redirectTo
+                : redirectTo as String?,
+          );
 
-  factory ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayloadRecordingAddOnResultPayloadData.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayloadRecordingAddOnResultPayloadData(
-    redirectTo: json['redirect_to'] as String?,
-  ), json);
+  factory ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayloadRecordingAddOnResultPayloadData.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayloadRecordingAddOnResultPayloadData(
+            redirectTo: json['redirect_to'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (redirectTo case final value?) 'redirect_to': value,
-  };
+        if (redirectTo case final value?) 'redirect_to': value,
+      };
 }

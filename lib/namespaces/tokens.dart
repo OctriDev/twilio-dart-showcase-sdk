@@ -6,6 +6,7 @@ part of '../twilio.dart';
 class TokensNamespace {
   final ClientConfig _config;
   TokensNamespace(ClientConfig config) : _config = config;
+
   /// Creates a token containing temporary credentials and ICE server details for an account. Set `Ttl` to control how
   /// long the generated credentials remain valid; it defaults to 86400 seconds when omitted.
   ///
@@ -14,7 +15,7 @@ class TokensNamespace {
       {required String accountSid,
       int? ttl,
       RequestOptions? requestOptions}) async {
-    return tokens_methods.createTokens(_config, accountSid: accountSid, ttl: ttl, requestOptions: requestOptions);
+    return tokens_methods.createTokens(_config,
+        accountSid: accountSid, ttl: ttl, requestOptions: requestOptions);
   }
-
 }

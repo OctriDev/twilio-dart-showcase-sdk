@@ -11,6 +11,7 @@ class MessagesNamespace {
     media = MessagesMediaNamespace(config);
     feedback = MessagesFeedbackNamespace(config);
   }
+
   /// Creates and sends a message to a phone number or channel address. Supply `To` in E.164 format or as a channel
   /// address, and use the optional fields to configure delivery, privacy, or scheduling. A 201 response returns the
   /// created Message resource.
@@ -116,7 +117,8 @@ class MessagesNamespace {
       {required String accountSid,
       required String sid,
       RequestOptions? requestOptions}) async {
-    return messages_methods.deleteMessages(_config, accountSid: accountSid, sid: sid, requestOptions: requestOptions);
+    return messages_methods.deleteMessages(_config,
+        accountSid: accountSid, sid: sid, requestOptions: requestOptions);
   }
 
   /// Retrieves a specific Message resource belonging to an account. Provide the account SID and Message SID to identify
@@ -127,7 +129,8 @@ class MessagesNamespace {
       {required String accountSid,
       required String sid,
       RequestOptions? requestOptions}) async {
-    return messages_methods.fetchMessages(_config, accountSid: accountSid, sid: sid, requestOptions: requestOptions);
+    return messages_methods.fetchMessages(_config,
+        accountSid: accountSid, sid: sid, requestOptions: requestOptions);
   }
 
   /// Updates a Message resource to change its body or cancel a message that has not yet been sent. Supply `Body` to
@@ -150,5 +153,4 @@ class MessagesNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

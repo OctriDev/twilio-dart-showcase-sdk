@@ -4,24 +4,32 @@
 part of 'api20100401_assigned_add_on_extension.dart';
 
 class ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnIncomingPhoneNumberAssignedAddOnExtension
-  implements SdkJsonModel {
+    implements SdkJsonModel {
   /// The unique string that that we created to identify the resource.
   final String? sid;
+
   /// The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created the resource.
   final String? accountSid;
+
   /// The SID of the Phone Number to which the Add-on is assigned.
   final String? resourceSid;
+
   /// The SID that uniquely identifies the assigned Add-on installation.
   final String? assignedAddOnSid;
+
   /// The string that you assigned to describe the resource.
   final String? friendlyName;
+
   /// A string that you assigned to describe the Product this Extension is used within.
   final String? productName;
+
   /// An application-defined string that uniquely identifies the resource. It can be used in place of the resource's
   /// `sid` in the URL to address the resource.
   final String? uniqueName;
+
   /// The URI of the resource, relative to `https://api.twilio.com`.
   final String? uri;
+
   /// Whether the Extension will be invoked.
   final bool? enabled;
 
@@ -37,7 +45,8 @@ class ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnIncoming
     this.enabled,
   });
 
-  ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnIncomingPhoneNumberAssignedAddOnExtension Function({
+  ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnIncomingPhoneNumberAssignedAddOnExtension
+      Function({
     String? sid,
     String? accountSid,
     String? resourceSid,
@@ -49,7 +58,8 @@ class ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnIncoming
     bool? enabled,
   }) get copyWith => _copyWith;
 
-  ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnIncomingPhoneNumberAssignedAddOnExtension _copyWith({
+  ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnIncomingPhoneNumberAssignedAddOnExtension
+      _copyWith({
     Object? sid = sdkOmittedValue,
     Object? accountSid = sdkOmittedValue,
     Object? resourceSid = sdkOmittedValue,
@@ -59,44 +69,62 @@ class ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnIncoming
     Object? uniqueName = sdkOmittedValue,
     Object? uri = sdkOmittedValue,
     Object? enabled = sdkOmittedValue,
-  }) => ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnIncomingPhoneNumberAssignedAddOnExtension(
-    sid: identical(sid, sdkOmittedValue) ? this.sid : sid as String?,
-    accountSid: identical(accountSid, sdkOmittedValue) ? this.accountSid : accountSid as String?,
-    resourceSid: identical(resourceSid, sdkOmittedValue) ? this.resourceSid : resourceSid as String?,
-    assignedAddOnSid: identical(
-      assignedAddOnSid,
-      sdkOmittedValue,
-    ) ? this.assignedAddOnSid : assignedAddOnSid as String?,
-    friendlyName: identical(friendlyName, sdkOmittedValue) ? this.friendlyName : friendlyName as String?,
-    productName: identical(productName, sdkOmittedValue) ? this.productName : productName as String?,
-    uniqueName: identical(uniqueName, sdkOmittedValue) ? this.uniqueName : uniqueName as String?,
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool?,
-  );
+  }) =>
+          ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnIncomingPhoneNumberAssignedAddOnExtension(
+            sid: identical(sid, sdkOmittedValue) ? this.sid : sid as String?,
+            accountSid: identical(accountSid, sdkOmittedValue)
+                ? this.accountSid
+                : accountSid as String?,
+            resourceSid: identical(resourceSid, sdkOmittedValue)
+                ? this.resourceSid
+                : resourceSid as String?,
+            assignedAddOnSid: identical(
+              assignedAddOnSid,
+              sdkOmittedValue,
+            )
+                ? this.assignedAddOnSid
+                : assignedAddOnSid as String?,
+            friendlyName: identical(friendlyName, sdkOmittedValue)
+                ? this.friendlyName
+                : friendlyName as String?,
+            productName: identical(productName, sdkOmittedValue)
+                ? this.productName
+                : productName as String?,
+            uniqueName: identical(uniqueName, sdkOmittedValue)
+                ? this.uniqueName
+                : uniqueName as String?,
+            uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+            enabled: identical(enabled, sdkOmittedValue)
+                ? this.enabled
+                : enabled as bool?,
+          );
 
-  factory ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnIncomingPhoneNumberAssignedAddOnExtension.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnIncomingPhoneNumberAssignedAddOnExtension(
-    sid: json['sid'] as String?,
-    accountSid: json['account_sid'] as String?,
-    resourceSid: json['resource_sid'] as String?,
-    assignedAddOnSid: json['assigned_add_on_sid'] as String?,
-    friendlyName: json['friendly_name'] as String?,
-    productName: json['product_name'] as String?,
-    uniqueName: json['unique_name'] as String?,
-    uri: json['uri'] as String?,
-    enabled: json['enabled'] as bool?,
-  ), json);
+  factory ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnIncomingPhoneNumberAssignedAddOnExtension.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnIncomingPhoneNumberAssignedAddOnExtension(
+            sid: json['sid'] as String?,
+            accountSid: json['account_sid'] as String?,
+            resourceSid: json['resource_sid'] as String?,
+            assignedAddOnSid: json['assigned_add_on_sid'] as String?,
+            friendlyName: json['friendly_name'] as String?,
+            productName: json['product_name'] as String?,
+            uniqueName: json['unique_name'] as String?,
+            uri: json['uri'] as String?,
+            enabled: json['enabled'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (sid case final value?) 'sid': value,
-    if (accountSid case final value?) 'account_sid': value,
-    if (resourceSid case final value?) 'resource_sid': value,
-    if (assignedAddOnSid case final value?) 'assigned_add_on_sid': value,
-    if (friendlyName case final value?) 'friendly_name': value,
-    if (productName case final value?) 'product_name': value,
-    if (uniqueName case final value?) 'unique_name': value,
-    if (uri case final value?) 'uri': value,
-    if (enabled case final value?) 'enabled': value,
-  };
+        if (sid case final value?) 'sid': value,
+        if (accountSid case final value?) 'account_sid': value,
+        if (resourceSid case final value?) 'resource_sid': value,
+        if (assignedAddOnSid case final value?) 'assigned_add_on_sid': value,
+        if (friendlyName case final value?) 'friendly_name': value,
+        if (productName case final value?) 'product_name': value,
+        if (uniqueName case final value?) 'unique_name': value,
+        if (uri case final value?) 'uri': value,
+        if (enabled case final value?) 'enabled': value,
+      };
 }

@@ -8,37 +8,48 @@ class UpdateConferencesParticipantsRequestBody implements SdkJsonModel {
   /// Whether the participant should be muted. Can be `true` or `false`. `true` will mute the participant, and `false`
   /// will un-mute them. Anything value other than `true` or `false` is interpreted as `false`.
   final bool? muted;
+
   /// Whether the participant should be on hold. Can be: `true` or `false`. `true` puts the participant on hold, and
   /// `false` lets them rejoin the conference.
   final bool? hold;
+
   /// The URL we call using the `hold_method` for music that plays when the participant is on hold. The URL may return
   /// an MP3 file, a WAV file, or a TwiML document that contains `&lt;Play&gt;`, `&lt;Say&gt;`, `&lt;Pause&gt;`, or
   /// `&lt;Redirect&gt;` verbs.
   final String? holdUrl;
+
   /// The HTTP method we should use to call `hold_url`. Can be: `GET` or `POST` and the default is `GET`.
   final UpdateConferencesParticipantsRequestBodyHoldMethod? holdMethod;
+
   /// The URL we call using the `announce_method` for an announcement to the participant. The URL may return an MP3
   /// file, a WAV file, or a TwiML document that contains `&lt;Play&gt;`, `&lt;Say&gt;`, `&lt;Pause&gt;`, or
   /// `&lt;Redirect&gt;` verbs.
   final String? announceUrl;
+
   /// The HTTP method we should use to call `announce_url`. Can be: `GET` or `POST` and defaults to `POST`.
   final UpdateConferencesParticipantsRequestBodyAnnounceMethod? announceMethod;
+
   /// The URL that Twilio calls using the `wait_method` before the conference has started. The URL may return an MP3
   /// file, a WAV file, or a TwiML document. The default value is the URL of our standard hold music. If you do not want
   /// anything to play while waiting for the conference to start, specify an empty string by setting `wait_url` to `''`.
   /// For more details on the allowable verbs within the `waitUrl`, see the `waitUrl` attribute in the
   /// [&lt;Conference&gt; TwiML instruction](https://www.twilio.com/docs/voice/twiml/conference#attributes-waiturl).
   final String? waitUrl;
+
   /// The HTTP method we should use to call `wait_url`. Can be `GET` or `POST` and the default is `POST`. When using a
   /// static audio file, this should be `GET` so that we can cache the file.
   final UpdateConferencesParticipantsRequestBodyWaitMethod? waitMethod;
+
   /// Whether to play a notification beep to the conference when the participant exits. Can be: `true` or `false`.
   final bool? beepOnExit;
+
   /// Whether to end the conference when the participant leaves. Can be: `true` or `false` and defaults to `false`.
   final bool? endConferenceOnExit;
+
   /// Whether the participant is coaching another call. Can be: `true` or `false`. If not present, defaults to `false`
   /// unless `call_sid_to_coach` is defined. If `true`, `call_sid_to_coach` must be defined.
   final bool? coaching;
+
   /// The SID of the participant who is being `coached`. The participant being coached is the only participant who can
   /// hear the participant who is `coaching`.
   final String? callSidToCoach;
@@ -86,68 +97,96 @@ class UpdateConferencesParticipantsRequestBody implements SdkJsonModel {
     Object? endConferenceOnExit = sdkOmittedValue,
     Object? coaching = sdkOmittedValue,
     Object? callSidToCoach = sdkOmittedValue,
-  }) => UpdateConferencesParticipantsRequestBody(
-    muted: identical(muted, sdkOmittedValue) ? this.muted : muted as bool?,
-    hold: identical(hold, sdkOmittedValue) ? this.hold : hold as bool?,
-    holdUrl: identical(holdUrl, sdkOmittedValue) ? this.holdUrl : holdUrl as String?,
-    holdMethod: identical(
-      holdMethod,
-      sdkOmittedValue,
-    ) ? this.holdMethod : holdMethod as UpdateConferencesParticipantsRequestBodyHoldMethod?,
-    announceUrl: identical(announceUrl, sdkOmittedValue) ? this.announceUrl : announceUrl as String?,
-    announceMethod: identical(
-      announceMethod,
-      sdkOmittedValue,
-    ) ? this.announceMethod : announceMethod as UpdateConferencesParticipantsRequestBodyAnnounceMethod?,
-    waitUrl: identical(waitUrl, sdkOmittedValue) ? this.waitUrl : waitUrl as String?,
-    waitMethod: identical(
-      waitMethod,
-      sdkOmittedValue,
-    ) ? this.waitMethod : waitMethod as UpdateConferencesParticipantsRequestBodyWaitMethod?,
-    beepOnExit: identical(beepOnExit, sdkOmittedValue) ? this.beepOnExit : beepOnExit as bool?,
-    endConferenceOnExit: identical(
-      endConferenceOnExit,
-      sdkOmittedValue,
-    ) ? this.endConferenceOnExit : endConferenceOnExit as bool?,
-    coaching: identical(coaching, sdkOmittedValue) ? this.coaching : coaching as bool?,
-    callSidToCoach: identical(callSidToCoach, sdkOmittedValue) ? this.callSidToCoach : callSidToCoach as String?,
-  );
+  }) =>
+      UpdateConferencesParticipantsRequestBody(
+        muted: identical(muted, sdkOmittedValue) ? this.muted : muted as bool?,
+        hold: identical(hold, sdkOmittedValue) ? this.hold : hold as bool?,
+        holdUrl: identical(holdUrl, sdkOmittedValue)
+            ? this.holdUrl
+            : holdUrl as String?,
+        holdMethod: identical(
+          holdMethod,
+          sdkOmittedValue,
+        )
+            ? this.holdMethod
+            : holdMethod as UpdateConferencesParticipantsRequestBodyHoldMethod?,
+        announceUrl: identical(announceUrl, sdkOmittedValue)
+            ? this.announceUrl
+            : announceUrl as String?,
+        announceMethod: identical(
+          announceMethod,
+          sdkOmittedValue,
+        )
+            ? this.announceMethod
+            : announceMethod
+                as UpdateConferencesParticipantsRequestBodyAnnounceMethod?,
+        waitUrl: identical(waitUrl, sdkOmittedValue)
+            ? this.waitUrl
+            : waitUrl as String?,
+        waitMethod: identical(
+          waitMethod,
+          sdkOmittedValue,
+        )
+            ? this.waitMethod
+            : waitMethod as UpdateConferencesParticipantsRequestBodyWaitMethod?,
+        beepOnExit: identical(beepOnExit, sdkOmittedValue)
+            ? this.beepOnExit
+            : beepOnExit as bool?,
+        endConferenceOnExit: identical(
+          endConferenceOnExit,
+          sdkOmittedValue,
+        )
+            ? this.endConferenceOnExit
+            : endConferenceOnExit as bool?,
+        coaching: identical(coaching, sdkOmittedValue)
+            ? this.coaching
+            : coaching as bool?,
+        callSidToCoach: identical(callSidToCoach, sdkOmittedValue)
+            ? this.callSidToCoach
+            : callSidToCoach as String?,
+      );
 
-  factory UpdateConferencesParticipantsRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UpdateConferencesParticipantsRequestBody(
-    muted: json['Muted'] as bool?,
-    hold: json['Hold'] as bool?,
-    holdUrl: json['HoldUrl'] as String?,
-    holdMethod: json['HoldMethod'] != null
-      ? UpdateConferencesParticipantsRequestBodyHoldMethod.fromJson(json['HoldMethod'] as String)
-      : null,
-    announceUrl: json['AnnounceUrl'] as String?,
-    announceMethod: json['AnnounceMethod'] != null
-      ? UpdateConferencesParticipantsRequestBodyAnnounceMethod.fromJson(json['AnnounceMethod'] as String)
-      : null,
-    waitUrl: json['WaitUrl'] as String?,
-    waitMethod: json['WaitMethod'] != null
-      ? UpdateConferencesParticipantsRequestBodyWaitMethod.fromJson(json['WaitMethod'] as String)
-      : null,
-    beepOnExit: json['BeepOnExit'] as bool?,
-    endConferenceOnExit: json['EndConferenceOnExit'] as bool?,
-    coaching: json['Coaching'] as bool?,
-    callSidToCoach: json['CallSidToCoach'] as String?,
-  ), json);
+  factory UpdateConferencesParticipantsRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UpdateConferencesParticipantsRequestBody(
+            muted: json['Muted'] as bool?,
+            hold: json['Hold'] as bool?,
+            holdUrl: json['HoldUrl'] as String?,
+            holdMethod: json['HoldMethod'] != null
+                ? UpdateConferencesParticipantsRequestBodyHoldMethod.fromJson(
+                    json['HoldMethod'] as String)
+                : null,
+            announceUrl: json['AnnounceUrl'] as String?,
+            announceMethod: json['AnnounceMethod'] != null
+                ? UpdateConferencesParticipantsRequestBodyAnnounceMethod
+                    .fromJson(json['AnnounceMethod'] as String)
+                : null,
+            waitUrl: json['WaitUrl'] as String?,
+            waitMethod: json['WaitMethod'] != null
+                ? UpdateConferencesParticipantsRequestBodyWaitMethod.fromJson(
+                    json['WaitMethod'] as String)
+                : null,
+            beepOnExit: json['BeepOnExit'] as bool?,
+            endConferenceOnExit: json['EndConferenceOnExit'] as bool?,
+            coaching: json['Coaching'] as bool?,
+            callSidToCoach: json['CallSidToCoach'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (muted case final value?) 'Muted': value,
-    if (hold case final value?) 'Hold': value,
-    if (holdUrl case final value?) 'HoldUrl': value,
-    if (holdMethod case final value?) 'HoldMethod': value.toJson(),
-    if (announceUrl case final value?) 'AnnounceUrl': value,
-    if (announceMethod case final value?) 'AnnounceMethod': value.toJson(),
-    if (waitUrl case final value?) 'WaitUrl': value,
-    if (waitMethod case final value?) 'WaitMethod': value.toJson(),
-    if (beepOnExit case final value?) 'BeepOnExit': value,
-    if (endConferenceOnExit case final value?) 'EndConferenceOnExit': value,
-    if (coaching case final value?) 'Coaching': value,
-    if (callSidToCoach case final value?) 'CallSidToCoach': value,
-  };
+        if (muted case final value?) 'Muted': value,
+        if (hold case final value?) 'Hold': value,
+        if (holdUrl case final value?) 'HoldUrl': value,
+        if (holdMethod case final value?) 'HoldMethod': value.toJson(),
+        if (announceUrl case final value?) 'AnnounceUrl': value,
+        if (announceMethod case final value?) 'AnnounceMethod': value.toJson(),
+        if (waitUrl case final value?) 'WaitUrl': value,
+        if (waitMethod case final value?) 'WaitMethod': value.toJson(),
+        if (beepOnExit case final value?) 'BeepOnExit': value,
+        if (endConferenceOnExit case final value?) 'EndConferenceOnExit': value,
+        if (coaching case final value?) 'Coaching': value,
+        if (callSidToCoach case final value?) 'CallSidToCoach': value,
+      };
 }

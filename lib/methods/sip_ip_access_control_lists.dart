@@ -19,13 +19,13 @@ import '../types.dart';
 ///   50, and the maximum is 1000.
 /// [page] The page index. This value is simply for client state.
 /// [pageToken] The page token. This is provided by the API.
-Future<ListSipIpAccessControlListsResponse>
-    listSipIpAccessControlLists(ClientConfig config,
-        {required String accountSid,
-        int? pageSize,
-        int? page,
-        String? pageToken,
-        RequestOptions? requestOptions}) async {
+Future<ListSipIpAccessControlListsResponse> listSipIpAccessControlLists(
+    ClientConfig config,
+    {required String accountSid,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   if (pageSize != null) {
@@ -35,14 +35,16 @@ Future<ListSipIpAccessControlListsResponse>
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListSipIpAccessControlListsResponse>('GET',
+  return (await sdkRequest<ListSipIpAccessControlListsResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/SIP'
               '/IpAccessControlLists.json',
           config: config,
           query: {'PageSize': pageSize, 'Page': page, 'PageToken': pageToken},
           operationId: 'listSipIpAccessControlLists',
-          fromJsonRaw: (value) => ListSipIpAccessControlListsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListSipIpAccessControlListsResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -57,15 +59,16 @@ Future<ListSipIpAccessControlListsResponse>
 ///   resource.
 /// [friendlyName] A human readable descriptive text that describes the
 ///   IpAccessControlList, up to 255 characters long.
-Future<ApiV2010AccountSipSipIpAccessControlList>
-    createSipIpAccessControlLists(ClientConfig config,
-        {required String accountSid,
-        required String friendlyName,
-        RequestOptions? requestOptions}) async {
+Future<ApiV2010AccountSipSipIpAccessControlList> createSipIpAccessControlLists(
+    ClientConfig config,
+    {required String accountSid,
+    required String friendlyName,
+    RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountSipSipIpAccessControlList>('POST',
+  return (await sdkRequest<ApiV2010AccountSipSipIpAccessControlList>(
+          'POST',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/SIP'
               '/IpAccessControlLists.json',
@@ -73,7 +76,9 @@ Future<ApiV2010AccountSipSipIpAccessControlList>
           body: {'FriendlyName': friendlyName},
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'createSipIpAccessControlLists',
-          fromJsonRaw: (value) => ApiV2010AccountSipSipIpAccessControlList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountSipSipIpAccessControlList.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -87,23 +92,26 @@ Future<ApiV2010AccountSipSipIpAccessControlList>
 ///   [Account](https://www.twilio.com/docs/iam/api/account) responsible for this
 ///   resource.
 /// [sid] A 34 character string that uniquely identifies the resource to fetch.
-Future<ApiV2010AccountSipSipIpAccessControlList>
-    fetchSipIpAccessControlLists(ClientConfig config,
-        {required String accountSid,
-        required String sid,
-        RequestOptions? requestOptions}) async {
+Future<ApiV2010AccountSipSipIpAccessControlList> fetchSipIpAccessControlLists(
+    ClientConfig config,
+    {required String accountSid,
+    required String sid,
+    RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^AL[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountSipSipIpAccessControlList>('GET',
+  return (await sdkRequest<ApiV2010AccountSipSipIpAccessControlList>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/SIP'
               '/IpAccessControlLists/${SdkUtils.pathSegment('Sid', sid)}.json',
           config: config,
           operationId: 'fetchSipIpAccessControlLists',
-          fromJsonRaw: (value) => ApiV2010AccountSipSipIpAccessControlList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountSipSipIpAccessControlList.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -119,18 +127,19 @@ Future<ApiV2010AccountSipSipIpAccessControlList>
 ///   resource.
 /// [sid] A 34 character string that uniquely identifies the resource to udpate.
 /// [friendlyName] A human readable descriptive text, up to 255 characters long.
-Future<ApiV2010AccountSipSipIpAccessControlList>
-    updateSipIpAccessControlLists(ClientConfig config,
-        {required String accountSid,
-        required String sid,
-        required String friendlyName,
-        RequestOptions? requestOptions}) async {
+Future<ApiV2010AccountSipSipIpAccessControlList> updateSipIpAccessControlLists(
+    ClientConfig config,
+    {required String accountSid,
+    required String sid,
+    required String friendlyName,
+    RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^AL[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountSipSipIpAccessControlList>('POST',
+  return (await sdkRequest<ApiV2010AccountSipSipIpAccessControlList>(
+          'POST',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/SIP'
               '/IpAccessControlLists/${SdkUtils.pathSegment('Sid', sid)}.json',
@@ -138,7 +147,9 @@ Future<ApiV2010AccountSipSipIpAccessControlList>
           body: {'FriendlyName': friendlyName},
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'updateSipIpAccessControlLists',
-          fromJsonRaw: (value) => ApiV2010AccountSipSipIpAccessControlList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountSipSipIpAccessControlList.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -158,7 +169,8 @@ Future<void> deleteSipIpAccessControlLists(ClientConfig config,
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^AL[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/SIP'
               '/IpAccessControlLists/${SdkUtils.pathSegment('Sid', sid)}.json',

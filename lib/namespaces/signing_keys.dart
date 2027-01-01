@@ -6,6 +6,7 @@ part of '../twilio.dart';
 class SigningKeysNamespace {
   final ClientConfig _config;
   SigningKeysNamespace(ClientConfig config) : _config = config;
+
   /// Create a new Signing Key for the account making the request.
   Future<ApiV2010AccountNewSigningKey> create(
       {required String accountSid,
@@ -80,5 +81,4 @@ class SigningKeysNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

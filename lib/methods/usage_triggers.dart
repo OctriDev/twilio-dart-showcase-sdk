@@ -26,13 +26,15 @@ Future<ApiV2010AccountUsageUsageTrigger> fetchUsageTriggers(ClientConfig config,
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^UT[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountUsageUsageTrigger>('GET',
+  return (await sdkRequest<ApiV2010AccountUsageUsageTrigger>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Usage/Triggers'
               '/${SdkUtils.pathSegment('Sid', sid)}.json',
           config: config,
           operationId: 'fetchUsageTriggers',
-          fromJsonRaw: (value) => ApiV2010AccountUsageUsageTrigger.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiV2010AccountUsageUsageTrigger.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -54,14 +56,14 @@ Future<ApiV2010AccountUsageUsageTrigger> fetchUsageTriggers(ClientConfig config,
 ///   trigger fires.
 /// [friendlyName] A descriptive string that you create to describe the
 ///   resource. It can be up to 64 characters long.
-Future<ApiV2010AccountUsageUsageTrigger>
-    updateUsageTriggers(ClientConfig config,
-        {required String accountSid,
-        required String sid,
-        UpdateUsageTriggersRequestBodyCallbackMethod? callbackMethod,
-        String? callbackUrl,
-        String? friendlyName,
-        RequestOptions? requestOptions}) async {
+Future<ApiV2010AccountUsageUsageTrigger> updateUsageTriggers(
+    ClientConfig config,
+    {required String accountSid,
+    required String sid,
+    UpdateUsageTriggersRequestBodyCallbackMethod? callbackMethod,
+    String? callbackUrl,
+    String? friendlyName,
+    RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   validateLength('Sid', sid, min: 34, max: 34);
@@ -70,7 +72,8 @@ Future<ApiV2010AccountUsageUsageTrigger>
     sdkValidateUri('CallbackUrl', callbackUrl);
   }
 
-  return (await sdkRequest<ApiV2010AccountUsageUsageTrigger>('POST',
+  return (await sdkRequest<ApiV2010AccountUsageUsageTrigger>(
+          'POST',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Usage/Triggers'
               '/${SdkUtils.pathSegment('Sid', sid)}.json',
@@ -82,7 +85,8 @@ Future<ApiV2010AccountUsageUsageTrigger>
           },
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'updateUsageTriggers',
-          fromJsonRaw: (value) => ApiV2010AccountUsageUsageTrigger.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiV2010AccountUsageUsageTrigger.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -104,7 +108,8 @@ Future<void> deleteUsageTriggers(ClientConfig config,
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^UT[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Usage/Triggers'
               '/${SdkUtils.pathSegment('Sid', sid)}.json',
@@ -147,22 +152,23 @@ Future<void> deleteUsageTriggers(ClientConfig config,
 ///   that fires the trigger. Can be: `count`, `usage`, or `price`, as described
 ///   in the [UsageRecords
 ///   documentation](https://www.twilio.com/docs/usage/api/usage-record#usage-count-price).
-Future<ApiV2010AccountUsageUsageTrigger>
-    createUsageTriggers(ClientConfig config,
-        {required String accountSid,
-        required String callbackUrl,
-        required String triggerValue,
-        required String usageCategory,
-        CreateUsageTriggersRequestBodyCallbackMethod? callbackMethod,
-        String? friendlyName,
-        UsageTriggerEnumRecurring? recurring,
-        UsageTriggerEnumTriggerField? triggerBy,
-        RequestOptions? requestOptions}) async {
+Future<ApiV2010AccountUsageUsageTrigger> createUsageTriggers(
+    ClientConfig config,
+    {required String accountSid,
+    required String callbackUrl,
+    required String triggerValue,
+    required String usageCategory,
+    CreateUsageTriggersRequestBodyCallbackMethod? callbackMethod,
+    String? friendlyName,
+    UsageTriggerEnumRecurring? recurring,
+    UsageTriggerEnumTriggerField? triggerBy,
+    RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   sdkValidateUri('CallbackUrl', callbackUrl);
 
-  return (await sdkRequest<ApiV2010AccountUsageUsageTrigger>('POST',
+  return (await sdkRequest<ApiV2010AccountUsageUsageTrigger>(
+          'POST',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Usage'
               '/Triggers.json',
@@ -178,7 +184,8 @@ Future<ApiV2010AccountUsageUsageTrigger>
           },
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'createUsageTriggers',
-          fromJsonRaw: (value) => ApiV2010AccountUsageUsageTrigger.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiV2010AccountUsageUsageTrigger.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -223,7 +230,8 @@ Future<ListUsageTriggersResponse> listUsageTriggers(ClientConfig config,
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListUsageTriggersResponse>('GET',
+  return (await sdkRequest<ListUsageTriggersResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Usage'
               '/Triggers.json',
@@ -237,7 +245,8 @@ Future<ListUsageTriggersResponse> listUsageTriggers(ClientConfig config,
             'PageToken': pageToken
           },
           operationId: 'listUsageTriggers',
-          fromJsonRaw: (value) => ListUsageTriggersResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListUsageTriggersResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }

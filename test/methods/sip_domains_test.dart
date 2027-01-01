@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_twilio/octridev_twilio.dart';
-import 'package:octridev_twilio/methods/sip_domains.dart' as sip_domains_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_twilio/methods/sip_domains.dart'
+    as sip_domains_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -19,9 +21,12 @@ void main() {
         voiceUrl: 'https://dundermifflin.example.com/twilio/app.php',
         voiceMethod: CreateSipDomainsRequestBodyVoiceMethod.fromJson('POST'),
         voiceFallbackUrl: 'https://example.com',
-        voiceFallbackMethod: CreateSipDomainsRequestBodyVoiceFallbackMethod.fromJson('POST'),
+        voiceFallbackMethod:
+            CreateSipDomainsRequestBodyVoiceFallbackMethod.fromJson('POST'),
         voiceStatusCallbackUrl: 'https://example.com',
-        voiceStatusCallbackMethod: CreateSipDomainsRequestBodyVoiceStatusCallbackMethod.fromJson('POST'),
+        voiceStatusCallbackMethod:
+            CreateSipDomainsRequestBodyVoiceStatusCallbackMethod.fromJson(
+                'POST'),
         sipRegistration: true,
         emergencyCallingEnabled: true,
         secure: true,
@@ -68,10 +73,13 @@ void main() {
         accountSid: 'ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
         sid: 'SDaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
         friendlyName: 'Scranton Office',
-        voiceFallbackMethod: UpdateSipDomainsRequestBodyVoiceFallbackMethod.fromJson('POST'),
+        voiceFallbackMethod:
+            UpdateSipDomainsRequestBodyVoiceFallbackMethod.fromJson('POST'),
         voiceFallbackUrl: 'https://example.com',
         voiceMethod: UpdateSipDomainsRequestBodyVoiceMethod.fromJson('POST'),
-        voiceStatusCallbackMethod: UpdateSipDomainsRequestBodyVoiceStatusCallbackMethod.fromJson('POST'),
+        voiceStatusCallbackMethod:
+            UpdateSipDomainsRequestBodyVoiceStatusCallbackMethod.fromJson(
+                'POST'),
         voiceStatusCallbackUrl: 'https://example.com',
         voiceUrl: 'https://dundermifflin.example.com/twilio/app.php',
         sipRegistration: true,

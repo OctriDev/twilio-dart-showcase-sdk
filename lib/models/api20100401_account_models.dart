@@ -5,12 +5,12 @@ part of 'api20100401_account.dart';
 
 /// The status of this account. Usually `active`, but can be `suspended` or `closed`.
 final class AccountEnumStatus {
-
   final String value;
 
   const AccountEnumStatus._(this.value);
 
-  factory AccountEnumStatus.fromJson(String value) => AccountEnumStatus._(value);
+  factory AccountEnumStatus.fromJson(String value) =>
+      AccountEnumStatus._(value);
 
   static const active = AccountEnumStatus._('active');
   static const suspended = AccountEnumStatus._('suspended');
@@ -18,17 +18,19 @@ final class AccountEnumStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AccountEnumStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AccountEnumStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of this account. Either `Trial` or `Full` if it's been upgraded
 final class AccountEnumType {
-
   final String value;
 
   const AccountEnumType._(this.value);
@@ -40,35 +42,47 @@ final class AccountEnumType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AccountEnumType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AccountEnumType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 class ApiV2010Account implements SdkJsonModel {
   /// The authorization token for this account. This token should be kept a secret, so no sharing.
   final String? authToken;
+
   /// The date that this account was created, in GMT in RFC 2822 format
   final String? dateCreated;
+
   /// The date that this account was last updated, in GMT in RFC 2822 format.
   final String? dateUpdated;
+
   /// A human readable description of this account, up to 64 characters long. By default the FriendlyName is your email
   /// address.
   final String? friendlyName;
+
   /// The unique 34 character id that represents the parent of this account. The OwnerAccountSid of a parent account is
   /// it's own sid.
   final String? ownerAccountSid;
+
   /// A 34 character string that uniquely identifies this resource.
   final String? sid;
+
   /// The status of this account. Usually `active`, but can be `suspended` or `closed`.
   final AccountEnumStatus? status;
+
   /// A Map of various subresources available for the given Account Instance
   final Map<String, dynamic>? subresourceUris;
+
   /// The type of this account. Either `Trial` or `Full` if it's been upgraded
   final AccountEnumType? type;
+
   /// The URI for this resource, relative to `https://api.twilio.com`
   final String? uri;
 
@@ -109,61 +123,90 @@ class ApiV2010Account implements SdkJsonModel {
     Object? subresourceUris = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? uri = sdkOmittedValue,
-  }) => ApiV2010Account(
-    authToken: identical(authToken, sdkOmittedValue) ? this.authToken : authToken as String?,
-    dateCreated: identical(dateCreated, sdkOmittedValue) ? this.dateCreated : dateCreated as String?,
-    dateUpdated: identical(dateUpdated, sdkOmittedValue) ? this.dateUpdated : dateUpdated as String?,
-    friendlyName: identical(friendlyName, sdkOmittedValue) ? this.friendlyName : friendlyName as String?,
-    ownerAccountSid: identical(ownerAccountSid, sdkOmittedValue) ? this.ownerAccountSid : ownerAccountSid as String?,
-    sid: identical(sid, sdkOmittedValue) ? this.sid : sid as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as AccountEnumStatus?,
-    subresourceUris: identical(
-      subresourceUris,
-      sdkOmittedValue,
-    ) ? this.subresourceUris : subresourceUris as Map<String, dynamic>?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as AccountEnumType?,
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-  );
+  }) =>
+      ApiV2010Account(
+        authToken: identical(authToken, sdkOmittedValue)
+            ? this.authToken
+            : authToken as String?,
+        dateCreated: identical(dateCreated, sdkOmittedValue)
+            ? this.dateCreated
+            : dateCreated as String?,
+        dateUpdated: identical(dateUpdated, sdkOmittedValue)
+            ? this.dateUpdated
+            : dateUpdated as String?,
+        friendlyName: identical(friendlyName, sdkOmittedValue)
+            ? this.friendlyName
+            : friendlyName as String?,
+        ownerAccountSid: identical(ownerAccountSid, sdkOmittedValue)
+            ? this.ownerAccountSid
+            : ownerAccountSid as String?,
+        sid: identical(sid, sdkOmittedValue) ? this.sid : sid as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as AccountEnumStatus?,
+        subresourceUris: identical(
+          subresourceUris,
+          sdkOmittedValue,
+        )
+            ? this.subresourceUris
+            : subresourceUris as Map<String, dynamic>?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as AccountEnumType?,
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+      );
 
-  factory ApiV2010Account.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiV2010Account(
-    authToken: json['auth_token'] as String?,
-    dateCreated: json['date_created'] as String?,
-    dateUpdated: json['date_updated'] as String?,
-    friendlyName: json['friendly_name'] as String?,
-    ownerAccountSid: json['owner_account_sid'] as String?,
-    sid: json['sid'] as String?,
-    status: json['status'] != null ? AccountEnumStatus.fromJson(json['status'] as String) : null,
-    subresourceUris: json['subresource_uris'] == null ? null : json['subresource_uris'] as Map<String, dynamic>,
-    type: json['type'] != null ? AccountEnumType.fromJson(json['type'] as String) : null,
-    uri: json['uri'] as String?,
-  ), json);
+  factory ApiV2010Account.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ApiV2010Account(
+        authToken: json['auth_token'] as String?,
+        dateCreated: json['date_created'] as String?,
+        dateUpdated: json['date_updated'] as String?,
+        friendlyName: json['friendly_name'] as String?,
+        ownerAccountSid: json['owner_account_sid'] as String?,
+        sid: json['sid'] as String?,
+        status: json['status'] != null
+            ? AccountEnumStatus.fromJson(json['status'] as String)
+            : null,
+        subresourceUris: json['subresource_uris'] == null
+            ? null
+            : json['subresource_uris'] as Map<String, dynamic>,
+        type: json['type'] != null
+            ? AccountEnumType.fromJson(json['type'] as String)
+            : null,
+        uri: json['uri'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (authToken case final value?) 'auth_token': value,
-    if (dateCreated case final value?) 'date_created': value,
-    if (dateUpdated case final value?) 'date_updated': value,
-    if (friendlyName case final value?) 'friendly_name': value,
-    if (ownerAccountSid case final value?) 'owner_account_sid': value,
-    if (sid case final value?) 'sid': value,
-    if (status case final value?) 'status': value.toJson(),
-    if (subresourceUris case final value?) 'subresource_uris': value,
-    if (type case final value?) 'type': value.toJson(),
-    if (uri case final value?) 'uri': value,
-  };
+        if (authToken case final value?) 'auth_token': value,
+        if (dateCreated case final value?) 'date_created': value,
+        if (dateUpdated case final value?) 'date_updated': value,
+        if (friendlyName case final value?) 'friendly_name': value,
+        if (ownerAccountSid case final value?) 'owner_account_sid': value,
+        if (sid case final value?) 'sid': value,
+        if (status case final value?) 'status': value.toJson(),
+        if (subresourceUris case final value?) 'subresource_uris': value,
+        if (type case final value?) 'type': value.toJson(),
+        if (uri case final value?) 'uri': value,
+      };
 }
 
 class UpdateAccountsConflictError implements SdkJsonModel {
   /// Twilio-specific error code
   final int? code;
+
   /// Error message
   final String? message;
+
   /// Link to Error Code References
   final String? moreInfo;
+
   /// HTTP response status code
   final int? status;
 
-  const UpdateAccountsConflictError({this.code, this.message, this.moreInfo, this.status});
+  const UpdateAccountsConflictError(
+      {this.code, this.message, this.moreInfo, this.status});
 
   UpdateAccountsConflictError Function({
     int? code,
@@ -177,25 +220,34 @@ class UpdateAccountsConflictError implements SdkJsonModel {
     Object? message = sdkOmittedValue,
     Object? moreInfo = sdkOmittedValue,
     Object? status = sdkOmittedValue,
-  }) => UpdateAccountsConflictError(
-    code: identical(code, sdkOmittedValue) ? this.code : code as int?,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String?,
-    moreInfo: identical(moreInfo, sdkOmittedValue) ? this.moreInfo : moreInfo as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as int?,
-  );
+  }) =>
+      UpdateAccountsConflictError(
+        code: identical(code, sdkOmittedValue) ? this.code : code as int?,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String?,
+        moreInfo: identical(moreInfo, sdkOmittedValue)
+            ? this.moreInfo
+            : moreInfo as String?,
+        status:
+            identical(status, sdkOmittedValue) ? this.status : status as int?,
+      );
 
-  factory UpdateAccountsConflictError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UpdateAccountsConflictError(
-    code: (json['code'] as num?)?.toInt(),
-    message: json['message'] as String?,
-    moreInfo: json['more_info'] as String?,
-    status: (json['status'] as num?)?.toInt(),
-  ), json);
+  factory UpdateAccountsConflictError.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UpdateAccountsConflictError(
+            code: (json['code'] as num?)?.toInt(),
+            message: json['message'] as String?,
+            moreInfo: json['more_info'] as String?,
+            status: (json['status'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (code case final value?) 'code': value,
-    if (message case final value?) 'message': value,
-    if (moreInfo case final value?) 'more_info': value,
-    if (status case final value?) 'status': value,
-  };
+        if (code case final value?) 'code': value,
+        if (message case final value?) 'message': value,
+        if (moreInfo case final value?) 'more_info': value,
+        if (status case final value?) 'status': value,
+      };
 }

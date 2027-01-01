@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_twilio/octridev_twilio.dart';
-import 'package:octridev_twilio/methods/incoming_phone_numbers.dart' as incoming_phone_numbers_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_twilio/methods/incoming_phone_numbers.dart'
+    as incoming_phone_numbers_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,25 +13,35 @@ void main() {
   groupMethodTests('incoming_phone_numbers', (config) {
     test('createIncomingPhoneNumbers', () async {
       final example = MethodExample('createIncomingPhoneNumbers');
-      final actual = await incoming_phone_numbers_methods.createIncomingPhoneNumbers(
+      final actual =
+          await incoming_phone_numbers_methods.createIncomingPhoneNumbers(
         config,
         accountSid: 'ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
         apiVersion: 'api_version',
         friendlyName: 'friendly_name',
         smsApplicationSid: 'APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
-        smsFallbackMethod: CreateIncomingPhoneNumbersRequestBodySmsFallbackMethod.fromJson('GET'),
+        smsFallbackMethod:
+            CreateIncomingPhoneNumbersRequestBodySmsFallbackMethod.fromJson(
+                'GET'),
         smsFallbackUrl: 'https://example.com',
-        smsMethod: CreateIncomingPhoneNumbersRequestBodySmsMethod.fromJson('GET'),
+        smsMethod:
+            CreateIncomingPhoneNumbersRequestBodySmsMethod.fromJson('GET'),
         smsUrl: 'https://example.com',
         statusCallback: 'https://example.com',
-        statusCallbackMethod: CreateIncomingPhoneNumbersRequestBodyStatusCallbackMethod.fromJson('GET'),
+        statusCallbackMethod:
+            CreateIncomingPhoneNumbersRequestBodyStatusCallbackMethod.fromJson(
+                'GET'),
         voiceApplicationSid: 'APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
         voiceCallerIdLookup: false,
-        voiceFallbackMethod: CreateIncomingPhoneNumbersRequestBodyVoiceFallbackMethod.fromJson('GET'),
+        voiceFallbackMethod:
+            CreateIncomingPhoneNumbersRequestBodyVoiceFallbackMethod.fromJson(
+                'GET'),
         voiceFallbackUrl: 'https://example.com',
-        voiceMethod: CreateIncomingPhoneNumbersRequestBodyVoiceMethod.fromJson('GET'),
+        voiceMethod:
+            CreateIncomingPhoneNumbersRequestBodyVoiceMethod.fromJson('GET'),
         voiceUrl: 'https://example.com',
-        emergencyStatus: IncomingPhoneNumberEnumEmergencyStatus.fromJson('Active'),
+        emergencyStatus:
+            IncomingPhoneNumberEnumEmergencyStatus.fromJson('Active'),
         emergencyAddressSid: 'ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
         trunkSid: null,
         identitySid: 'RIaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
@@ -44,28 +56,39 @@ void main() {
 
     test('createIncomingPhoneNumbersLocal', () async {
       final example = MethodExample('createIncomingPhoneNumbersLocal');
-      final actual = await incoming_phone_numbers_methods.createIncomingPhoneNumbersLocal(
+      final actual =
+          await incoming_phone_numbers_methods.createIncomingPhoneNumbersLocal(
         config,
         accountSid: 'ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
         phoneNumber: '+18089255327',
         apiVersion: 'api_version',
         friendlyName: 'friendly_name',
         smsApplicationSid: 'APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
-        smsFallbackMethod: CreateIncomingPhoneNumbersLocalRequestBodySmsFallbackMethod.fromJson('GET'),
+        smsFallbackMethod:
+            CreateIncomingPhoneNumbersLocalRequestBodySmsFallbackMethod
+                .fromJson('GET'),
         smsFallbackUrl: 'https://example.com',
-        smsMethod: CreateIncomingPhoneNumbersLocalRequestBodySmsMethod.fromJson('GET'),
+        smsMethod:
+            CreateIncomingPhoneNumbersLocalRequestBodySmsMethod.fromJson('GET'),
         smsUrl: 'https://example.com',
         statusCallback: 'https://example.com',
-        statusCallbackMethod: CreateIncomingPhoneNumbersLocalRequestBodyStatusCallbackMethod.fromJson('GET'),
+        statusCallbackMethod:
+            CreateIncomingPhoneNumbersLocalRequestBodyStatusCallbackMethod
+                .fromJson('GET'),
         voiceApplicationSid: 'APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
         voiceCallerIdLookup: false,
-        voiceFallbackMethod: CreateIncomingPhoneNumbersLocalRequestBodyVoiceFallbackMethod.fromJson('GET'),
+        voiceFallbackMethod:
+            CreateIncomingPhoneNumbersLocalRequestBodyVoiceFallbackMethod
+                .fromJson('GET'),
         voiceFallbackUrl: 'https://example.com',
-        voiceMethod: CreateIncomingPhoneNumbersLocalRequestBodyVoiceMethod.fromJson('GET'),
+        voiceMethod:
+            CreateIncomingPhoneNumbersLocalRequestBodyVoiceMethod.fromJson(
+                'GET'),
         voiceUrl: 'https://example.com',
         identitySid: 'RIaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
         addressSid: 'ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
-        emergencyStatus: IncomingPhoneNumberLocalEnumEmergencyStatus.fromJson('Active'),
+        emergencyStatus:
+            IncomingPhoneNumberLocalEnumEmergencyStatus.fromJson('Active'),
         emergencyAddressSid: 'ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
         trunkSid: null,
         voiceReceiveMode: null,
@@ -76,28 +99,40 @@ void main() {
 
     test('createIncomingPhoneNumbersMobile', () async {
       final example = MethodExample('createIncomingPhoneNumbersMobile');
-      final actual = await incoming_phone_numbers_methods.createIncomingPhoneNumbersMobile(
+      final actual =
+          await incoming_phone_numbers_methods.createIncomingPhoneNumbersMobile(
         config,
         accountSid: 'ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
         phoneNumber: '+18089255327',
         apiVersion: 'api_version',
         friendlyName: 'friendly_name',
         smsApplicationSid: 'APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
-        smsFallbackMethod: CreateIncomingPhoneNumbersMobileRequestBodySmsFallbackMethod.fromJson('GET'),
+        smsFallbackMethod:
+            CreateIncomingPhoneNumbersMobileRequestBodySmsFallbackMethod
+                .fromJson('GET'),
         smsFallbackUrl: 'https://example.com',
-        smsMethod: CreateIncomingPhoneNumbersMobileRequestBodySmsMethod.fromJson('GET'),
+        smsMethod:
+            CreateIncomingPhoneNumbersMobileRequestBodySmsMethod.fromJson(
+                'GET'),
         smsUrl: 'https://example.com',
         statusCallback: 'https://example.com',
-        statusCallbackMethod: CreateIncomingPhoneNumbersMobileRequestBodyStatusCallbackMethod.fromJson('GET'),
+        statusCallbackMethod:
+            CreateIncomingPhoneNumbersMobileRequestBodyStatusCallbackMethod
+                .fromJson('GET'),
         voiceApplicationSid: 'APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
         voiceCallerIdLookup: false,
-        voiceFallbackMethod: CreateIncomingPhoneNumbersMobileRequestBodyVoiceFallbackMethod.fromJson('GET'),
+        voiceFallbackMethod:
+            CreateIncomingPhoneNumbersMobileRequestBodyVoiceFallbackMethod
+                .fromJson('GET'),
         voiceFallbackUrl: 'https://example.com',
-        voiceMethod: CreateIncomingPhoneNumbersMobileRequestBodyVoiceMethod.fromJson('GET'),
+        voiceMethod:
+            CreateIncomingPhoneNumbersMobileRequestBodyVoiceMethod.fromJson(
+                'GET'),
         voiceUrl: 'https://example.com',
         identitySid: 'RIaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
         addressSid: 'ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
-        emergencyStatus: IncomingPhoneNumberMobileEnumEmergencyStatus.fromJson('Active'),
+        emergencyStatus:
+            IncomingPhoneNumberMobileEnumEmergencyStatus.fromJson('Active'),
         emergencyAddressSid: 'ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
         trunkSid: null,
         voiceReceiveMode: null,
@@ -108,28 +143,40 @@ void main() {
 
     test('createIncomingPhoneNumbersTollFree', () async {
       final example = MethodExample('createIncomingPhoneNumbersTollFree');
-      final actual = await incoming_phone_numbers_methods.createIncomingPhoneNumbersTollFree(
+      final actual = await incoming_phone_numbers_methods
+          .createIncomingPhoneNumbersTollFree(
         config,
         accountSid: 'ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
         phoneNumber: '+18089255327',
         apiVersion: 'api_version',
         friendlyName: 'friendly_name',
         smsApplicationSid: 'APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
-        smsFallbackMethod: CreateIncomingPhoneNumbersTollFreeRequestBodySmsFallbackMethod.fromJson('GET'),
+        smsFallbackMethod:
+            CreateIncomingPhoneNumbersTollFreeRequestBodySmsFallbackMethod
+                .fromJson('GET'),
         smsFallbackUrl: 'https://example.com',
-        smsMethod: CreateIncomingPhoneNumbersTollFreeRequestBodySmsMethod.fromJson('GET'),
+        smsMethod:
+            CreateIncomingPhoneNumbersTollFreeRequestBodySmsMethod.fromJson(
+                'GET'),
         smsUrl: 'https://example.com',
         statusCallback: 'https://example.com',
-        statusCallbackMethod: CreateIncomingPhoneNumbersTollFreeRequestBodyStatusCallbackMethod.fromJson('GET'),
+        statusCallbackMethod:
+            CreateIncomingPhoneNumbersTollFreeRequestBodyStatusCallbackMethod
+                .fromJson('GET'),
         voiceApplicationSid: 'APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
         voiceCallerIdLookup: false,
-        voiceFallbackMethod: CreateIncomingPhoneNumbersTollFreeRequestBodyVoiceFallbackMethod.fromJson('GET'),
+        voiceFallbackMethod:
+            CreateIncomingPhoneNumbersTollFreeRequestBodyVoiceFallbackMethod
+                .fromJson('GET'),
         voiceFallbackUrl: 'https://example.com',
-        voiceMethod: CreateIncomingPhoneNumbersTollFreeRequestBodyVoiceMethod.fromJson('GET'),
+        voiceMethod:
+            CreateIncomingPhoneNumbersTollFreeRequestBodyVoiceMethod.fromJson(
+                'GET'),
         voiceUrl: 'https://example.com',
         identitySid: 'RIaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
         addressSid: 'ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
-        emergencyStatus: IncomingPhoneNumberTollFreeEnumEmergencyStatus.fromJson('Active'),
+        emergencyStatus:
+            IncomingPhoneNumberTollFreeEnumEmergencyStatus.fromJson('Active'),
         emergencyAddressSid: 'ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
         trunkSid: null,
         voiceReceiveMode: null,
@@ -148,7 +195,8 @@ void main() {
 
     test('fetchIncomingPhoneNumbers', () async {
       final example = MethodExample('fetchIncomingPhoneNumbers');
-      final actual = await incoming_phone_numbers_methods.fetchIncomingPhoneNumbers(
+      final actual =
+          await incoming_phone_numbers_methods.fetchIncomingPhoneNumbers(
         config,
         accountSid: 'ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
         sid: 'PNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
@@ -158,7 +206,8 @@ void main() {
 
     test('listIncomingPhoneNumbers', () async {
       final example = MethodExample('listIncomingPhoneNumbers');
-      final actual = await incoming_phone_numbers_methods.listIncomingPhoneNumbers(
+      final actual =
+          await incoming_phone_numbers_methods.listIncomingPhoneNumbers(
         config,
         accountSid: 'ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
         beta: false,
@@ -174,7 +223,8 @@ void main() {
 
     test('listIncomingPhoneNumbersLocal', () async {
       final example = MethodExample('listIncomingPhoneNumbersLocal');
-      final actual = await incoming_phone_numbers_methods.listIncomingPhoneNumbersLocal(
+      final actual =
+          await incoming_phone_numbers_methods.listIncomingPhoneNumbersLocal(
         config,
         accountSid: 'ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
         beta: false,
@@ -190,7 +240,8 @@ void main() {
 
     test('listIncomingPhoneNumbersMobile', () async {
       final example = MethodExample('listIncomingPhoneNumbersMobile');
-      final actual = await incoming_phone_numbers_methods.listIncomingPhoneNumbersMobile(
+      final actual =
+          await incoming_phone_numbers_methods.listIncomingPhoneNumbersMobile(
         config,
         accountSid: 'ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
         beta: false,
@@ -206,7 +257,8 @@ void main() {
 
     test('listIncomingPhoneNumbersTollFree', () async {
       final example = MethodExample('listIncomingPhoneNumbersTollFree');
-      final actual = await incoming_phone_numbers_methods.listIncomingPhoneNumbersTollFree(
+      final actual =
+          await incoming_phone_numbers_methods.listIncomingPhoneNumbersTollFree(
         config,
         accountSid: 'ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
         beta: false,
@@ -222,7 +274,8 @@ void main() {
 
     test('updateIncomingPhoneNumbers', () async {
       final example = MethodExample('updateIncomingPhoneNumbers');
-      final actual = await incoming_phone_numbers_methods.updateIncomingPhoneNumbers(
+      final actual =
+          await incoming_phone_numbers_methods.updateIncomingPhoneNumbers(
         config,
         accountSid: 'ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
         sid: 'PNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
@@ -230,22 +283,32 @@ void main() {
         apiVersion: 'api_version',
         friendlyName: 'friendly_name',
         smsApplicationSid: 'APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
-        smsFallbackMethod: UpdateIncomingPhoneNumbersRequestBodySmsFallbackMethod.fromJson('GET'),
+        smsFallbackMethod:
+            UpdateIncomingPhoneNumbersRequestBodySmsFallbackMethod.fromJson(
+                'GET'),
         smsFallbackUrl: 'https://example.com',
-        smsMethod: UpdateIncomingPhoneNumbersRequestBodySmsMethod.fromJson('GET'),
+        smsMethod:
+            UpdateIncomingPhoneNumbersRequestBodySmsMethod.fromJson('GET'),
         smsUrl: 'https://example.com',
         statusCallback: 'https://example.com',
-        statusCallbackMethod: UpdateIncomingPhoneNumbersRequestBodyStatusCallbackMethod.fromJson('GET'),
+        statusCallbackMethod:
+            UpdateIncomingPhoneNumbersRequestBodyStatusCallbackMethod.fromJson(
+                'GET'),
         voiceApplicationSid: 'APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
         voiceCallerIdLookup: false,
-        voiceFallbackMethod: UpdateIncomingPhoneNumbersRequestBodyVoiceFallbackMethod.fromJson('GET'),
+        voiceFallbackMethod:
+            UpdateIncomingPhoneNumbersRequestBodyVoiceFallbackMethod.fromJson(
+                'GET'),
         voiceFallbackUrl: 'https://example.com',
-        voiceMethod: UpdateIncomingPhoneNumbersRequestBodyVoiceMethod.fromJson('GET'),
+        voiceMethod:
+            UpdateIncomingPhoneNumbersRequestBodyVoiceMethod.fromJson('GET'),
         voiceUrl: 'https://example.com',
-        emergencyStatus: IncomingPhoneNumberEnumEmergencyStatus.fromJson('Inactive'),
+        emergencyStatus:
+            IncomingPhoneNumberEnumEmergencyStatus.fromJson('Inactive'),
         emergencyAddressSid: 'ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
         trunkSid: null,
-        voiceReceiveMode: IncomingPhoneNumberEnumVoiceReceiveMode.fromJson('voice'),
+        voiceReceiveMode:
+            IncomingPhoneNumberEnumVoiceReceiveMode.fromJson('voice'),
         identitySid: 'RIaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
         addressSid: 'ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
         bundleSid: 'BUaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',

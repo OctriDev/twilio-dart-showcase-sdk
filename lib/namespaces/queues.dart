@@ -9,6 +9,7 @@ class QueuesNamespace {
   QueuesNamespace(ClientConfig config) : _config = config {
     members = QueuesMembersNamespace(config);
   }
+
   /// Retrieves a queue identified by its SID. Use `AccountSid` and `Sid` to identify the account and queue to retrieve.
   ///
   /// Fetch an instance of a queue identified by the QueueSid
@@ -16,7 +17,8 @@ class QueuesNamespace {
       {required String accountSid,
       required String sid,
       RequestOptions? requestOptions}) async {
-    return queues_methods.fetchQueues(_config, accountSid: accountSid, sid: sid, requestOptions: requestOptions);
+    return queues_methods.fetchQueues(_config,
+        accountSid: accountSid, sid: sid, requestOptions: requestOptions);
   }
 
   /// Updates the name or maximum size of a queue. Use `AccountSid` and `Sid` to identify the queue, and supply
@@ -47,7 +49,8 @@ class QueuesNamespace {
       {required String accountSid,
       required String sid,
       RequestOptions? requestOptions}) async {
-    return queues_methods.deleteQueues(_config, accountSid: accountSid, sid: sid, requestOptions: requestOptions);
+    return queues_methods.deleteQueues(_config,
+        accountSid: accountSid, sid: sid, requestOptions: requestOptions);
   }
 
   /// Lists queues belonging to an account. Use `PageSize` to control the number of queues per page and `Page` or
@@ -88,5 +91,4 @@ class QueuesNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

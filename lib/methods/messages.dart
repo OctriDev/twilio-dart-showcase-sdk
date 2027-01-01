@@ -184,21 +184,25 @@ Future<ApiV2010AccountMessage> createMessages(ClientConfig config,
   }
   if (applicationSid != null) {
     validateLength('ApplicationSid', applicationSid, min: 34, max: 34);
-    sdkValidatePattern('ApplicationSid', applicationSid, '^AP[0-9a-fA-F]{32}\$');
+    sdkValidatePattern(
+        'ApplicationSid', applicationSid, '^AP[0-9a-fA-F]{32}\$');
   }
   if (sendAt != null) {
     sdkValidateDateTime('SendAt', sendAt);
   }
   if (messagingServiceSid != null) {
-    validateLength('MessagingServiceSid', messagingServiceSid, min: 34, max: 34);
-    sdkValidatePattern('MessagingServiceSid', messagingServiceSid, '^MG[0-9a-fA-F]{32}\$');
+    validateLength('MessagingServiceSid', messagingServiceSid,
+        min: 34, max: 34);
+    sdkValidatePattern(
+        'MessagingServiceSid', messagingServiceSid, '^MG[0-9a-fA-F]{32}\$');
   }
   if (contentSid != null) {
     validateLength('ContentSid', contentSid, min: 34, max: 34);
     sdkValidatePattern('ContentSid', contentSid, '^HX[0-9a-fA-F]{32}\$');
   }
 
-  return (await sdkRequest<ApiV2010AccountMessage>('POST',
+  return (await sdkRequest<ApiV2010AccountMessage>(
+          'POST',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Messages.json',
           config: config,
@@ -232,7 +236,8 @@ Future<ApiV2010AccountMessage> createMessages(ClientConfig config,
           },
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'createMessages',
-          fromJsonRaw: (value) => ApiV2010AccountMessage.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountMessage.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -297,7 +302,8 @@ Future<ListMessagesResponse> listMessages(ClientConfig config,
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListMessagesResponse>('GET',
+  return (await sdkRequest<ListMessagesResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Messages.json',
           config: config,
@@ -312,7 +318,8 @@ Future<ListMessagesResponse> listMessages(ClientConfig config,
             'PageToken': pageToken
           },
           operationId: 'listMessages',
-          fromJsonRaw: (value) => ListMessagesResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListMessagesResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -335,7 +342,8 @@ Future<void> deleteMessages(ClientConfig config,
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^(SM|MM)[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Messages'
               '/${SdkUtils.pathSegment('Sid', sid)}.json',
@@ -364,13 +372,15 @@ Future<ApiV2010AccountMessage> fetchMessages(ClientConfig config,
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^(SM|MM)[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountMessage>('GET',
+  return (await sdkRequest<ApiV2010AccountMessage>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Messages'
               '/${SdkUtils.pathSegment('Sid', sid)}.json',
           config: config,
           operationId: 'fetchMessages',
-          fromJsonRaw: (value) => ApiV2010AccountMessage.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountMessage.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -398,7 +408,8 @@ Future<ApiV2010AccountMessage> updateMessages(ClientConfig config,
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^(SM|MM)[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountMessage>('POST',
+  return (await sdkRequest<ApiV2010AccountMessage>(
+          'POST',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Messages'
               '/${SdkUtils.pathSegment('Sid', sid)}.json',
@@ -409,7 +420,8 @@ Future<ApiV2010AccountMessage> updateMessages(ClientConfig config,
           },
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'updateMessages',
-          fromJsonRaw: (value) => ApiV2010AccountMessage.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountMessage.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }

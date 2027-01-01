@@ -49,48 +49,63 @@ class ListSipCredentialListsResponse implements SdkJsonModel {
     Object? start = sdkOmittedValue,
     Object? uri = sdkOmittedValue,
     Object? credentialLists = sdkOmittedValue,
-  }) => ListSipCredentialListsResponse(
-    end: identical(end, sdkOmittedValue) ? this.end : end as int?,
-    firstPageUri: identical(firstPageUri, sdkOmittedValue) ? this.firstPageUri : firstPageUri as String?,
-    nextPageUri: identical(nextPageUri, sdkOmittedValue) ? this.nextPageUri : nextPageUri as String?,
-    page: identical(page, sdkOmittedValue) ? this.page : page as int?,
-    pageSize: identical(pageSize, sdkOmittedValue) ? this.pageSize : pageSize as int?,
-    previousPageUri: identical(previousPageUri, sdkOmittedValue) ? this.previousPageUri : previousPageUri as String?,
-    start: identical(start, sdkOmittedValue) ? this.start : start as int?,
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-    credentialLists: identical(
-      credentialLists,
-      sdkOmittedValue,
-    ) ? this.credentialLists : credentialLists as List<ApiV2010AccountSipSipCredentialList>?,
-  );
+  }) =>
+      ListSipCredentialListsResponse(
+        end: identical(end, sdkOmittedValue) ? this.end : end as int?,
+        firstPageUri: identical(firstPageUri, sdkOmittedValue)
+            ? this.firstPageUri
+            : firstPageUri as String?,
+        nextPageUri: identical(nextPageUri, sdkOmittedValue)
+            ? this.nextPageUri
+            : nextPageUri as String?,
+        page: identical(page, sdkOmittedValue) ? this.page : page as int?,
+        pageSize: identical(pageSize, sdkOmittedValue)
+            ? this.pageSize
+            : pageSize as int?,
+        previousPageUri: identical(previousPageUri, sdkOmittedValue)
+            ? this.previousPageUri
+            : previousPageUri as String?,
+        start: identical(start, sdkOmittedValue) ? this.start : start as int?,
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+        credentialLists: identical(
+          credentialLists,
+          sdkOmittedValue,
+        )
+            ? this.credentialLists
+            : credentialLists as List<ApiV2010AccountSipSipCredentialList>?,
+      );
 
   factory ListSipCredentialListsResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListSipCredentialListsResponse(
-    end: (json['end'] as num?)?.toInt(),
-    firstPageUri: json['first_page_uri'] as String?,
-    nextPageUri: json['next_page_uri'] as String?,
-    page: (json['page'] as num?)?.toInt(),
-    pageSize: (json['page_size'] as num?)?.toInt(),
-    previousPageUri: json['previous_page_uri'] as String?,
-    start: (json['start'] as num?)?.toInt(),
-    uri: json['uri'] as String?,
-    credentialLists: (json['credential_lists'] as List?)?.map(
-      (e) => ApiV2010AccountSipSipCredentialList.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+      sdkKeepRawJson(
+          ListSipCredentialListsResponse(
+            end: (json['end'] as num?)?.toInt(),
+            firstPageUri: json['first_page_uri'] as String?,
+            nextPageUri: json['next_page_uri'] as String?,
+            page: (json['page'] as num?)?.toInt(),
+            pageSize: (json['page_size'] as num?)?.toInt(),
+            previousPageUri: json['previous_page_uri'] as String?,
+            start: (json['start'] as num?)?.toInt(),
+            uri: json['uri'] as String?,
+            credentialLists: (json['credential_lists'] as List?)
+                ?.map((e) => ApiV2010AccountSipSipCredentialList.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (end case final value?) 'end': value,
-    if (firstPageUri case final value?) 'first_page_uri': value,
-    if (nextPageUri case final value?) 'next_page_uri': value,
-    if (page case final value?) 'page': value,
-    if (pageSize case final value?) 'page_size': value,
-    if (previousPageUri case final value?) 'previous_page_uri': value,
-    if (start case final value?) 'start': value,
-    if (uri case final value?) 'uri': value,
-    if (credentialLists case final value?) 'credential_lists': value.map((item) => item.toJson()).toList(),
-  };
+        if (end case final value?) 'end': value,
+        if (firstPageUri case final value?) 'first_page_uri': value,
+        if (nextPageUri case final value?) 'next_page_uri': value,
+        if (page case final value?) 'page': value,
+        if (pageSize case final value?) 'page_size': value,
+        if (previousPageUri case final value?) 'previous_page_uri': value,
+        if (start case final value?) 'start': value,
+        if (uri case final value?) 'uri': value,
+        if (credentialLists case final value?)
+          'credential_lists': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class CreateSipCredentialListsRequestBody implements SdkJsonModel {
@@ -99,23 +114,30 @@ class CreateSipCredentialListsRequestBody implements SdkJsonModel {
 
   const CreateSipCredentialListsRequestBody({required this.friendlyName});
 
-  CreateSipCredentialListsRequestBody Function({String friendlyName}) get copyWith => _copyWith;
+  CreateSipCredentialListsRequestBody Function({String friendlyName})
+      get copyWith => _copyWith;
 
   CreateSipCredentialListsRequestBody _copyWith(
-    {Object? friendlyName = sdkOmittedValue}
-  ) => CreateSipCredentialListsRequestBody(
-    friendlyName: identical(friendlyName, sdkOmittedValue) ? this.friendlyName : friendlyName as String,
-  );
+          {Object? friendlyName = sdkOmittedValue}) =>
+      CreateSipCredentialListsRequestBody(
+        friendlyName: identical(friendlyName, sdkOmittedValue)
+            ? this.friendlyName
+            : friendlyName as String,
+      );
 
-  factory CreateSipCredentialListsRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateSipCredentialListsRequestBody(
-    friendlyName: sdkRequired<String>(json['FriendlyName'] as String?, 'FriendlyName'),
-  ), json);
+  factory CreateSipCredentialListsRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateSipCredentialListsRequestBody(
+            friendlyName: sdkRequired<String>(
+                json['FriendlyName'] as String?, 'FriendlyName'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'FriendlyName': friendlyName,
-  };
+        'FriendlyName': friendlyName,
+      };
 }
 
 class UpdateSipCredentialListsRequestBody implements SdkJsonModel {
@@ -124,51 +146,67 @@ class UpdateSipCredentialListsRequestBody implements SdkJsonModel {
 
   const UpdateSipCredentialListsRequestBody({required this.friendlyName});
 
-  UpdateSipCredentialListsRequestBody Function({String friendlyName}) get copyWith => _copyWith;
+  UpdateSipCredentialListsRequestBody Function({String friendlyName})
+      get copyWith => _copyWith;
 
   UpdateSipCredentialListsRequestBody _copyWith(
-    {Object? friendlyName = sdkOmittedValue}
-  ) => UpdateSipCredentialListsRequestBody(
-    friendlyName: identical(friendlyName, sdkOmittedValue) ? this.friendlyName : friendlyName as String,
-  );
+          {Object? friendlyName = sdkOmittedValue}) =>
+      UpdateSipCredentialListsRequestBody(
+        friendlyName: identical(friendlyName, sdkOmittedValue)
+            ? this.friendlyName
+            : friendlyName as String,
+      );
 
-  factory UpdateSipCredentialListsRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UpdateSipCredentialListsRequestBody(
-    friendlyName: sdkRequired<String>(json['FriendlyName'] as String?, 'FriendlyName'),
-  ), json);
+  factory UpdateSipCredentialListsRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UpdateSipCredentialListsRequestBody(
+            friendlyName: sdkRequired<String>(
+                json['FriendlyName'] as String?, 'FriendlyName'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'FriendlyName': friendlyName,
-  };
+        'FriendlyName': friendlyName,
+      };
 }
 
-class CreateSipDomainsCredentialListMappingsRequestBody implements SdkJsonModel {
+class CreateSipDomainsCredentialListMappingsRequestBody
+    implements SdkJsonModel {
   /// A 34 character string that uniquely identifies the CredentialList resource to map to the SIP domain.
   final String credentialListSid;
 
-  const CreateSipDomainsCredentialListMappingsRequestBody({required this.credentialListSid});
+  const CreateSipDomainsCredentialListMappingsRequestBody(
+      {required this.credentialListSid});
 
-  CreateSipDomainsCredentialListMappingsRequestBody Function({String credentialListSid}) get copyWith => _copyWith;
+  CreateSipDomainsCredentialListMappingsRequestBody Function(
+      {String credentialListSid}) get copyWith => _copyWith;
 
-  CreateSipDomainsCredentialListMappingsRequestBody _copyWith({
-    Object? credentialListSid = sdkOmittedValue
-  }) => CreateSipDomainsCredentialListMappingsRequestBody(
-    credentialListSid: identical(
-      credentialListSid,
-      sdkOmittedValue,
-    ) ? this.credentialListSid : credentialListSid as String,
-  );
+  CreateSipDomainsCredentialListMappingsRequestBody _copyWith(
+          {Object? credentialListSid = sdkOmittedValue}) =>
+      CreateSipDomainsCredentialListMappingsRequestBody(
+        credentialListSid: identical(
+          credentialListSid,
+          sdkOmittedValue,
+        )
+            ? this.credentialListSid
+            : credentialListSid as String,
+      );
 
-  factory CreateSipDomainsCredentialListMappingsRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateSipDomainsCredentialListMappingsRequestBody(
-    credentialListSid: sdkRequired<String>(json['CredentialListSid'] as String?, 'CredentialListSid'),
-  ), json);
+  factory CreateSipDomainsCredentialListMappingsRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateSipDomainsCredentialListMappingsRequestBody(
+            credentialListSid: sdkRequired<String>(
+                json['CredentialListSid'] as String?, 'CredentialListSid'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'CredentialListSid': credentialListSid,
-  };
+        'CredentialListSid': credentialListSid,
+      };
 }
 
 class ListSipDomainsCredentialListMappingsResponse implements SdkJsonModel {
@@ -180,7 +218,8 @@ class ListSipDomainsCredentialListMappingsResponse implements SdkJsonModel {
   final String? previousPageUri;
   final int? start;
   final String? uri;
-  final List<ApiV2010AccountSipSipDomainSipCredentialListMapping>? credentialListMappings;
+  final List<ApiV2010AccountSipSipDomainSipCredentialListMapping>?
+      credentialListMappings;
 
   const ListSipDomainsCredentialListMappingsResponse({
     this.end,
@@ -203,7 +242,8 @@ class ListSipDomainsCredentialListMappingsResponse implements SdkJsonModel {
     String? previousPageUri,
     int? start,
     String? uri,
-    List<ApiV2010AccountSipSipDomainSipCredentialListMapping>? credentialListMappings,
+    List<ApiV2010AccountSipSipDomainSipCredentialListMapping>?
+        credentialListMappings,
   }) get copyWith => _copyWith;
 
   ListSipDomainsCredentialListMappingsResponse _copyWith({
@@ -216,52 +256,66 @@ class ListSipDomainsCredentialListMappingsResponse implements SdkJsonModel {
     Object? start = sdkOmittedValue,
     Object? uri = sdkOmittedValue,
     Object? credentialListMappings = sdkOmittedValue,
-  }) => ListSipDomainsCredentialListMappingsResponse(
-    end: identical(end, sdkOmittedValue) ? this.end : end as int?,
-    firstPageUri: identical(firstPageUri, sdkOmittedValue) ? this.firstPageUri : firstPageUri as String?,
-    nextPageUri: identical(nextPageUri, sdkOmittedValue) ? this.nextPageUri : nextPageUri as String?,
-    page: identical(page, sdkOmittedValue) ? this.page : page as int?,
-    pageSize: identical(pageSize, sdkOmittedValue) ? this.pageSize : pageSize as int?,
-    previousPageUri: identical(previousPageUri, sdkOmittedValue) ? this.previousPageUri : previousPageUri as String?,
-    start: identical(start, sdkOmittedValue) ? this.start : start as int?,
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-    credentialListMappings: identical(
-      credentialListMappings,
-      sdkOmittedValue,
-    )
-      ? this.credentialListMappings
-      : credentialListMappings as List<ApiV2010AccountSipSipDomainSipCredentialListMapping>?,
-  );
+  }) =>
+      ListSipDomainsCredentialListMappingsResponse(
+        end: identical(end, sdkOmittedValue) ? this.end : end as int?,
+        firstPageUri: identical(firstPageUri, sdkOmittedValue)
+            ? this.firstPageUri
+            : firstPageUri as String?,
+        nextPageUri: identical(nextPageUri, sdkOmittedValue)
+            ? this.nextPageUri
+            : nextPageUri as String?,
+        page: identical(page, sdkOmittedValue) ? this.page : page as int?,
+        pageSize: identical(pageSize, sdkOmittedValue)
+            ? this.pageSize
+            : pageSize as int?,
+        previousPageUri: identical(previousPageUri, sdkOmittedValue)
+            ? this.previousPageUri
+            : previousPageUri as String?,
+        start: identical(start, sdkOmittedValue) ? this.start : start as int?,
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+        credentialListMappings: identical(
+          credentialListMappings,
+          sdkOmittedValue,
+        )
+            ? this.credentialListMappings
+            : credentialListMappings
+                as List<ApiV2010AccountSipSipDomainSipCredentialListMapping>?,
+      );
 
-  factory ListSipDomainsCredentialListMappingsResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListSipDomainsCredentialListMappingsResponse(
-    end: (json['end'] as num?)?.toInt(),
-    firstPageUri: json['first_page_uri'] as String?,
-    nextPageUri: json['next_page_uri'] as String?,
-    page: (json['page'] as num?)?.toInt(),
-    pageSize: (json['page_size'] as num?)?.toInt(),
-    previousPageUri: json['previous_page_uri'] as String?,
-    start: (json['start'] as num?)?.toInt(),
-    uri: json['uri'] as String?,
-    credentialListMappings: (json['credential_list_mappings'] as List?)?.map(
-      (e) => ApiV2010AccountSipSipDomainSipCredentialListMapping.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ListSipDomainsCredentialListMappingsResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListSipDomainsCredentialListMappingsResponse(
+            end: (json['end'] as num?)?.toInt(),
+            firstPageUri: json['first_page_uri'] as String?,
+            nextPageUri: json['next_page_uri'] as String?,
+            page: (json['page'] as num?)?.toInt(),
+            pageSize: (json['page_size'] as num?)?.toInt(),
+            previousPageUri: json['previous_page_uri'] as String?,
+            start: (json['start'] as num?)?.toInt(),
+            uri: json['uri'] as String?,
+            credentialListMappings: (json['credential_list_mappings'] as List?)
+                ?.map((e) => ApiV2010AccountSipSipDomainSipCredentialListMapping
+                    .fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (end case final value?) 'end': value,
-    if (firstPageUri case final value?) 'first_page_uri': value,
-    if (nextPageUri case final value?) 'next_page_uri': value,
-    if (page case final value?) 'page': value,
-    if (pageSize case final value?) 'page_size': value,
-    if (previousPageUri case final value?) 'previous_page_uri': value,
-    if (start case final value?) 'start': value,
-    if (uri case final value?) 'uri': value,
-    if (
-      credentialListMappings case final value?
-    ) 'credential_list_mappings': value.map((item) => item.toJson()).toList(),
-  };
+        if (end case final value?) 'end': value,
+        if (firstPageUri case final value?) 'first_page_uri': value,
+        if (nextPageUri case final value?) 'next_page_uri': value,
+        if (page case final value?) 'page': value,
+        if (pageSize case final value?) 'page_size': value,
+        if (previousPageUri case final value?) 'previous_page_uri': value,
+        if (start case final value?) 'start': value,
+        if (uri case final value?) 'uri': value,
+        if (credentialListMappings case final value?)
+          'credential_list_mappings':
+              value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class ListSipDomainsResponse implements SdkJsonModel {
@@ -309,42 +363,58 @@ class ListSipDomainsResponse implements SdkJsonModel {
     Object? start = sdkOmittedValue,
     Object? uri = sdkOmittedValue,
     Object? domains = sdkOmittedValue,
-  }) => ListSipDomainsResponse(
-    end: identical(end, sdkOmittedValue) ? this.end : end as int?,
-    firstPageUri: identical(firstPageUri, sdkOmittedValue) ? this.firstPageUri : firstPageUri as String?,
-    nextPageUri: identical(nextPageUri, sdkOmittedValue) ? this.nextPageUri : nextPageUri as String?,
-    page: identical(page, sdkOmittedValue) ? this.page : page as int?,
-    pageSize: identical(pageSize, sdkOmittedValue) ? this.pageSize : pageSize as int?,
-    previousPageUri: identical(previousPageUri, sdkOmittedValue) ? this.previousPageUri : previousPageUri as String?,
-    start: identical(start, sdkOmittedValue) ? this.start : start as int?,
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-    domains: identical(domains, sdkOmittedValue) ? this.domains : domains as List<ApiV2010AccountSipSipDomain>?,
-  );
+  }) =>
+      ListSipDomainsResponse(
+        end: identical(end, sdkOmittedValue) ? this.end : end as int?,
+        firstPageUri: identical(firstPageUri, sdkOmittedValue)
+            ? this.firstPageUri
+            : firstPageUri as String?,
+        nextPageUri: identical(nextPageUri, sdkOmittedValue)
+            ? this.nextPageUri
+            : nextPageUri as String?,
+        page: identical(page, sdkOmittedValue) ? this.page : page as int?,
+        pageSize: identical(pageSize, sdkOmittedValue)
+            ? this.pageSize
+            : pageSize as int?,
+        previousPageUri: identical(previousPageUri, sdkOmittedValue)
+            ? this.previousPageUri
+            : previousPageUri as String?,
+        start: identical(start, sdkOmittedValue) ? this.start : start as int?,
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+        domains: identical(domains, sdkOmittedValue)
+            ? this.domains
+            : domains as List<ApiV2010AccountSipSipDomain>?,
+      );
 
-  factory ListSipDomainsResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListSipDomainsResponse(
-    end: (json['end'] as num?)?.toInt(),
-    firstPageUri: json['first_page_uri'] as String?,
-    nextPageUri: json['next_page_uri'] as String?,
-    page: (json['page'] as num?)?.toInt(),
-    pageSize: (json['page_size'] as num?)?.toInt(),
-    previousPageUri: json['previous_page_uri'] as String?,
-    start: (json['start'] as num?)?.toInt(),
-    uri: json['uri'] as String?,
-    domains: (json['domains'] as List?)?.map(
-      (e) => ApiV2010AccountSipSipDomain.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ListSipDomainsResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListSipDomainsResponse(
+            end: (json['end'] as num?)?.toInt(),
+            firstPageUri: json['first_page_uri'] as String?,
+            nextPageUri: json['next_page_uri'] as String?,
+            page: (json['page'] as num?)?.toInt(),
+            pageSize: (json['page_size'] as num?)?.toInt(),
+            previousPageUri: json['previous_page_uri'] as String?,
+            start: (json['start'] as num?)?.toInt(),
+            uri: json['uri'] as String?,
+            domains: (json['domains'] as List?)
+                ?.map((e) => ApiV2010AccountSipSipDomain.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (end case final value?) 'end': value,
-    if (firstPageUri case final value?) 'first_page_uri': value,
-    if (nextPageUri case final value?) 'next_page_uri': value,
-    if (page case final value?) 'page': value,
-    if (pageSize case final value?) 'page_size': value,
-    if (previousPageUri case final value?) 'previous_page_uri': value,
-    if (start case final value?) 'start': value,
-    if (uri case final value?) 'uri': value,
-    if (domains case final value?) 'domains': value.map((item) => item.toJson()).toList(),
-  };
+        if (end case final value?) 'end': value,
+        if (firstPageUri case final value?) 'first_page_uri': value,
+        if (nextPageUri case final value?) 'next_page_uri': value,
+        if (page case final value?) 'page': value,
+        if (pageSize case final value?) 'page_size': value,
+        if (previousPageUri case final value?) 'previous_page_uri': value,
+        if (start case final value?) 'start': value,
+        if (uri case final value?) 'uri': value,
+        if (domains case final value?)
+          'domains': value.map((item) => item.toJson()).toList(),
+      };
 }

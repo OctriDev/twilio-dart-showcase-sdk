@@ -26,13 +26,15 @@ Future<ApiV2010AccountConference> fetchConferences(ClientConfig config,
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^CF[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountConference>('GET',
+  return (await sdkRequest<ApiV2010AccountConference>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Conferences'
               '/${SdkUtils.pathSegment('Sid', sid)}.json',
           config: config,
           operationId: 'fetchConferences',
-          fromJsonRaw: (value) => ApiV2010AccountConference.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountConference.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -64,7 +66,8 @@ Future<ApiV2010AccountConference> updateConferences(ClientConfig config,
     sdkValidateUri('AnnounceUrl', announceUrl);
   }
 
-  return (await sdkRequest<ApiV2010AccountConference>('POST',
+  return (await sdkRequest<ApiV2010AccountConference>(
+          'POST',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Conferences'
               '/${SdkUtils.pathSegment('Sid', sid)}.json',
@@ -76,7 +79,8 @@ Future<ApiV2010AccountConference> updateConferences(ClientConfig config,
           },
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'updateConferences',
-          fromJsonRaw: (value) => ApiV2010AccountConference.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountConference.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -180,7 +184,8 @@ Future<ListConferencesResponse> listConferences(ClientConfig config,
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListConferencesResponse>('GET',
+  return (await sdkRequest<ListConferencesResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Conferences.json',
           config: config,
@@ -198,7 +203,8 @@ Future<ListConferencesResponse> listConferences(ClientConfig config,
             'PageToken': pageToken
           },
           operationId: 'listConferences',
-          fromJsonRaw: (value) => ListConferencesResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListConferencesResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }

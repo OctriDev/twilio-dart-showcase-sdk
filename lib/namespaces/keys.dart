@@ -6,13 +6,15 @@ part of '../twilio.dart';
 class KeysNamespace {
   final ClientConfig _config;
   KeysNamespace(ClientConfig config) : _config = config;
+
   /// Retrieves a Key resource from an account. Use the account SID and Key SID to identify the resource whose name and
   /// timestamps you need.
   Future<ApiV2010AccountKey> fetch(
       {required String accountSid,
       required String sid,
       RequestOptions? requestOptions}) async {
-    return keys_methods.fetchKeys(_config, accountSid: accountSid, sid: sid, requestOptions: requestOptions);
+    return keys_methods.fetchKeys(_config,
+        accountSid: accountSid, sid: sid, requestOptions: requestOptions);
   }
 
   /// Updates the friendly name of a Key resource in an account. Supply `FriendlyName` to change the resource's
@@ -36,7 +38,8 @@ class KeysNamespace {
       {required String accountSid,
       required String sid,
       RequestOptions? requestOptions}) async {
-    return keys_methods.deleteKeys(_config, accountSid: accountSid, sid: sid, requestOptions: requestOptions);
+    return keys_methods.deleteKeys(_config,
+        accountSid: accountSid, sid: sid, requestOptions: requestOptions);
   }
 
   /// Lists API Keys created by a specific account. Use the page parameters to navigate the results, and set `PageSize`
@@ -70,5 +73,4 @@ class KeysNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

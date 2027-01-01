@@ -31,14 +31,17 @@ Future<ApiV2010AccountRecordingRecordingTranscription>
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^TR[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountRecordingRecordingTranscription>('GET',
+  return (await sdkRequest<ApiV2010AccountRecordingRecordingTranscription>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Recordings'
               '/${SdkUtils.pathSegment('RecordingSid', recordingSid)}'
               '/Transcriptions/${SdkUtils.pathSegment('Sid', sid)}.json',
           config: config,
           operationId: 'fetchRecordingsTranscriptions',
-          fromJsonRaw: (value) => ApiV2010AccountRecordingRecordingTranscription.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountRecordingRecordingTranscription.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -66,7 +69,8 @@ Future<void> deleteRecordingsTranscriptions(ClientConfig config,
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^TR[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Recordings'
               '/${SdkUtils.pathSegment('RecordingSid', recordingSid)}'
@@ -91,14 +95,14 @@ Future<void> deleteRecordingsTranscriptions(ClientConfig config,
 ///   50, and the maximum is 1000.
 /// [page] The page index. This value is simply for client state.
 /// [pageToken] The page token. This is provided by the API.
-Future<ListRecordingsTranscriptionsResponse>
-    listRecordingsTranscriptions(ClientConfig config,
-        {required String accountSid,
-        required String recordingSid,
-        int? pageSize,
-        int? page,
-        String? pageToken,
-        RequestOptions? requestOptions}) async {
+Future<ListRecordingsTranscriptionsResponse> listRecordingsTranscriptions(
+    ClientConfig config,
+    {required String accountSid,
+    required String recordingSid,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   validateLength('RecordingSid', recordingSid, min: 34, max: 34);
@@ -110,7 +114,8 @@ Future<ListRecordingsTranscriptionsResponse>
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListRecordingsTranscriptionsResponse>('GET',
+  return (await sdkRequest<ListRecordingsTranscriptionsResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Recordings'
               '/${SdkUtils.pathSegment('RecordingSid', recordingSid)}'
@@ -118,7 +123,8 @@ Future<ListRecordingsTranscriptionsResponse>
           config: config,
           query: {'PageSize': pageSize, 'Page': page, 'PageToken': pageToken},
           operationId: 'listRecordingsTranscriptions',
-          fromJsonRaw: (value) => ListRecordingsTranscriptionsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListRecordingsTranscriptionsResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }

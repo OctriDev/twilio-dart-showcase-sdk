@@ -9,7 +9,8 @@ class ApiV2010AccountTokenIceServersItem implements SdkJsonModel {
   final String? url;
   final String? urls;
 
-  const ApiV2010AccountTokenIceServersItem({this.credential, this.username, this.url, this.urls});
+  const ApiV2010AccountTokenIceServersItem(
+      {this.credential, this.username, this.url, this.urls});
 
   ApiV2010AccountTokenIceServersItem Function({
     String? credential,
@@ -23,45 +24,59 @@ class ApiV2010AccountTokenIceServersItem implements SdkJsonModel {
     Object? username = sdkOmittedValue,
     Object? url = sdkOmittedValue,
     Object? urls = sdkOmittedValue,
-  }) => ApiV2010AccountTokenIceServersItem(
-    credential: identical(credential, sdkOmittedValue) ? this.credential : credential as String?,
-    username: identical(username, sdkOmittedValue) ? this.username : username as String?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    urls: identical(urls, sdkOmittedValue) ? this.urls : urls as String?,
-  );
+  }) =>
+      ApiV2010AccountTokenIceServersItem(
+        credential: identical(credential, sdkOmittedValue)
+            ? this.credential
+            : credential as String?,
+        username: identical(username, sdkOmittedValue)
+            ? this.username
+            : username as String?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        urls: identical(urls, sdkOmittedValue) ? this.urls : urls as String?,
+      );
 
-  factory ApiV2010AccountTokenIceServersItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiV2010AccountTokenIceServersItem(
-    credential: json['credential'] as String?,
-    username: json['username'] as String?,
-    url: json['url'] as String?,
-    urls: json['urls'] as String?,
-  ), json);
+  factory ApiV2010AccountTokenIceServersItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiV2010AccountTokenIceServersItem(
+            credential: json['credential'] as String?,
+            username: json['username'] as String?,
+            url: json['url'] as String?,
+            urls: json['urls'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (credential case final value?) 'credential': value,
-    if (username case final value?) 'username': value,
-    if (url case final value?) 'url': value,
-    if (urls case final value?) 'urls': value,
-  };
+        if (credential case final value?) 'credential': value,
+        if (username case final value?) 'username': value,
+        if (url case final value?) 'url': value,
+        if (urls case final value?) 'urls': value,
+      };
 }
 
 class ApiV2010AccountToken implements SdkJsonModel {
   /// The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created the Token resource.
   final String? accountSid;
+
   /// The date and time in GMT that the resource was created specified in [RFC
   /// 2822](https://www.ietf.org/rfc/rfc2822.txt) format.
   final String? dateCreated;
+
   /// The date and time in GMT that the resource was last updated specified in [RFC
   /// 2822](https://www.ietf.org/rfc/rfc2822.txt) format.
   final String? dateUpdated;
+
   /// An array representing the ephemeral credentials and the STUN and TURN server URIs.
   final List<ApiV2010AccountTokenIceServersItem>? iceServers;
+
   /// The temporary password that the username will use when authenticating with Twilio.
   final String? password;
+
   /// The duration in seconds for which the username and password are valid.
   final String? ttl;
+
   /// The temporary username that uniquely identifies a Token.
   final String? username;
 
@@ -93,39 +108,57 @@ class ApiV2010AccountToken implements SdkJsonModel {
     Object? password = sdkOmittedValue,
     Object? ttl = sdkOmittedValue,
     Object? username = sdkOmittedValue,
-  }) => ApiV2010AccountToken(
-    accountSid: identical(accountSid, sdkOmittedValue) ? this.accountSid : accountSid as String?,
-    dateCreated: identical(dateCreated, sdkOmittedValue) ? this.dateCreated : dateCreated as String?,
-    dateUpdated: identical(dateUpdated, sdkOmittedValue) ? this.dateUpdated : dateUpdated as String?,
-    iceServers: identical(
-      iceServers,
-      sdkOmittedValue,
-    ) ? this.iceServers : iceServers as List<ApiV2010AccountTokenIceServersItem>?,
-    password: identical(password, sdkOmittedValue) ? this.password : password as String?,
-    ttl: identical(ttl, sdkOmittedValue) ? this.ttl : ttl as String?,
-    username: identical(username, sdkOmittedValue) ? this.username : username as String?,
-  );
+  }) =>
+      ApiV2010AccountToken(
+        accountSid: identical(accountSid, sdkOmittedValue)
+            ? this.accountSid
+            : accountSid as String?,
+        dateCreated: identical(dateCreated, sdkOmittedValue)
+            ? this.dateCreated
+            : dateCreated as String?,
+        dateUpdated: identical(dateUpdated, sdkOmittedValue)
+            ? this.dateUpdated
+            : dateUpdated as String?,
+        iceServers: identical(
+          iceServers,
+          sdkOmittedValue,
+        )
+            ? this.iceServers
+            : iceServers as List<ApiV2010AccountTokenIceServersItem>?,
+        password: identical(password, sdkOmittedValue)
+            ? this.password
+            : password as String?,
+        ttl: identical(ttl, sdkOmittedValue) ? this.ttl : ttl as String?,
+        username: identical(username, sdkOmittedValue)
+            ? this.username
+            : username as String?,
+      );
 
-  factory ApiV2010AccountToken.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiV2010AccountToken(
-    accountSid: json['account_sid'] as String?,
-    dateCreated: json['date_created'] as String?,
-    dateUpdated: json['date_updated'] as String?,
-    iceServers: (json['ice_servers'] as List?)?.map(
-      (e) => ApiV2010AccountTokenIceServersItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    password: json['password'] as String?,
-    ttl: json['ttl'] as String?,
-    username: json['username'] as String?,
-  ), json);
+  factory ApiV2010AccountToken.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiV2010AccountToken(
+            accountSid: json['account_sid'] as String?,
+            dateCreated: json['date_created'] as String?,
+            dateUpdated: json['date_updated'] as String?,
+            iceServers: (json['ice_servers'] as List?)
+                ?.map((e) => ApiV2010AccountTokenIceServersItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            password: json['password'] as String?,
+            ttl: json['ttl'] as String?,
+            username: json['username'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (accountSid case final value?) 'account_sid': value,
-    if (dateCreated case final value?) 'date_created': value,
-    if (dateUpdated case final value?) 'date_updated': value,
-    if (iceServers case final value?) 'ice_servers': value.map((item) => item.toJson()).toList(),
-    if (password case final value?) 'password': value,
-    if (ttl case final value?) 'ttl': value,
-    if (username case final value?) 'username': value,
-  };
+        if (accountSid case final value?) 'account_sid': value,
+        if (dateCreated case final value?) 'date_created': value,
+        if (dateUpdated case final value?) 'date_updated': value,
+        if (iceServers case final value?)
+          'ice_servers': value.map((item) => item.toJson()).toList(),
+        if (password case final value?) 'password': value,
+        if (ttl case final value?) 'ttl': value,
+        if (username case final value?) 'username': value,
+      };
 }

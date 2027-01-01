@@ -6,6 +6,7 @@ part of '../twilio.dart';
 class ValidationRequestsNamespace {
   final ClientConfig _config;
   ValidationRequestsNamespace(ClientConfig config) : _config = config;
+
   /// Creates a caller ID validation request for an account by initiating a verification call to a phone number. Supply
   /// `PhoneNumber` in E.164 format; you can also configure the call delay, extension, friendly name, and status
   /// callback. The response includes the validation code that someone must enter when the number is called.
@@ -16,7 +17,8 @@ class ValidationRequestsNamespace {
       int? callDelay,
       String? extension_,
       String? statusCallback,
-      CreateValidationRequestsRequestBodyStatusCallbackMethod? statusCallbackMethod,
+      CreateValidationRequestsRequestBodyStatusCallbackMethod?
+          statusCallbackMethod,
       RequestOptions? requestOptions}) async {
     return validation_requests_methods.createValidationRequests(
       _config,
@@ -30,5 +32,4 @@ class ValidationRequestsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

@@ -6,6 +6,7 @@ part of '../twilio.dart';
 class MessagesMediaNamespace {
   final ClientConfig _config;
   MessagesMediaNamespace(ClientConfig config) : _config = config;
+
   /// Deletes a specific media resource associated with a message. Supply the account SID, message SID, and media SID
   /// for the resource you want to remove.
   ///
@@ -69,5 +70,4 @@ class MessagesMediaNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

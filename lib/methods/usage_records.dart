@@ -60,7 +60,8 @@ Future<ListUsageRecordsResponse> listUsageRecords(ClientConfig config,
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListUsageRecordsResponse>('GET',
+  return (await sdkRequest<ListUsageRecordsResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Usage'
               '/Records.json',
@@ -75,7 +76,8 @@ Future<ListUsageRecordsResponse> listUsageRecords(ClientConfig config,
             'PageToken': pageToken
           },
           operationId: 'listUsageRecords',
-          fromJsonRaw: (value) => ListUsageRecordsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListUsageRecordsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -106,17 +108,17 @@ Future<ListUsageRecordsResponse> listUsageRecords(ClientConfig config,
 ///   50, and the maximum is 1000.
 /// [page] The page index. This value is simply for client state.
 /// [pageToken] The page token. This is provided by the API.
-Future<ListUsageRecordsAllTimeResponse>
-    listUsageRecordsAllTime(ClientConfig config,
-        {required String accountSid,
-        String? category,
-        String? startDate,
-        String? endDate,
-        bool? includeSubaccounts,
-        int? pageSize,
-        int? page,
-        String? pageToken,
-        RequestOptions? requestOptions}) async {
+Future<ListUsageRecordsAllTimeResponse> listUsageRecordsAllTime(
+    ClientConfig config,
+    {required String accountSid,
+    String? category,
+    String? startDate,
+    String? endDate,
+    bool? includeSubaccounts,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   if (startDate != null) {
@@ -132,7 +134,8 @@ Future<ListUsageRecordsAllTimeResponse>
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListUsageRecordsAllTimeResponse>('GET',
+  return (await sdkRequest<ListUsageRecordsAllTimeResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Usage/Records'
               '/AllTime.json',
@@ -147,7 +150,8 @@ Future<ListUsageRecordsAllTimeResponse>
             'PageToken': pageToken
           },
           operationId: 'listUsageRecordsAllTime',
-          fromJsonRaw: (value) => ListUsageRecordsAllTimeResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListUsageRecordsAllTimeResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -203,7 +207,8 @@ Future<ListUsageRecordsDailyResponse> listUsageRecordsDaily(ClientConfig config,
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListUsageRecordsDailyResponse>('GET',
+  return (await sdkRequest<ListUsageRecordsDailyResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Usage/Records'
               '/Daily.json',
@@ -218,7 +223,8 @@ Future<ListUsageRecordsDailyResponse> listUsageRecordsDaily(ClientConfig config,
             'PageToken': pageToken
           },
           operationId: 'listUsageRecordsDaily',
-          fromJsonRaw: (value) => ListUsageRecordsDailyResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListUsageRecordsDailyResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -249,17 +255,17 @@ Future<ListUsageRecordsDailyResponse> listUsageRecordsDaily(ClientConfig config,
 ///   50, and the maximum is 1000.
 /// [page] The page index. This value is simply for client state.
 /// [pageToken] The page token. This is provided by the API.
-Future<ListUsageRecordsLastMonthResponse>
-    listUsageRecordsLastMonth(ClientConfig config,
-        {required String accountSid,
-        String? category,
-        String? startDate,
-        String? endDate,
-        bool? includeSubaccounts,
-        int? pageSize,
-        int? page,
-        String? pageToken,
-        RequestOptions? requestOptions}) async {
+Future<ListUsageRecordsLastMonthResponse> listUsageRecordsLastMonth(
+    ClientConfig config,
+    {required String accountSid,
+    String? category,
+    String? startDate,
+    String? endDate,
+    bool? includeSubaccounts,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   if (startDate != null) {
@@ -275,7 +281,8 @@ Future<ListUsageRecordsLastMonthResponse>
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListUsageRecordsLastMonthResponse>('GET',
+  return (await sdkRequest<ListUsageRecordsLastMonthResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Usage/Records'
               '/LastMonth.json',
@@ -290,7 +297,8 @@ Future<ListUsageRecordsLastMonthResponse>
             'PageToken': pageToken
           },
           operationId: 'listUsageRecordsLastMonth',
-          fromJsonRaw: (value) => ListUsageRecordsLastMonthResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListUsageRecordsLastMonthResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -321,17 +329,17 @@ Future<ListUsageRecordsLastMonthResponse>
 ///   50, and the maximum is 1000.
 /// [page] The page index. This value is simply for client state.
 /// [pageToken] The page token. This is provided by the API.
-Future<ListUsageRecordsMonthlyResponse>
-    listUsageRecordsMonthly(ClientConfig config,
-        {required String accountSid,
-        String? category,
-        String? startDate,
-        String? endDate,
-        bool? includeSubaccounts,
-        int? pageSize,
-        int? page,
-        String? pageToken,
-        RequestOptions? requestOptions}) async {
+Future<ListUsageRecordsMonthlyResponse> listUsageRecordsMonthly(
+    ClientConfig config,
+    {required String accountSid,
+    String? category,
+    String? startDate,
+    String? endDate,
+    bool? includeSubaccounts,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   if (startDate != null) {
@@ -347,7 +355,8 @@ Future<ListUsageRecordsMonthlyResponse>
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListUsageRecordsMonthlyResponse>('GET',
+  return (await sdkRequest<ListUsageRecordsMonthlyResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Usage/Records'
               '/Monthly.json',
@@ -362,7 +371,8 @@ Future<ListUsageRecordsMonthlyResponse>
             'PageToken': pageToken
           },
           operationId: 'listUsageRecordsMonthly',
-          fromJsonRaw: (value) => ListUsageRecordsMonthlyResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListUsageRecordsMonthlyResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -393,17 +403,17 @@ Future<ListUsageRecordsMonthlyResponse>
 ///   50, and the maximum is 1000.
 /// [page] The page index. This value is simply for client state.
 /// [pageToken] The page token. This is provided by the API.
-Future<ListUsageRecordsThisMonthResponse>
-    listUsageRecordsThisMonth(ClientConfig config,
-        {required String accountSid,
-        String? category,
-        String? startDate,
-        String? endDate,
-        bool? includeSubaccounts,
-        int? pageSize,
-        int? page,
-        String? pageToken,
-        RequestOptions? requestOptions}) async {
+Future<ListUsageRecordsThisMonthResponse> listUsageRecordsThisMonth(
+    ClientConfig config,
+    {required String accountSid,
+    String? category,
+    String? startDate,
+    String? endDate,
+    bool? includeSubaccounts,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   if (startDate != null) {
@@ -419,7 +429,8 @@ Future<ListUsageRecordsThisMonthResponse>
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListUsageRecordsThisMonthResponse>('GET',
+  return (await sdkRequest<ListUsageRecordsThisMonthResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Usage/Records'
               '/ThisMonth.json',
@@ -434,7 +445,8 @@ Future<ListUsageRecordsThisMonthResponse>
             'PageToken': pageToken
           },
           operationId: 'listUsageRecordsThisMonth',
-          fromJsonRaw: (value) => ListUsageRecordsThisMonthResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListUsageRecordsThisMonthResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -490,7 +502,8 @@ Future<ListUsageRecordsTodayResponse> listUsageRecordsToday(ClientConfig config,
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListUsageRecordsTodayResponse>('GET',
+  return (await sdkRequest<ListUsageRecordsTodayResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Usage/Records'
               '/Today.json',
@@ -505,7 +518,8 @@ Future<ListUsageRecordsTodayResponse> listUsageRecordsToday(ClientConfig config,
             'PageToken': pageToken
           },
           operationId: 'listUsageRecordsToday',
-          fromJsonRaw: (value) => ListUsageRecordsTodayResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListUsageRecordsTodayResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -536,17 +550,17 @@ Future<ListUsageRecordsTodayResponse> listUsageRecordsToday(ClientConfig config,
 ///   50, and the maximum is 1000.
 /// [page] The page index. This value is simply for client state.
 /// [pageToken] The page token. This is provided by the API.
-Future<ListUsageRecordsYearlyResponse>
-    listUsageRecordsYearly(ClientConfig config,
-        {required String accountSid,
-        String? category,
-        String? startDate,
-        String? endDate,
-        bool? includeSubaccounts,
-        int? pageSize,
-        int? page,
-        String? pageToken,
-        RequestOptions? requestOptions}) async {
+Future<ListUsageRecordsYearlyResponse> listUsageRecordsYearly(
+    ClientConfig config,
+    {required String accountSid,
+    String? category,
+    String? startDate,
+    String? endDate,
+    bool? includeSubaccounts,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   if (startDate != null) {
@@ -562,7 +576,8 @@ Future<ListUsageRecordsYearlyResponse>
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListUsageRecordsYearlyResponse>('GET',
+  return (await sdkRequest<ListUsageRecordsYearlyResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Usage/Records'
               '/Yearly.json',
@@ -577,7 +592,8 @@ Future<ListUsageRecordsYearlyResponse>
             'PageToken': pageToken
           },
           operationId: 'listUsageRecordsYearly',
-          fromJsonRaw: (value) => ListUsageRecordsYearlyResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListUsageRecordsYearlyResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -608,17 +624,17 @@ Future<ListUsageRecordsYearlyResponse>
 ///   50, and the maximum is 1000.
 /// [page] The page index. This value is simply for client state.
 /// [pageToken] The page token. This is provided by the API.
-Future<ListUsageRecordsYesterdayResponse>
-    listUsageRecordsYesterday(ClientConfig config,
-        {required String accountSid,
-        String? category,
-        String? startDate,
-        String? endDate,
-        bool? includeSubaccounts,
-        int? pageSize,
-        int? page,
-        String? pageToken,
-        RequestOptions? requestOptions}) async {
+Future<ListUsageRecordsYesterdayResponse> listUsageRecordsYesterday(
+    ClientConfig config,
+    {required String accountSid,
+    String? category,
+    String? startDate,
+    String? endDate,
+    bool? includeSubaccounts,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   if (startDate != null) {
@@ -634,7 +650,8 @@ Future<ListUsageRecordsYesterdayResponse>
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListUsageRecordsYesterdayResponse>('GET',
+  return (await sdkRequest<ListUsageRecordsYesterdayResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Usage/Records'
               '/Yesterday.json',
@@ -649,7 +666,8 @@ Future<ListUsageRecordsYesterdayResponse>
             'PageToken': pageToken
           },
           operationId: 'listUsageRecordsYesterday',
-          fromJsonRaw: (value) => ListUsageRecordsYesterdayResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListUsageRecordsYesterdayResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }

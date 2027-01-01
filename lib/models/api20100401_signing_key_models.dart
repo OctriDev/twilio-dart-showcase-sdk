@@ -9,7 +9,8 @@ class ApiV2010AccountSigningKey implements SdkJsonModel {
   final String? dateCreated;
   final String? dateUpdated;
 
-  const ApiV2010AccountSigningKey({this.sid, this.friendlyName, this.dateCreated, this.dateUpdated});
+  const ApiV2010AccountSigningKey(
+      {this.sid, this.friendlyName, this.dateCreated, this.dateUpdated});
 
   ApiV2010AccountSigningKey Function({
     String? sid,
@@ -23,25 +24,35 @@ class ApiV2010AccountSigningKey implements SdkJsonModel {
     Object? friendlyName = sdkOmittedValue,
     Object? dateCreated = sdkOmittedValue,
     Object? dateUpdated = sdkOmittedValue,
-  }) => ApiV2010AccountSigningKey(
-    sid: identical(sid, sdkOmittedValue) ? this.sid : sid as String?,
-    friendlyName: identical(friendlyName, sdkOmittedValue) ? this.friendlyName : friendlyName as String?,
-    dateCreated: identical(dateCreated, sdkOmittedValue) ? this.dateCreated : dateCreated as String?,
-    dateUpdated: identical(dateUpdated, sdkOmittedValue) ? this.dateUpdated : dateUpdated as String?,
-  );
+  }) =>
+      ApiV2010AccountSigningKey(
+        sid: identical(sid, sdkOmittedValue) ? this.sid : sid as String?,
+        friendlyName: identical(friendlyName, sdkOmittedValue)
+            ? this.friendlyName
+            : friendlyName as String?,
+        dateCreated: identical(dateCreated, sdkOmittedValue)
+            ? this.dateCreated
+            : dateCreated as String?,
+        dateUpdated: identical(dateUpdated, sdkOmittedValue)
+            ? this.dateUpdated
+            : dateUpdated as String?,
+      );
 
-  factory ApiV2010AccountSigningKey.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiV2010AccountSigningKey(
-    sid: json['sid'] as String?,
-    friendlyName: json['friendly_name'] as String?,
-    dateCreated: json['date_created'] as String?,
-    dateUpdated: json['date_updated'] as String?,
-  ), json);
+  factory ApiV2010AccountSigningKey.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiV2010AccountSigningKey(
+            sid: json['sid'] as String?,
+            friendlyName: json['friendly_name'] as String?,
+            dateCreated: json['date_created'] as String?,
+            dateUpdated: json['date_updated'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (sid case final value?) 'sid': value,
-    if (friendlyName case final value?) 'friendly_name': value,
-    if (dateCreated case final value?) 'date_created': value,
-    if (dateUpdated case final value?) 'date_updated': value,
-  };
+        if (sid case final value?) 'sid': value,
+        if (friendlyName case final value?) 'friendly_name': value,
+        if (dateCreated case final value?) 'date_created': value,
+        if (dateUpdated case final value?) 'date_updated': value,
+      };
 }

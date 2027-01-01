@@ -26,13 +26,15 @@ Future<ApiV2010AccountConnectApp> fetchConnectApps(ClientConfig config,
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^CN[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountConnectApp>('GET',
+  return (await sdkRequest<ApiV2010AccountConnectApp>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/ConnectApps'
               '/${SdkUtils.pathSegment('Sid', sid)}.json',
           config: config,
           operationId: 'fetchConnectApps',
-          fromJsonRaw: (value) => ApiV2010AccountConnectApp.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountConnectApp.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -66,7 +68,8 @@ Future<ApiV2010AccountConnectApp> updateConnectApps(ClientConfig config,
     required String sid,
     String? authorizeRedirectUrl,
     String? companyName,
-    UpdateConnectAppsRequestBodyDeauthorizeCallbackMethod? deauthorizeCallbackMethod,
+    UpdateConnectAppsRequestBodyDeauthorizeCallbackMethod?
+        deauthorizeCallbackMethod,
     String? deauthorizeCallbackUrl,
     String? description,
     String? friendlyName,
@@ -87,7 +90,8 @@ Future<ApiV2010AccountConnectApp> updateConnectApps(ClientConfig config,
     sdkValidateUri('HomepageUrl', homepageUrl);
   }
 
-  return (await sdkRequest<ApiV2010AccountConnectApp>('POST',
+  return (await sdkRequest<ApiV2010AccountConnectApp>(
+          'POST',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/ConnectApps'
               '/${SdkUtils.pathSegment('Sid', sid)}.json',
@@ -95,7 +99,8 @@ Future<ApiV2010AccountConnectApp> updateConnectApps(ClientConfig config,
           body: {
             'AuthorizeRedirectUrl': SdkUtils.optional(authorizeRedirectUrl),
             'CompanyName': SdkUtils.optional(companyName),
-            'DeauthorizeCallbackMethod': SdkUtils.optional(deauthorizeCallbackMethod),
+            'DeauthorizeCallbackMethod':
+                SdkUtils.optional(deauthorizeCallbackMethod),
             'DeauthorizeCallbackUrl': SdkUtils.optional(deauthorizeCallbackUrl),
             'Description': SdkUtils.optional(description),
             'FriendlyName': SdkUtils.optional(friendlyName),
@@ -104,7 +109,8 @@ Future<ApiV2010AccountConnectApp> updateConnectApps(ClientConfig config,
           },
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'updateConnectApps',
-          fromJsonRaw: (value) => ApiV2010AccountConnectApp.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountConnectApp.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -128,7 +134,8 @@ Future<void> deleteConnectApps(ClientConfig config,
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^CN[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/ConnectApps'
               '/${SdkUtils.pathSegment('Sid', sid)}.json',
@@ -166,13 +173,15 @@ Future<ListConnectAppsResponse> listConnectApps(ClientConfig config,
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListConnectAppsResponse>('GET',
+  return (await sdkRequest<ListConnectAppsResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/ConnectApps.json',
           config: config,
           query: {'PageSize': pageSize, 'Page': page, 'PageToken': pageToken},
           operationId: 'listConnectApps',
-          fromJsonRaw: (value) => ListConnectAppsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListConnectAppsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }

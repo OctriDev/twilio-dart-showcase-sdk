@@ -9,6 +9,7 @@ class AddressesNamespace {
   AddressesNamespace(ClientConfig config) : _config = config {
     dependentPhoneNumbers = AddressesDependentPhoneNumbersNamespace(config);
   }
+
   /// Creates an address resource for a specific account. Provide `CustomerName`, `Street`, `City`, `Region`,
   /// `PostalCode`, and `IsoCountry`; `AutoCorrectAddress` defaults to true when omitted. A 201 response returns the
   /// created address.
@@ -74,7 +75,8 @@ class AddressesNamespace {
       {required String accountSid,
       required String sid,
       RequestOptions? requestOptions}) async {
-    return addresses_methods.deleteAddresses(_config, accountSid: accountSid, sid: sid, requestOptions: requestOptions);
+    return addresses_methods.deleteAddresses(_config,
+        accountSid: accountSid, sid: sid, requestOptions: requestOptions);
   }
 
   /// Retrieves a specific address resource associated with an account. Supply the account SID and address SID to
@@ -83,7 +85,8 @@ class AddressesNamespace {
       {required String accountSid,
       required String sid,
       RequestOptions? requestOptions}) async {
-    return addresses_methods.fetchAddresses(_config, accountSid: accountSid, sid: sid, requestOptions: requestOptions);
+    return addresses_methods.fetchAddresses(_config,
+        accountSid: accountSid, sid: sid, requestOptions: requestOptions);
   }
 
   /// Updates properties of a specific address resource. Submit only the address fields you want to change;
@@ -117,5 +120,4 @@ class AddressesNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

@@ -16,24 +16,26 @@ import '../types.dart';
 ///   [Account](https://www.twilio.com/docs/iam/api/account) that created the
 ///   AuthorizedConnectApp resource to fetch.
 /// [connectAppSid] The SID of the Connect App to fetch.
-Future<ApiV2010AccountAuthorizedConnectApp>
-    fetchAuthorizedConnectApps(ClientConfig config,
-        {required String accountSid,
-        required String connectAppSid,
-        RequestOptions? requestOptions}) async {
+Future<ApiV2010AccountAuthorizedConnectApp> fetchAuthorizedConnectApps(
+    ClientConfig config,
+    {required String accountSid,
+    required String connectAppSid,
+    RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   validateLength('ConnectAppSid', connectAppSid, min: 34, max: 34);
   sdkValidatePattern('ConnectAppSid', connectAppSid, '^CN[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountAuthorizedConnectApp>('GET',
+  return (await sdkRequest<ApiV2010AccountAuthorizedConnectApp>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}'
               '/AuthorizedConnectApps'
               '/${SdkUtils.pathSegment('ConnectAppSid', connectAppSid)}.json',
           config: config,
           operationId: 'fetchAuthorizedConnectApps',
-          fromJsonRaw: (value) => ApiV2010AccountAuthorizedConnectApp.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiV2010AccountAuthorizedConnectApp.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -50,13 +52,13 @@ Future<ApiV2010AccountAuthorizedConnectApp>
 ///   50, and the maximum is 1000.
 /// [page] The page index. This value is simply for client state.
 /// [pageToken] The page token. This is provided by the API.
-Future<ListAuthorizedConnectAppsResponse>
-    listAuthorizedConnectApps(ClientConfig config,
-        {required String accountSid,
-        int? pageSize,
-        int? page,
-        String? pageToken,
-        RequestOptions? requestOptions}) async {
+Future<ListAuthorizedConnectAppsResponse> listAuthorizedConnectApps(
+    ClientConfig config,
+    {required String accountSid,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   if (pageSize != null) {
@@ -66,14 +68,16 @@ Future<ListAuthorizedConnectAppsResponse>
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListAuthorizedConnectAppsResponse>('GET',
+  return (await sdkRequest<ListAuthorizedConnectAppsResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}'
               '/AuthorizedConnectApps.json',
           config: config,
           query: {'PageSize': pageSize, 'Page': page, 'PageToken': pageToken},
           operationId: 'listAuthorizedConnectApps',
-          fromJsonRaw: (value) => ListAuthorizedConnectAppsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListAuthorizedConnectAppsResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }

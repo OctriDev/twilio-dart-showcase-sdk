@@ -2,7 +2,8 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_twilio/methods/balance.dart' as balance_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -10,7 +11,8 @@ void main() {
   groupMethodTests('balance', (config) {
     test('fetchBalance', () async {
       final example = MethodExample('fetchBalance');
-      final actual = await balance_methods.fetchBalance(config, accountSid: 'ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa');
+      final actual = await balance_methods.fetchBalance(config,
+          accountSid: 'ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa');
       example.expectAnswer(actual);
     });
   });

@@ -6,6 +6,7 @@ part of '../twilio.dart';
 class CallsEventsNamespace {
   final ClientConfig _config;
   CallsEventsNamespace(ClientConfig config) : _config = config;
+
   /// Lists the events recorded for a specific call. Use `AccountSid` and `CallSid` to identify the account and call,
   /// and use the page parameters to navigate the results.
   ///
@@ -27,5 +28,4 @@ class CallsEventsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

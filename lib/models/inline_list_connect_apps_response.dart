@@ -49,47 +49,63 @@ class ListConnectAppsResponse implements SdkJsonModel {
     Object? start = sdkOmittedValue,
     Object? uri = sdkOmittedValue,
     Object? connectApps = sdkOmittedValue,
-  }) => ListConnectAppsResponse(
-    end: identical(end, sdkOmittedValue) ? this.end : end as int?,
-    firstPageUri: identical(firstPageUri, sdkOmittedValue) ? this.firstPageUri : firstPageUri as String?,
-    nextPageUri: identical(nextPageUri, sdkOmittedValue) ? this.nextPageUri : nextPageUri as String?,
-    page: identical(page, sdkOmittedValue) ? this.page : page as int?,
-    pageSize: identical(pageSize, sdkOmittedValue) ? this.pageSize : pageSize as int?,
-    previousPageUri: identical(previousPageUri, sdkOmittedValue) ? this.previousPageUri : previousPageUri as String?,
-    start: identical(start, sdkOmittedValue) ? this.start : start as int?,
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-    connectApps: identical(
-      connectApps,
-      sdkOmittedValue,
-    ) ? this.connectApps : connectApps as List<ApiV2010AccountConnectApp>?,
-  );
+  }) =>
+      ListConnectAppsResponse(
+        end: identical(end, sdkOmittedValue) ? this.end : end as int?,
+        firstPageUri: identical(firstPageUri, sdkOmittedValue)
+            ? this.firstPageUri
+            : firstPageUri as String?,
+        nextPageUri: identical(nextPageUri, sdkOmittedValue)
+            ? this.nextPageUri
+            : nextPageUri as String?,
+        page: identical(page, sdkOmittedValue) ? this.page : page as int?,
+        pageSize: identical(pageSize, sdkOmittedValue)
+            ? this.pageSize
+            : pageSize as int?,
+        previousPageUri: identical(previousPageUri, sdkOmittedValue)
+            ? this.previousPageUri
+            : previousPageUri as String?,
+        start: identical(start, sdkOmittedValue) ? this.start : start as int?,
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+        connectApps: identical(
+          connectApps,
+          sdkOmittedValue,
+        )
+            ? this.connectApps
+            : connectApps as List<ApiV2010AccountConnectApp>?,
+      );
 
-  factory ListConnectAppsResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListConnectAppsResponse(
-    end: (json['end'] as num?)?.toInt(),
-    firstPageUri: json['first_page_uri'] as String?,
-    nextPageUri: json['next_page_uri'] as String?,
-    page: (json['page'] as num?)?.toInt(),
-    pageSize: (json['page_size'] as num?)?.toInt(),
-    previousPageUri: json['previous_page_uri'] as String?,
-    start: (json['start'] as num?)?.toInt(),
-    uri: json['uri'] as String?,
-    connectApps: (json['connect_apps'] as List?)?.map(
-      (e) => ApiV2010AccountConnectApp.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ListConnectAppsResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListConnectAppsResponse(
+            end: (json['end'] as num?)?.toInt(),
+            firstPageUri: json['first_page_uri'] as String?,
+            nextPageUri: json['next_page_uri'] as String?,
+            page: (json['page'] as num?)?.toInt(),
+            pageSize: (json['page_size'] as num?)?.toInt(),
+            previousPageUri: json['previous_page_uri'] as String?,
+            start: (json['start'] as num?)?.toInt(),
+            uri: json['uri'] as String?,
+            connectApps: (json['connect_apps'] as List?)
+                ?.map((e) => ApiV2010AccountConnectApp.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (end case final value?) 'end': value,
-    if (firstPageUri case final value?) 'first_page_uri': value,
-    if (nextPageUri case final value?) 'next_page_uri': value,
-    if (page case final value?) 'page': value,
-    if (pageSize case final value?) 'page_size': value,
-    if (previousPageUri case final value?) 'previous_page_uri': value,
-    if (start case final value?) 'start': value,
-    if (uri case final value?) 'uri': value,
-    if (connectApps case final value?) 'connect_apps': value.map((item) => item.toJson()).toList(),
-  };
+        if (end case final value?) 'end': value,
+        if (firstPageUri case final value?) 'first_page_uri': value,
+        if (nextPageUri case final value?) 'next_page_uri': value,
+        if (page case final value?) 'page': value,
+        if (pageSize case final value?) 'page_size': value,
+        if (previousPageUri case final value?) 'previous_page_uri': value,
+        if (start case final value?) 'start': value,
+        if (uri case final value?) 'uri': value,
+        if (connectApps case final value?)
+          'connect_apps': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class ListAddressesDependentPhoneNumbersResponse implements SdkJsonModel {
@@ -137,48 +153,67 @@ class ListAddressesDependentPhoneNumbersResponse implements SdkJsonModel {
     Object? start = sdkOmittedValue,
     Object? uri = sdkOmittedValue,
     Object? dependentPhoneNumbers = sdkOmittedValue,
-  }) => ListAddressesDependentPhoneNumbersResponse(
-    end: identical(end, sdkOmittedValue) ? this.end : end as int?,
-    firstPageUri: identical(firstPageUri, sdkOmittedValue) ? this.firstPageUri : firstPageUri as String?,
-    nextPageUri: identical(nextPageUri, sdkOmittedValue) ? this.nextPageUri : nextPageUri as String?,
-    page: identical(page, sdkOmittedValue) ? this.page : page as int?,
-    pageSize: identical(pageSize, sdkOmittedValue) ? this.pageSize : pageSize as int?,
-    previousPageUri: identical(previousPageUri, sdkOmittedValue) ? this.previousPageUri : previousPageUri as String?,
-    start: identical(start, sdkOmittedValue) ? this.start : start as int?,
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-    dependentPhoneNumbers: identical(
-      dependentPhoneNumbers,
-      sdkOmittedValue,
-    ) ? this.dependentPhoneNumbers : dependentPhoneNumbers as List<ApiV2010AccountAddressDependentPhoneNumber>?,
-  );
+  }) =>
+      ListAddressesDependentPhoneNumbersResponse(
+        end: identical(end, sdkOmittedValue) ? this.end : end as int?,
+        firstPageUri: identical(firstPageUri, sdkOmittedValue)
+            ? this.firstPageUri
+            : firstPageUri as String?,
+        nextPageUri: identical(nextPageUri, sdkOmittedValue)
+            ? this.nextPageUri
+            : nextPageUri as String?,
+        page: identical(page, sdkOmittedValue) ? this.page : page as int?,
+        pageSize: identical(pageSize, sdkOmittedValue)
+            ? this.pageSize
+            : pageSize as int?,
+        previousPageUri: identical(previousPageUri, sdkOmittedValue)
+            ? this.previousPageUri
+            : previousPageUri as String?,
+        start: identical(start, sdkOmittedValue) ? this.start : start as int?,
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+        dependentPhoneNumbers: identical(
+          dependentPhoneNumbers,
+          sdkOmittedValue,
+        )
+            ? this.dependentPhoneNumbers
+            : dependentPhoneNumbers
+                as List<ApiV2010AccountAddressDependentPhoneNumber>?,
+      );
 
-  factory ListAddressesDependentPhoneNumbersResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListAddressesDependentPhoneNumbersResponse(
-    end: (json['end'] as num?)?.toInt(),
-    firstPageUri: json['first_page_uri'] as String?,
-    nextPageUri: json['next_page_uri'] as String?,
-    page: (json['page'] as num?)?.toInt(),
-    pageSize: (json['page_size'] as num?)?.toInt(),
-    previousPageUri: json['previous_page_uri'] as String?,
-    start: (json['start'] as num?)?.toInt(),
-    uri: json['uri'] as String?,
-    dependentPhoneNumbers: (json['dependent_phone_numbers'] as List?)?.map(
-      (e) => ApiV2010AccountAddressDependentPhoneNumber.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ListAddressesDependentPhoneNumbersResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListAddressesDependentPhoneNumbersResponse(
+            end: (json['end'] as num?)?.toInt(),
+            firstPageUri: json['first_page_uri'] as String?,
+            nextPageUri: json['next_page_uri'] as String?,
+            page: (json['page'] as num?)?.toInt(),
+            pageSize: (json['page_size'] as num?)?.toInt(),
+            previousPageUri: json['previous_page_uri'] as String?,
+            start: (json['start'] as num?)?.toInt(),
+            uri: json['uri'] as String?,
+            dependentPhoneNumbers: (json['dependent_phone_numbers'] as List?)
+                ?.map((e) =>
+                    ApiV2010AccountAddressDependentPhoneNumber.fromJson(
+                        e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (end case final value?) 'end': value,
-    if (firstPageUri case final value?) 'first_page_uri': value,
-    if (nextPageUri case final value?) 'next_page_uri': value,
-    if (page case final value?) 'page': value,
-    if (pageSize case final value?) 'page_size': value,
-    if (previousPageUri case final value?) 'previous_page_uri': value,
-    if (start case final value?) 'start': value,
-    if (uri case final value?) 'uri': value,
-    if (dependentPhoneNumbers case final value?) 'dependent_phone_numbers': value.map((item) => item.toJson()).toList(),
-  };
+        if (end case final value?) 'end': value,
+        if (firstPageUri case final value?) 'first_page_uri': value,
+        if (nextPageUri case final value?) 'next_page_uri': value,
+        if (page case final value?) 'page': value,
+        if (pageSize case final value?) 'page_size': value,
+        if (previousPageUri case final value?) 'previous_page_uri': value,
+        if (start case final value?) 'start': value,
+        if (uri case final value?) 'uri': value,
+        if (dependentPhoneNumbers case final value?)
+          'dependent_phone_numbers':
+              value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class UpdateIncomingPhoneNumbersRequestBody implements SdkJsonModel {
@@ -186,58 +221,82 @@ class UpdateIncomingPhoneNumbersRequestBody implements SdkJsonModel {
   /// resource to update. For more information, see [Exchanging Numbers Between
   /// Subaccounts](https://www.twilio.com/docs/iam/api/subaccounts#exchanging-numbers).
   final String? accountSid;
+
   /// The API version to use for incoming calls made to the phone number. The default is `2010-04-01`.
   final String? apiVersion;
+
   /// A descriptive string that you created to describe this phone number. It can be up to 64 characters long. By
   /// default, this is a formatted version of the phone number.
   final String? friendlyName;
+
   /// The SID of the application that should handle SMS messages sent to the number. If an `sms_application_sid` is
   /// present, we ignore all of the `sms_*_url` urls and use those set on the application.
   final String? smsApplicationSid;
+
   /// The HTTP method that we should use to call `sms_fallback_url`. Can be: `GET` or `POST` and defaults to `POST`.
-  final UpdateIncomingPhoneNumbersRequestBodySmsFallbackMethod? smsFallbackMethod;
+  final UpdateIncomingPhoneNumbersRequestBodySmsFallbackMethod?
+      smsFallbackMethod;
+
   /// The URL that we should call when an error occurs while requesting or executing the TwiML defined by `sms_url`.
   final String? smsFallbackUrl;
+
   /// The HTTP method that we should use to call `sms_url`. Can be: `GET` or `POST` and defaults to `POST`.
   final UpdateIncomingPhoneNumbersRequestBodySmsMethod? smsMethod;
+
   /// The URL we should call when the phone number receives an incoming SMS message.
   final String? smsUrl;
+
   /// The URL we should call using the `status_callback_method` to send status information to your application.
   final String? statusCallback;
+
   /// The HTTP method we should use to call `status_callback`. Can be: `GET` or `POST` and defaults to `POST`.
-  final UpdateIncomingPhoneNumbersRequestBodyStatusCallbackMethod? statusCallbackMethod;
+  final UpdateIncomingPhoneNumbersRequestBodyStatusCallbackMethod?
+      statusCallbackMethod;
+
   /// The SID of the application we should use to handle phone calls to the phone number. If a `voice_application_sid`
   /// is present, we ignore all of the voice urls and use only those set on the application. Setting a
   /// `voice_application_sid` will automatically delete your `trunk_sid` and vice versa.
   final String? voiceApplicationSid;
+
   /// Whether to lookup the caller's name from the CNAM database and post it to your app. Can be: `true` or `false` and
   /// defaults to `false`.
   final bool? voiceCallerIdLookup;
+
   /// The HTTP method that we should use to call `voice_fallback_url`. Can be: `GET` or `POST` and defaults to `POST`.
-  final UpdateIncomingPhoneNumbersRequestBodyVoiceFallbackMethod? voiceFallbackMethod;
+  final UpdateIncomingPhoneNumbersRequestBodyVoiceFallbackMethod?
+      voiceFallbackMethod;
+
   /// The URL that we should call when an error occurs retrieving or executing the TwiML requested by `url`.
   final String? voiceFallbackUrl;
+
   /// The HTTP method that we should use to call `voice_url`. Can be: `GET` or `POST` and defaults to `POST`.
   final UpdateIncomingPhoneNumbersRequestBodyVoiceMethod? voiceMethod;
+
   /// The URL that we should call to answer a call to the phone number. The `voice_url` will not be called if a
   /// `voice_application_sid` or a `trunk_sid` is set.
   final String? voiceUrl;
+
   /// The parameter displays if emergency calling is enabled for this number. Active numbers may place emergency calls
   /// by dialing valid emergency numbers for the country.
   final IncomingPhoneNumberEnumEmergencyStatus? emergencyStatus;
+
   /// The SID of the emergency address configuration to use for emergency calling from this phone number.
   final String? emergencyAddressSid;
+
   /// The SID of the Trunk we should use to handle phone calls to the phone number. If a `trunk_sid` is present, we
   /// ignore all of the voice urls and voice applications and use only those set on the Trunk. Setting a `trunk_sid`
   /// will automatically delete your `voice_application_sid` and vice versa.
   final String? trunkSid;
   final IncomingPhoneNumberEnumVoiceReceiveMode? voiceReceiveMode;
+
   /// The SID of the Identity resource that we should associate with the phone number. Some regions require an identity
   /// to meet local regulations.
   final String? identitySid;
+
   /// The SID of the Address resource we should associate with the phone number. Some regions require addresses to meet
   /// local regulations.
   final String? addressSid;
+
   /// The SID of the Bundle resource that you associate with the phone number. Some regions require a Bundle to meet
   /// local Regulations.
   final String? bundleSid;
@@ -278,10 +337,12 @@ class UpdateIncomingPhoneNumbersRequestBody implements SdkJsonModel {
     UpdateIncomingPhoneNumbersRequestBodySmsMethod? smsMethod,
     String? smsUrl,
     String? statusCallback,
-    UpdateIncomingPhoneNumbersRequestBodyStatusCallbackMethod? statusCallbackMethod,
+    UpdateIncomingPhoneNumbersRequestBodyStatusCallbackMethod?
+        statusCallbackMethod,
     String? voiceApplicationSid,
     bool? voiceCallerIdLookup,
-    UpdateIncomingPhoneNumbersRequestBodyVoiceFallbackMethod? voiceFallbackMethod,
+    UpdateIncomingPhoneNumbersRequestBodyVoiceFallbackMethod?
+        voiceFallbackMethod,
     String? voiceFallbackUrl,
     UpdateIncomingPhoneNumbersRequestBodyVoiceMethod? voiceMethod,
     String? voiceUrl,
@@ -318,135 +379,200 @@ class UpdateIncomingPhoneNumbersRequestBody implements SdkJsonModel {
     Object? identitySid = sdkOmittedValue,
     Object? addressSid = sdkOmittedValue,
     Object? bundleSid = sdkOmittedValue,
-  }) => UpdateIncomingPhoneNumbersRequestBody(
-    accountSid: identical(accountSid, sdkOmittedValue) ? this.accountSid : accountSid as String?,
-    apiVersion: identical(apiVersion, sdkOmittedValue) ? this.apiVersion : apiVersion as String?,
-    friendlyName: identical(friendlyName, sdkOmittedValue) ? this.friendlyName : friendlyName as String?,
-    smsApplicationSid: identical(
-      smsApplicationSid,
-      sdkOmittedValue,
-    ) ? this.smsApplicationSid : smsApplicationSid as String?,
-    smsFallbackMethod: identical(
-      smsFallbackMethod,
-      sdkOmittedValue,
-    ) ? this.smsFallbackMethod : smsFallbackMethod as UpdateIncomingPhoneNumbersRequestBodySmsFallbackMethod?,
-    smsFallbackUrl: identical(smsFallbackUrl, sdkOmittedValue) ? this.smsFallbackUrl : smsFallbackUrl as String?,
-    smsMethod: identical(
-      smsMethod,
-      sdkOmittedValue,
-    ) ? this.smsMethod : smsMethod as UpdateIncomingPhoneNumbersRequestBodySmsMethod?,
-    smsUrl: identical(smsUrl, sdkOmittedValue) ? this.smsUrl : smsUrl as String?,
-    statusCallback: identical(statusCallback, sdkOmittedValue) ? this.statusCallback : statusCallback as String?,
-    statusCallbackMethod: identical(
-      statusCallbackMethod,
-      sdkOmittedValue,
-    ) ? this.statusCallbackMethod : statusCallbackMethod as UpdateIncomingPhoneNumbersRequestBodyStatusCallbackMethod?,
-    voiceApplicationSid: identical(
-      voiceApplicationSid,
-      sdkOmittedValue,
-    ) ? this.voiceApplicationSid : voiceApplicationSid as String?,
-    voiceCallerIdLookup: identical(
-      voiceCallerIdLookup,
-      sdkOmittedValue,
-    ) ? this.voiceCallerIdLookup : voiceCallerIdLookup as bool?,
-    voiceFallbackMethod: identical(
-      voiceFallbackMethod,
-      sdkOmittedValue,
-    ) ? this.voiceFallbackMethod : voiceFallbackMethod as UpdateIncomingPhoneNumbersRequestBodyVoiceFallbackMethod?,
-    voiceFallbackUrl: identical(
-      voiceFallbackUrl,
-      sdkOmittedValue,
-    ) ? this.voiceFallbackUrl : voiceFallbackUrl as String?,
-    voiceMethod: identical(
-      voiceMethod,
-      sdkOmittedValue,
-    ) ? this.voiceMethod : voiceMethod as UpdateIncomingPhoneNumbersRequestBodyVoiceMethod?,
-    voiceUrl: identical(voiceUrl, sdkOmittedValue) ? this.voiceUrl : voiceUrl as String?,
-    emergencyStatus: identical(
-      emergencyStatus,
-      sdkOmittedValue,
-    ) ? this.emergencyStatus : emergencyStatus as IncomingPhoneNumberEnumEmergencyStatus?,
-    emergencyAddressSid: identical(
-      emergencyAddressSid,
-      sdkOmittedValue,
-    ) ? this.emergencyAddressSid : emergencyAddressSid as String?,
-    trunkSid: identical(trunkSid, sdkOmittedValue) ? this.trunkSid : trunkSid as String?,
-    voiceReceiveMode: identical(
-      voiceReceiveMode,
-      sdkOmittedValue,
-    ) ? this.voiceReceiveMode : voiceReceiveMode as IncomingPhoneNumberEnumVoiceReceiveMode?,
-    identitySid: identical(identitySid, sdkOmittedValue) ? this.identitySid : identitySid as String?,
-    addressSid: identical(addressSid, sdkOmittedValue) ? this.addressSid : addressSid as String?,
-    bundleSid: identical(bundleSid, sdkOmittedValue) ? this.bundleSid : bundleSid as String?,
-  );
+  }) =>
+      UpdateIncomingPhoneNumbersRequestBody(
+        accountSid: identical(accountSid, sdkOmittedValue)
+            ? this.accountSid
+            : accountSid as String?,
+        apiVersion: identical(apiVersion, sdkOmittedValue)
+            ? this.apiVersion
+            : apiVersion as String?,
+        friendlyName: identical(friendlyName, sdkOmittedValue)
+            ? this.friendlyName
+            : friendlyName as String?,
+        smsApplicationSid: identical(
+          smsApplicationSid,
+          sdkOmittedValue,
+        )
+            ? this.smsApplicationSid
+            : smsApplicationSid as String?,
+        smsFallbackMethod: identical(
+          smsFallbackMethod,
+          sdkOmittedValue,
+        )
+            ? this.smsFallbackMethod
+            : smsFallbackMethod
+                as UpdateIncomingPhoneNumbersRequestBodySmsFallbackMethod?,
+        smsFallbackUrl: identical(smsFallbackUrl, sdkOmittedValue)
+            ? this.smsFallbackUrl
+            : smsFallbackUrl as String?,
+        smsMethod: identical(
+          smsMethod,
+          sdkOmittedValue,
+        )
+            ? this.smsMethod
+            : smsMethod as UpdateIncomingPhoneNumbersRequestBodySmsMethod?,
+        smsUrl: identical(smsUrl, sdkOmittedValue)
+            ? this.smsUrl
+            : smsUrl as String?,
+        statusCallback: identical(statusCallback, sdkOmittedValue)
+            ? this.statusCallback
+            : statusCallback as String?,
+        statusCallbackMethod: identical(
+          statusCallbackMethod,
+          sdkOmittedValue,
+        )
+            ? this.statusCallbackMethod
+            : statusCallbackMethod
+                as UpdateIncomingPhoneNumbersRequestBodyStatusCallbackMethod?,
+        voiceApplicationSid: identical(
+          voiceApplicationSid,
+          sdkOmittedValue,
+        )
+            ? this.voiceApplicationSid
+            : voiceApplicationSid as String?,
+        voiceCallerIdLookup: identical(
+          voiceCallerIdLookup,
+          sdkOmittedValue,
+        )
+            ? this.voiceCallerIdLookup
+            : voiceCallerIdLookup as bool?,
+        voiceFallbackMethod: identical(
+          voiceFallbackMethod,
+          sdkOmittedValue,
+        )
+            ? this.voiceFallbackMethod
+            : voiceFallbackMethod
+                as UpdateIncomingPhoneNumbersRequestBodyVoiceFallbackMethod?,
+        voiceFallbackUrl: identical(
+          voiceFallbackUrl,
+          sdkOmittedValue,
+        )
+            ? this.voiceFallbackUrl
+            : voiceFallbackUrl as String?,
+        voiceMethod: identical(
+          voiceMethod,
+          sdkOmittedValue,
+        )
+            ? this.voiceMethod
+            : voiceMethod as UpdateIncomingPhoneNumbersRequestBodyVoiceMethod?,
+        voiceUrl: identical(voiceUrl, sdkOmittedValue)
+            ? this.voiceUrl
+            : voiceUrl as String?,
+        emergencyStatus: identical(
+          emergencyStatus,
+          sdkOmittedValue,
+        )
+            ? this.emergencyStatus
+            : emergencyStatus as IncomingPhoneNumberEnumEmergencyStatus?,
+        emergencyAddressSid: identical(
+          emergencyAddressSid,
+          sdkOmittedValue,
+        )
+            ? this.emergencyAddressSid
+            : emergencyAddressSid as String?,
+        trunkSid: identical(trunkSid, sdkOmittedValue)
+            ? this.trunkSid
+            : trunkSid as String?,
+        voiceReceiveMode: identical(
+          voiceReceiveMode,
+          sdkOmittedValue,
+        )
+            ? this.voiceReceiveMode
+            : voiceReceiveMode as IncomingPhoneNumberEnumVoiceReceiveMode?,
+        identitySid: identical(identitySid, sdkOmittedValue)
+            ? this.identitySid
+            : identitySid as String?,
+        addressSid: identical(addressSid, sdkOmittedValue)
+            ? this.addressSid
+            : addressSid as String?,
+        bundleSid: identical(bundleSid, sdkOmittedValue)
+            ? this.bundleSid
+            : bundleSid as String?,
+      );
 
-  factory UpdateIncomingPhoneNumbersRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UpdateIncomingPhoneNumbersRequestBody(
-    accountSid: json['AccountSid'] as String?,
-    apiVersion: json['ApiVersion'] as String?,
-    friendlyName: json['FriendlyName'] as String?,
-    smsApplicationSid: json['SmsApplicationSid'] as String?,
-    smsFallbackMethod: json['SmsFallbackMethod'] != null
-      ? UpdateIncomingPhoneNumbersRequestBodySmsFallbackMethod.fromJson(json['SmsFallbackMethod'] as String)
-      : null,
-    smsFallbackUrl: json['SmsFallbackUrl'] as String?,
-    smsMethod: json['SmsMethod'] != null
-      ? UpdateIncomingPhoneNumbersRequestBodySmsMethod.fromJson(json['SmsMethod'] as String)
-      : null,
-    smsUrl: json['SmsUrl'] as String?,
-    statusCallback: json['StatusCallback'] as String?,
-    statusCallbackMethod: json['StatusCallbackMethod'] != null
-      ? UpdateIncomingPhoneNumbersRequestBodyStatusCallbackMethod.fromJson(json['StatusCallbackMethod'] as String)
-      : null,
-    voiceApplicationSid: json['VoiceApplicationSid'] as String?,
-    voiceCallerIdLookup: json['VoiceCallerIdLookup'] as bool?,
-    voiceFallbackMethod: json['VoiceFallbackMethod'] != null
-      ? UpdateIncomingPhoneNumbersRequestBodyVoiceFallbackMethod.fromJson(json['VoiceFallbackMethod'] as String)
-      : null,
-    voiceFallbackUrl: json['VoiceFallbackUrl'] as String?,
-    voiceMethod: json['VoiceMethod'] != null
-      ? UpdateIncomingPhoneNumbersRequestBodyVoiceMethod.fromJson(json['VoiceMethod'] as String)
-      : null,
-    voiceUrl: json['VoiceUrl'] as String?,
-    emergencyStatus: json['EmergencyStatus'] != null
-      ? IncomingPhoneNumberEnumEmergencyStatus.fromJson(json['EmergencyStatus'] as String)
-      : null,
-    emergencyAddressSid: json['EmergencyAddressSid'] as String?,
-    trunkSid: json['TrunkSid'] as String?,
-    voiceReceiveMode: json['VoiceReceiveMode'] != null
-      ? IncomingPhoneNumberEnumVoiceReceiveMode.fromJson(json['VoiceReceiveMode'] as String)
-      : null,
-    identitySid: json['IdentitySid'] as String?,
-    addressSid: json['AddressSid'] as String?,
-    bundleSid: json['BundleSid'] as String?,
-  ), json);
+  factory UpdateIncomingPhoneNumbersRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UpdateIncomingPhoneNumbersRequestBody(
+            accountSid: json['AccountSid'] as String?,
+            apiVersion: json['ApiVersion'] as String?,
+            friendlyName: json['FriendlyName'] as String?,
+            smsApplicationSid: json['SmsApplicationSid'] as String?,
+            smsFallbackMethod: json['SmsFallbackMethod'] != null
+                ? UpdateIncomingPhoneNumbersRequestBodySmsFallbackMethod
+                    .fromJson(json['SmsFallbackMethod'] as String)
+                : null,
+            smsFallbackUrl: json['SmsFallbackUrl'] as String?,
+            smsMethod: json['SmsMethod'] != null
+                ? UpdateIncomingPhoneNumbersRequestBodySmsMethod.fromJson(
+                    json['SmsMethod'] as String)
+                : null,
+            smsUrl: json['SmsUrl'] as String?,
+            statusCallback: json['StatusCallback'] as String?,
+            statusCallbackMethod: json['StatusCallbackMethod'] != null
+                ? UpdateIncomingPhoneNumbersRequestBodyStatusCallbackMethod
+                    .fromJson(json['StatusCallbackMethod'] as String)
+                : null,
+            voiceApplicationSid: json['VoiceApplicationSid'] as String?,
+            voiceCallerIdLookup: json['VoiceCallerIdLookup'] as bool?,
+            voiceFallbackMethod: json['VoiceFallbackMethod'] != null
+                ? UpdateIncomingPhoneNumbersRequestBodyVoiceFallbackMethod
+                    .fromJson(json['VoiceFallbackMethod'] as String)
+                : null,
+            voiceFallbackUrl: json['VoiceFallbackUrl'] as String?,
+            voiceMethod: json['VoiceMethod'] != null
+                ? UpdateIncomingPhoneNumbersRequestBodyVoiceMethod.fromJson(
+                    json['VoiceMethod'] as String)
+                : null,
+            voiceUrl: json['VoiceUrl'] as String?,
+            emergencyStatus: json['EmergencyStatus'] != null
+                ? IncomingPhoneNumberEnumEmergencyStatus.fromJson(
+                    json['EmergencyStatus'] as String)
+                : null,
+            emergencyAddressSid: json['EmergencyAddressSid'] as String?,
+            trunkSid: json['TrunkSid'] as String?,
+            voiceReceiveMode: json['VoiceReceiveMode'] != null
+                ? IncomingPhoneNumberEnumVoiceReceiveMode.fromJson(
+                    json['VoiceReceiveMode'] as String)
+                : null,
+            identitySid: json['IdentitySid'] as String?,
+            addressSid: json['AddressSid'] as String?,
+            bundleSid: json['BundleSid'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (accountSid case final value?) 'AccountSid': value,
-    if (apiVersion case final value?) 'ApiVersion': value,
-    if (friendlyName case final value?) 'FriendlyName': value,
-    if (smsApplicationSid case final value?) 'SmsApplicationSid': value,
-    if (smsFallbackMethod case final value?) 'SmsFallbackMethod': value.toJson(),
-    if (smsFallbackUrl case final value?) 'SmsFallbackUrl': value,
-    if (smsMethod case final value?) 'SmsMethod': value.toJson(),
-    if (smsUrl case final value?) 'SmsUrl': value,
-    if (statusCallback case final value?) 'StatusCallback': value,
-    if (statusCallbackMethod case final value?) 'StatusCallbackMethod': value.toJson(),
-    if (voiceApplicationSid case final value?) 'VoiceApplicationSid': value,
-    if (voiceCallerIdLookup case final value?) 'VoiceCallerIdLookup': value,
-    if (voiceFallbackMethod case final value?) 'VoiceFallbackMethod': value.toJson(),
-    if (voiceFallbackUrl case final value?) 'VoiceFallbackUrl': value,
-    if (voiceMethod case final value?) 'VoiceMethod': value.toJson(),
-    if (voiceUrl case final value?) 'VoiceUrl': value,
-    if (emergencyStatus case final value?) 'EmergencyStatus': value.toJson(),
-    if (emergencyAddressSid case final value?) 'EmergencyAddressSid': value,
-    if (trunkSid case final value?) 'TrunkSid': value,
-    if (voiceReceiveMode case final value?) 'VoiceReceiveMode': value.toJson(),
-    if (identitySid case final value?) 'IdentitySid': value,
-    if (addressSid case final value?) 'AddressSid': value,
-    if (bundleSid case final value?) 'BundleSid': value,
-  };
+        if (accountSid case final value?) 'AccountSid': value,
+        if (apiVersion case final value?) 'ApiVersion': value,
+        if (friendlyName case final value?) 'FriendlyName': value,
+        if (smsApplicationSid case final value?) 'SmsApplicationSid': value,
+        if (smsFallbackMethod case final value?)
+          'SmsFallbackMethod': value.toJson(),
+        if (smsFallbackUrl case final value?) 'SmsFallbackUrl': value,
+        if (smsMethod case final value?) 'SmsMethod': value.toJson(),
+        if (smsUrl case final value?) 'SmsUrl': value,
+        if (statusCallback case final value?) 'StatusCallback': value,
+        if (statusCallbackMethod case final value?)
+          'StatusCallbackMethod': value.toJson(),
+        if (voiceApplicationSid case final value?) 'VoiceApplicationSid': value,
+        if (voiceCallerIdLookup case final value?) 'VoiceCallerIdLookup': value,
+        if (voiceFallbackMethod case final value?)
+          'VoiceFallbackMethod': value.toJson(),
+        if (voiceFallbackUrl case final value?) 'VoiceFallbackUrl': value,
+        if (voiceMethod case final value?) 'VoiceMethod': value.toJson(),
+        if (voiceUrl case final value?) 'VoiceUrl': value,
+        if (emergencyStatus case final value?)
+          'EmergencyStatus': value.toJson(),
+        if (emergencyAddressSid case final value?) 'EmergencyAddressSid': value,
+        if (trunkSid case final value?) 'TrunkSid': value,
+        if (voiceReceiveMode case final value?)
+          'VoiceReceiveMode': value.toJson(),
+        if (identitySid case final value?) 'IdentitySid': value,
+        if (addressSid case final value?) 'AddressSid': value,
+        if (bundleSid case final value?) 'BundleSid': value,
+      };
 }
 
 class ListIncomingPhoneNumbersResponse implements SdkJsonModel {
@@ -494,46 +620,62 @@ class ListIncomingPhoneNumbersResponse implements SdkJsonModel {
     Object? start = sdkOmittedValue,
     Object? uri = sdkOmittedValue,
     Object? incomingPhoneNumbers = sdkOmittedValue,
-  }) => ListIncomingPhoneNumbersResponse(
-    end: identical(end, sdkOmittedValue) ? this.end : end as int?,
-    firstPageUri: identical(firstPageUri, sdkOmittedValue) ? this.firstPageUri : firstPageUri as String?,
-    nextPageUri: identical(nextPageUri, sdkOmittedValue) ? this.nextPageUri : nextPageUri as String?,
-    page: identical(page, sdkOmittedValue) ? this.page : page as int?,
-    pageSize: identical(pageSize, sdkOmittedValue) ? this.pageSize : pageSize as int?,
-    previousPageUri: identical(previousPageUri, sdkOmittedValue) ? this.previousPageUri : previousPageUri as String?,
-    start: identical(start, sdkOmittedValue) ? this.start : start as int?,
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-    incomingPhoneNumbers: identical(
-      incomingPhoneNumbers,
-      sdkOmittedValue,
-    ) ? this.incomingPhoneNumbers : incomingPhoneNumbers as List<ApiV2010AccountIncomingPhoneNumber>?,
-  );
+  }) =>
+      ListIncomingPhoneNumbersResponse(
+        end: identical(end, sdkOmittedValue) ? this.end : end as int?,
+        firstPageUri: identical(firstPageUri, sdkOmittedValue)
+            ? this.firstPageUri
+            : firstPageUri as String?,
+        nextPageUri: identical(nextPageUri, sdkOmittedValue)
+            ? this.nextPageUri
+            : nextPageUri as String?,
+        page: identical(page, sdkOmittedValue) ? this.page : page as int?,
+        pageSize: identical(pageSize, sdkOmittedValue)
+            ? this.pageSize
+            : pageSize as int?,
+        previousPageUri: identical(previousPageUri, sdkOmittedValue)
+            ? this.previousPageUri
+            : previousPageUri as String?,
+        start: identical(start, sdkOmittedValue) ? this.start : start as int?,
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+        incomingPhoneNumbers: identical(
+          incomingPhoneNumbers,
+          sdkOmittedValue,
+        )
+            ? this.incomingPhoneNumbers
+            : incomingPhoneNumbers as List<ApiV2010AccountIncomingPhoneNumber>?,
+      );
 
-  factory ListIncomingPhoneNumbersResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListIncomingPhoneNumbersResponse(
-    end: (json['end'] as num?)?.toInt(),
-    firstPageUri: json['first_page_uri'] as String?,
-    nextPageUri: json['next_page_uri'] as String?,
-    page: (json['page'] as num?)?.toInt(),
-    pageSize: (json['page_size'] as num?)?.toInt(),
-    previousPageUri: json['previous_page_uri'] as String?,
-    start: (json['start'] as num?)?.toInt(),
-    uri: json['uri'] as String?,
-    incomingPhoneNumbers: (json['incoming_phone_numbers'] as List?)?.map(
-      (e) => ApiV2010AccountIncomingPhoneNumber.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ListIncomingPhoneNumbersResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListIncomingPhoneNumbersResponse(
+            end: (json['end'] as num?)?.toInt(),
+            firstPageUri: json['first_page_uri'] as String?,
+            nextPageUri: json['next_page_uri'] as String?,
+            page: (json['page'] as num?)?.toInt(),
+            pageSize: (json['page_size'] as num?)?.toInt(),
+            previousPageUri: json['previous_page_uri'] as String?,
+            start: (json['start'] as num?)?.toInt(),
+            uri: json['uri'] as String?,
+            incomingPhoneNumbers: (json['incoming_phone_numbers'] as List?)
+                ?.map((e) => ApiV2010AccountIncomingPhoneNumber.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (end case final value?) 'end': value,
-    if (firstPageUri case final value?) 'first_page_uri': value,
-    if (nextPageUri case final value?) 'next_page_uri': value,
-    if (page case final value?) 'page': value,
-    if (pageSize case final value?) 'page_size': value,
-    if (previousPageUri case final value?) 'previous_page_uri': value,
-    if (start case final value?) 'start': value,
-    if (uri case final value?) 'uri': value,
-    if (incomingPhoneNumbers case final value?) 'incoming_phone_numbers': value.map((item) => item.toJson()).toList(),
-  };
+        if (end case final value?) 'end': value,
+        if (firstPageUri case final value?) 'first_page_uri': value,
+        if (nextPageUri case final value?) 'next_page_uri': value,
+        if (page case final value?) 'page': value,
+        if (pageSize case final value?) 'page_size': value,
+        if (previousPageUri case final value?) 'previous_page_uri': value,
+        if (start case final value?) 'start': value,
+        if (uri case final value?) 'uri': value,
+        if (incomingPhoneNumbers case final value?)
+          'incoming_phone_numbers': value.map((item) => item.toJson()).toList(),
+      };
 }

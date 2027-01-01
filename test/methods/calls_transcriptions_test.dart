@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_twilio/octridev_twilio.dart';
-import 'package:octridev_twilio/methods/calls_transcriptions.dart' as calls_transcriptions_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_twilio/methods/calls_transcriptions.dart'
+    as calls_transcriptions_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,7 +13,8 @@ void main() {
   groupMethodTests('calls_transcriptions', (config) {
     test('createCallsTranscriptions', () async {
       final example = MethodExample('createCallsTranscriptions');
-      final actual = await calls_transcriptions_methods.createCallsTranscriptions(
+      final actual =
+          await calls_transcriptions_methods.createCallsTranscriptions(
         config,
         accountSid: 'ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
         callSid: 'CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
@@ -39,7 +42,8 @@ void main() {
 
     test('updateCallsTranscriptions', () async {
       final example = MethodExample('updateCallsTranscriptions');
-      final actual = await calls_transcriptions_methods.updateCallsTranscriptions(
+      final actual =
+          await calls_transcriptions_methods.updateCallsTranscriptions(
         config,
         accountSid: 'ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
         callSid: 'CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',

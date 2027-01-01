@@ -9,16 +9,16 @@ class RecordingsAddOnResultsNamespace {
   RecordingsAddOnResultsNamespace(ClientConfig config) : _config = config {
     payloads = RecordingsAddOnResultsPayloadsNamespace(config);
   }
+
   /// Retrieves an AddOnResult belonging to a recording. Use the account, recording, and result SIDs to identify the
   /// resource and inspect its status, timestamps, and related resource URIs.
   ///
   /// Fetch an instance of an AddOnResult
-  Future<ApiV2010AccountRecordingRecordingAddOnResult>
-      fetch(
-          {required String accountSid,
-          required String referenceSid,
-          required String sid,
-          RequestOptions? requestOptions}) async {
+  Future<ApiV2010AccountRecordingRecordingAddOnResult> fetch(
+      {required String accountSid,
+      required String referenceSid,
+      required String sid,
+      RequestOptions? requestOptions}) async {
     return add_on_results_methods.fetchRecordingsAddOnResults(
       _config,
       accountSid: accountSid,
@@ -67,5 +67,4 @@ class RecordingsAddOnResultsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

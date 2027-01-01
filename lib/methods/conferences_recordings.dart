@@ -36,17 +36,17 @@ import '../types.dart';
 ///   50, and the maximum is 1000.
 /// [page] The page index. This value is simply for client state.
 /// [pageToken] The page token. This is provided by the API.
-Future<ListConferencesRecordingsResponse>
-    listConferencesRecordings(ClientConfig config,
-        {required String accountSid,
-        required String conferenceSid,
-        String? dateCreated,
-        String? dateCreated_,
-        String? dateCreated_2,
-        int? pageSize,
-        int? page,
-        String? pageToken,
-        RequestOptions? requestOptions}) async {
+Future<ListConferencesRecordingsResponse> listConferencesRecordings(
+    ClientConfig config,
+    {required String accountSid,
+    required String conferenceSid,
+    String? dateCreated,
+    String? dateCreated_,
+    String? dateCreated_2,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   validateLength('ConferenceSid', conferenceSid, min: 34, max: 34);
@@ -67,7 +67,8 @@ Future<ListConferencesRecordingsResponse>
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListConferencesRecordingsResponse>('GET',
+  return (await sdkRequest<ListConferencesRecordingsResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Conferences'
               '/${SdkUtils.pathSegment('ConferenceSid', conferenceSid)}'
@@ -82,7 +83,8 @@ Future<ListConferencesRecordingsResponse>
             'PageToken': pageToken
           },
           operationId: 'listConferencesRecordings',
-          fromJsonRaw: (value) => ListConferencesRecordingsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListConferencesRecordingsResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -123,7 +125,8 @@ Future<ApiV2010AccountConferenceConferenceRecording>
   validateLength('ConferenceSid', conferenceSid, min: 34, max: 34);
   sdkValidatePattern('ConferenceSid', conferenceSid, '^CF[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountConferenceConferenceRecording>('POST',
+  return (await sdkRequest<ApiV2010AccountConferenceConferenceRecording>(
+          'POST',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Conferences'
               '/${SdkUtils.pathSegment('ConferenceSid', conferenceSid)}/Recordings'
@@ -135,7 +138,9 @@ Future<ApiV2010AccountConferenceConferenceRecording>
           },
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'updateConferencesRecordings',
-          fromJsonRaw: (value) => ApiV2010AccountConferenceConferenceRecording.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountConferenceConferenceRecording.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -152,12 +157,12 @@ Future<ApiV2010AccountConferenceConferenceRecording>
 ///   with the recording to fetch.
 /// [sid] The Twilio-provided string that uniquely identifies the Conference
 ///   Recording resource to fetch.
-Future<ApiV2010AccountConferenceConferenceRecording>
-    fetchConferencesRecordings(ClientConfig config,
-        {required String accountSid,
-        required String conferenceSid,
-        required String sid,
-        RequestOptions? requestOptions}) async {
+Future<ApiV2010AccountConferenceConferenceRecording> fetchConferencesRecordings(
+    ClientConfig config,
+    {required String accountSid,
+    required String conferenceSid,
+    required String sid,
+    RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   validateLength('ConferenceSid', conferenceSid, min: 34, max: 34);
@@ -165,14 +170,17 @@ Future<ApiV2010AccountConferenceConferenceRecording>
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^RE[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountConferenceConferenceRecording>('GET',
+  return (await sdkRequest<ApiV2010AccountConferenceConferenceRecording>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Conferences'
               '/${SdkUtils.pathSegment('ConferenceSid', conferenceSid)}/Recordings'
               '/${SdkUtils.pathSegment('Sid', sid)}.json',
           config: config,
           operationId: 'fetchConferencesRecordings',
-          fromJsonRaw: (value) => ApiV2010AccountConferenceConferenceRecording.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountConferenceConferenceRecording.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -201,7 +209,8 @@ Future<void> deleteConferencesRecordings(ClientConfig config,
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^RE[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Conferences'
               '/${SdkUtils.pathSegment('ConferenceSid', conferenceSid)}/Recordings'

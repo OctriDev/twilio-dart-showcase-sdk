@@ -6,6 +6,7 @@ part of '../twilio.dart';
 class QueuesMembersNamespace {
   final ClientConfig _config;
   QueuesMembersNamespace(ClientConfig config) : _config = config;
+
   /// Retrieves a specific member of a queue. Supply the account SID, queue SID, and call SID to identify the queue
   /// member.
   ///
@@ -67,5 +68,4 @@ class QueuesMembersNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

@@ -6,48 +6,68 @@ part of 'api20100401_application.dart';
 class ApiV2010AccountApplication implements SdkJsonModel {
   /// The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created the Application resource.
   final String? accountSid;
+
   /// The API version used to start a new TwiML session.
   final String? apiVersion;
+
   /// The date and time in GMT that the resource was created specified in [RFC
   /// 2822](https://www.ietf.org/rfc/rfc2822.txt) format.
   final String? dateCreated;
+
   /// The date and time in GMT that the resource was last updated specified in [RFC
   /// 2822](https://www.ietf.org/rfc/rfc2822.txt) format.
   final String? dateUpdated;
+
   /// The string that you assigned to describe the resource.
   final String? friendlyName;
+
   /// The URL we call using a POST method to send message status information to your application.
   final String? messageStatusCallback;
+
   /// The unique string that that we created to identify the Application resource.
   final String? sid;
+
   /// The HTTP method we use to call `sms_fallback_url`. Can be: `GET` or `POST`.
   final ApiV2010AccountApplicationSmsFallbackMethod? smsFallbackMethod;
+
   /// The URL that we call when an error occurs while retrieving or executing the TwiML from `sms_url`.
   final String? smsFallbackUrl;
+
   /// The HTTP method we use to call `sms_url`. Can be: `GET` or `POST`.
   final ApiV2010AccountApplicationSmsMethod? smsMethod;
+
   /// The URL we call using a POST method to send status information to your application about SMS messages that refer
   /// to the application.
   final String? smsStatusCallback;
+
   /// The URL we call when the phone number receives an incoming SMS message.
   final String? smsUrl;
+
   /// The URL we call using the `status_callback_method` to send status information to your application.
   final String? statusCallback;
+
   /// The HTTP method we use to call `status_callback`. Can be: `GET` or `POST`.
   final ApiV2010AccountApplicationStatusCallbackMethod? statusCallbackMethod;
+
   /// The URI of the resource, relative to `https://api.twilio.com`.
   final String? uri;
+
   /// Whether we look up the caller's caller-ID name from the CNAM database (additional charges apply). Can be: `true`
   /// or `false`.
   final bool? voiceCallerIdLookup;
+
   /// The HTTP method we use to call `voice_fallback_url`. Can be: `GET` or `POST`.
   final ApiV2010AccountApplicationVoiceFallbackMethod? voiceFallbackMethod;
+
   /// The URL that we call when an error occurs retrieving or executing the TwiML requested by `url`.
   final String? voiceFallbackUrl;
+
   /// The HTTP method we use to call `voice_url`. Can be: `GET` or `POST`.
   final ApiV2010AccountApplicationVoiceMethod? voiceMethod;
+
   /// The URL we call when the phone number assigned to this application receives a call.
   final String? voiceUrl;
+
   /// Whether to allow other Twilio accounts to dial this applicaton using Dial verb. Can be: `true` or `false`.
   final bool? publicApplicationConnectEnabled;
 
@@ -121,117 +141,172 @@ class ApiV2010AccountApplication implements SdkJsonModel {
     Object? voiceMethod = sdkOmittedValue,
     Object? voiceUrl = sdkOmittedValue,
     Object? publicApplicationConnectEnabled = sdkOmittedValue,
-  }) => ApiV2010AccountApplication(
-    accountSid: identical(accountSid, sdkOmittedValue) ? this.accountSid : accountSid as String?,
-    apiVersion: identical(apiVersion, sdkOmittedValue) ? this.apiVersion : apiVersion as String?,
-    dateCreated: identical(dateCreated, sdkOmittedValue) ? this.dateCreated : dateCreated as String?,
-    dateUpdated: identical(dateUpdated, sdkOmittedValue) ? this.dateUpdated : dateUpdated as String?,
-    friendlyName: identical(friendlyName, sdkOmittedValue) ? this.friendlyName : friendlyName as String?,
-    messageStatusCallback: identical(
-      messageStatusCallback,
-      sdkOmittedValue,
-    ) ? this.messageStatusCallback : messageStatusCallback as String?,
-    sid: identical(sid, sdkOmittedValue) ? this.sid : sid as String?,
-    smsFallbackMethod: identical(
-      smsFallbackMethod,
-      sdkOmittedValue,
-    ) ? this.smsFallbackMethod : smsFallbackMethod as ApiV2010AccountApplicationSmsFallbackMethod?,
-    smsFallbackUrl: identical(smsFallbackUrl, sdkOmittedValue) ? this.smsFallbackUrl : smsFallbackUrl as String?,
-    smsMethod: identical(
-      smsMethod,
-      sdkOmittedValue,
-    ) ? this.smsMethod : smsMethod as ApiV2010AccountApplicationSmsMethod?,
-    smsStatusCallback: identical(
-      smsStatusCallback,
-      sdkOmittedValue,
-    ) ? this.smsStatusCallback : smsStatusCallback as String?,
-    smsUrl: identical(smsUrl, sdkOmittedValue) ? this.smsUrl : smsUrl as String?,
-    statusCallback: identical(statusCallback, sdkOmittedValue) ? this.statusCallback : statusCallback as String?,
-    statusCallbackMethod: identical(
-      statusCallbackMethod,
-      sdkOmittedValue,
-    ) ? this.statusCallbackMethod : statusCallbackMethod as ApiV2010AccountApplicationStatusCallbackMethod?,
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-    voiceCallerIdLookup: identical(
-      voiceCallerIdLookup,
-      sdkOmittedValue,
-    ) ? this.voiceCallerIdLookup : voiceCallerIdLookup as bool?,
-    voiceFallbackMethod: identical(
-      voiceFallbackMethod,
-      sdkOmittedValue,
-    ) ? this.voiceFallbackMethod : voiceFallbackMethod as ApiV2010AccountApplicationVoiceFallbackMethod?,
-    voiceFallbackUrl: identical(
-      voiceFallbackUrl,
-      sdkOmittedValue,
-    ) ? this.voiceFallbackUrl : voiceFallbackUrl as String?,
-    voiceMethod: identical(
-      voiceMethod,
-      sdkOmittedValue,
-    ) ? this.voiceMethod : voiceMethod as ApiV2010AccountApplicationVoiceMethod?,
-    voiceUrl: identical(voiceUrl, sdkOmittedValue) ? this.voiceUrl : voiceUrl as String?,
-    publicApplicationConnectEnabled: identical(
-      publicApplicationConnectEnabled,
-      sdkOmittedValue,
-    ) ? this.publicApplicationConnectEnabled : publicApplicationConnectEnabled as bool?,
-  );
+  }) =>
+      ApiV2010AccountApplication(
+        accountSid: identical(accountSid, sdkOmittedValue)
+            ? this.accountSid
+            : accountSid as String?,
+        apiVersion: identical(apiVersion, sdkOmittedValue)
+            ? this.apiVersion
+            : apiVersion as String?,
+        dateCreated: identical(dateCreated, sdkOmittedValue)
+            ? this.dateCreated
+            : dateCreated as String?,
+        dateUpdated: identical(dateUpdated, sdkOmittedValue)
+            ? this.dateUpdated
+            : dateUpdated as String?,
+        friendlyName: identical(friendlyName, sdkOmittedValue)
+            ? this.friendlyName
+            : friendlyName as String?,
+        messageStatusCallback: identical(
+          messageStatusCallback,
+          sdkOmittedValue,
+        )
+            ? this.messageStatusCallback
+            : messageStatusCallback as String?,
+        sid: identical(sid, sdkOmittedValue) ? this.sid : sid as String?,
+        smsFallbackMethod: identical(
+          smsFallbackMethod,
+          sdkOmittedValue,
+        )
+            ? this.smsFallbackMethod
+            : smsFallbackMethod as ApiV2010AccountApplicationSmsFallbackMethod?,
+        smsFallbackUrl: identical(smsFallbackUrl, sdkOmittedValue)
+            ? this.smsFallbackUrl
+            : smsFallbackUrl as String?,
+        smsMethod: identical(
+          smsMethod,
+          sdkOmittedValue,
+        )
+            ? this.smsMethod
+            : smsMethod as ApiV2010AccountApplicationSmsMethod?,
+        smsStatusCallback: identical(
+          smsStatusCallback,
+          sdkOmittedValue,
+        )
+            ? this.smsStatusCallback
+            : smsStatusCallback as String?,
+        smsUrl: identical(smsUrl, sdkOmittedValue)
+            ? this.smsUrl
+            : smsUrl as String?,
+        statusCallback: identical(statusCallback, sdkOmittedValue)
+            ? this.statusCallback
+            : statusCallback as String?,
+        statusCallbackMethod: identical(
+          statusCallbackMethod,
+          sdkOmittedValue,
+        )
+            ? this.statusCallbackMethod
+            : statusCallbackMethod
+                as ApiV2010AccountApplicationStatusCallbackMethod?,
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+        voiceCallerIdLookup: identical(
+          voiceCallerIdLookup,
+          sdkOmittedValue,
+        )
+            ? this.voiceCallerIdLookup
+            : voiceCallerIdLookup as bool?,
+        voiceFallbackMethod: identical(
+          voiceFallbackMethod,
+          sdkOmittedValue,
+        )
+            ? this.voiceFallbackMethod
+            : voiceFallbackMethod
+                as ApiV2010AccountApplicationVoiceFallbackMethod?,
+        voiceFallbackUrl: identical(
+          voiceFallbackUrl,
+          sdkOmittedValue,
+        )
+            ? this.voiceFallbackUrl
+            : voiceFallbackUrl as String?,
+        voiceMethod: identical(
+          voiceMethod,
+          sdkOmittedValue,
+        )
+            ? this.voiceMethod
+            : voiceMethod as ApiV2010AccountApplicationVoiceMethod?,
+        voiceUrl: identical(voiceUrl, sdkOmittedValue)
+            ? this.voiceUrl
+            : voiceUrl as String?,
+        publicApplicationConnectEnabled: identical(
+          publicApplicationConnectEnabled,
+          sdkOmittedValue,
+        )
+            ? this.publicApplicationConnectEnabled
+            : publicApplicationConnectEnabled as bool?,
+      );
 
-  factory ApiV2010AccountApplication.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiV2010AccountApplication(
-    accountSid: json['account_sid'] as String?,
-    apiVersion: json['api_version'] as String?,
-    dateCreated: json['date_created'] as String?,
-    dateUpdated: json['date_updated'] as String?,
-    friendlyName: json['friendly_name'] as String?,
-    messageStatusCallback: json['message_status_callback'] as String?,
-    sid: json['sid'] as String?,
-    smsFallbackMethod: json['sms_fallback_method'] != null
-      ? ApiV2010AccountApplicationSmsFallbackMethod.fromJson(json['sms_fallback_method'] as String)
-      : null,
-    smsFallbackUrl: json['sms_fallback_url'] as String?,
-    smsMethod: json['sms_method'] != null
-      ? ApiV2010AccountApplicationSmsMethod.fromJson(json['sms_method'] as String)
-      : null,
-    smsStatusCallback: json['sms_status_callback'] as String?,
-    smsUrl: json['sms_url'] as String?,
-    statusCallback: json['status_callback'] as String?,
-    statusCallbackMethod: json['status_callback_method'] != null
-      ? ApiV2010AccountApplicationStatusCallbackMethod.fromJson(
-      json['status_callback_method'] as String
-    ) : null,
-    uri: json['uri'] as String?,
-    voiceCallerIdLookup: json['voice_caller_id_lookup'] as bool?,
-    voiceFallbackMethod: json['voice_fallback_method'] != null
-      ? ApiV2010AccountApplicationVoiceFallbackMethod.fromJson(json['voice_fallback_method'] as String)
-      : null,
-    voiceFallbackUrl: json['voice_fallback_url'] as String?,
-    voiceMethod: json['voice_method'] != null
-      ? ApiV2010AccountApplicationVoiceMethod.fromJson(json['voice_method'] as String)
-      : null,
-    voiceUrl: json['voice_url'] as String?,
-    publicApplicationConnectEnabled: json['public_application_connect_enabled'] as bool?,
-  ), json);
+  factory ApiV2010AccountApplication.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiV2010AccountApplication(
+            accountSid: json['account_sid'] as String?,
+            apiVersion: json['api_version'] as String?,
+            dateCreated: json['date_created'] as String?,
+            dateUpdated: json['date_updated'] as String?,
+            friendlyName: json['friendly_name'] as String?,
+            messageStatusCallback: json['message_status_callback'] as String?,
+            sid: json['sid'] as String?,
+            smsFallbackMethod: json['sms_fallback_method'] != null
+                ? ApiV2010AccountApplicationSmsFallbackMethod.fromJson(
+                    json['sms_fallback_method'] as String)
+                : null,
+            smsFallbackUrl: json['sms_fallback_url'] as String?,
+            smsMethod: json['sms_method'] != null
+                ? ApiV2010AccountApplicationSmsMethod.fromJson(
+                    json['sms_method'] as String)
+                : null,
+            smsStatusCallback: json['sms_status_callback'] as String?,
+            smsUrl: json['sms_url'] as String?,
+            statusCallback: json['status_callback'] as String?,
+            statusCallbackMethod: json['status_callback_method'] != null
+                ? ApiV2010AccountApplicationStatusCallbackMethod.fromJson(
+                    json['status_callback_method'] as String)
+                : null,
+            uri: json['uri'] as String?,
+            voiceCallerIdLookup: json['voice_caller_id_lookup'] as bool?,
+            voiceFallbackMethod: json['voice_fallback_method'] != null
+                ? ApiV2010AccountApplicationVoiceFallbackMethod.fromJson(
+                    json['voice_fallback_method'] as String)
+                : null,
+            voiceFallbackUrl: json['voice_fallback_url'] as String?,
+            voiceMethod: json['voice_method'] != null
+                ? ApiV2010AccountApplicationVoiceMethod.fromJson(
+                    json['voice_method'] as String)
+                : null,
+            voiceUrl: json['voice_url'] as String?,
+            publicApplicationConnectEnabled:
+                json['public_application_connect_enabled'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (accountSid case final value?) 'account_sid': value,
-    if (apiVersion case final value?) 'api_version': value,
-    if (dateCreated case final value?) 'date_created': value,
-    if (dateUpdated case final value?) 'date_updated': value,
-    if (friendlyName case final value?) 'friendly_name': value,
-    if (messageStatusCallback case final value?) 'message_status_callback': value,
-    if (sid case final value?) 'sid': value,
-    if (smsFallbackMethod case final value?) 'sms_fallback_method': value.toJson(),
-    if (smsFallbackUrl case final value?) 'sms_fallback_url': value,
-    if (smsMethod case final value?) 'sms_method': value.toJson(),
-    if (smsStatusCallback case final value?) 'sms_status_callback': value,
-    if (smsUrl case final value?) 'sms_url': value,
-    if (statusCallback case final value?) 'status_callback': value,
-    if (statusCallbackMethod case final value?) 'status_callback_method': value.toJson(),
-    if (uri case final value?) 'uri': value,
-    if (voiceCallerIdLookup case final value?) 'voice_caller_id_lookup': value,
-    if (voiceFallbackMethod case final value?) 'voice_fallback_method': value.toJson(),
-    if (voiceFallbackUrl case final value?) 'voice_fallback_url': value,
-    if (voiceMethod case final value?) 'voice_method': value.toJson(),
-    if (voiceUrl case final value?) 'voice_url': value,
-    if (publicApplicationConnectEnabled case final value?) 'public_application_connect_enabled': value,
-  };
+        if (accountSid case final value?) 'account_sid': value,
+        if (apiVersion case final value?) 'api_version': value,
+        if (dateCreated case final value?) 'date_created': value,
+        if (dateUpdated case final value?) 'date_updated': value,
+        if (friendlyName case final value?) 'friendly_name': value,
+        if (messageStatusCallback case final value?)
+          'message_status_callback': value,
+        if (sid case final value?) 'sid': value,
+        if (smsFallbackMethod case final value?)
+          'sms_fallback_method': value.toJson(),
+        if (smsFallbackUrl case final value?) 'sms_fallback_url': value,
+        if (smsMethod case final value?) 'sms_method': value.toJson(),
+        if (smsStatusCallback case final value?) 'sms_status_callback': value,
+        if (smsUrl case final value?) 'sms_url': value,
+        if (statusCallback case final value?) 'status_callback': value,
+        if (statusCallbackMethod case final value?)
+          'status_callback_method': value.toJson(),
+        if (uri case final value?) 'uri': value,
+        if (voiceCallerIdLookup case final value?)
+          'voice_caller_id_lookup': value,
+        if (voiceFallbackMethod case final value?)
+          'voice_fallback_method': value.toJson(),
+        if (voiceFallbackUrl case final value?) 'voice_fallback_url': value,
+        if (voiceMethod case final value?) 'voice_method': value.toJson(),
+        if (voiceUrl case final value?) 'voice_url': value,
+        if (publicApplicationConnectEnabled case final value?)
+          'public_application_connect_enabled': value,
+      };
 }

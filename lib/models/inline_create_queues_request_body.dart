@@ -7,74 +7,103 @@ part of 'inline.dart';
 class CreateQueuesRequestBody implements SdkJsonModel {
   /// A descriptive string that you created to describe this resource. It can be up to 64 characters long.
   final String friendlyName;
+
   /// The maximum number of calls allowed to be in the queue. The default is 1000. The maximum is 5000.
   final int? maxSize;
 
   const CreateQueuesRequestBody({required this.friendlyName, this.maxSize});
 
-  CreateQueuesRequestBody Function({String friendlyName, int? maxSize}) get copyWith => _copyWith;
+  CreateQueuesRequestBody Function({String friendlyName, int? maxSize})
+      get copyWith => _copyWith;
 
   CreateQueuesRequestBody _copyWith({
     Object? friendlyName = sdkOmittedValue,
     Object? maxSize = sdkOmittedValue,
-  }) => CreateQueuesRequestBody(
-    friendlyName: identical(friendlyName, sdkOmittedValue) ? this.friendlyName : friendlyName as String,
-    maxSize: identical(maxSize, sdkOmittedValue) ? this.maxSize : maxSize as int?,
-  );
+  }) =>
+      CreateQueuesRequestBody(
+        friendlyName: identical(friendlyName, sdkOmittedValue)
+            ? this.friendlyName
+            : friendlyName as String,
+        maxSize: identical(maxSize, sdkOmittedValue)
+            ? this.maxSize
+            : maxSize as int?,
+      );
 
-  factory CreateQueuesRequestBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateQueuesRequestBody(
-    friendlyName: sdkRequired<String>(json['FriendlyName'] as String?, 'FriendlyName'),
-    maxSize: (json['MaxSize'] as num?)?.toInt(),
-  ), json);
+  factory CreateQueuesRequestBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateQueuesRequestBody(
+            friendlyName: sdkRequired<String>(
+                json['FriendlyName'] as String?, 'FriendlyName'),
+            maxSize: (json['MaxSize'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'FriendlyName': friendlyName,
-    if (maxSize case final value?) 'MaxSize': value,
-  };
+        'FriendlyName': friendlyName,
+        if (maxSize case final value?) 'MaxSize': value,
+      };
 }
 
 class CreateCallsTranscriptionsRequestBody implements SdkJsonModel {
   /// The user-specified name of this Transcription, if one was given when the Transcription was created. This may be
   /// used to stop the Transcription.
   final String? name;
+
   /// One of `inbound_track`, `outbound_track`, `both_tracks`.
   final RealtimeTranscriptionEnumTrack? track;
+
   /// Absolute URL of the status callback.
   final String? statusCallbackUrl;
+
   /// The http method for the status_callback (one of GET, POST).
-  final CreateCallsTranscriptionsRequestBodyStatusCallbackMethod? statusCallbackMethod;
+  final CreateCallsTranscriptionsRequestBodyStatusCallbackMethod?
+      statusCallbackMethod;
+
   /// Friendly name given to the Inbound Track
   final String? inboundTrackLabel;
+
   /// Friendly name given to the Outbound Track
   final String? outboundTrackLabel;
+
   /// Indicates if partial results are going to be sent to the customer
   final bool? partialResults;
+
   /// Language code used by the transcription engine, specified in
   /// [BCP-47](https://www.rfc-editor.org/rfc/bcp/bcp47.txt) format
   final String? languageCode;
+
   /// Definition of the transcription engine to be used, among those supported by Twilio
   final String? transcriptionEngine;
+
   /// indicates if the server will attempt to filter out profanities, replacing all but the initial character in each
   /// filtered word with asterisks
   final bool? profanityFilter;
+
   /// Recognition model used by the transcription engine, among those supported by the provider
   final String? speechModel;
+
   /// A Phrase contains words and phrase "hints" so that the speech recognition engine is more likely to recognize them.
   final String? hints;
+
   /// The provider will add punctuation to recognition result
   final bool? enableAutomaticPunctuation;
+
   /// The SID or unique name of the [Intelligence
   /// Service](https://www.twilio.com/docs/conversational-intelligence/api/service-resource) for persisting transcripts
   /// and running post-call Language Operators
   final String? intelligenceService;
+
   /// The ID of the Conversations Configuration for customizing conversation behavior in Intelligence Service
   final String? conversationConfiguration;
+
   /// The ID of the Conversation for associating this Transcription with an existing Conversation in Intelligence
   /// Service
   final String? conversationId;
+
   /// The ID of the RealTimeTranscription Configuration for configuring all the non-default behaviors in one go.
   final String? transcriptionConfigurationId;
+
   /// Whether the callback includes raw provider data.
   final bool? enableProviderData;
 
@@ -103,7 +132,8 @@ class CreateCallsTranscriptionsRequestBody implements SdkJsonModel {
     String? name,
     RealtimeTranscriptionEnumTrack? track,
     String? statusCallbackUrl,
-    CreateCallsTranscriptionsRequestBodyStatusCallbackMethod? statusCallbackMethod,
+    CreateCallsTranscriptionsRequestBodyStatusCallbackMethod?
+        statusCallbackMethod,
     String? inboundTrackLabel,
     String? outboundTrackLabel,
     bool? partialResults,
@@ -139,102 +169,151 @@ class CreateCallsTranscriptionsRequestBody implements SdkJsonModel {
     Object? conversationId = sdkOmittedValue,
     Object? transcriptionConfigurationId = sdkOmittedValue,
     Object? enableProviderData = sdkOmittedValue,
-  }) => CreateCallsTranscriptionsRequestBody(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    track: identical(track, sdkOmittedValue) ? this.track : track as RealtimeTranscriptionEnumTrack?,
-    statusCallbackUrl: identical(
-      statusCallbackUrl,
-      sdkOmittedValue,
-    ) ? this.statusCallbackUrl : statusCallbackUrl as String?,
-    statusCallbackMethod: identical(
-      statusCallbackMethod,
-      sdkOmittedValue,
-    ) ? this.statusCallbackMethod : statusCallbackMethod as CreateCallsTranscriptionsRequestBodyStatusCallbackMethod?,
-    inboundTrackLabel: identical(
-      inboundTrackLabel,
-      sdkOmittedValue,
-    ) ? this.inboundTrackLabel : inboundTrackLabel as String?,
-    outboundTrackLabel: identical(
-      outboundTrackLabel,
-      sdkOmittedValue,
-    ) ? this.outboundTrackLabel : outboundTrackLabel as String?,
-    partialResults: identical(partialResults, sdkOmittedValue) ? this.partialResults : partialResults as bool?,
-    languageCode: identical(languageCode, sdkOmittedValue) ? this.languageCode : languageCode as String?,
-    transcriptionEngine: identical(
-      transcriptionEngine,
-      sdkOmittedValue,
-    ) ? this.transcriptionEngine : transcriptionEngine as String?,
-    profanityFilter: identical(profanityFilter, sdkOmittedValue) ? this.profanityFilter : profanityFilter as bool?,
-    speechModel: identical(speechModel, sdkOmittedValue) ? this.speechModel : speechModel as String?,
-    hints: identical(hints, sdkOmittedValue) ? this.hints : hints as String?,
-    enableAutomaticPunctuation: identical(
-      enableAutomaticPunctuation,
-      sdkOmittedValue,
-    ) ? this.enableAutomaticPunctuation : enableAutomaticPunctuation as bool?,
-    intelligenceService: identical(
-      intelligenceService,
-      sdkOmittedValue,
-    ) ? this.intelligenceService : intelligenceService as String?,
-    conversationConfiguration: identical(
-      conversationConfiguration,
-      sdkOmittedValue,
-    ) ? this.conversationConfiguration : conversationConfiguration as String?,
-    conversationId: identical(conversationId, sdkOmittedValue) ? this.conversationId : conversationId as String?,
-    transcriptionConfigurationId: identical(
-      transcriptionConfigurationId,
-      sdkOmittedValue,
-    ) ? this.transcriptionConfigurationId : transcriptionConfigurationId as String?,
-    enableProviderData: identical(
-      enableProviderData,
-      sdkOmittedValue,
-    ) ? this.enableProviderData : enableProviderData as bool?,
-  );
+  }) =>
+      CreateCallsTranscriptionsRequestBody(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        track: identical(track, sdkOmittedValue)
+            ? this.track
+            : track as RealtimeTranscriptionEnumTrack?,
+        statusCallbackUrl: identical(
+          statusCallbackUrl,
+          sdkOmittedValue,
+        )
+            ? this.statusCallbackUrl
+            : statusCallbackUrl as String?,
+        statusCallbackMethod: identical(
+          statusCallbackMethod,
+          sdkOmittedValue,
+        )
+            ? this.statusCallbackMethod
+            : statusCallbackMethod
+                as CreateCallsTranscriptionsRequestBodyStatusCallbackMethod?,
+        inboundTrackLabel: identical(
+          inboundTrackLabel,
+          sdkOmittedValue,
+        )
+            ? this.inboundTrackLabel
+            : inboundTrackLabel as String?,
+        outboundTrackLabel: identical(
+          outboundTrackLabel,
+          sdkOmittedValue,
+        )
+            ? this.outboundTrackLabel
+            : outboundTrackLabel as String?,
+        partialResults: identical(partialResults, sdkOmittedValue)
+            ? this.partialResults
+            : partialResults as bool?,
+        languageCode: identical(languageCode, sdkOmittedValue)
+            ? this.languageCode
+            : languageCode as String?,
+        transcriptionEngine: identical(
+          transcriptionEngine,
+          sdkOmittedValue,
+        )
+            ? this.transcriptionEngine
+            : transcriptionEngine as String?,
+        profanityFilter: identical(profanityFilter, sdkOmittedValue)
+            ? this.profanityFilter
+            : profanityFilter as bool?,
+        speechModel: identical(speechModel, sdkOmittedValue)
+            ? this.speechModel
+            : speechModel as String?,
+        hints:
+            identical(hints, sdkOmittedValue) ? this.hints : hints as String?,
+        enableAutomaticPunctuation: identical(
+          enableAutomaticPunctuation,
+          sdkOmittedValue,
+        )
+            ? this.enableAutomaticPunctuation
+            : enableAutomaticPunctuation as bool?,
+        intelligenceService: identical(
+          intelligenceService,
+          sdkOmittedValue,
+        )
+            ? this.intelligenceService
+            : intelligenceService as String?,
+        conversationConfiguration: identical(
+          conversationConfiguration,
+          sdkOmittedValue,
+        )
+            ? this.conversationConfiguration
+            : conversationConfiguration as String?,
+        conversationId: identical(conversationId, sdkOmittedValue)
+            ? this.conversationId
+            : conversationId as String?,
+        transcriptionConfigurationId: identical(
+          transcriptionConfigurationId,
+          sdkOmittedValue,
+        )
+            ? this.transcriptionConfigurationId
+            : transcriptionConfigurationId as String?,
+        enableProviderData: identical(
+          enableProviderData,
+          sdkOmittedValue,
+        )
+            ? this.enableProviderData
+            : enableProviderData as bool?,
+      );
 
-  factory CreateCallsTranscriptionsRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateCallsTranscriptionsRequestBody(
-    name: json['Name'] as String?,
-    track: json['Track'] != null ? RealtimeTranscriptionEnumTrack.fromJson(json['Track'] as String) : null,
-    statusCallbackUrl: json['StatusCallbackUrl'] as String?,
-    statusCallbackMethod: json['StatusCallbackMethod'] != null
-      ? CreateCallsTranscriptionsRequestBodyStatusCallbackMethod.fromJson(json['StatusCallbackMethod'] as String)
-      : null,
-    inboundTrackLabel: json['InboundTrackLabel'] as String?,
-    outboundTrackLabel: json['OutboundTrackLabel'] as String?,
-    partialResults: json['PartialResults'] as bool?,
-    languageCode: json['LanguageCode'] as String?,
-    transcriptionEngine: json['TranscriptionEngine'] as String?,
-    profanityFilter: json['ProfanityFilter'] as bool?,
-    speechModel: json['SpeechModel'] as String?,
-    hints: json['Hints'] as String?,
-    enableAutomaticPunctuation: json['EnableAutomaticPunctuation'] as bool?,
-    intelligenceService: json['IntelligenceService'] as String?,
-    conversationConfiguration: json['ConversationConfiguration'] as String?,
-    conversationId: json['ConversationId'] as String?,
-    transcriptionConfigurationId: json['TranscriptionConfigurationId'] as String?,
-    enableProviderData: json['EnableProviderData'] as bool?,
-  ), json);
+  factory CreateCallsTranscriptionsRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateCallsTranscriptionsRequestBody(
+            name: json['Name'] as String?,
+            track: json['Track'] != null
+                ? RealtimeTranscriptionEnumTrack.fromJson(
+                    json['Track'] as String)
+                : null,
+            statusCallbackUrl: json['StatusCallbackUrl'] as String?,
+            statusCallbackMethod: json['StatusCallbackMethod'] != null
+                ? CreateCallsTranscriptionsRequestBodyStatusCallbackMethod
+                    .fromJson(json['StatusCallbackMethod'] as String)
+                : null,
+            inboundTrackLabel: json['InboundTrackLabel'] as String?,
+            outboundTrackLabel: json['OutboundTrackLabel'] as String?,
+            partialResults: json['PartialResults'] as bool?,
+            languageCode: json['LanguageCode'] as String?,
+            transcriptionEngine: json['TranscriptionEngine'] as String?,
+            profanityFilter: json['ProfanityFilter'] as bool?,
+            speechModel: json['SpeechModel'] as String?,
+            hints: json['Hints'] as String?,
+            enableAutomaticPunctuation:
+                json['EnableAutomaticPunctuation'] as bool?,
+            intelligenceService: json['IntelligenceService'] as String?,
+            conversationConfiguration:
+                json['ConversationConfiguration'] as String?,
+            conversationId: json['ConversationId'] as String?,
+            transcriptionConfigurationId:
+                json['TranscriptionConfigurationId'] as String?,
+            enableProviderData: json['EnableProviderData'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'Name': value,
-    if (track case final value?) 'Track': value.toJson(),
-    if (statusCallbackUrl case final value?) 'StatusCallbackUrl': value,
-    if (statusCallbackMethod case final value?) 'StatusCallbackMethod': value.toJson(),
-    if (inboundTrackLabel case final value?) 'InboundTrackLabel': value,
-    if (outboundTrackLabel case final value?) 'OutboundTrackLabel': value,
-    if (partialResults case final value?) 'PartialResults': value,
-    if (languageCode case final value?) 'LanguageCode': value,
-    if (transcriptionEngine case final value?) 'TranscriptionEngine': value,
-    if (profanityFilter case final value?) 'ProfanityFilter': value,
-    if (speechModel case final value?) 'SpeechModel': value,
-    if (hints case final value?) 'Hints': value,
-    if (enableAutomaticPunctuation case final value?) 'EnableAutomaticPunctuation': value,
-    if (intelligenceService case final value?) 'IntelligenceService': value,
-    if (conversationConfiguration case final value?) 'ConversationConfiguration': value,
-    if (conversationId case final value?) 'ConversationId': value,
-    if (transcriptionConfigurationId case final value?) 'TranscriptionConfigurationId': value,
-    if (enableProviderData case final value?) 'EnableProviderData': value,
-  };
+        if (name case final value?) 'Name': value,
+        if (track case final value?) 'Track': value.toJson(),
+        if (statusCallbackUrl case final value?) 'StatusCallbackUrl': value,
+        if (statusCallbackMethod case final value?)
+          'StatusCallbackMethod': value.toJson(),
+        if (inboundTrackLabel case final value?) 'InboundTrackLabel': value,
+        if (outboundTrackLabel case final value?) 'OutboundTrackLabel': value,
+        if (partialResults case final value?) 'PartialResults': value,
+        if (languageCode case final value?) 'LanguageCode': value,
+        if (transcriptionEngine case final value?) 'TranscriptionEngine': value,
+        if (profanityFilter case final value?) 'ProfanityFilter': value,
+        if (speechModel case final value?) 'SpeechModel': value,
+        if (hints case final value?) 'Hints': value,
+        if (enableAutomaticPunctuation case final value?)
+          'EnableAutomaticPunctuation': value,
+        if (intelligenceService case final value?) 'IntelligenceService': value,
+        if (conversationConfiguration case final value?)
+          'ConversationConfiguration': value,
+        if (conversationId case final value?) 'ConversationId': value,
+        if (transcriptionConfigurationId case final value?)
+          'TranscriptionConfigurationId': value,
+        if (enableProviderData case final value?) 'EnableProviderData': value,
+      };
 }
 
 class UpdateCallsTranscriptionsRequestBody implements SdkJsonModel {
@@ -242,28 +321,35 @@ class UpdateCallsTranscriptionsRequestBody implements SdkJsonModel {
 
   const UpdateCallsTranscriptionsRequestBody({required this.status});
 
-  UpdateCallsTranscriptionsRequestBody Function({
-    RealtimeTranscriptionEnumUpdateStatus status
-  }) get copyWith => _copyWith;
+  UpdateCallsTranscriptionsRequestBody Function(
+      {RealtimeTranscriptionEnumUpdateStatus status}) get copyWith => _copyWith;
 
   UpdateCallsTranscriptionsRequestBody _copyWith(
-    {Object? status = sdkOmittedValue}
-  ) => UpdateCallsTranscriptionsRequestBody(
-    status: identical(status, sdkOmittedValue) ? this.status : status as RealtimeTranscriptionEnumUpdateStatus,
-  );
+          {Object? status = sdkOmittedValue}) =>
+      UpdateCallsTranscriptionsRequestBody(
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as RealtimeTranscriptionEnumUpdateStatus,
+      );
 
-  factory UpdateCallsTranscriptionsRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UpdateCallsTranscriptionsRequestBody(
-    status: sdkRequired<RealtimeTranscriptionEnumUpdateStatus>(
-      json['Status'] != null ? RealtimeTranscriptionEnumUpdateStatus.fromJson(json['Status'] as String) : null,
-      'Status',
-    ),
-  ), json);
+  factory UpdateCallsTranscriptionsRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UpdateCallsTranscriptionsRequestBody(
+            status: sdkRequired<RealtimeTranscriptionEnumUpdateStatus>(
+              json['Status'] != null
+                  ? RealtimeTranscriptionEnumUpdateStatus.fromJson(
+                      json['Status'] as String)
+                  : null,
+              'Status',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'Status': status.toJson(),
-  };
+        'Status': status.toJson(),
+      };
 }
 
 class ListRecordingsResponse implements SdkJsonModel {
@@ -311,47 +397,63 @@ class ListRecordingsResponse implements SdkJsonModel {
     Object? start = sdkOmittedValue,
     Object? uri = sdkOmittedValue,
     Object? recordings = sdkOmittedValue,
-  }) => ListRecordingsResponse(
-    end: identical(end, sdkOmittedValue) ? this.end : end as int?,
-    firstPageUri: identical(firstPageUri, sdkOmittedValue) ? this.firstPageUri : firstPageUri as String?,
-    nextPageUri: identical(nextPageUri, sdkOmittedValue) ? this.nextPageUri : nextPageUri as String?,
-    page: identical(page, sdkOmittedValue) ? this.page : page as int?,
-    pageSize: identical(pageSize, sdkOmittedValue) ? this.pageSize : pageSize as int?,
-    previousPageUri: identical(previousPageUri, sdkOmittedValue) ? this.previousPageUri : previousPageUri as String?,
-    start: identical(start, sdkOmittedValue) ? this.start : start as int?,
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-    recordings: identical(
-      recordings,
-      sdkOmittedValue,
-    ) ? this.recordings : recordings as List<ApiV2010AccountRecording>?,
-  );
+  }) =>
+      ListRecordingsResponse(
+        end: identical(end, sdkOmittedValue) ? this.end : end as int?,
+        firstPageUri: identical(firstPageUri, sdkOmittedValue)
+            ? this.firstPageUri
+            : firstPageUri as String?,
+        nextPageUri: identical(nextPageUri, sdkOmittedValue)
+            ? this.nextPageUri
+            : nextPageUri as String?,
+        page: identical(page, sdkOmittedValue) ? this.page : page as int?,
+        pageSize: identical(pageSize, sdkOmittedValue)
+            ? this.pageSize
+            : pageSize as int?,
+        previousPageUri: identical(previousPageUri, sdkOmittedValue)
+            ? this.previousPageUri
+            : previousPageUri as String?,
+        start: identical(start, sdkOmittedValue) ? this.start : start as int?,
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+        recordings: identical(
+          recordings,
+          sdkOmittedValue,
+        )
+            ? this.recordings
+            : recordings as List<ApiV2010AccountRecording>?,
+      );
 
-  factory ListRecordingsResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListRecordingsResponse(
-    end: (json['end'] as num?)?.toInt(),
-    firstPageUri: json['first_page_uri'] as String?,
-    nextPageUri: json['next_page_uri'] as String?,
-    page: (json['page'] as num?)?.toInt(),
-    pageSize: (json['page_size'] as num?)?.toInt(),
-    previousPageUri: json['previous_page_uri'] as String?,
-    start: (json['start'] as num?)?.toInt(),
-    uri: json['uri'] as String?,
-    recordings: (json['recordings'] as List?)?.map(
-      (e) => ApiV2010AccountRecording.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ListRecordingsResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListRecordingsResponse(
+            end: (json['end'] as num?)?.toInt(),
+            firstPageUri: json['first_page_uri'] as String?,
+            nextPageUri: json['next_page_uri'] as String?,
+            page: (json['page'] as num?)?.toInt(),
+            pageSize: (json['page_size'] as num?)?.toInt(),
+            previousPageUri: json['previous_page_uri'] as String?,
+            start: (json['start'] as num?)?.toInt(),
+            uri: json['uri'] as String?,
+            recordings: (json['recordings'] as List?)
+                ?.map((e) => ApiV2010AccountRecording.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (end case final value?) 'end': value,
-    if (firstPageUri case final value?) 'first_page_uri': value,
-    if (nextPageUri case final value?) 'next_page_uri': value,
-    if (page case final value?) 'page': value,
-    if (pageSize case final value?) 'page_size': value,
-    if (previousPageUri case final value?) 'previous_page_uri': value,
-    if (start case final value?) 'start': value,
-    if (uri case final value?) 'uri': value,
-    if (recordings case final value?) 'recordings': value.map((item) => item.toJson()).toList(),
-  };
+        if (end case final value?) 'end': value,
+        if (firstPageUri case final value?) 'first_page_uri': value,
+        if (nextPageUri case final value?) 'next_page_uri': value,
+        if (page case final value?) 'page': value,
+        if (pageSize case final value?) 'page_size': value,
+        if (previousPageUri case final value?) 'previous_page_uri': value,
+        if (start case final value?) 'start': value,
+        if (uri case final value?) 'uri': value,
+        if (recordings case final value?)
+          'recordings': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class ListRecordingsAddOnResultsResponse implements SdkJsonModel {
@@ -399,46 +501,64 @@ class ListRecordingsAddOnResultsResponse implements SdkJsonModel {
     Object? start = sdkOmittedValue,
     Object? uri = sdkOmittedValue,
     Object? addOnResults = sdkOmittedValue,
-  }) => ListRecordingsAddOnResultsResponse(
-    end: identical(end, sdkOmittedValue) ? this.end : end as int?,
-    firstPageUri: identical(firstPageUri, sdkOmittedValue) ? this.firstPageUri : firstPageUri as String?,
-    nextPageUri: identical(nextPageUri, sdkOmittedValue) ? this.nextPageUri : nextPageUri as String?,
-    page: identical(page, sdkOmittedValue) ? this.page : page as int?,
-    pageSize: identical(pageSize, sdkOmittedValue) ? this.pageSize : pageSize as int?,
-    previousPageUri: identical(previousPageUri, sdkOmittedValue) ? this.previousPageUri : previousPageUri as String?,
-    start: identical(start, sdkOmittedValue) ? this.start : start as int?,
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-    addOnResults: identical(
-      addOnResults,
-      sdkOmittedValue,
-    ) ? this.addOnResults : addOnResults as List<ApiV2010AccountRecordingRecordingAddOnResult>?,
-  );
+  }) =>
+      ListRecordingsAddOnResultsResponse(
+        end: identical(end, sdkOmittedValue) ? this.end : end as int?,
+        firstPageUri: identical(firstPageUri, sdkOmittedValue)
+            ? this.firstPageUri
+            : firstPageUri as String?,
+        nextPageUri: identical(nextPageUri, sdkOmittedValue)
+            ? this.nextPageUri
+            : nextPageUri as String?,
+        page: identical(page, sdkOmittedValue) ? this.page : page as int?,
+        pageSize: identical(pageSize, sdkOmittedValue)
+            ? this.pageSize
+            : pageSize as int?,
+        previousPageUri: identical(previousPageUri, sdkOmittedValue)
+            ? this.previousPageUri
+            : previousPageUri as String?,
+        start: identical(start, sdkOmittedValue) ? this.start : start as int?,
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+        addOnResults: identical(
+          addOnResults,
+          sdkOmittedValue,
+        )
+            ? this.addOnResults
+            : addOnResults
+                as List<ApiV2010AccountRecordingRecordingAddOnResult>?,
+      );
 
-  factory ListRecordingsAddOnResultsResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListRecordingsAddOnResultsResponse(
-    end: (json['end'] as num?)?.toInt(),
-    firstPageUri: json['first_page_uri'] as String?,
-    nextPageUri: json['next_page_uri'] as String?,
-    page: (json['page'] as num?)?.toInt(),
-    pageSize: (json['page_size'] as num?)?.toInt(),
-    previousPageUri: json['previous_page_uri'] as String?,
-    start: (json['start'] as num?)?.toInt(),
-    uri: json['uri'] as String?,
-    addOnResults: (json['add_on_results'] as List?)?.map(
-      (e) => ApiV2010AccountRecordingRecordingAddOnResult.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ListRecordingsAddOnResultsResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListRecordingsAddOnResultsResponse(
+            end: (json['end'] as num?)?.toInt(),
+            firstPageUri: json['first_page_uri'] as String?,
+            nextPageUri: json['next_page_uri'] as String?,
+            page: (json['page'] as num?)?.toInt(),
+            pageSize: (json['page_size'] as num?)?.toInt(),
+            previousPageUri: json['previous_page_uri'] as String?,
+            start: (json['start'] as num?)?.toInt(),
+            uri: json['uri'] as String?,
+            addOnResults: (json['add_on_results'] as List?)
+                ?.map((e) =>
+                    ApiV2010AccountRecordingRecordingAddOnResult.fromJson(
+                        e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (end case final value?) 'end': value,
-    if (firstPageUri case final value?) 'first_page_uri': value,
-    if (nextPageUri case final value?) 'next_page_uri': value,
-    if (page case final value?) 'page': value,
-    if (pageSize case final value?) 'page_size': value,
-    if (previousPageUri case final value?) 'previous_page_uri': value,
-    if (start case final value?) 'start': value,
-    if (uri case final value?) 'uri': value,
-    if (addOnResults case final value?) 'add_on_results': value.map((item) => item.toJson()).toList(),
-  };
+        if (end case final value?) 'end': value,
+        if (firstPageUri case final value?) 'first_page_uri': value,
+        if (nextPageUri case final value?) 'next_page_uri': value,
+        if (page case final value?) 'page': value,
+        if (pageSize case final value?) 'page_size': value,
+        if (previousPageUri case final value?) 'previous_page_uri': value,
+        if (start case final value?) 'start': value,
+        if (uri case final value?) 'uri': value,
+        if (addOnResults case final value?)
+          'add_on_results': value.map((item) => item.toJson()).toList(),
+      };
 }

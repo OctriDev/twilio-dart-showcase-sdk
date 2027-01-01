@@ -11,6 +11,7 @@ class RecordingsNamespace {
     addOnResults = RecordingsAddOnResultsNamespace(config);
     transcriptions = RecordingsTranscriptionsNamespace(config);
   }
+
   /// Retrieves a recording by its SID. Set `IncludeSoftDeleted` to include metadata for recordings that have been
   /// deleted; that metadata is retained for 40 days.
   ///
@@ -75,5 +76,4 @@ class RecordingsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

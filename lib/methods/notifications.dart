@@ -18,23 +18,25 @@ import '../types.dart';
 ///   Notification resource to fetch.
 /// [sid] The Twilio-provided string that uniquely identifies the Notification
 ///   resource to fetch.
-Future<ApiV2010AccountNotificationInstance>
-    fetchNotifications(ClientConfig config,
-        {required String accountSid,
-        required String sid,
-        RequestOptions? requestOptions}) async {
+Future<ApiV2010AccountNotificationInstance> fetchNotifications(
+    ClientConfig config,
+    {required String accountSid,
+    required String sid,
+    RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^NO[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountNotificationInstance>('GET',
+  return (await sdkRequest<ApiV2010AccountNotificationInstance>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Notifications'
               '/${SdkUtils.pathSegment('Sid', sid)}.json',
           config: config,
           operationId: 'fetchNotifications',
-          fromJsonRaw: (value) => ApiV2010AccountNotificationInstance.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiV2010AccountNotificationInstance.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -94,7 +96,8 @@ Future<ListNotificationsResponse> listNotifications(ClientConfig config,
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListNotificationsResponse>('GET',
+  return (await sdkRequest<ListNotificationsResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}'
               '/Notifications.json',
@@ -109,7 +112,8 @@ Future<ListNotificationsResponse> listNotifications(ClientConfig config,
             'PageToken': pageToken
           },
           operationId: 'listNotifications',
-          fromJsonRaw: (value) => ListNotificationsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListNotificationsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }

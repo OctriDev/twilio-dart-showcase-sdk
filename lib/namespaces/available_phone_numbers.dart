@@ -6,6 +6,7 @@ part of '../twilio.dart';
 class AvailablePhoneNumbersNamespace {
   final ClientConfig _config;
   AvailablePhoneNumbersNamespace(ClientConfig config) : _config = config;
+
   /// Lists the countries for which phone numbers are available to an account. Use the returned country codes to
   /// retrieve country details or browse available numbers for a specific country.
   Future<ListAvailablePhoneNumbersResponse> list(
@@ -122,7 +123,8 @@ class AvailablePhoneNumbersNamespace {
           int? page,
           String? pageToken,
           RequestOptions? requestOptions}) async {
-    return available_phone_numbers_methods.listAvailablePhoneNumbersMachineToMachine(
+    return available_phone_numbers_methods
+        .listAvailablePhoneNumbersMachineToMachine(
       _config,
       accountSid: accountSid,
       countryCode: countryCode,
@@ -153,32 +155,31 @@ class AvailablePhoneNumbersNamespace {
 
   /// Lists available mobile phone numbers in a specified country. Filter results by capabilities, number pattern, or
   /// geographic details to find numbers that meet your requirements.
-  Future<ListAvailablePhoneNumbersMobileResponse>
-      listMobile(
-          {required String accountSid,
-          required String countryCode,
-          int? areaCode,
-          String? contains,
-          bool? smsEnabled,
-          bool? mmsEnabled,
-          bool? voiceEnabled,
-          bool? excludeAllAddressRequired,
-          bool? excludeLocalAddressRequired,
-          bool? excludeForeignAddressRequired,
-          bool? beta,
-          String? nearNumber,
-          String? nearLatLong,
-          int? distance,
-          String? inPostalCode,
-          String? inRegion,
-          String? inRateCenter,
-          String? inLata,
-          String? inLocality,
-          bool? faxEnabled,
-          int? pageSize,
-          int? page,
-          String? pageToken,
-          RequestOptions? requestOptions}) async {
+  Future<ListAvailablePhoneNumbersMobileResponse> listMobile(
+      {required String accountSid,
+      required String countryCode,
+      int? areaCode,
+      String? contains,
+      bool? smsEnabled,
+      bool? mmsEnabled,
+      bool? voiceEnabled,
+      bool? excludeAllAddressRequired,
+      bool? excludeLocalAddressRequired,
+      bool? excludeForeignAddressRequired,
+      bool? beta,
+      String? nearNumber,
+      String? nearLatLong,
+      int? distance,
+      String? inPostalCode,
+      String? inRegion,
+      String? inRateCenter,
+      String? inLata,
+      String? inLocality,
+      bool? faxEnabled,
+      int? pageSize,
+      int? page,
+      String? pageToken,
+      RequestOptions? requestOptions}) async {
     return available_phone_numbers_methods.listAvailablePhoneNumbersMobile(
       _config,
       accountSid: accountSid,
@@ -210,32 +211,31 @@ class AvailablePhoneNumbersNamespace {
 
   /// Lists available national phone numbers in a specified country. Filter results by capabilities, number pattern, or
   /// geographic details to find numbers that meet your requirements.
-  Future<ListAvailablePhoneNumbersNationalResponse>
-      listNational(
-          {required String accountSid,
-          required String countryCode,
-          int? areaCode,
-          String? contains,
-          bool? smsEnabled,
-          bool? mmsEnabled,
-          bool? voiceEnabled,
-          bool? excludeAllAddressRequired,
-          bool? excludeLocalAddressRequired,
-          bool? excludeForeignAddressRequired,
-          bool? beta,
-          String? nearNumber,
-          String? nearLatLong,
-          int? distance,
-          String? inPostalCode,
-          String? inRegion,
-          String? inRateCenter,
-          String? inLata,
-          String? inLocality,
-          bool? faxEnabled,
-          int? pageSize,
-          int? page,
-          String? pageToken,
-          RequestOptions? requestOptions}) async {
+  Future<ListAvailablePhoneNumbersNationalResponse> listNational(
+      {required String accountSid,
+      required String countryCode,
+      int? areaCode,
+      String? contains,
+      bool? smsEnabled,
+      bool? mmsEnabled,
+      bool? voiceEnabled,
+      bool? excludeAllAddressRequired,
+      bool? excludeLocalAddressRequired,
+      bool? excludeForeignAddressRequired,
+      bool? beta,
+      String? nearNumber,
+      String? nearLatLong,
+      int? distance,
+      String? inPostalCode,
+      String? inRegion,
+      String? inRateCenter,
+      String? inLata,
+      String? inLocality,
+      bool? faxEnabled,
+      int? pageSize,
+      int? page,
+      String? pageToken,
+      RequestOptions? requestOptions}) async {
     return available_phone_numbers_methods.listAvailablePhoneNumbersNational(
       _config,
       accountSid: accountSid,
@@ -267,32 +267,31 @@ class AvailablePhoneNumbersNamespace {
 
   /// Lists available shared-cost phone numbers in a specified country. Filter results by capabilities, number pattern,
   /// or geographic details to find numbers that meet your requirements.
-  Future<ListAvailablePhoneNumbersSharedCostResponse>
-      listSharedCost(
-          {required String accountSid,
-          required String countryCode,
-          int? areaCode,
-          String? contains,
-          bool? smsEnabled,
-          bool? mmsEnabled,
-          bool? voiceEnabled,
-          bool? excludeAllAddressRequired,
-          bool? excludeLocalAddressRequired,
-          bool? excludeForeignAddressRequired,
-          bool? beta,
-          String? nearNumber,
-          String? nearLatLong,
-          int? distance,
-          String? inPostalCode,
-          String? inRegion,
-          String? inRateCenter,
-          String? inLata,
-          String? inLocality,
-          bool? faxEnabled,
-          int? pageSize,
-          int? page,
-          String? pageToken,
-          RequestOptions? requestOptions}) async {
+  Future<ListAvailablePhoneNumbersSharedCostResponse> listSharedCost(
+      {required String accountSid,
+      required String countryCode,
+      int? areaCode,
+      String? contains,
+      bool? smsEnabled,
+      bool? mmsEnabled,
+      bool? voiceEnabled,
+      bool? excludeAllAddressRequired,
+      bool? excludeLocalAddressRequired,
+      bool? excludeForeignAddressRequired,
+      bool? beta,
+      String? nearNumber,
+      String? nearLatLong,
+      int? distance,
+      String? inPostalCode,
+      String? inRegion,
+      String? inRateCenter,
+      String? inLata,
+      String? inLocality,
+      bool? faxEnabled,
+      int? pageSize,
+      int? page,
+      String? pageToken,
+      RequestOptions? requestOptions}) async {
     return available_phone_numbers_methods.listAvailablePhoneNumbersSharedCost(
       _config,
       accountSid: accountSid,
@@ -324,32 +323,31 @@ class AvailablePhoneNumbersNamespace {
 
   /// Lists available toll-free phone numbers in a specified country. Filter results by capabilities, number pattern, or
   /// geographic details to find numbers that meet your requirements.
-  Future<ListAvailablePhoneNumbersTollFreeResponse>
-      listTollFree(
-          {required String accountSid,
-          required String countryCode,
-          int? areaCode,
-          String? contains,
-          bool? smsEnabled,
-          bool? mmsEnabled,
-          bool? voiceEnabled,
-          bool? excludeAllAddressRequired,
-          bool? excludeLocalAddressRequired,
-          bool? excludeForeignAddressRequired,
-          bool? beta,
-          String? nearNumber,
-          String? nearLatLong,
-          int? distance,
-          String? inPostalCode,
-          String? inRegion,
-          String? inRateCenter,
-          String? inLata,
-          String? inLocality,
-          bool? faxEnabled,
-          int? pageSize,
-          int? page,
-          String? pageToken,
-          RequestOptions? requestOptions}) async {
+  Future<ListAvailablePhoneNumbersTollFreeResponse> listTollFree(
+      {required String accountSid,
+      required String countryCode,
+      int? areaCode,
+      String? contains,
+      bool? smsEnabled,
+      bool? mmsEnabled,
+      bool? voiceEnabled,
+      bool? excludeAllAddressRequired,
+      bool? excludeLocalAddressRequired,
+      bool? excludeForeignAddressRequired,
+      bool? beta,
+      String? nearNumber,
+      String? nearLatLong,
+      int? distance,
+      String? inPostalCode,
+      String? inRegion,
+      String? inRateCenter,
+      String? inLata,
+      String? inLocality,
+      bool? faxEnabled,
+      int? pageSize,
+      int? page,
+      String? pageToken,
+      RequestOptions? requestOptions}) async {
     return available_phone_numbers_methods.listAvailablePhoneNumbersTollFree(
       _config,
       accountSid: accountSid,
@@ -434,5 +432,4 @@ class AvailablePhoneNumbersNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

@@ -28,14 +28,16 @@ Future<ApiV2010AccountQueueMember> fetchQueuesMembers(ClientConfig config,
   validateLength('QueueSid', queueSid, min: 34, max: 34);
   sdkValidatePattern('QueueSid', queueSid, '^QU[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountQueueMember>('GET',
+  return (await sdkRequest<ApiV2010AccountQueueMember>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Queues'
               '/${SdkUtils.pathSegment('QueueSid', queueSid)}/Members'
               '/${SdkUtils.pathSegment('CallSid', callSid)}.json',
           config: config,
           operationId: 'fetchQueuesMembers',
-          fromJsonRaw: (value) => ApiV2010AccountQueueMember.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiV2010AccountQueueMember.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -68,7 +70,8 @@ Future<ApiV2010AccountQueueMember> updateQueuesMembers(ClientConfig config,
   sdkValidatePattern('QueueSid', queueSid, '^QU[0-9a-fA-F]{32}\$');
   sdkValidateUri('Url', url);
 
-  return (await sdkRequest<ApiV2010AccountQueueMember>('POST',
+  return (await sdkRequest<ApiV2010AccountQueueMember>(
+          'POST',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Queues'
               '/${SdkUtils.pathSegment('QueueSid', queueSid)}/Members'
@@ -77,7 +80,8 @@ Future<ApiV2010AccountQueueMember> updateQueuesMembers(ClientConfig config,
           body: {'Url': url, 'Method': SdkUtils.optional(method)},
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'updateQueuesMembers',
-          fromJsonRaw: (value) => ApiV2010AccountQueueMember.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiV2010AccountQueueMember.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -113,14 +117,16 @@ Future<ListQueuesMembersResponse> listQueuesMembers(ClientConfig config,
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListQueuesMembersResponse>('GET',
+  return (await sdkRequest<ListQueuesMembersResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Queues'
               '/${SdkUtils.pathSegment('QueueSid', queueSid)}/Members.json',
           config: config,
           query: {'PageSize': pageSize, 'Page': page, 'PageToken': pageToken},
           operationId: 'listQueuesMembers',
-          fromJsonRaw: (value) => ListQueuesMembersResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListQueuesMembersResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }

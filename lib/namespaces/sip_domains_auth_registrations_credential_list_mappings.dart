@@ -5,7 +5,10 @@ part of '../twilio.dart';
 
 class SipDomainsAuthRegistrationsCredentialListMappingsNamespace {
   final ClientConfig _config;
-  SipDomainsAuthRegistrationsCredentialListMappingsNamespace(ClientConfig config) : _config = config;
+  SipDomainsAuthRegistrationsCredentialListMappingsNamespace(
+      ClientConfig config)
+      : _config = config;
+
   /// Creates a credential list mapping for a SIP domain. Submit the `CredentialListSid` of the credential list to
   /// associate with the domain, using form-encoded request data.
   ///
@@ -16,7 +19,8 @@ class SipDomainsAuthRegistrationsCredentialListMappingsNamespace {
           required String domainSid,
           required String credentialListSid,
           RequestOptions? requestOptions}) async {
-    return auth_registrations_credential_list_mappings_methods.createSipDomainsAuthRegistrationsCredentialListMappings(
+    return auth_registrations_credential_list_mappings_methods
+        .createSipDomainsAuthRegistrationsCredentialListMappings(
       _config,
       accountSid: accountSid,
       domainSid: domainSid,
@@ -29,15 +33,15 @@ class SipDomainsAuthRegistrationsCredentialListMappingsNamespace {
   /// pagination through the results.
   ///
   /// Retrieve a list of credential list mappings belonging to the domain used in the request
-  Future<ListSipDomainsAuthRegistrationsCredentialListMappingsResponse>
-      list(
-          {required String accountSid,
-          required String domainSid,
-          int? pageSize,
-          int? page,
-          String? pageToken,
-          RequestOptions? requestOptions}) async {
-    return auth_registrations_credential_list_mappings_methods.listSipDomainsAuthRegistrationsCredentialListMappings(
+  Future<ListSipDomainsAuthRegistrationsCredentialListMappingsResponse> list(
+      {required String accountSid,
+      required String domainSid,
+      int? pageSize,
+      int? page,
+      String? pageToken,
+      RequestOptions? requestOptions}) async {
+    return auth_registrations_credential_list_mappings_methods
+        .listSipDomainsAuthRegistrationsCredentialListMappings(
       _config,
       accountSid: accountSid,
       domainSid: domainSid,
@@ -58,7 +62,8 @@ class SipDomainsAuthRegistrationsCredentialListMappingsNamespace {
           required String domainSid,
           required String sid,
           RequestOptions? requestOptions}) async {
-    return auth_registrations_credential_list_mappings_methods.fetchSipDomainsAuthRegistrationsCredentialListMappings(
+    return auth_registrations_credential_list_mappings_methods
+        .fetchSipDomainsAuthRegistrationsCredentialListMappings(
       _config,
       accountSid: accountSid,
       domainSid: domainSid,
@@ -73,7 +78,8 @@ class SipDomainsAuthRegistrationsCredentialListMappingsNamespace {
       required String domainSid,
       required String sid,
       RequestOptions? requestOptions}) async {
-    return auth_registrations_credential_list_mappings_methods.deleteSipDomainsAuthRegistrationsCredentialListMappings(
+    return auth_registrations_credential_list_mappings_methods
+        .deleteSipDomainsAuthRegistrationsCredentialListMappings(
       _config,
       accountSid: accountSid,
       domainSid: domainSid,
@@ -81,5 +87,4 @@ class SipDomainsAuthRegistrationsCredentialListMappingsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

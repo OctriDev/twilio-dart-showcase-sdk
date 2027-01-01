@@ -6,57 +6,73 @@ part of 'api20100401_call.dart';
 class ApiV2010AccountCall implements SdkJsonModel {
   /// The unique string that we created to identify this Call resource.
   final String? sid;
+
   /// The date and time in UTC that this resource was created specified in [RFC
   /// 2822](https://www.ietf.org/rfc/rfc2822.txt) format.
   final String? dateCreated;
+
   /// The date and time in UTC that this resource was last updated, specified in [RFC
   /// 2822](https://www.ietf.org/rfc/rfc2822.txt) format.
   final String? dateUpdated;
+
   /// The SID that identifies the call that created this leg.
   final String? parentCallSid;
+
   /// The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created this Call resource.
   final String? accountSid;
+
   /// The phone number, SIP address, Client identifier or SIM SID that received this call. Phone numbers are in
   /// [E.164](https://www.twilio.com/docs/glossary/what-e164) format (e.g., +16175551212). SIP addresses are formatted
   /// as `name@company.com`. Client identifiers are formatted `client:name`. SIM SIDs are formatted as `sim:sid`.
   final String? to;
+
   /// The phone number, SIP address or Client identifier that received this call. Formatted for display. Non-North
   /// American phone numbers are in [E.164](https://www.twilio.com/docs/glossary/what-e164) format (e.g.,
   /// +442071838750).
   final String? toFormatted;
+
   /// The phone number, SIP address, Client identifier or SIM SID that made this call. Phone numbers are in
   /// [E.164](https://www.twilio.com/docs/glossary/what-e164) format (e.g., +16175551212). SIP addresses are formatted
   /// as `name@company.com`. Client identifiers are formatted `client:name`. SIM SIDs are formatted as `sim:sid`.
   final String? from;
+
   /// The calling phone number, SIP address, or Client identifier formatted for display. Non-North American phone
   /// numbers are in [E.164](https://www.twilio.com/docs/glossary/what-e164) format (e.g., +442071838750).
   final String? fromFormatted;
+
   /// If the call was inbound, this is the SID of the IncomingPhoneNumber resource that received the call. If the call
   /// was outbound, it is the SID of the OutgoingCallerId resource from which the call was placed.
   final String? phoneNumberSid;
+
   /// The status of this call. Can be: `queued`, `ringing`, `in-progress`, `canceled`, `completed`, `failed`, `busy` or
   /// `no-answer`. See [Call Status Values](https://www.twilio.com/docs/voice/api/call-resource#call-status-values)
   /// below for more information.
   final CallEnumStatus? status;
+
   /// The start time of the call, given as UTC in [RFC
   /// 2822](https://www.php.net/manual/en/class.datetime.php#datetime.constants.rfc2822) format. Empty if the call has
   /// not yet been dialed.
   final String? startTime;
+
   /// The time the call ended, given as UTC in [RFC
   /// 2822](https://www.php.net/manual/en/class.datetime.php#datetime.constants.rfc2822) format. Empty if the call did
   /// not complete successfully.
   final String? endTime;
+
   /// The length of the call in seconds. This value is empty for busy, failed, unanswered, or ongoing calls.
   final String? duration;
+
   /// The charge for this call, in the currency associated with the account. Populated after the call is completed. May
   /// not be immediately available. The price associated with a call only reflects the charge for connectivity. Charges
   /// for other call-related features such as Answering Machine Detection, Text-To-Speech, and SIP REFER are not
   /// included in this value.
   final String? price;
+
   /// The currency in which `Price` is measured, in [ISO
   /// 4127](https://www.iso.org/iso/home/standards/currency_codes.htm) format (e.g., `USD`, `EUR`, `JPY`). Always
   /// capitalized for calls.
   final String? priceUnit;
+
   /// A string describing the direction of the call. Can be: `inbound` for inbound calls, `outbound-api` for calls
   /// initiated via the REST API or `outbound-dial` for calls initiated by a `&lt;Dial&gt;` verb. Using [Elastic SIP
   /// Trunking](https://www.twilio.com/docs/sip-trunking), the values can be
@@ -65,25 +81,34 @@ class ApiV2010AccountCall implements SdkJsonModel {
   /// [`trunking-originating`](https://www.twilio.com/docs/sip-trunking#origination) for incoming calls to your
   /// communications infrastructure from the PSTN.
   final String? direction;
+
   /// Either `human` or `machine` if this call was initiated with answering machine detection. Empty otherwise.
   final String? answeredBy;
+
   /// The API version used to create the call.
   final String? apiVersion;
+
   /// The forwarding phone number if this call was an incoming call forwarded from another number (depends on carrier
   /// supporting forwarding). Otherwise, empty.
   final String? forwardedFrom;
+
   /// The Group SID associated with this call. If no Group is associated with the call, the field is empty.
   final String? groupSid;
+
   /// The caller's name if this call was an incoming call to a phone number with caller ID Lookup enabled. Otherwise,
   /// empty.
   final String? callerName;
+
   /// The wait time in milliseconds before the call is placed.
   final String? queueTime;
+
   /// The unique identifier of the trunk resource that was used for this call. The field is empty if the call was not
   /// made using a SIP trunk or if the call is not terminated.
   final String? trunkSid;
+
   /// The URI of this resource, relative to `https://api.twilio.com`.
   final String? uri;
+
   /// A list of subresources available to this call, identified by their URIs relative to `https://api.twilio.com`.
   final Map<String, dynamic>? subresourceUris;
 
@@ -172,103 +197,153 @@ class ApiV2010AccountCall implements SdkJsonModel {
     Object? trunkSid = sdkOmittedValue,
     Object? uri = sdkOmittedValue,
     Object? subresourceUris = sdkOmittedValue,
-  }) => ApiV2010AccountCall(
-    sid: identical(sid, sdkOmittedValue) ? this.sid : sid as String?,
-    dateCreated: identical(dateCreated, sdkOmittedValue) ? this.dateCreated : dateCreated as String?,
-    dateUpdated: identical(dateUpdated, sdkOmittedValue) ? this.dateUpdated : dateUpdated as String?,
-    parentCallSid: identical(parentCallSid, sdkOmittedValue) ? this.parentCallSid : parentCallSid as String?,
-    accountSid: identical(accountSid, sdkOmittedValue) ? this.accountSid : accountSid as String?,
-    to: identical(to, sdkOmittedValue) ? this.to : to as String?,
-    toFormatted: identical(toFormatted, sdkOmittedValue) ? this.toFormatted : toFormatted as String?,
-    from: identical(from, sdkOmittedValue) ? this.from : from as String?,
-    fromFormatted: identical(fromFormatted, sdkOmittedValue) ? this.fromFormatted : fromFormatted as String?,
-    phoneNumberSid: identical(phoneNumberSid, sdkOmittedValue) ? this.phoneNumberSid : phoneNumberSid as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as CallEnumStatus?,
-    startTime: identical(startTime, sdkOmittedValue) ? this.startTime : startTime as String?,
-    endTime: identical(endTime, sdkOmittedValue) ? this.endTime : endTime as String?,
-    duration: identical(duration, sdkOmittedValue) ? this.duration : duration as String?,
-    price: identical(price, sdkOmittedValue) ? this.price : price as String?,
-    priceUnit: identical(priceUnit, sdkOmittedValue) ? this.priceUnit : priceUnit as String?,
-    direction: identical(direction, sdkOmittedValue) ? this.direction : direction as String?,
-    answeredBy: identical(answeredBy, sdkOmittedValue) ? this.answeredBy : answeredBy as String?,
-    apiVersion: identical(apiVersion, sdkOmittedValue) ? this.apiVersion : apiVersion as String?,
-    forwardedFrom: identical(forwardedFrom, sdkOmittedValue) ? this.forwardedFrom : forwardedFrom as String?,
-    groupSid: identical(groupSid, sdkOmittedValue) ? this.groupSid : groupSid as String?,
-    callerName: identical(callerName, sdkOmittedValue) ? this.callerName : callerName as String?,
-    queueTime: identical(queueTime, sdkOmittedValue) ? this.queueTime : queueTime as String?,
-    trunkSid: identical(trunkSid, sdkOmittedValue) ? this.trunkSid : trunkSid as String?,
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-    subresourceUris: identical(
-      subresourceUris,
-      sdkOmittedValue,
-    ) ? this.subresourceUris : subresourceUris as Map<String, dynamic>?,
-  );
+  }) =>
+      ApiV2010AccountCall(
+        sid: identical(sid, sdkOmittedValue) ? this.sid : sid as String?,
+        dateCreated: identical(dateCreated, sdkOmittedValue)
+            ? this.dateCreated
+            : dateCreated as String?,
+        dateUpdated: identical(dateUpdated, sdkOmittedValue)
+            ? this.dateUpdated
+            : dateUpdated as String?,
+        parentCallSid: identical(parentCallSid, sdkOmittedValue)
+            ? this.parentCallSid
+            : parentCallSid as String?,
+        accountSid: identical(accountSid, sdkOmittedValue)
+            ? this.accountSid
+            : accountSid as String?,
+        to: identical(to, sdkOmittedValue) ? this.to : to as String?,
+        toFormatted: identical(toFormatted, sdkOmittedValue)
+            ? this.toFormatted
+            : toFormatted as String?,
+        from: identical(from, sdkOmittedValue) ? this.from : from as String?,
+        fromFormatted: identical(fromFormatted, sdkOmittedValue)
+            ? this.fromFormatted
+            : fromFormatted as String?,
+        phoneNumberSid: identical(phoneNumberSid, sdkOmittedValue)
+            ? this.phoneNumberSid
+            : phoneNumberSid as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as CallEnumStatus?,
+        startTime: identical(startTime, sdkOmittedValue)
+            ? this.startTime
+            : startTime as String?,
+        endTime: identical(endTime, sdkOmittedValue)
+            ? this.endTime
+            : endTime as String?,
+        duration: identical(duration, sdkOmittedValue)
+            ? this.duration
+            : duration as String?,
+        price:
+            identical(price, sdkOmittedValue) ? this.price : price as String?,
+        priceUnit: identical(priceUnit, sdkOmittedValue)
+            ? this.priceUnit
+            : priceUnit as String?,
+        direction: identical(direction, sdkOmittedValue)
+            ? this.direction
+            : direction as String?,
+        answeredBy: identical(answeredBy, sdkOmittedValue)
+            ? this.answeredBy
+            : answeredBy as String?,
+        apiVersion: identical(apiVersion, sdkOmittedValue)
+            ? this.apiVersion
+            : apiVersion as String?,
+        forwardedFrom: identical(forwardedFrom, sdkOmittedValue)
+            ? this.forwardedFrom
+            : forwardedFrom as String?,
+        groupSid: identical(groupSid, sdkOmittedValue)
+            ? this.groupSid
+            : groupSid as String?,
+        callerName: identical(callerName, sdkOmittedValue)
+            ? this.callerName
+            : callerName as String?,
+        queueTime: identical(queueTime, sdkOmittedValue)
+            ? this.queueTime
+            : queueTime as String?,
+        trunkSid: identical(trunkSid, sdkOmittedValue)
+            ? this.trunkSid
+            : trunkSid as String?,
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+        subresourceUris: identical(
+          subresourceUris,
+          sdkOmittedValue,
+        )
+            ? this.subresourceUris
+            : subresourceUris as Map<String, dynamic>?,
+      );
 
-  factory ApiV2010AccountCall.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiV2010AccountCall(
-    sid: json['sid'] as String?,
-    dateCreated: json['date_created'] as String?,
-    dateUpdated: json['date_updated'] as String?,
-    parentCallSid: json['parent_call_sid'] as String?,
-    accountSid: json['account_sid'] as String?,
-    to: json['to'] as String?,
-    toFormatted: json['to_formatted'] as String?,
-    from: json['from'] as String?,
-    fromFormatted: json['from_formatted'] as String?,
-    phoneNumberSid: json['phone_number_sid'] as String?,
-    status: json['status'] != null ? CallEnumStatus.fromJson(json['status'] as String) : null,
-    startTime: json['start_time'] as String?,
-    endTime: json['end_time'] as String?,
-    duration: json['duration'] as String?,
-    price: json['price'] as String?,
-    priceUnit: json['price_unit'] as String?,
-    direction: json['direction'] as String?,
-    answeredBy: json['answered_by'] as String?,
-    apiVersion: json['api_version'] as String?,
-    forwardedFrom: json['forwarded_from'] as String?,
-    groupSid: json['group_sid'] as String?,
-    callerName: json['caller_name'] as String?,
-    queueTime: json['queue_time'] as String?,
-    trunkSid: json['trunk_sid'] as String?,
-    uri: json['uri'] as String?,
-    subresourceUris: json['subresource_uris'] == null ? null : json['subresource_uris'] as Map<String, dynamic>,
-  ), json);
+  factory ApiV2010AccountCall.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiV2010AccountCall(
+            sid: json['sid'] as String?,
+            dateCreated: json['date_created'] as String?,
+            dateUpdated: json['date_updated'] as String?,
+            parentCallSid: json['parent_call_sid'] as String?,
+            accountSid: json['account_sid'] as String?,
+            to: json['to'] as String?,
+            toFormatted: json['to_formatted'] as String?,
+            from: json['from'] as String?,
+            fromFormatted: json['from_formatted'] as String?,
+            phoneNumberSid: json['phone_number_sid'] as String?,
+            status: json['status'] != null
+                ? CallEnumStatus.fromJson(json['status'] as String)
+                : null,
+            startTime: json['start_time'] as String?,
+            endTime: json['end_time'] as String?,
+            duration: json['duration'] as String?,
+            price: json['price'] as String?,
+            priceUnit: json['price_unit'] as String?,
+            direction: json['direction'] as String?,
+            answeredBy: json['answered_by'] as String?,
+            apiVersion: json['api_version'] as String?,
+            forwardedFrom: json['forwarded_from'] as String?,
+            groupSid: json['group_sid'] as String?,
+            callerName: json['caller_name'] as String?,
+            queueTime: json['queue_time'] as String?,
+            trunkSid: json['trunk_sid'] as String?,
+            uri: json['uri'] as String?,
+            subresourceUris: json['subresource_uris'] == null
+                ? null
+                : json['subresource_uris'] as Map<String, dynamic>,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (sid case final value?) 'sid': value,
-    if (dateCreated case final value?) 'date_created': value,
-    if (dateUpdated case final value?) 'date_updated': value,
-    if (parentCallSid case final value?) 'parent_call_sid': value,
-    if (accountSid case final value?) 'account_sid': value,
-    if (to case final value?) 'to': value,
-    if (toFormatted case final value?) 'to_formatted': value,
-    if (from case final value?) 'from': value,
-    if (fromFormatted case final value?) 'from_formatted': value,
-    if (phoneNumberSid case final value?) 'phone_number_sid': value,
-    if (status case final value?) 'status': value.toJson(),
-    if (startTime case final value?) 'start_time': value,
-    if (endTime case final value?) 'end_time': value,
-    if (duration case final value?) 'duration': value,
-    if (price case final value?) 'price': value,
-    if (priceUnit case final value?) 'price_unit': value,
-    if (direction case final value?) 'direction': value,
-    if (answeredBy case final value?) 'answered_by': value,
-    if (apiVersion case final value?) 'api_version': value,
-    if (forwardedFrom case final value?) 'forwarded_from': value,
-    if (groupSid case final value?) 'group_sid': value,
-    if (callerName case final value?) 'caller_name': value,
-    if (queueTime case final value?) 'queue_time': value,
-    if (trunkSid case final value?) 'trunk_sid': value,
-    if (uri case final value?) 'uri': value,
-    if (subresourceUris case final value?) 'subresource_uris': value,
-  };
+        if (sid case final value?) 'sid': value,
+        if (dateCreated case final value?) 'date_created': value,
+        if (dateUpdated case final value?) 'date_updated': value,
+        if (parentCallSid case final value?) 'parent_call_sid': value,
+        if (accountSid case final value?) 'account_sid': value,
+        if (to case final value?) 'to': value,
+        if (toFormatted case final value?) 'to_formatted': value,
+        if (from case final value?) 'from': value,
+        if (fromFormatted case final value?) 'from_formatted': value,
+        if (phoneNumberSid case final value?) 'phone_number_sid': value,
+        if (status case final value?) 'status': value.toJson(),
+        if (startTime case final value?) 'start_time': value,
+        if (endTime case final value?) 'end_time': value,
+        if (duration case final value?) 'duration': value,
+        if (price case final value?) 'price': value,
+        if (priceUnit case final value?) 'price_unit': value,
+        if (direction case final value?) 'direction': value,
+        if (answeredBy case final value?) 'answered_by': value,
+        if (apiVersion case final value?) 'api_version': value,
+        if (forwardedFrom case final value?) 'forwarded_from': value,
+        if (groupSid case final value?) 'group_sid': value,
+        if (callerName case final value?) 'caller_name': value,
+        if (queueTime case final value?) 'queue_time': value,
+        if (trunkSid case final value?) 'trunk_sid': value,
+        if (uri case final value?) 'uri': value,
+        if (subresourceUris case final value?) 'subresource_uris': value,
+      };
 }
 
 /// The status of this call. Can be: `queued`, `ringing`, `in-progress`, `canceled`, `completed`, `failed`, `busy` or
 /// `no-answer`. See [Call Status Values](https://www.twilio.com/docs/voice/api/call-resource#call-status-values) below
 /// for more information.
 final class CallEnumStatus {
-
   final String value;
 
   const CallEnumStatus._(this.value);
@@ -286,31 +361,37 @@ final class CallEnumStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CallEnumStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CallEnumStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class CallEnumUpdateStatus {
-
   final String value;
 
   const CallEnumUpdateStatus._(this.value);
 
-  factory CallEnumUpdateStatus.fromJson(String value) => CallEnumUpdateStatus._(value);
+  factory CallEnumUpdateStatus.fromJson(String value) =>
+      CallEnumUpdateStatus._(value);
 
   static const canceled = CallEnumUpdateStatus._('canceled');
   static const completed = CallEnumUpdateStatus._('completed');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CallEnumUpdateStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CallEnumUpdateStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

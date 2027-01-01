@@ -26,13 +26,15 @@ Future<ApiV2010AccountTranscription> fetchTranscriptions(ClientConfig config,
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^TR[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountTranscription>('GET',
+  return (await sdkRequest<ApiV2010AccountTranscription>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Transcriptions'
               '/${SdkUtils.pathSegment('Sid', sid)}.json',
           config: config,
           operationId: 'fetchTranscriptions',
-          fromJsonRaw: (value) => ApiV2010AccountTranscription.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiV2010AccountTranscription.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -53,7 +55,8 @@ Future<void> deleteTranscriptions(ClientConfig config,
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^TR[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Transcriptions'
               '/${SdkUtils.pathSegment('Sid', sid)}.json',
@@ -91,14 +94,16 @@ Future<ListTranscriptionsResponse> listTranscriptions(ClientConfig config,
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListTranscriptionsResponse>('GET',
+  return (await sdkRequest<ListTranscriptionsResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}'
               '/Transcriptions.json',
           config: config,
           query: {'PageSize': pageSize, 'Page': page, 'PageToken': pageToken},
           operationId: 'listTranscriptions',
-          fromJsonRaw: (value) => ListTranscriptionsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListTranscriptionsResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
