@@ -68,6 +68,33 @@ class AddressesNamespace {
     );
   }
 
+  /// Lists address resources associated with a specific account. Filter the results by customer name, friendly name,
+  /// emergency-calling status, or ISO country code, and use the pagination parameters to navigate the results.
+  Stream<ApiV2010AccountAddress> listPaginated({
+    required String accountSid,
+    String? customerName,
+    String? friendlyName,
+    bool? emergencyEnabled,
+    String? isoCountry,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }) async* {
+    yield* addresses_methods.listAddressesPaginated(
+      _config,
+      accountSid: accountSid,
+      customerName: customerName,
+      friendlyName: friendlyName,
+      emergencyEnabled: emergencyEnabled,
+      isoCountry: isoCountry,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    );
+  }
+
   /// Deletes a specific address resource associated with an account. Supply the account SID and address SID to identify
   /// the address to remove.
   Future<void> delete(

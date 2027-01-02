@@ -48,6 +48,29 @@ class SipDomainsAuthRegistrationsCredentialListMappingsNamespace {
     );
   }
 
+  /// Lists credential list mappings associated with a SIP domain. Use `PageSize`, `Page`, and `PageToken` to control
+  /// pagination through the results.
+  ///
+  /// Retrieve a list of credential list mappings belonging to the domain used in the request
+  Stream<ApiV2010AccountSipSipDomainSipAuthSipAuthRegistrationsSipAuthRegistrationsCredentialListMapping> listPaginated({
+    required String accountSid,
+    required String domainSid,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }) async* {
+    yield* auth_registrations_credential_list_mappings_methods.listSipDomainsAuthRegistrationsCredentialListMappingsPaginated(
+      _config,
+      accountSid: accountSid,
+      domainSid: domainSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    );
+  }
+
   /// Retrieves a specific credential list mapping from a SIP domain. Provide the account, domain, and mapping SIDs to
   /// identify the mapping to fetch.
   ///

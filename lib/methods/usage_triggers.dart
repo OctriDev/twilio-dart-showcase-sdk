@@ -241,3 +241,100 @@ Future<ListUsageTriggersResponse> listUsageTriggers(ClientConfig config,
           options: requestOptions))
       .data;
 }
+
+/// Lists usage triggers belonging to an account. Filter the results by recurrence, trigger field, or usage category,
+/// and use the page parameters to navigate the results. The response includes pagination metadata and the matching
+/// usage triggers.
+///
+/// Retrieve a list of usage-triggers belonging to the account used to make the request
+///
+/// [accountSid] The SID of the
+///   [Account](https://www.twilio.com/docs/iam/api/account) that created the
+///   UsageTrigger resources to read.
+/// [recurring] The frequency of recurring UsageTriggers to read. Can be:
+///   `daily`, `monthly`, or `yearly` to read recurring UsageTriggers. An empty
+///   value or a value of `alltime` reads non-recurring UsageTriggers.
+/// [triggerBy] The trigger field of the UsageTriggers to read. Can be: `count`,
+///   `usage`, or `price` as described in the [UsageRecords
+///   documentation](https://www.twilio.com/docs/usage/api/usage-record#usage-count-price).
+/// [usageCategory] The usage category of the UsageTriggers to read. Must be a
+///   supported [usage
+///   categories](https://www.twilio.com/docs/usage/api/usage-record#usage-categories).
+/// [pageSize] How many resources to return in each list page. The default is
+///   50, and the maximum is 1000.
+/// [page] The page index. This value is simply for client state.
+/// [pageToken] The page token. This is provided by the API.
+Stream<ApiV2010AccountUsageUsageTrigger> listUsageTriggersPaginated(
+  ClientConfig config,
+  {
+    required String accountSid,
+    UsageTriggerEnumRecurring? recurring,
+    UsageTriggerEnumTriggerField? triggerBy,
+    String? usageCategory,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  await for (
+    final sdkPage in listUsageTriggersPages(
+      config,
+      accountSid: accountSid,
+      recurring: recurring,
+      triggerBy: triggerBy,
+      usageCategory: usageCategory,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  ) {
+    yield* Stream.fromIterable(sdkPage.items);
+  }
+}
+
+/// The pages of [listUsageTriggersPaginated], each with the answer it came in.
+Stream<SdkPage<ListUsageTriggersResponse, ApiV2010AccountUsageUsageTrigger>> listUsageTriggersPages(
+  ClientConfig config,
+  {
+    required String accountSid,
+    UsageTriggerEnumRecurring? recurring,
+    UsageTriggerEnumTriggerField? triggerBy,
+    String? usageCategory,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  var sdkResponse = await withRawResponse(
+    () => listUsageTriggers(
+      config,
+      accountSid: accountSid,
+      recurring: recurring,
+      triggerBy: triggerBy,
+      usageCategory: usageCategory,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  );
+  while (true) {
+    final sdkPage = sdkResponse.data;
+    final sdkItems = sdkPage.usageTriggers ?? [];
+    final sdkNextUrl = sdkPage.nextPageUri;
+    final sdkHasMore = sdkNextUrl != null && sdkNextUrl.isNotEmpty;
+    yield SdkPage(data: sdkPage, items: sdkItems, hasMore: sdkHasMore);
+    if (!sdkHasMore) return;
+    sdkResponse = await sdkRequest<ListUsageTriggersResponse>(
+      'GET',
+      sdkNextAddress(sdkResponse.url, sdkNextUrl),
+      config: config,
+      operationId: "listUsageTriggers",
+      fromJsonRaw: (value) => ListUsageTriggersResponse.fromJson(value as Map<String, dynamic>),
+      options: requestOptions,
+    );
+  }
+}

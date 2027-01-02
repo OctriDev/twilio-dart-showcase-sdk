@@ -70,4 +70,33 @@ class MessagesMediaNamespace {
     );
   }
 
+  /// Lists media resources associated with a specific message. Filter the results by creation date and use the page
+  /// parameters to navigate the list.
+  ///
+  /// Read a list of Media resources associated with a specific Message resource
+  Stream<ApiV2010AccountMessageMedia> listPaginated({
+    required String accountSid,
+    required String messageSid,
+    String? dateCreated,
+    String? dateCreated_,
+    String? dateCreated_2,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }) async* {
+    yield* media_methods.listMessagesMediaPaginated(
+      _config,
+      accountSid: accountSid,
+      messageSid: messageSid,
+      dateCreated: dateCreated,
+      dateCreated_: dateCreated_,
+      dateCreated_2: dateCreated_2,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    );
+  }
+
 }

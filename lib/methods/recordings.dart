@@ -169,3 +169,130 @@ Future<ListRecordingsResponse> listRecordings(ClientConfig config,
           options: requestOptions))
       .data;
 }
+
+/// Lists recordings belonging to the account identified by `AccountSid`. Filter results by creation date, call,
+/// conference, or soft-deletion status, and use `PageSize` and `PageToken` to control pagination.
+///
+/// Retrieve a list of recordings belonging to the account used to make the request
+///
+/// [accountSid] The SID of the
+///   [Account](https://www.twilio.com/docs/iam/api/account) that created the
+///   Recording resources to read.
+/// [dateCreated] Only include recordings that were created on this date.
+///   Specify a date as `YYYY-MM-DD` in GMT, for example: `2009-07-06`, to read
+///   recordings that were created on this date. You can also specify an
+///   inequality, such as `DateCreated&lt;=YYYY-MM-DD`, to read recordings that
+///   were created on or before midnight of this date, and
+///   `DateCreated&gt;=YYYY-MM-DD` to read recordings that were created on or
+///   after midnight of this date.
+/// [dateCreated_] Only include recordings that were created on this date.
+///   Specify a date as `YYYY-MM-DD` in GMT, for example: `2009-07-06`, to read
+///   recordings that were created on this date. You can also specify an
+///   inequality, such as `DateCreated&lt;=YYYY-MM-DD`, to read recordings that
+///   were created on or before midnight of this date, and
+///   `DateCreated&gt;=YYYY-MM-DD` to read recordings that were created on or
+///   after midnight of this date.
+/// [dateCreated_2] Only include recordings that were created on this date.
+///   Specify a date as `YYYY-MM-DD` in GMT, for example: `2009-07-06`, to read
+///   recordings that were created on this date. You can also specify an
+///   inequality, such as `DateCreated&lt;=YYYY-MM-DD`, to read recordings that
+///   were created on or before midnight of this date, and
+///   `DateCreated&gt;=YYYY-MM-DD` to read recordings that were created on or
+///   after midnight of this date.
+/// [callSid] The [Call](https://www.twilio.com/docs/voice/api/call-resource)
+///   SID of the resources to read.
+/// [conferenceSid] The Conference SID that identifies the conference associated
+///   with the recording to read.
+/// [includeSoftDeleted] A boolean parameter indicating whether to retrieve soft
+///   deleted recordings or not. Recordings metadata are kept after deletion for a
+///   retention period of 40 days.
+/// [pageSize] How many resources to return in each list page. The default is
+///   50, and the maximum is 1000.
+/// [page] The page index. This value is simply for client state.
+/// [pageToken] The page token. This is provided by the API.
+Stream<ApiV2010AccountRecording> listRecordingsPaginated(
+  ClientConfig config,
+  {
+    required String accountSid,
+    String? dateCreated,
+    String? dateCreated_,
+    String? dateCreated_2,
+    String? callSid,
+    String? conferenceSid,
+    bool? includeSoftDeleted,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  await for (
+    final sdkPage in listRecordingsPages(
+      config,
+      accountSid: accountSid,
+      dateCreated: dateCreated,
+      dateCreated_: dateCreated_,
+      dateCreated_2: dateCreated_2,
+      callSid: callSid,
+      conferenceSid: conferenceSid,
+      includeSoftDeleted: includeSoftDeleted,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  ) {
+    yield* Stream.fromIterable(sdkPage.items);
+  }
+}
+
+/// The pages of [listRecordingsPaginated], each with the answer it came in.
+Stream<SdkPage<ListRecordingsResponse, ApiV2010AccountRecording>> listRecordingsPages(
+  ClientConfig config,
+  {
+    required String accountSid,
+    String? dateCreated,
+    String? dateCreated_,
+    String? dateCreated_2,
+    String? callSid,
+    String? conferenceSid,
+    bool? includeSoftDeleted,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  var sdkResponse = await withRawResponse(
+    () => listRecordings(
+      config,
+      accountSid: accountSid,
+      dateCreated: dateCreated,
+      dateCreated_: dateCreated_,
+      dateCreated_2: dateCreated_2,
+      callSid: callSid,
+      conferenceSid: conferenceSid,
+      includeSoftDeleted: includeSoftDeleted,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  );
+  while (true) {
+    final sdkPage = sdkResponse.data;
+    final sdkItems = sdkPage.recordings ?? [];
+    final sdkNextUrl = sdkPage.nextPageUri;
+    final sdkHasMore = sdkNextUrl != null && sdkNextUrl.isNotEmpty;
+    yield SdkPage(data: sdkPage, items: sdkItems, hasMore: sdkHasMore);
+    if (!sdkHasMore) return;
+    sdkResponse = await sdkRequest<ListRecordingsResponse>(
+      'GET',
+      sdkNextAddress(sdkResponse.url, sdkNextUrl),
+      config: config,
+      operationId: "listRecordings",
+      fromJsonRaw: (value) => ListRecordingsResponse.fromJson(value as Map<String, dynamic>),
+      options: requestOptions,
+    );
+  }
+}

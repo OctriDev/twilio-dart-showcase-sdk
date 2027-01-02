@@ -202,3 +202,156 @@ Future<ListConferencesResponse> listConferences(ClientConfig config,
           options: requestOptions))
       .data;
 }
+
+/// Lists conferences belonging to the specified account. Filter results by creation or update date, friendly name, or
+/// status, and use the page parameters to navigate the results.
+///
+/// Retrieve a list of conferences belonging to the account used to make the request
+///
+/// [accountSid] The SID of the
+///   [Account](https://www.twilio.com/docs/iam/api/account) that created the
+///   Conference resource(s) to read.
+/// [dateCreated] Only include conferences that were created on this date.
+///   Specify a date as `YYYY-MM-DD` in UTC, for example: `2009-07-06`, to read
+///   only conferences that were created on this date. You can also specify an
+///   inequality, such as `DateCreated&lt;=YYYY-MM-DD`, to read conferences that
+///   were created on or before midnight of this date, and
+///   `DateCreated&gt;=YYYY-MM-DD` to read conferences that were created on or
+///   after midnight of this date.
+/// [dateCreated_] Only include conferences that were created on this date.
+///   Specify a date as `YYYY-MM-DD` in UTC, for example: `2009-07-06`, to read
+///   only conferences that were created on this date. You can also specify an
+///   inequality, such as `DateCreated&lt;=YYYY-MM-DD`, to read conferences that
+///   were created on or before midnight of this date, and
+///   `DateCreated&gt;=YYYY-MM-DD` to read conferences that were created on or
+///   after midnight of this date.
+/// [dateCreated_2] Only include conferences that were created on this date.
+///   Specify a date as `YYYY-MM-DD` in UTC, for example: `2009-07-06`, to read
+///   only conferences that were created on this date. You can also specify an
+///   inequality, such as `DateCreated&lt;=YYYY-MM-DD`, to read conferences that
+///   were created on or before midnight of this date, and
+///   `DateCreated&gt;=YYYY-MM-DD` to read conferences that were created on or
+///   after midnight of this date.
+/// [dateUpdated] Only include conferences that were last updated on this date.
+///   Specify a date as `YYYY-MM-DD` in UTC, for example: `2009-07-06`, to read
+///   only conferences that were last updated on this date. You can also specify
+///   an inequality, such as `DateUpdated&lt;=YYYY-MM-DD`, to read conferences
+///   that were last updated on or before midnight of this date, and
+///   `DateUpdated&gt;=YYYY-MM-DD` to read conferences that were last updated on
+///   or after midnight of this date.
+/// [dateUpdated_] Only include conferences that were last updated on this date.
+///   Specify a date as `YYYY-MM-DD` in UTC, for example: `2009-07-06`, to read
+///   only conferences that were last updated on this date. You can also specify
+///   an inequality, such as `DateUpdated&lt;=YYYY-MM-DD`, to read conferences
+///   that were last updated on or before midnight of this date, and
+///   `DateUpdated&gt;=YYYY-MM-DD` to read conferences that were last updated on
+///   or after midnight of this date.
+/// [dateUpdated_2] Only include conferences that were last updated on this
+///   date. Specify a date as `YYYY-MM-DD` in UTC, for example: `2009-07-06`, to
+///   read only conferences that were last updated on this date. You can also
+///   specify an inequality, such as `DateUpdated&lt;=YYYY-MM-DD`, to read
+///   conferences that were last updated on or before midnight of this date, and
+///   `DateUpdated&gt;=YYYY-MM-DD` to read conferences that were last updated on
+///   or after midnight of this date.
+/// [friendlyName] The string that identifies the Conference resources to read.
+/// [status] The status of the resources to read. Can be: `init`, `in-progress`,
+///   or `completed`. Starting from September 30th, 2026, the default is
+///   `in-progress`. To read completed conferences, set `Status` to `completed`.
+/// [pageSize] How many resources to return in each list page. The default is
+///   50, and the maximum is 1000.
+/// [page] The page index. This value is simply for client state.
+/// [pageToken] The page token. This is provided by the API.
+Stream<ApiV2010AccountConference> listConferencesPaginated(
+  ClientConfig config,
+  {
+    required String accountSid,
+    String? dateCreated,
+    String? dateCreated_,
+    String? dateCreated_2,
+    String? dateUpdated,
+    String? dateUpdated_,
+    String? dateUpdated_2,
+    String? friendlyName,
+    ConferenceEnumStatus? status,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  await for (
+    final sdkPage in listConferencesPages(
+      config,
+      accountSid: accountSid,
+      dateCreated: dateCreated,
+      dateCreated_: dateCreated_,
+      dateCreated_2: dateCreated_2,
+      dateUpdated: dateUpdated,
+      dateUpdated_: dateUpdated_,
+      dateUpdated_2: dateUpdated_2,
+      friendlyName: friendlyName,
+      status: status,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  ) {
+    yield* Stream.fromIterable(sdkPage.items);
+  }
+}
+
+/// The pages of [listConferencesPaginated], each with the answer it came in.
+Stream<SdkPage<ListConferencesResponse, ApiV2010AccountConference>> listConferencesPages(
+  ClientConfig config,
+  {
+    required String accountSid,
+    String? dateCreated,
+    String? dateCreated_,
+    String? dateCreated_2,
+    String? dateUpdated,
+    String? dateUpdated_,
+    String? dateUpdated_2,
+    String? friendlyName,
+    ConferenceEnumStatus? status,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  var sdkResponse = await withRawResponse(
+    () => listConferences(
+      config,
+      accountSid: accountSid,
+      dateCreated: dateCreated,
+      dateCreated_: dateCreated_,
+      dateCreated_2: dateCreated_2,
+      dateUpdated: dateUpdated,
+      dateUpdated_: dateUpdated_,
+      dateUpdated_2: dateUpdated_2,
+      friendlyName: friendlyName,
+      status: status,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  );
+  while (true) {
+    final sdkPage = sdkResponse.data;
+    final sdkItems = sdkPage.conferences ?? [];
+    final sdkNextUrl = sdkPage.nextPageUri;
+    final sdkHasMore = sdkNextUrl != null && sdkNextUrl.isNotEmpty;
+    yield SdkPage(data: sdkPage, items: sdkItems, hasMore: sdkHasMore);
+    if (!sdkHasMore) return;
+    sdkResponse = await sdkRequest<ListConferencesResponse>(
+      'GET',
+      sdkNextAddress(sdkResponse.url, sdkNextUrl),
+      config: config,
+      operationId: "listConferences",
+      fromJsonRaw: (value) => ListConferencesResponse.fromJson(value as Map<String, dynamic>),
+      options: requestOptions,
+    );
+  }
+}

@@ -39,6 +39,8 @@ Future<void> main() async {
 
 Keep credentials outside source control. The quickstart reads them from the environment and the client applies them to every request.
 
+When you pass no credential at all, the client reads `TWILIO_ACCOUNT_SID` and `TWILIO_AUTH_TOKEN` from the environment.
+
 | Scheme | ClientAuthConfig field | Sent as |
 | --- | --- | --- |
 | accountSid_authToken | `accountSidAuthToken` | `Authorization: Basic …` |
@@ -48,7 +50,7 @@ Keep credentials outside source control. The quickstart reads them from the envi
 - Base URL: `https://api.twilio.com`.
 - Transport: dart:io HttpClient. It does not run in a browser, so not in Flutter for the web either.
 - Timeout: 30,000 ms per attempt.
-- Retries: up to 3 attempts for status codes `408`, `425`, `429`, `500`, `502`, `503`, `504`, with 500–8,000 ms backoff. Only `GET`, `HEAD`, `PUT`, `DELETE` and `OPTIONS` requests retry on every listed status; other methods, such as `POST` and `PATCH`, retry only on `429` and `503`.
+- Retries: up to 3 attempts for status codes `408`, `425`, `429`, `500`, `502`, `503`, `504`, with 500–60,000 ms backoff. A `Retry-After` header is waited for up to 60 seconds; when the API asks for more, the error comes at once. Only `GET`, `HEAD`, `PUT`, `DELETE` and `OPTIONS` requests retry on every listed status; other methods, such as `POST` and `PATCH`, retry only on `429` and `503`.
 - Idempotency: enabled for `POST`, `PATCH` using `Idempotency-Key`.
 - Error telemetry: off. This build has no reporting endpoint and sends no error reports.
 
@@ -57,6 +59,16 @@ High-level operation methods return the typed response body directly. The low-le
 ## Examples
 
 They use the `client` of the quickstart.
+
+### Read a list
+
+A `Paginated` method asks for the next page when it needs one. Leaving the loop stops it.
+
+```dart
+await for (final item in client.accounts.listPaginated()) {
+  print(item.toJson());
+}
+```
 
 ### Handle an error
 
@@ -103,6 +115,12 @@ Common statuses are reported as a subclass of `SdkHttpError`, so a handler can c
 
 When the API declares a model for an error response, the SDK decodes the body into it as `error.data`; narrow it with `is`. It is empty when the status declares no model or the body does not fit one. The raw body stays on the error either way, and `error.decodeBody(ErrorModel.fromJson)` decodes it into any `ErrorModel` by hand.
 
+## Pagination
+
+53 operations expose generated pagination helpers. Each operation has a `Paginated` companion that returns a lazy `Stream`.
+
+Pagination follows the cursor, offset, page-number, or next-URL contract declared by the OpenAPI operation. It stops when the API signals completion and does not prefetch the entire collection.
+
 ## Raw responses
 
 Wrap any call in `withRawResponse` to read the response it came from: status,
@@ -134,6 +152,28 @@ names and unknown fields included, and `toRawJsonString()` encodes it.
 - [Support](https://support.twilio.com)
 - [Terms of service](https://www.twilio.com/legal/tos)
 - [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0.html)
+
+## Command-line client
+
+The package has a command for each operation of the API:
+
+```sh
+dart run octridev_twilio:octridev_twilio --help
+```
+
+A command prints the answer as JSON, each event of a stream on a line of its own,
+and a file as it is, or saves it with `--output-file`. A list prints one page; its
+flags lead to the next. An error is printed to stderr and ends the program with 1,
+a wrong flag with 2.
+
+The settings come from the environment:
+
+| Variable | Meaning |
+| --- | --- |
+| `OCTRIDEV_TWILIO_BASE_URL` | The address of the API, when it is not the usual one. |
+| `OCTRIDEV_TWILIO_AUTH` | The credentials as JSON, such as `{"accountSidAuthToken":{"username":"...","password":"..."}}`. |
+| `TWILIO_ACCOUNT_SID` | The user name. |
+| `TWILIO_AUTH_TOKEN` | The password. |
 
 <!-- sdk-studio-mock-tests -->
 ## Local mock-server tests

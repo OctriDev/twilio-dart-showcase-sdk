@@ -108,6 +108,37 @@ class MessagesNamespace {
     );
   }
 
+  /// Lists message resources associated with an account. Filter the results by recipient, sender, or sent date, and use
+  /// the page parameters to navigate the list.
+  ///
+  /// Retrieve a list of Message resources associated with a Twilio Account
+  Stream<ApiV2010AccountMessage> listPaginated({
+    required String accountSid,
+    String? to,
+    String? from,
+    String? dateSent,
+    String? dateSent_,
+    String? dateSent_2,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }) async* {
+    yield* messages_methods.listMessagesPaginated(
+      _config,
+      accountSid: accountSid,
+      to: to,
+      from: from,
+      dateSent: dateSent,
+      dateSent_: dateSent_,
+      dateSent_2: dateSent_2,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    );
+  }
+
   /// Deletes a Message resource from an account. Supply the account SID and Message SID for the resource you want to
   /// remove. The operation does not return a response body.
   ///

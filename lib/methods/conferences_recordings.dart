@@ -87,6 +87,114 @@ Future<ListConferencesRecordingsResponse>
       .data;
 }
 
+/// Lists recordings associated with a conference. Use the date filter to narrow results and the page parameters to
+/// navigate through the conference's recordings.
+///
+/// Retrieve a list of recordings belonging to the call used to make the request
+///
+/// [accountSid] The SID of the
+///   [Account](https://www.twilio.com/docs/iam/api/account) that created the
+///   Conference Recording resources to read.
+/// [conferenceSid] The Conference SID that identifies the conference associated
+///   with the recording to read.
+/// [dateCreated] The `date_created` value, specified as `YYYY-MM-DD`, of the
+///   resources to read. You can also specify inequality:
+///   `DateCreated&lt;=YYYY-MM-DD` will return recordings generated at or before
+///   midnight on a given date, and `DateCreated&gt;=YYYY-MM-DD` returns
+///   recordings generated at or after midnight on a date.
+/// [dateCreated_] The `date_created` value, specified as `YYYY-MM-DD`, of the
+///   resources to read. You can also specify inequality:
+///   `DateCreated&lt;=YYYY-MM-DD` will return recordings generated at or before
+///   midnight on a given date, and `DateCreated&gt;=YYYY-MM-DD` returns
+///   recordings generated at or after midnight on a date.
+/// [dateCreated_2] The `date_created` value, specified as `YYYY-MM-DD`, of the
+///   resources to read. You can also specify inequality:
+///   `DateCreated&lt;=YYYY-MM-DD` will return recordings generated at or before
+///   midnight on a given date, and `DateCreated&gt;=YYYY-MM-DD` returns
+///   recordings generated at or after midnight on a date.
+/// [pageSize] How many resources to return in each list page. The default is
+///   50, and the maximum is 1000.
+/// [page] The page index. This value is simply for client state.
+/// [pageToken] The page token. This is provided by the API.
+Stream<ApiV2010AccountConferenceConferenceRecording> listConferencesRecordingsPaginated(
+  ClientConfig config,
+  {
+    required String accountSid,
+    required String conferenceSid,
+    String? dateCreated,
+    String? dateCreated_,
+    String? dateCreated_2,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  await for (
+    final sdkPage in listConferencesRecordingsPages(
+      config,
+      accountSid: accountSid,
+      conferenceSid: conferenceSid,
+      dateCreated: dateCreated,
+      dateCreated_: dateCreated_,
+      dateCreated_2: dateCreated_2,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  ) {
+    yield* Stream.fromIterable(sdkPage.items);
+  }
+}
+
+/// The pages of [listConferencesRecordingsPaginated], each with the answer it came in.
+Stream<SdkPage<ListConferencesRecordingsResponse, ApiV2010AccountConferenceConferenceRecording>> listConferencesRecordingsPages(
+  ClientConfig config,
+  {
+    required String accountSid,
+    required String conferenceSid,
+    String? dateCreated,
+    String? dateCreated_,
+    String? dateCreated_2,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  var sdkResponse = await withRawResponse(
+    () => listConferencesRecordings(
+      config,
+      accountSid: accountSid,
+      conferenceSid: conferenceSid,
+      dateCreated: dateCreated,
+      dateCreated_: dateCreated_,
+      dateCreated_2: dateCreated_2,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  );
+  while (true) {
+    final sdkPage = sdkResponse.data;
+    final sdkItems = sdkPage.recordings ?? [];
+    final sdkNextUrl = sdkPage.nextPageUri;
+    final sdkHasMore = sdkNextUrl != null && sdkNextUrl.isNotEmpty;
+    yield SdkPage(data: sdkPage, items: sdkItems, hasMore: sdkHasMore);
+    if (!sdkHasMore) return;
+    sdkResponse = await sdkRequest<ListConferencesRecordingsResponse>(
+      'GET',
+      sdkNextAddress(sdkResponse.url, sdkNextUrl),
+      config: config,
+      operationId: "listConferencesRecordings",
+      fromJsonRaw: (value) => ListConferencesRecordingsResponse.fromJson(value as Map<String, dynamic>),
+      options: requestOptions,
+    );
+  }
+}
+
 /// Updates the status of a conference recording and, when pausing it, can control how the pause is recorded. Supply
 /// `Status` to select the recording state; use `Twilio.CURRENT` as `Sid` to target the active recording.
 ///

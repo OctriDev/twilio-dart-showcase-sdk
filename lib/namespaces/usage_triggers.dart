@@ -115,4 +115,32 @@ class UsageTriggersNamespace {
     );
   }
 
+  /// Lists usage triggers belonging to an account. Filter the results by recurrence, trigger field, or usage category,
+  /// and use the page parameters to navigate the results. The response includes pagination metadata and the matching
+  /// usage triggers.
+  ///
+  /// Retrieve a list of usage-triggers belonging to the account used to make the request
+  Stream<ApiV2010AccountUsageUsageTrigger> listPaginated({
+    required String accountSid,
+    UsageTriggerEnumRecurring? recurring,
+    UsageTriggerEnumTriggerField? triggerBy,
+    String? usageCategory,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }) async* {
+    yield* usage_triggers_methods.listUsageTriggersPaginated(
+      _config,
+      accountSid: accountSid,
+      recurring: recurring,
+      triggerBy: triggerBy,
+      usageCategory: usageCategory,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    );
+  }
+
 }

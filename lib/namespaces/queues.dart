@@ -70,6 +70,27 @@ class QueuesNamespace {
     );
   }
 
+  /// Lists queues belonging to an account. Use `PageSize` to control the number of queues per page and `Page` or
+  /// `PageToken` to navigate the results.
+  ///
+  /// Retrieve a list of queues belonging to the account used to make the request
+  Stream<ApiV2010AccountQueue> listPaginated({
+    required String accountSid,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }) async* {
+    yield* queues_methods.listQueuesPaginated(
+      _config,
+      accountSid: accountSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    );
+  }
+
   /// Creates a queue for an account. Supply `FriendlyName` to describe the queue; `MaxSize` controls the number of
   /// calls it can hold and defaults to 1000 when omitted. The response contains the created queue and its generated
   /// SID.

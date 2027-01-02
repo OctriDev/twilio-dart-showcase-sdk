@@ -34,6 +34,29 @@ class AccountsNamespace {
     );
   }
 
+  /// Lists account resources associated with the account used to make the request. Filter by exact `FriendlyName` or by
+  /// `Status`, and use `PageSize`, `Page`, and `PageToken` to control pagination.
+  ///
+  /// Retrieves a collection of Accounts belonging to the account used to make the request
+  Stream<ApiV2010Account> listPaginated({
+    String? friendlyName,
+    AccountEnumStatus? status,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }) async* {
+    yield* accounts_methods.listAccountsPaginated(
+      _config,
+      friendlyName: friendlyName,
+      status: status,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    );
+  }
+
   /// Retrieves a specific account by its Account SID. Supply `Sid` as a 34-character account identifier beginning with
   /// `AC` followed by 32 hexadecimal characters.
   ///

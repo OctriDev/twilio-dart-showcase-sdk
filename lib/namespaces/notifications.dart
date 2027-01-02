@@ -51,4 +51,33 @@ class NotificationsNamespace {
     );
   }
 
+  /// Lists notifications belonging to an account. Filter results by log level or message date, and use the paging
+  /// parameters to navigate the results. The response contains notification records and page metadata.
+  ///
+  /// Retrieve a list of notifications belonging to the account used to make the request
+  Stream<ApiV2010AccountNotification> listPaginated({
+    required String accountSid,
+    int? log,
+    String? messageDate,
+    String? messageDate_,
+    String? messageDate_2,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }) async* {
+    yield* notifications_methods_import.listNotificationsPaginated(
+      _config,
+      accountSid: accountSid,
+      log: log,
+      messageDate: messageDate,
+      messageDate_: messageDate_,
+      messageDate_2: messageDate_2,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    );
+  }
+
 }

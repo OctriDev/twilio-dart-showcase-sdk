@@ -53,6 +53,86 @@ Future<ListSipCredentialListsCredentialsResponse>
       .data;
 }
 
+/// Lists the credentials in a specified SIP credential list. Use `PageSize`, `Page`, and `PageToken` to control
+/// pagination through the results.
+///
+/// Retrieve a list of credentials.
+///
+/// [accountSid] The unique id of the Account that is responsible for this
+///   resource.
+/// [credentialListSid] The unique id that identifies the credential list that
+///   contains the desired credentials.
+/// [pageSize] How many resources to return in each list page. The default is
+///   50, and the maximum is 1000.
+/// [page] The page index. This value is simply for client state.
+/// [pageToken] The page token. This is provided by the API.
+Stream<ApiV2010AccountSipSipCredentialListSipCredential> listSipCredentialListsCredentialsPaginated(
+  ClientConfig config,
+  {
+    required String accountSid,
+    required String credentialListSid,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  await for (
+    final sdkPage in listSipCredentialListsCredentialsPages(
+      config,
+      accountSid: accountSid,
+      credentialListSid: credentialListSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  ) {
+    yield* Stream.fromIterable(sdkPage.items);
+  }
+}
+
+/// The pages of [listSipCredentialListsCredentialsPaginated], each with the answer it came in.
+Stream<SdkPage<ListSipCredentialListsCredentialsResponse, ApiV2010AccountSipSipCredentialListSipCredential>> listSipCredentialListsCredentialsPages(
+  ClientConfig config,
+  {
+    required String accountSid,
+    required String credentialListSid,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  var sdkResponse = await withRawResponse(
+    () => listSipCredentialListsCredentials(
+      config,
+      accountSid: accountSid,
+      credentialListSid: credentialListSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  );
+  while (true) {
+    final sdkPage = sdkResponse.data;
+    final sdkItems = sdkPage.credentials ?? [];
+    final sdkNextUrl = sdkPage.nextPageUri;
+    final sdkHasMore = sdkNextUrl != null && sdkNextUrl.isNotEmpty;
+    yield SdkPage(data: sdkPage, items: sdkItems, hasMore: sdkHasMore);
+    if (!sdkHasMore) return;
+    sdkResponse = await sdkRequest<ListSipCredentialListsCredentialsResponse>(
+      'GET',
+      sdkNextAddress(sdkResponse.url, sdkNextUrl),
+      config: config,
+      operationId: "listSipCredentialListsCredentials",
+      fromJsonRaw: (value) => ListSipCredentialListsCredentialsResponse.fromJson(value as Map<String, dynamic>),
+      options: requestOptions,
+    );
+  }
+}
+
 /// Creates a SIP credential in the specified credential list. Supply `Username` and `Password`; the username can be up
 /// to 32 characters, and the password must meet the documented length and complexity requirements. The response
 /// includes the credential identifier and username, but not the password.

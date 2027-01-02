@@ -45,6 +45,69 @@ Future<ListSipDomainsResponse> listSipDomains(ClientConfig config,
       .data;
 }
 
+/// Lists SIP domains belonging to an account. Use the page parameters to control which results you retrieve and how
+/// many domains appear in each page.
+///
+/// Retrieve a list of domains belonging to the account used to make the request
+///
+/// [accountSid] The SID of the
+///   [Account](https://www.twilio.com/docs/iam/api/account) that created the
+///   SipDomain resources to read.
+/// [pageSize] How many resources to return in each list page. The default is
+///   50, and the maximum is 1000.
+/// [page] The page index. This value is simply for client state.
+/// [pageToken] The page token. This is provided by the API.
+Stream<ApiV2010AccountSipSipDomain> listSipDomainsPaginated(
+  ClientConfig config,
+  {required String accountSid, int? pageSize, int? page, String? pageToken, RequestOptions? requestOptions}
+) async* {
+  await for (
+    final sdkPage in listSipDomainsPages(
+      config,
+      accountSid: accountSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  ) {
+    yield* Stream.fromIterable(sdkPage.items);
+  }
+}
+
+/// The pages of [listSipDomainsPaginated], each with the answer it came in.
+Stream<SdkPage<ListSipDomainsResponse, ApiV2010AccountSipSipDomain>> listSipDomainsPages(
+  ClientConfig config,
+  {required String accountSid, int? pageSize, int? page, String? pageToken, RequestOptions? requestOptions}
+) async* {
+  var sdkResponse = await withRawResponse(
+    () => listSipDomains(
+      config,
+      accountSid: accountSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  );
+  while (true) {
+    final sdkPage = sdkResponse.data;
+    final sdkItems = sdkPage.domains ?? [];
+    final sdkNextUrl = sdkPage.nextPageUri;
+    final sdkHasMore = sdkNextUrl != null && sdkNextUrl.isNotEmpty;
+    yield SdkPage(data: sdkPage, items: sdkItems, hasMore: sdkHasMore);
+    if (!sdkHasMore) return;
+    sdkResponse = await sdkRequest<ListSipDomainsResponse>(
+      'GET',
+      sdkNextAddress(sdkResponse.url, sdkNextUrl),
+      config: config,
+      operationId: "listSipDomains",
+      fromJsonRaw: (value) => ListSipDomainsResponse.fromJson(value as Map<String, dynamic>),
+      options: requestOptions,
+    );
+  }
+}
+
 /// Creates a SIP domain for an account. Supply `DomainName` and optionally configure its voice URLs, SIP registration,
 /// security, and emergency calling settings.
 ///

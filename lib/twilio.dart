@@ -139,7 +139,9 @@ class Twilio {
   late final TranscriptionsNamespace transcriptions;
   late final UsageRecordsNamespace usageRecords;
   late final UsageTriggersNamespace usageTriggers;
-  Twilio(ClientConfig config) : _config = config {
+  Twilio([ClientConfig? config]) : this._(config ?? ClientConfig());
+
+  Twilio._(ClientConfig config) : _config = config {
     accounts = AccountsNamespace(config);
     addresses = AddressesNamespace(config);
     applications = ApplicationsNamespace(config);

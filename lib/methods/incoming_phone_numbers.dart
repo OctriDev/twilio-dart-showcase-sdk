@@ -315,6 +315,106 @@ Future<ListIncomingPhoneNumbersResponse>
       .data;
 }
 
+/// Lists incoming phone numbers belonging to an account. Filter the results by beta status, friendly name, phone
+/// number, or origin, and use the page parameters to navigate the list.
+///
+/// Retrieve a list of incoming-phone-numbers belonging to the account used to make the request.
+///
+/// [accountSid] The SID of the
+///   [Account](https://www.twilio.com/docs/iam/api/account) that created the
+///   IncomingPhoneNumber resources to read.
+/// [beta] Whether to include phone numbers new to the Twilio platform. Can be:
+///   `true` or `false` and the default is `true`.
+/// [friendlyName] A string that identifies the IncomingPhoneNumber resources to
+///   read.
+/// [phoneNumber] The phone numbers of the IncomingPhoneNumber resources to
+///   read. You can specify partial numbers and use '*' as a wildcard for any
+///   digit.
+/// [origin] Whether to include phone numbers based on their origin. Can be:
+///   `twilio` or `hosted`. By default, phone numbers of all origin are included.
+/// [pageSize] How many resources to return in each list page. The default is
+///   50, and the maximum is 1000.
+/// [page] The page index. This value is simply for client state.
+/// [pageToken] The page token. This is provided by the API.
+Stream<ApiV2010AccountIncomingPhoneNumber> listIncomingPhoneNumbersPaginated(
+  ClientConfig config,
+  {
+    required String accountSid,
+    bool? beta,
+    String? friendlyName,
+    String? phoneNumber,
+    String? origin,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  await for (
+    final sdkPage in listIncomingPhoneNumbersPages(
+      config,
+      accountSid: accountSid,
+      beta: beta,
+      friendlyName: friendlyName,
+      phoneNumber: phoneNumber,
+      origin: origin,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  ) {
+    yield* Stream.fromIterable(sdkPage.items);
+  }
+}
+
+/// The pages of [listIncomingPhoneNumbersPaginated], each with the answer it came in.
+Stream<SdkPage<ListIncomingPhoneNumbersResponse, ApiV2010AccountIncomingPhoneNumber>> listIncomingPhoneNumbersPages(
+  ClientConfig config,
+  {
+    required String accountSid,
+    bool? beta,
+    String? friendlyName,
+    String? phoneNumber,
+    String? origin,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  var sdkResponse = await withRawResponse(
+    () => listIncomingPhoneNumbers(
+      config,
+      accountSid: accountSid,
+      beta: beta,
+      friendlyName: friendlyName,
+      phoneNumber: phoneNumber,
+      origin: origin,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  );
+  while (true) {
+    final sdkPage = sdkResponse.data;
+    final sdkItems = sdkPage.incomingPhoneNumbers ?? [];
+    final sdkNextUrl = sdkPage.nextPageUri;
+    final sdkHasMore = sdkNextUrl != null && sdkNextUrl.isNotEmpty;
+    yield SdkPage(data: sdkPage, items: sdkItems, hasMore: sdkHasMore);
+    if (!sdkHasMore) return;
+    sdkResponse = await sdkRequest<ListIncomingPhoneNumbersResponse>(
+      'GET',
+      sdkNextAddress(sdkResponse.url, sdkNextUrl),
+      config: config,
+      operationId: "listIncomingPhoneNumbers",
+      fromJsonRaw: (value) => ListIncomingPhoneNumbersResponse.fromJson(value as Map<String, dynamic>),
+      options: requestOptions,
+    );
+  }
+}
+
 /// Creates a new incoming phone number by purchasing it for an account. Configure optional SMS and voice handling
 /// settings in the form-encoded body. An application SID takes precedence over the corresponding URL settings.
 ///
@@ -556,6 +656,103 @@ Future<ListIncomingPhoneNumbersLocalResponse>
       .data;
 }
 
+/// Lists local incoming phone numbers available to an account. Use the filters to narrow results by name, phone number,
+/// or origin, and the paging parameters to select a page of results.
+///
+/// [accountSid] The SID of the
+///   [Account](https://www.twilio.com/docs/iam/api/account) that created the
+///   resources to read.
+/// [beta] Whether to include phone numbers new to the Twilio platform. Can be:
+///   `true` or `false` and the default is `true`.
+/// [friendlyName] A string that identifies the resources to read.
+/// [phoneNumber] The phone numbers of the IncomingPhoneNumber resources to
+///   read. You can specify partial numbers and use '*' as a wildcard for any
+///   digit.
+/// [origin] Whether to include phone numbers based on their origin. Can be:
+///   `twilio` or `hosted`. By default, phone numbers of all origin are included.
+/// [pageSize] How many resources to return in each list page. The default is
+///   50, and the maximum is 1000.
+/// [page] The page index. This value is simply for client state.
+/// [pageToken] The page token. This is provided by the API.
+Stream<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberLocal> listIncomingPhoneNumbersLocalPaginated(
+  ClientConfig config,
+  {
+    required String accountSid,
+    bool? beta,
+    String? friendlyName,
+    String? phoneNumber,
+    String? origin,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  await for (
+    final sdkPage in listIncomingPhoneNumbersLocalPages(
+      config,
+      accountSid: accountSid,
+      beta: beta,
+      friendlyName: friendlyName,
+      phoneNumber: phoneNumber,
+      origin: origin,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  ) {
+    yield* Stream.fromIterable(sdkPage.items);
+  }
+}
+
+/// The pages of [listIncomingPhoneNumbersLocalPaginated], each with the answer it came in.
+Stream<SdkPage<ListIncomingPhoneNumbersLocalResponse, ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberLocal>> listIncomingPhoneNumbersLocalPages(
+  ClientConfig config,
+  {
+    required String accountSid,
+    bool? beta,
+    String? friendlyName,
+    String? phoneNumber,
+    String? origin,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  var sdkResponse = await withRawResponse(
+    () => listIncomingPhoneNumbersLocal(
+      config,
+      accountSid: accountSid,
+      beta: beta,
+      friendlyName: friendlyName,
+      phoneNumber: phoneNumber,
+      origin: origin,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  );
+  while (true) {
+    final sdkPage = sdkResponse.data;
+    final sdkItems = sdkPage.incomingPhoneNumbers ?? [];
+    final sdkNextUrl = sdkPage.nextPageUri;
+    final sdkHasMore = sdkNextUrl != null && sdkNextUrl.isNotEmpty;
+    yield SdkPage(data: sdkPage, items: sdkItems, hasMore: sdkHasMore);
+    if (!sdkHasMore) return;
+    sdkResponse = await sdkRequest<ListIncomingPhoneNumbersLocalResponse>(
+      'GET',
+      sdkNextAddress(sdkResponse.url, sdkNextUrl),
+      config: config,
+      operationId: "listIncomingPhoneNumbersLocal",
+      fromJsonRaw: (value) => ListIncomingPhoneNumbersLocalResponse.fromJson(value as Map<String, dynamic>),
+      options: requestOptions,
+    );
+  }
+}
+
 /// Creates a local incoming phone number for an account. Supply `PhoneNumber` in E.164 format and configure optional
 /// voice, SMS, and callback settings as needed. The response includes the created phone number resource and its SID.
 ///
@@ -789,6 +986,103 @@ Future<ListIncomingPhoneNumbersMobileResponse>
       .data;
 }
 
+/// Lists mobile incoming phone numbers available to an account. Use the filters to narrow results by name, phone
+/// number, or origin, and the paging parameters to select a page of results.
+///
+/// [accountSid] The SID of the
+///   [Account](https://www.twilio.com/docs/iam/api/account) that created the
+///   resources to read.
+/// [beta] Whether to include phone numbers new to the Twilio platform. Can be:
+///   `true` or `false` and the default is `true`.
+/// [friendlyName] A string that identifies the resources to read.
+/// [phoneNumber] The phone numbers of the IncomingPhoneNumber resources to
+///   read. You can specify partial numbers and use '*' as a wildcard for any
+///   digit.
+/// [origin] Whether to include phone numbers based on their origin. Can be:
+///   `twilio` or `hosted`. By default, phone numbers of all origin are included.
+/// [pageSize] How many resources to return in each list page. The default is
+///   50, and the maximum is 1000.
+/// [page] The page index. This value is simply for client state.
+/// [pageToken] The page token. This is provided by the API.
+Stream<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberMobile> listIncomingPhoneNumbersMobilePaginated(
+  ClientConfig config,
+  {
+    required String accountSid,
+    bool? beta,
+    String? friendlyName,
+    String? phoneNumber,
+    String? origin,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  await for (
+    final sdkPage in listIncomingPhoneNumbersMobilePages(
+      config,
+      accountSid: accountSid,
+      beta: beta,
+      friendlyName: friendlyName,
+      phoneNumber: phoneNumber,
+      origin: origin,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  ) {
+    yield* Stream.fromIterable(sdkPage.items);
+  }
+}
+
+/// The pages of [listIncomingPhoneNumbersMobilePaginated], each with the answer it came in.
+Stream<SdkPage<ListIncomingPhoneNumbersMobileResponse, ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberMobile>> listIncomingPhoneNumbersMobilePages(
+  ClientConfig config,
+  {
+    required String accountSid,
+    bool? beta,
+    String? friendlyName,
+    String? phoneNumber,
+    String? origin,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  var sdkResponse = await withRawResponse(
+    () => listIncomingPhoneNumbersMobile(
+      config,
+      accountSid: accountSid,
+      beta: beta,
+      friendlyName: friendlyName,
+      phoneNumber: phoneNumber,
+      origin: origin,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  );
+  while (true) {
+    final sdkPage = sdkResponse.data;
+    final sdkItems = sdkPage.incomingPhoneNumbers ?? [];
+    final sdkNextUrl = sdkPage.nextPageUri;
+    final sdkHasMore = sdkNextUrl != null && sdkNextUrl.isNotEmpty;
+    yield SdkPage(data: sdkPage, items: sdkItems, hasMore: sdkHasMore);
+    if (!sdkHasMore) return;
+    sdkResponse = await sdkRequest<ListIncomingPhoneNumbersMobileResponse>(
+      'GET',
+      sdkNextAddress(sdkResponse.url, sdkNextUrl),
+      config: config,
+      operationId: "listIncomingPhoneNumbersMobile",
+      fromJsonRaw: (value) => ListIncomingPhoneNumbersMobileResponse.fromJson(value as Map<String, dynamic>),
+      options: requestOptions,
+    );
+  }
+}
+
 /// Creates a mobile incoming phone number for an account. Supply `PhoneNumber` in E.164 format and configure optional
 /// voice, SMS, and callback settings as needed. The response includes the created phone number resource and its SID.
 ///
@@ -1020,6 +1314,103 @@ Future<ListIncomingPhoneNumbersTollFreeResponse>
           fromJsonRaw: (value) => ListIncomingPhoneNumbersTollFreeResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
+}
+
+/// Lists toll-free incoming phone numbers available to an account. Use the filters to narrow results by name, phone
+/// number, or origin, and the paging parameters to select a page of results.
+///
+/// [accountSid] The SID of the
+///   [Account](https://www.twilio.com/docs/iam/api/account) that created the
+///   resources to read.
+/// [beta] Whether to include phone numbers new to the Twilio platform. Can be:
+///   `true` or `false` and the default is `true`.
+/// [friendlyName] A string that identifies the resources to read.
+/// [phoneNumber] The phone numbers of the IncomingPhoneNumber resources to
+///   read. You can specify partial numbers and use '*' as a wildcard for any
+///   digit.
+/// [origin] Whether to include phone numbers based on their origin. Can be:
+///   `twilio` or `hosted`. By default, phone numbers of all origin are included.
+/// [pageSize] How many resources to return in each list page. The default is
+///   50, and the maximum is 1000.
+/// [page] The page index. This value is simply for client state.
+/// [pageToken] The page token. This is provided by the API.
+Stream<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberTollFree> listIncomingPhoneNumbersTollFreePaginated(
+  ClientConfig config,
+  {
+    required String accountSid,
+    bool? beta,
+    String? friendlyName,
+    String? phoneNumber,
+    String? origin,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  await for (
+    final sdkPage in listIncomingPhoneNumbersTollFreePages(
+      config,
+      accountSid: accountSid,
+      beta: beta,
+      friendlyName: friendlyName,
+      phoneNumber: phoneNumber,
+      origin: origin,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  ) {
+    yield* Stream.fromIterable(sdkPage.items);
+  }
+}
+
+/// The pages of [listIncomingPhoneNumbersTollFreePaginated], each with the answer it came in.
+Stream<SdkPage<ListIncomingPhoneNumbersTollFreeResponse, ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberTollFree>> listIncomingPhoneNumbersTollFreePages(
+  ClientConfig config,
+  {
+    required String accountSid,
+    bool? beta,
+    String? friendlyName,
+    String? phoneNumber,
+    String? origin,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  var sdkResponse = await withRawResponse(
+    () => listIncomingPhoneNumbersTollFree(
+      config,
+      accountSid: accountSid,
+      beta: beta,
+      friendlyName: friendlyName,
+      phoneNumber: phoneNumber,
+      origin: origin,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  );
+  while (true) {
+    final sdkPage = sdkResponse.data;
+    final sdkItems = sdkPage.incomingPhoneNumbers ?? [];
+    final sdkNextUrl = sdkPage.nextPageUri;
+    final sdkHasMore = sdkNextUrl != null && sdkNextUrl.isNotEmpty;
+    yield SdkPage(data: sdkPage, items: sdkItems, hasMore: sdkHasMore);
+    if (!sdkHasMore) return;
+    sdkResponse = await sdkRequest<ListIncomingPhoneNumbersTollFreeResponse>(
+      'GET',
+      sdkNextAddress(sdkResponse.url, sdkNextUrl),
+      config: config,
+      operationId: "listIncomingPhoneNumbersTollFree",
+      fromJsonRaw: (value) => ListIncomingPhoneNumbersTollFreeResponse.fromJson(value as Map<String, dynamic>),
+      options: requestOptions,
+    );
+  }
 }
 
 /// Creates a toll-free incoming phone number for an account. Supply `PhoneNumber` in E.164 format and configure

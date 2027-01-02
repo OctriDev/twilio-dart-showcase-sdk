@@ -48,6 +48,29 @@ class SipDomainsAuthCallsCredentialListMappingsNamespace {
     );
   }
 
+  /// Lists credential list mappings for calls on a specific SIP domain. Use the account and domain SIDs to select the
+  /// domain, and use the pagination parameters to retrieve mappings across pages.
+  ///
+  /// Retrieve a list of credential list mappings belonging to the domain used in the request
+  Stream<ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsCredentialListMapping> listPaginated({
+    required String accountSid,
+    required String domainSid,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }) async* {
+    yield* auth_calls_credential_list_mappings_methods.listSipDomainsAuthCallsCredentialListMappingsPaginated(
+      _config,
+      accountSid: accountSid,
+      domainSid: domainSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    );
+  }
+
   /// Retrieves a specific credential list mapping for calls on a SIP domain. Use the account, domain, and mapping SIDs
   /// to identify the resource; each SID must match its documented format.
   ///

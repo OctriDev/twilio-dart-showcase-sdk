@@ -37,6 +37,25 @@ class SigningKeysNamespace {
     );
   }
 
+  /// Lists signing keys for an account. Use the paging parameters to control which results are returned and to continue
+  /// through the paginated list. The response includes signing key records and page metadata.
+  Stream<ApiV2010AccountSigningKey> listPaginated({
+    required String accountSid,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }) async* {
+    yield* signing_keys_methods.listSigningKeysPaginated(
+      _config,
+      accountSid: accountSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    );
+  }
+
   /// Retrieves a specific signing key from an account. Use `AccountSid` and `Sid` to identify the account and signing
   /// key; both identifiers must match their documented SID formats.
   Future<ApiV2010AccountSigningKey> fetch(

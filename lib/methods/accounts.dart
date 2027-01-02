@@ -66,6 +66,86 @@ Future<ListAccountsResponse> listAccounts(ClientConfig config,
       .data;
 }
 
+/// Lists account resources associated with the account used to make the request. Filter by exact `FriendlyName` or by
+/// `Status`, and use `PageSize`, `Page`, and `PageToken` to control pagination.
+///
+/// Retrieves a collection of Accounts belonging to the account used to make the request
+///
+/// [friendlyName] Only return the Account resources with friendly names that
+///   exactly match this name.
+/// [status] Only return Account resources with the given status. Can be
+///   `closed`, `suspended` or `active`.
+/// [pageSize] How many resources to return in each list page. The default is
+///   50, and the maximum is 1000.
+/// [page] The page index. This value is simply for client state.
+/// [pageToken] The page token. This is provided by the API.
+Stream<ApiV2010Account> listAccountsPaginated(
+  ClientConfig config,
+  {
+    String? friendlyName,
+    AccountEnumStatus? status,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  await for (
+    final sdkPage in listAccountsPages(
+      config,
+      friendlyName: friendlyName,
+      status: status,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  ) {
+    yield* Stream.fromIterable(sdkPage.items);
+  }
+}
+
+/// The pages of [listAccountsPaginated], each with the answer it came in.
+Stream<SdkPage<ListAccountsResponse, ApiV2010Account>> listAccountsPages(
+  ClientConfig config,
+  {
+    String? friendlyName,
+    AccountEnumStatus? status,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  var sdkResponse = await withRawResponse(
+    () => listAccounts(
+      config,
+      friendlyName: friendlyName,
+      status: status,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  );
+  while (true) {
+    final sdkPage = sdkResponse.data;
+    final sdkItems = sdkPage.accounts ?? [];
+    final sdkNextUrl = sdkPage.nextPageUri;
+    final sdkHasMore = sdkNextUrl != null && sdkNextUrl.isNotEmpty;
+    yield SdkPage(data: sdkPage, items: sdkItems, hasMore: sdkHasMore);
+    if (!sdkHasMore) return;
+    sdkResponse = await sdkRequest<ListAccountsResponse>(
+      'GET',
+      sdkNextAddress(sdkResponse.url, sdkNextUrl),
+      config: config,
+      operationId: "listAccounts",
+      fromJsonRaw: (value) => ListAccountsResponse.fromJson(value as Map<String, dynamic>),
+      options: requestOptions,
+    );
+  }
+}
+
 /// Retrieves a specific account by its Account SID. Supply `Sid` as a 34-character account identifier beginning with
 /// `AC` followed by 32 hexadecimal characters.
 ///

@@ -141,6 +141,93 @@ Future<ListRecordingsAddOnResultsPayloadsResponse>
       .data;
 }
 
+/// Lists payloads belonging to an AddOnResult for a recording. Use `PageSize` and `PageToken` to control which payloads
+/// are returned and to navigate the paginated response.
+///
+/// Retrieve a list of payloads belonging to the AddOnResult
+///
+/// [accountSid] The SID of the
+///   [Account](https://www.twilio.com/docs/iam/api/account) that created the
+///   Recording AddOnResult Payload resources to read.
+/// [referenceSid] The SID of the recording to which the AddOnResult resource
+///   that contains the payloads to read belongs.
+/// [addOnResultSid] The SID of the AddOnResult to which the payloads to read
+///   belongs.
+/// [pageSize] How many resources to return in each list page. The default is
+///   50, and the maximum is 1000.
+/// [page] The page index. This value is simply for client state.
+/// [pageToken] The page token. This is provided by the API.
+Stream<ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayload> listRecordingsAddOnResultsPayloadsPaginated(
+  ClientConfig config,
+  {
+    required String accountSid,
+    required String referenceSid,
+    required String addOnResultSid,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  await for (
+    final sdkPage in listRecordingsAddOnResultsPayloadsPages(
+      config,
+      accountSid: accountSid,
+      referenceSid: referenceSid,
+      addOnResultSid: addOnResultSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  ) {
+    yield* Stream.fromIterable(sdkPage.items);
+  }
+}
+
+/// The pages of [listRecordingsAddOnResultsPayloadsPaginated], each with the answer it came in.
+Stream<SdkPage<ListRecordingsAddOnResultsPayloadsResponse, ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayload>> listRecordingsAddOnResultsPayloadsPages(
+  ClientConfig config,
+  {
+    required String accountSid,
+    required String referenceSid,
+    required String addOnResultSid,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  var sdkResponse = await withRawResponse(
+    () => listRecordingsAddOnResultsPayloads(
+      config,
+      accountSid: accountSid,
+      referenceSid: referenceSid,
+      addOnResultSid: addOnResultSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  );
+  while (true) {
+    final sdkPage = sdkResponse.data;
+    final sdkItems = sdkPage.payloads ?? [];
+    final sdkNextUrl = sdkPage.nextPageUri;
+    final sdkHasMore = sdkNextUrl != null && sdkNextUrl.isNotEmpty;
+    yield SdkPage(data: sdkPage, items: sdkItems, hasMore: sdkHasMore);
+    if (!sdkHasMore) return;
+    sdkResponse = await sdkRequest<ListRecordingsAddOnResultsPayloadsResponse>(
+      'GET',
+      sdkNextAddress(sdkResponse.url, sdkNextUrl),
+      config: config,
+      operationId: "listRecordingsAddOnResultsPayloads",
+      fromJsonRaw: (value) => ListRecordingsAddOnResultsPayloadsResponse.fromJson(value as Map<String, dynamic>),
+      options: requestOptions,
+    );
+  }
+}
+
 /// Retrieves the stored data for a payload belonging to an AddOnResult for a recording. Use the account, recording,
 /// result, and payload SIDs to identify the data resource; the response provides a redirect to the stored payload data.
 ///

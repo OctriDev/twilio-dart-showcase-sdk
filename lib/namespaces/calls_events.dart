@@ -28,4 +28,27 @@ class CallsEventsNamespace {
     );
   }
 
+  /// Lists the events recorded for a specific call. Use `AccountSid` and `CallSid` to identify the account and call,
+  /// and use the page parameters to navigate the results.
+  ///
+  /// Retrieve a list of all events for a call.
+  Stream<ApiV2010AccountCallCallEvent> listPaginated({
+    required String accountSid,
+    required String callSid,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }) async* {
+    yield* events_methods.listCallsEventsPaginated(
+      _config,
+      accountSid: accountSid,
+      callSid: callSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    );
+  }
+
 }

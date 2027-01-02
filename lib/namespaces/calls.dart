@@ -152,6 +152,47 @@ class CallsNamespace {
     );
   }
 
+  /// Lists calls made to and from a specified account. Filter the results by caller, recipient, parent call, status, or
+  /// start and end times. Use the page parameters to navigate through the results.
+  ///
+  /// Retrieves a collection of calls made to and from your account
+  Stream<ApiV2010AccountCall> listPaginated({
+    required String accountSid,
+    String? to,
+    String? from,
+    String? parentCallSid,
+    CallEnumStatus? status,
+    String? startTime,
+    String? startTime_,
+    String? startTime_2,
+    String? endTime,
+    String? endTime_,
+    String? endTime_2,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }) async* {
+    yield* calls_methods.listCallsPaginated(
+      _config,
+      accountSid: accountSid,
+      to: to,
+      from: from,
+      parentCallSid: parentCallSid,
+      status: status,
+      startTime: startTime,
+      startTime_: startTime_,
+      startTime_2: startTime_2,
+      endTime: endTime,
+      endTime_: endTime_,
+      endTime_2: endTime_2,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    );
+  }
+
   /// Delete a Call record from your account. Once the record is deleted, it will no longer appear in the API and
   /// Account Portal logs.
   Future<void> delete(

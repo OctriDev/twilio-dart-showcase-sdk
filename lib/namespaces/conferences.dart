@@ -83,4 +83,41 @@ class ConferencesNamespace {
     );
   }
 
+  /// Lists conferences belonging to the specified account. Filter results by creation or update date, friendly name, or
+  /// status, and use the page parameters to navigate the results.
+  ///
+  /// Retrieve a list of conferences belonging to the account used to make the request
+  Stream<ApiV2010AccountConference> listPaginated({
+    required String accountSid,
+    String? dateCreated,
+    String? dateCreated_,
+    String? dateCreated_2,
+    String? dateUpdated,
+    String? dateUpdated_,
+    String? dateUpdated_2,
+    String? friendlyName,
+    ConferenceEnumStatus? status,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }) async* {
+    yield* conferences_methods.listConferencesPaginated(
+      _config,
+      accountSid: accountSid,
+      dateCreated: dateCreated,
+      dateCreated_: dateCreated_,
+      dateCreated_2: dateCreated_2,
+      dateUpdated: dateUpdated,
+      dateUpdated_: dateUpdated_,
+      dateUpdated_2: dateUpdated_2,
+      friendlyName: friendlyName,
+      status: status,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    );
+  }
+
 }

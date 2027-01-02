@@ -75,4 +75,29 @@ class ShortCodesNamespace {
     );
   }
 
+  /// Lists short codes belonging to an account. Filter the results by `FriendlyName` or match numbers with `ShortCode`,
+  /// which supports partial numbers and `*` as a wildcard; use the pagination parameters to retrieve additional pages.
+  ///
+  /// Retrieve a list of short-codes belonging to the account used to make the request
+  Stream<ApiV2010AccountShortCode> listPaginated({
+    required String accountSid,
+    String? friendlyName,
+    String? shortCode,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }) async* {
+    yield* short_codes_methods.listShortCodesPaginated(
+      _config,
+      accountSid: accountSid,
+      friendlyName: friendlyName,
+      shortCode: shortCode,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    );
+  }
+
 }

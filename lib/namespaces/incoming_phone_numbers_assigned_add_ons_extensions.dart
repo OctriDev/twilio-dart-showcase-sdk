@@ -52,4 +52,29 @@ class IncomingPhoneNumbersAssignedAddOnsExtensionsNamespace {
     );
   }
 
+  /// Lists Extensions for an assigned Add-on on an incoming phone number. Use the account, phone number, and assigned
+  /// Add-on SIDs to scope the list, and the paging parameters to select a page of results.
+  ///
+  /// Retrieve a list of Extensions for the Assigned Add-on.
+  Stream<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnIncomingPhoneNumberAssignedAddOnExtension> listPaginated({
+    required String accountSid,
+    required String resourceSid,
+    required String assignedAddOnSid,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }) async* {
+    yield* extensions_methods.listIncomingPhoneNumbersAssignedAddOnsExtensionsPaginated(
+      _config,
+      accountSid: accountSid,
+      resourceSid: resourceSid,
+      assignedAddOnSid: assignedAddOnSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    );
+  }
+
 }

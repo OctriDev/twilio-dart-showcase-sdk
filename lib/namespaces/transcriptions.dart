@@ -55,4 +55,25 @@ class TranscriptionsNamespace {
     );
   }
 
+  /// Lists transcription resources belonging to an account. Use the page parameters to retrieve results in pages, with
+  /// `PageSize` controlling the number of resources returned per page.
+  ///
+  /// Retrieve a list of transcriptions belonging to the account used to make the request
+  Stream<ApiV2010AccountTranscription> listPaginated({
+    required String accountSid,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }) async* {
+    yield* transcriptions_methods_2.listTranscriptionsPaginated(
+      _config,
+      accountSid: accountSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    );
+  }
+
 }

@@ -47,3 +47,81 @@ Future<ListCallsEventsResponse> listCallsEvents(ClientConfig config,
           options: requestOptions))
       .data;
 }
+
+/// Lists the events recorded for a specific call. Use `AccountSid` and `CallSid` to identify the account and call, and
+/// use the page parameters to navigate the results.
+///
+/// Retrieve a list of all events for a call.
+///
+/// [accountSid] The unique SID identifier of the Account.
+/// [callSid] The unique SID identifier of the Call.
+/// [pageSize] How many resources to return in each list page. The default is
+///   50, and the maximum is 1000.
+/// [page] The page index. This value is simply for client state.
+/// [pageToken] The page token. This is provided by the API.
+Stream<ApiV2010AccountCallCallEvent> listCallsEventsPaginated(
+  ClientConfig config,
+  {
+    required String accountSid,
+    required String callSid,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  await for (
+    final sdkPage in listCallsEventsPages(
+      config,
+      accountSid: accountSid,
+      callSid: callSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  ) {
+    yield* Stream.fromIterable(sdkPage.items);
+  }
+}
+
+/// The pages of [listCallsEventsPaginated], each with the answer it came in.
+Stream<SdkPage<ListCallsEventsResponse, ApiV2010AccountCallCallEvent>> listCallsEventsPages(
+  ClientConfig config,
+  {
+    required String accountSid,
+    required String callSid,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  var sdkResponse = await withRawResponse(
+    () => listCallsEvents(
+      config,
+      accountSid: accountSid,
+      callSid: callSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  );
+  while (true) {
+    final sdkPage = sdkResponse.data;
+    final sdkItems = sdkPage.events ?? [];
+    final sdkNextUrl = sdkPage.nextPageUri;
+    final sdkHasMore = sdkNextUrl != null && sdkNextUrl.isNotEmpty;
+    yield SdkPage(data: sdkPage, items: sdkItems, hasMore: sdkHasMore);
+    if (!sdkHasMore) return;
+    sdkResponse = await sdkRequest<ListCallsEventsResponse>(
+      'GET',
+      sdkNextAddress(sdkResponse.url, sdkNextUrl),
+      config: config,
+      operationId: "listCallsEvents",
+      fromJsonRaw: (value) => ListCallsEventsResponse.fromJson(value as Map<String, dynamic>),
+      options: requestOptions,
+    );
+  }
+}

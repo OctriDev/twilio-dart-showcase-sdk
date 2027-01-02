@@ -47,6 +47,69 @@ Future<ListSipIpAccessControlListsResponse>
       .data;
 }
 
+/// Lists IP access control lists belonging to an account. Use the page parameters to control which results you retrieve
+/// and how many lists appear in each page.
+///
+/// Retrieve a list of IpAccessControlLists that belong to the account used to make the request
+///
+/// [accountSid] The unique id of the
+///   [Account](https://www.twilio.com/docs/iam/api/account) responsible for this
+///   resource.
+/// [pageSize] How many resources to return in each list page. The default is
+///   50, and the maximum is 1000.
+/// [page] The page index. This value is simply for client state.
+/// [pageToken] The page token. This is provided by the API.
+Stream<ApiV2010AccountSipSipIpAccessControlList> listSipIpAccessControlListsPaginated(
+  ClientConfig config,
+  {required String accountSid, int? pageSize, int? page, String? pageToken, RequestOptions? requestOptions}
+) async* {
+  await for (
+    final sdkPage in listSipIpAccessControlListsPages(
+      config,
+      accountSid: accountSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  ) {
+    yield* Stream.fromIterable(sdkPage.items);
+  }
+}
+
+/// The pages of [listSipIpAccessControlListsPaginated], each with the answer it came in.
+Stream<SdkPage<ListSipIpAccessControlListsResponse, ApiV2010AccountSipSipIpAccessControlList>> listSipIpAccessControlListsPages(
+  ClientConfig config,
+  {required String accountSid, int? pageSize, int? page, String? pageToken, RequestOptions? requestOptions}
+) async* {
+  var sdkResponse = await withRawResponse(
+    () => listSipIpAccessControlLists(
+      config,
+      accountSid: accountSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  );
+  while (true) {
+    final sdkPage = sdkResponse.data;
+    final sdkItems = sdkPage.ipAccessControlLists ?? [];
+    final sdkNextUrl = sdkPage.nextPageUri;
+    final sdkHasMore = sdkNextUrl != null && sdkNextUrl.isNotEmpty;
+    yield SdkPage(data: sdkPage, items: sdkItems, hasMore: sdkHasMore);
+    if (!sdkHasMore) return;
+    sdkResponse = await sdkRequest<ListSipIpAccessControlListsResponse>(
+      'GET',
+      sdkNextAddress(sdkResponse.url, sdkNextUrl),
+      config: config,
+      operationId: "listSipIpAccessControlLists",
+      fromJsonRaw: (value) => ListSipIpAccessControlListsResponse.fromJson(value as Map<String, dynamic>),
+      options: requestOptions,
+    );
+  }
+}
+
 /// Creates an IP access control list for an account. Provide a `FriendlyName` to identify the list; the response
 /// includes its generated SID and resource URI.
 ///

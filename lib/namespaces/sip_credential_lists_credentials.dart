@@ -29,6 +29,29 @@ class SipCredentialListsCredentialsNamespace {
     );
   }
 
+  /// Lists the credentials in a specified SIP credential list. Use `PageSize`, `Page`, and `PageToken` to control
+  /// pagination through the results.
+  ///
+  /// Retrieve a list of credentials.
+  Stream<ApiV2010AccountSipSipCredentialListSipCredential> listPaginated({
+    required String accountSid,
+    required String credentialListSid,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }) async* {
+    yield* credentials_methods.listSipCredentialListsCredentialsPaginated(
+      _config,
+      accountSid: accountSid,
+      credentialListSid: credentialListSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    );
+  }
+
   /// Creates a SIP credential in the specified credential list. Supply `Username` and `Password`; the username can be
   /// up to 32 characters, and the password must meet the documented length and complexity requirements. The response
   /// includes the credential identifier and username, but not the password.

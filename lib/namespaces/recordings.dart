@@ -76,4 +76,37 @@ class RecordingsNamespace {
     );
   }
 
+  /// Lists recordings belonging to the account identified by `AccountSid`. Filter results by creation date, call,
+  /// conference, or soft-deletion status, and use `PageSize` and `PageToken` to control pagination.
+  ///
+  /// Retrieve a list of recordings belonging to the account used to make the request
+  Stream<ApiV2010AccountRecording> listPaginated({
+    required String accountSid,
+    String? dateCreated,
+    String? dateCreated_,
+    String? dateCreated_2,
+    String? callSid,
+    String? conferenceSid,
+    bool? includeSoftDeleted,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }) async* {
+    yield* recordings_methods_2.listRecordingsPaginated(
+      _config,
+      accountSid: accountSid,
+      dateCreated: dateCreated,
+      dateCreated_: dateCreated_,
+      dateCreated_2: dateCreated_2,
+      callSid: callSid,
+      conferenceSid: conferenceSid,
+      includeSoftDeleted: includeSoftDeleted,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    );
+  }
+
 }

@@ -176,3 +176,66 @@ Future<ListConnectAppsResponse> listConnectApps(ClientConfig config,
           options: requestOptions))
       .data;
 }
+
+/// Lists Connect Apps belonging to the specified account. Use the page parameters to navigate through the account's
+/// Connect Apps.
+///
+/// Retrieve a list of connect-apps belonging to the account used to make the request
+///
+/// [accountSid] The SID of the
+///   [Account](https://www.twilio.com/docs/iam/api/account) that created the
+///   ConnectApp resources to read.
+/// [pageSize] How many resources to return in each list page. The default is
+///   50, and the maximum is 1000.
+/// [page] The page index. This value is simply for client state.
+/// [pageToken] The page token. This is provided by the API.
+Stream<ApiV2010AccountConnectApp> listConnectAppsPaginated(
+  ClientConfig config,
+  {required String accountSid, int? pageSize, int? page, String? pageToken, RequestOptions? requestOptions}
+) async* {
+  await for (
+    final sdkPage in listConnectAppsPages(
+      config,
+      accountSid: accountSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  ) {
+    yield* Stream.fromIterable(sdkPage.items);
+  }
+}
+
+/// The pages of [listConnectAppsPaginated], each with the answer it came in.
+Stream<SdkPage<ListConnectAppsResponse, ApiV2010AccountConnectApp>> listConnectAppsPages(
+  ClientConfig config,
+  {required String accountSid, int? pageSize, int? page, String? pageToken, RequestOptions? requestOptions}
+) async* {
+  var sdkResponse = await withRawResponse(
+    () => listConnectApps(
+      config,
+      accountSid: accountSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  );
+  while (true) {
+    final sdkPage = sdkResponse.data;
+    final sdkItems = sdkPage.connectApps ?? [];
+    final sdkNextUrl = sdkPage.nextPageUri;
+    final sdkHasMore = sdkNextUrl != null && sdkNextUrl.isNotEmpty;
+    yield SdkPage(data: sdkPage, items: sdkItems, hasMore: sdkHasMore);
+    if (!sdkHasMore) return;
+    sdkResponse = await sdkRequest<ListConnectAppsResponse>(
+      'GET',
+      sdkNextAddress(sdkResponse.url, sdkNextUrl),
+      config: config,
+      operationId: "listConnectApps",
+      fromJsonRaw: (value) => ListConnectAppsResponse.fromJson(value as Map<String, dynamic>),
+      options: requestOptions,
+    );
+  }
+}

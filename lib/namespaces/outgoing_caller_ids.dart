@@ -81,4 +81,29 @@ class OutgoingCallerIdsNamespace {
     );
   }
 
+  /// Lists outgoing caller IDs belonging to an account. Filter the results by `PhoneNumber` or `FriendlyName`, and use
+  /// the page parameters to retrieve results across multiple pages. `PageSize` defaults to 50 and can be set up to 1000.
+  ///
+  /// Retrieve a list of outgoing-caller-ids belonging to the account used to make the request
+  Stream<ApiV2010AccountOutgoingCallerId> listPaginated({
+    required String accountSid,
+    String? phoneNumber,
+    String? friendlyName,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }) async* {
+    yield* outgoing_caller_ids_methods.listOutgoingCallerIdsPaginated(
+      _config,
+      accountSid: accountSid,
+      phoneNumber: phoneNumber,
+      friendlyName: friendlyName,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    );
+  }
+
 }

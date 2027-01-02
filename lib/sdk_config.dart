@@ -210,7 +210,7 @@ class RetryConfig {
     this.maxAttempts = 3,
     this.retryOn = const [408, 425, 429, 500, 502, 503, 504],
     this.backoff = const Duration(milliseconds: 500),
-    this.maxBackoff = const Duration(milliseconds: 8000),
+    this.maxBackoff = const Duration(milliseconds: 60000),
   });
 }
 

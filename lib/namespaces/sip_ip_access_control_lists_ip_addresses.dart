@@ -30,6 +30,30 @@ class SipIpAccessControlListsIpAddressesNamespace {
     );
   }
 
+  /// Lists the IP addresses associated with an IP access control list. Use the account and list identifiers to select
+  /// the list, and the pagination parameters to navigate its associated addresses. The response includes address
+  /// resources and pagination metadata.
+  ///
+  /// Read multiple IpAddress resources.
+  Stream<ApiV2010AccountSipSipIpAccessControlListSipIpAddress> listPaginated({
+    required String accountSid,
+    required String ipAccessControlListSid,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }) async* {
+    yield* ip_addresses_methods.listSipIpAccessControlListsIpAddressesPaginated(
+      _config,
+      accountSid: accountSid,
+      ipAccessControlListSid: ipAccessControlListSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    );
+  }
+
   /// Creates an IP address resource in an IP access control list. Provide `FriendlyName` and an IPv4 address in
   /// `IpAddress`; optionally set `CidrPrefixLength` to specify the address prefix. The prefix defaults to the full
   /// address when omitted.

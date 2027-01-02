@@ -335,11 +335,18 @@ class SdkUtils {
   /// value implements it (e.g. SDK enums) and falling back to `toString()`.
   static String _encodeQueryValue(dynamic v) {
     try {
-      return ((v as dynamic).toJson() as Object).toString();
+      return scalarText((v as dynamic).toJson() as Object);
     } catch (_) {
-      return v.toString();
+      return scalarText(v);
     }
   }
+
+  /// A single value as text. A whole number has no fraction, since an API that
+  /// reads an integer refuses `10.0`.
+  static String scalarText(Object? value) =>
+      value is double && value == value.truncateToDouble() && value.abs() < 1e15
+          ? '${value.toInt()}'
+          : '$value';
 
   /// Builds a URL query string (with leading '?') from a parameter map.
   /// Null values are omitted. List values produce repeated key=value pairs.

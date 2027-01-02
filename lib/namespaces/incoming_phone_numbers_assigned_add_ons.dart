@@ -66,6 +66,29 @@ class IncomingPhoneNumbersAssignedAddOnsNamespace {
     );
   }
 
+  /// Lists add-on installations assigned to an incoming phone number. Use the account SID and phone number SID to scope
+  /// the results, and use the page parameters to navigate the list.
+  ///
+  /// Retrieve a list of Add-on installations currently assigned to this Number.
+  Stream<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn> listPaginated({
+    required String accountSid,
+    required String resourceSid,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }) async* {
+    yield* assigned_add_ons_methods.listIncomingPhoneNumbersAssignedAddOnsPaginated(
+      _config,
+      accountSid: accountSid,
+      resourceSid: resourceSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    );
+  }
+
   /// Assign an Add-on installation to the Number specified.
   Future<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn>
       create(

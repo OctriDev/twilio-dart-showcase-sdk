@@ -377,6 +377,146 @@ Future<ListCallsResponse> listCalls(ClientConfig config,
       .data;
 }
 
+/// Lists calls made to and from a specified account. Filter the results by caller, recipient, parent call, status, or
+/// start and end times. Use the page parameters to navigate through the results.
+///
+/// Retrieves a collection of calls made to and from your account
+///
+/// [accountSid] The SID of the
+///   [Account](https://www.twilio.com/docs/iam/api/account) that created the Call
+///   resource(s) to read.
+/// [to] Only show calls made to this phone number, SIP address, Client
+///   identifier or SIM SID.
+/// [from] Only include calls from this phone number, SIP address, Client
+///   identifier or SIM SID.
+/// [parentCallSid] Only include calls spawned by calls with this SID.
+/// [status] The status of the calls to include. Can be: `queued`, `ringing`,
+///   `in-progress`, `canceled`, `completed`, `failed`, `busy`, or `no-answer`.
+/// [startTime] Only include calls that started on this date. Specify a date as
+///   `YYYY-MM-DD` in UTC, for example: `2009-07-06`, to read only calls that
+///   started on this date.
+/// [startTime_] Only include calls that started before this date. Specify a
+///   date as `YYYY-MM-DD` in UTC, for example: `2009-07-06`, to read only calls
+///   that started before this date.
+/// [startTime_2] Only include calls that started on or after this date. Specify
+///   a date as `YYYY-MM-DD` in UTC, for example: `2009-07-06`, to read only calls
+///   that started on or after this date.
+/// [endTime] Only include calls that ended on this date. Specify a date as
+///   `YYYY-MM-DD` in UTC, for example: `2009-07-06`, to read only calls that
+///   ended on this date.
+/// [endTime_] Only include calls that ended before this date. Specify a date as
+///   `YYYY-MM-DD` in UTC, for example: `2009-07-06`, to read only calls that
+///   ended before this date.
+/// [endTime_2] Only include calls that ended on or after this date. Specify a
+///   date as `YYYY-MM-DD` in UTC, for example: `2009-07-06`, to read only calls
+///   that ended on or after this date.
+/// [pageSize] How many resources to return in each list page. The default is
+///   50, and the maximum is 1000.
+/// [page] The page index. This value is simply for client state.
+/// [pageToken] The page token. This is provided by the API.
+Stream<ApiV2010AccountCall> listCallsPaginated(
+  ClientConfig config,
+  {
+    required String accountSid,
+    String? to,
+    String? from,
+    String? parentCallSid,
+    CallEnumStatus? status,
+    String? startTime,
+    String? startTime_,
+    String? startTime_2,
+    String? endTime,
+    String? endTime_,
+    String? endTime_2,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  await for (
+    final sdkPage in listCallsPages(
+      config,
+      accountSid: accountSid,
+      to: to,
+      from: from,
+      parentCallSid: parentCallSid,
+      status: status,
+      startTime: startTime,
+      startTime_: startTime_,
+      startTime_2: startTime_2,
+      endTime: endTime,
+      endTime_: endTime_,
+      endTime_2: endTime_2,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  ) {
+    yield* Stream.fromIterable(sdkPage.items);
+  }
+}
+
+/// The pages of [listCallsPaginated], each with the answer it came in.
+Stream<SdkPage<ListCallsResponse, ApiV2010AccountCall>> listCallsPages(
+  ClientConfig config,
+  {
+    required String accountSid,
+    String? to,
+    String? from,
+    String? parentCallSid,
+    CallEnumStatus? status,
+    String? startTime,
+    String? startTime_,
+    String? startTime_2,
+    String? endTime,
+    String? endTime_,
+    String? endTime_2,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  var sdkResponse = await withRawResponse(
+    () => listCalls(
+      config,
+      accountSid: accountSid,
+      to: to,
+      from: from,
+      parentCallSid: parentCallSid,
+      status: status,
+      startTime: startTime,
+      startTime_: startTime_,
+      startTime_2: startTime_2,
+      endTime: endTime,
+      endTime_: endTime_,
+      endTime_2: endTime_2,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  );
+  while (true) {
+    final sdkPage = sdkResponse.data;
+    final sdkItems = sdkPage.calls ?? [];
+    final sdkNextUrl = sdkPage.nextPageUri;
+    final sdkHasMore = sdkNextUrl != null && sdkNextUrl.isNotEmpty;
+    yield SdkPage(data: sdkPage, items: sdkItems, hasMore: sdkHasMore);
+    if (!sdkHasMore) return;
+    sdkResponse = await sdkRequest<ListCallsResponse>(
+      'GET',
+      sdkNextAddress(sdkResponse.url, sdkNextUrl),
+      config: config,
+      operationId: "listCalls",
+      fromJsonRaw: (value) => ListCallsResponse.fromJson(value as Map<String, dynamic>),
+      options: requestOptions,
+    );
+  }
+}
+
 /// Delete a Call record from your account. Once the record is deleted, it will no longer appear in the API and Account
 /// Portal logs.
 ///

@@ -167,6 +167,86 @@ Future<ListApplicationsResponse> listApplications(ClientConfig config,
       .data;
 }
 
+/// Lists application resources created by a specific account. Filter the results by `FriendlyName`, and use the
+/// pagination parameters to navigate the list.
+///
+/// Retrieve a list of applications representing an application within the requesting account
+///
+/// [accountSid] The SID of the
+///   [Account](https://www.twilio.com/docs/iam/api/account) that created the
+///   Application resources to read.
+/// [friendlyName] The string that identifies the Application resources to read.
+/// [pageSize] How many resources to return in each list page. The default is
+///   50, and the maximum is 1000.
+/// [page] The page index. This value is simply for client state.
+/// [pageToken] The page token. This is provided by the API.
+Stream<ApiV2010AccountApplication> listApplicationsPaginated(
+  ClientConfig config,
+  {
+    required String accountSid,
+    String? friendlyName,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  await for (
+    final sdkPage in listApplicationsPages(
+      config,
+      accountSid: accountSid,
+      friendlyName: friendlyName,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  ) {
+    yield* Stream.fromIterable(sdkPage.items);
+  }
+}
+
+/// The pages of [listApplicationsPaginated], each with the answer it came in.
+Stream<SdkPage<ListApplicationsResponse, ApiV2010AccountApplication>> listApplicationsPages(
+  ClientConfig config,
+  {
+    required String accountSid,
+    String? friendlyName,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  var sdkResponse = await withRawResponse(
+    () => listApplications(
+      config,
+      accountSid: accountSid,
+      friendlyName: friendlyName,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  );
+  while (true) {
+    final sdkPage = sdkResponse.data;
+    final sdkItems = sdkPage.applications ?? [];
+    final sdkNextUrl = sdkPage.nextPageUri;
+    final sdkHasMore = sdkNextUrl != null && sdkNextUrl.isNotEmpty;
+    yield SdkPage(data: sdkPage, items: sdkItems, hasMore: sdkHasMore);
+    if (!sdkHasMore) return;
+    sdkResponse = await sdkRequest<ListApplicationsResponse>(
+      'GET',
+      sdkNextAddress(sdkResponse.url, sdkNextUrl),
+      config: config,
+      operationId: "listApplications",
+      fromJsonRaw: (value) => ListApplicationsResponse.fromJson(value as Map<String, dynamic>),
+      options: requestOptions,
+    );
+  }
+}
+
 /// Delete the application by the specified application sid
 ///
 /// [accountSid] The SID of the

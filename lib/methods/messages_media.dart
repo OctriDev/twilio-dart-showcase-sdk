@@ -158,3 +158,114 @@ Future<ListMessagesMediaResponse> listMessagesMedia(ClientConfig config,
           options: requestOptions))
       .data;
 }
+
+/// Lists media resources associated with a specific message. Filter the results by creation date and use the page
+/// parameters to navigate the list.
+///
+/// Read a list of Media resources associated with a specific Message resource
+///
+/// [accountSid] The SID of the
+///   [Account](https://www.twilio.com/docs/iam/api/account) that is associated
+///   with the Media resources.
+/// [messageSid] The SID of the Message resource that is associated with the
+///   Media resources.
+/// [dateCreated] Only include Media resources that were created on this date.
+///   Specify a date as `YYYY-MM-DD` in GMT, for example: `2009-07-06`, to read
+///   Media that were created on this date. You can also specify an inequality,
+///   such as `StartTime&lt;=YYYY-MM-DD`, to read Media that were created on or
+///   before midnight of this date, and `StartTime&gt;=YYYY-MM-DD` to read Media
+///   that were created on or after midnight of this date.
+/// [dateCreated_] Only include Media resources that were created on this date.
+///   Specify a date as `YYYY-MM-DD` in GMT, for example: `2009-07-06`, to read
+///   Media that were created on this date. You can also specify an inequality,
+///   such as `StartTime&lt;=YYYY-MM-DD`, to read Media that were created on or
+///   before midnight of this date, and `StartTime&gt;=YYYY-MM-DD` to read Media
+///   that were created on or after midnight of this date.
+/// [dateCreated_2] Only include Media resources that were created on this date.
+///   Specify a date as `YYYY-MM-DD` in GMT, for example: `2009-07-06`, to read
+///   Media that were created on this date. You can also specify an inequality,
+///   such as `StartTime&lt;=YYYY-MM-DD`, to read Media that were created on or
+///   before midnight of this date, and `StartTime&gt;=YYYY-MM-DD` to read Media
+///   that were created on or after midnight of this date.
+/// [pageSize] How many resources to return in each list page. The default is
+///   50, and the maximum is 1000.
+/// [page] The page index. This value is simply for client state.
+/// [pageToken] The page token. This is provided by the API.
+Stream<ApiV2010AccountMessageMedia> listMessagesMediaPaginated(
+  ClientConfig config,
+  {
+    required String accountSid,
+    required String messageSid,
+    String? dateCreated,
+    String? dateCreated_,
+    String? dateCreated_2,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  await for (
+    final sdkPage in listMessagesMediaPages(
+      config,
+      accountSid: accountSid,
+      messageSid: messageSid,
+      dateCreated: dateCreated,
+      dateCreated_: dateCreated_,
+      dateCreated_2: dateCreated_2,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  ) {
+    yield* Stream.fromIterable(sdkPage.items);
+  }
+}
+
+/// The pages of [listMessagesMediaPaginated], each with the answer it came in.
+Stream<SdkPage<ListMessagesMediaResponse, ApiV2010AccountMessageMedia>> listMessagesMediaPages(
+  ClientConfig config,
+  {
+    required String accountSid,
+    required String messageSid,
+    String? dateCreated,
+    String? dateCreated_,
+    String? dateCreated_2,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  var sdkResponse = await withRawResponse(
+    () => listMessagesMedia(
+      config,
+      accountSid: accountSid,
+      messageSid: messageSid,
+      dateCreated: dateCreated,
+      dateCreated_: dateCreated_,
+      dateCreated_2: dateCreated_2,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  );
+  while (true) {
+    final sdkPage = sdkResponse.data;
+    final sdkItems = sdkPage.mediaList ?? [];
+    final sdkNextUrl = sdkPage.nextPageUri;
+    final sdkHasMore = sdkNextUrl != null && sdkNextUrl.isNotEmpty;
+    yield SdkPage(data: sdkPage, items: sdkItems, hasMore: sdkHasMore);
+    if (!sdkHasMore) return;
+    sdkResponse = await sdkRequest<ListMessagesMediaResponse>(
+      'GET',
+      sdkNextAddress(sdkResponse.url, sdkNextUrl),
+      config: config,
+      operationId: "listMessagesMedia",
+      fromJsonRaw: (value) => ListMessagesMediaResponse.fromJson(value as Map<String, dynamic>),
+      options: requestOptions,
+    );
+  }
+}

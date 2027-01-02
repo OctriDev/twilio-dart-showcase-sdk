@@ -317,6 +317,120 @@ Future<ListMessagesResponse> listMessages(ClientConfig config,
       .data;
 }
 
+/// Lists message resources associated with an account. Filter the results by recipient, sender, or sent date, and use
+/// the page parameters to navigate the list.
+///
+/// Retrieve a list of Message resources associated with a Twilio Account
+///
+/// [accountSid] The SID of the
+///   [Account](https://www.twilio.com/docs/iam/api/account) associated with the
+///   Message resources.
+/// [to] Filter by recipient. For example: Set this parameter to `+15558881111`
+///   to retrieve a list of Message resources sent to `+15558881111`.
+/// [from] Filter by sender. For example: Set this parameter to `+15552229999`
+///   to retrieve a list of Message resources sent by `+15552229999`.
+/// [dateSent] Filter by Message `sent_date`. Accepts GMT dates in the following
+///   formats: `YYYY-MM-DD` (to find Messages with a specific `sent_date`),
+///   `&lt;=YYYY-MM-DD` (to find Messages with `sent_date`s on and before a
+///   specific date), and `&gt;=YYYY-MM-DD` (to find Messages with `sent_dates` on
+///   and after a specific date).
+/// [dateSent_] Filter by Message `sent_date`. Accepts GMT dates in the
+///   following formats: `YYYY-MM-DD` (to find Messages with a specific
+///   `sent_date`), `&lt;=YYYY-MM-DD` (to find Messages with `sent_date`s on and
+///   before a specific date), and `&gt;=YYYY-MM-DD` (to find Messages with
+///   `sent_dates` on and after a specific date).
+/// [dateSent_2] Filter by Message `sent_date`. Accepts GMT dates in the
+///   following formats: `YYYY-MM-DD` (to find Messages with a specific
+///   `sent_date`), `&lt;=YYYY-MM-DD` (to find Messages with `sent_date`s on and
+///   before a specific date), and `&gt;=YYYY-MM-DD` (to find Messages with
+///   `sent_dates` on and after a specific date).
+/// [pageSize] How many resources to return in each list page. The default is
+///   50, and the maximum is 1000.
+/// [page] The page index. This value is simply for client state.
+/// [pageToken] The page token. This is provided by the API.
+Stream<ApiV2010AccountMessage> listMessagesPaginated(
+  ClientConfig config,
+  {
+    required String accountSid,
+    String? to,
+    String? from,
+    String? dateSent,
+    String? dateSent_,
+    String? dateSent_2,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  await for (
+    final sdkPage in listMessagesPages(
+      config,
+      accountSid: accountSid,
+      to: to,
+      from: from,
+      dateSent: dateSent,
+      dateSent_: dateSent_,
+      dateSent_2: dateSent_2,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  ) {
+    yield* Stream.fromIterable(sdkPage.items);
+  }
+}
+
+/// The pages of [listMessagesPaginated], each with the answer it came in.
+Stream<SdkPage<ListMessagesResponse, ApiV2010AccountMessage>> listMessagesPages(
+  ClientConfig config,
+  {
+    required String accountSid,
+    String? to,
+    String? from,
+    String? dateSent,
+    String? dateSent_,
+    String? dateSent_2,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  var sdkResponse = await withRawResponse(
+    () => listMessages(
+      config,
+      accountSid: accountSid,
+      to: to,
+      from: from,
+      dateSent: dateSent,
+      dateSent_: dateSent_,
+      dateSent_2: dateSent_2,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  );
+  while (true) {
+    final sdkPage = sdkResponse.data;
+    final sdkItems = sdkPage.messages ?? [];
+    final sdkNextUrl = sdkPage.nextPageUri;
+    final sdkHasMore = sdkNextUrl != null && sdkNextUrl.isNotEmpty;
+    yield SdkPage(data: sdkPage, items: sdkItems, hasMore: sdkHasMore);
+    if (!sdkHasMore) return;
+    sdkResponse = await sdkRequest<ListMessagesResponse>(
+      'GET',
+      sdkNextAddress(sdkResponse.url, sdkNextUrl),
+      config: config,
+      operationId: "listMessages",
+      fromJsonRaw: (value) => ListMessagesResponse.fromJson(value as Map<String, dynamic>),
+      options: requestOptions,
+    );
+  }
+}
+
 /// Deletes a Message resource from an account. Supply the account SID and Message SID for the resource you want to
 /// remove. The operation does not return a response body.
 ///

@@ -29,6 +29,27 @@ class SipIpAccessControlListsNamespace {
     );
   }
 
+  /// Lists IP access control lists belonging to an account. Use the page parameters to control which results you
+  /// retrieve and how many lists appear in each page.
+  ///
+  /// Retrieve a list of IpAccessControlLists that belong to the account used to make the request
+  Stream<ApiV2010AccountSipSipIpAccessControlList> listPaginated({
+    required String accountSid,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }) async* {
+    yield* ip_access_control_lists_methods.listSipIpAccessControlListsPaginated(
+      _config,
+      accountSid: accountSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    );
+  }
+
   /// Creates an IP access control list for an account. Provide a `FriendlyName` to identify the list; the response
   /// includes its generated SID and resource URI.
   ///

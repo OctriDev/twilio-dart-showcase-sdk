@@ -77,3 +77,66 @@ Future<ListAuthorizedConnectAppsResponse>
           options: requestOptions))
       .data;
 }
+
+/// Lists the Connect Apps authorized for an account. Use the pagination parameters to browse the account's authorized
+/// apps and their granted permissions.
+///
+/// Retrieve a list of authorized-connect-apps belonging to the account used to make the request
+///
+/// [accountSid] The SID of the
+///   [Account](https://www.twilio.com/docs/iam/api/account) that created the
+///   AuthorizedConnectApp resources to read.
+/// [pageSize] How many resources to return in each list page. The default is
+///   50, and the maximum is 1000.
+/// [page] The page index. This value is simply for client state.
+/// [pageToken] The page token. This is provided by the API.
+Stream<ApiV2010AccountAuthorizedConnectApp> listAuthorizedConnectAppsPaginated(
+  ClientConfig config,
+  {required String accountSid, int? pageSize, int? page, String? pageToken, RequestOptions? requestOptions}
+) async* {
+  await for (
+    final sdkPage in listAuthorizedConnectAppsPages(
+      config,
+      accountSid: accountSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  ) {
+    yield* Stream.fromIterable(sdkPage.items);
+  }
+}
+
+/// The pages of [listAuthorizedConnectAppsPaginated], each with the answer it came in.
+Stream<SdkPage<ListAuthorizedConnectAppsResponse, ApiV2010AccountAuthorizedConnectApp>> listAuthorizedConnectAppsPages(
+  ClientConfig config,
+  {required String accountSid, int? pageSize, int? page, String? pageToken, RequestOptions? requestOptions}
+) async* {
+  var sdkResponse = await withRawResponse(
+    () => listAuthorizedConnectApps(
+      config,
+      accountSid: accountSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  );
+  while (true) {
+    final sdkPage = sdkResponse.data;
+    final sdkItems = sdkPage.authorizedConnectApps ?? [];
+    final sdkNextUrl = sdkPage.nextPageUri;
+    final sdkHasMore = sdkNextUrl != null && sdkNextUrl.isNotEmpty;
+    yield SdkPage(data: sdkPage, items: sdkItems, hasMore: sdkHasMore);
+    if (!sdkHasMore) return;
+    sdkResponse = await sdkRequest<ListAuthorizedConnectAppsResponse>(
+      'GET',
+      sdkNextAddress(sdkResponse.url, sdkNextUrl),
+      config: config,
+      operationId: "listAuthorizedConnectApps",
+      fromJsonRaw: (value) => ListAuthorizedConnectAppsResponse.fromJson(value as Map<String, dynamic>),
+      options: requestOptions,
+    );
+  }
+}

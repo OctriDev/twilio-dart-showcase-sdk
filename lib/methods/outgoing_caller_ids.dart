@@ -153,3 +153,89 @@ Future<ListOutgoingCallerIdsResponse> listOutgoingCallerIds(ClientConfig config,
           options: requestOptions))
       .data;
 }
+
+/// Lists outgoing caller IDs belonging to an account. Filter the results by `PhoneNumber` or `FriendlyName`, and use
+/// the page parameters to retrieve results across multiple pages. `PageSize` defaults to 50 and can be set up to 1000.
+///
+/// Retrieve a list of outgoing-caller-ids belonging to the account used to make the request
+///
+/// [accountSid] The SID of the
+///   [Account](https://www.twilio.com/docs/iam/api/account) that created the
+///   OutgoingCallerId resources to read.
+/// [phoneNumber] The phone number of the OutgoingCallerId resources to read.
+/// [friendlyName] The string that identifies the OutgoingCallerId resources to
+///   read.
+/// [pageSize] How many resources to return in each list page. The default is
+///   50, and the maximum is 1000.
+/// [page] The page index. This value is simply for client state.
+/// [pageToken] The page token. This is provided by the API.
+Stream<ApiV2010AccountOutgoingCallerId> listOutgoingCallerIdsPaginated(
+  ClientConfig config,
+  {
+    required String accountSid,
+    String? phoneNumber,
+    String? friendlyName,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  await for (
+    final sdkPage in listOutgoingCallerIdsPages(
+      config,
+      accountSid: accountSid,
+      phoneNumber: phoneNumber,
+      friendlyName: friendlyName,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  ) {
+    yield* Stream.fromIterable(sdkPage.items);
+  }
+}
+
+/// The pages of [listOutgoingCallerIdsPaginated], each with the answer it came in.
+Stream<SdkPage<ListOutgoingCallerIdsResponse, ApiV2010AccountOutgoingCallerId>> listOutgoingCallerIdsPages(
+  ClientConfig config,
+  {
+    required String accountSid,
+    String? phoneNumber,
+    String? friendlyName,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  var sdkResponse = await withRawResponse(
+    () => listOutgoingCallerIds(
+      config,
+      accountSid: accountSid,
+      phoneNumber: phoneNumber,
+      friendlyName: friendlyName,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  );
+  while (true) {
+    final sdkPage = sdkResponse.data;
+    final sdkItems = sdkPage.outgoingCallerIds ?? [];
+    final sdkNextUrl = sdkPage.nextPageUri;
+    final sdkHasMore = sdkNextUrl != null && sdkNextUrl.isNotEmpty;
+    yield SdkPage(data: sdkPage, items: sdkItems, hasMore: sdkHasMore);
+    if (!sdkHasMore) return;
+    sdkResponse = await sdkRequest<ListOutgoingCallerIdsResponse>(
+      'GET',
+      sdkNextAddress(sdkResponse.url, sdkNextUrl),
+      config: config,
+      operationId: "listOutgoingCallerIds",
+      fromJsonRaw: (value) => ListOutgoingCallerIdsResponse.fromJson(value as Map<String, dynamic>),
+      options: requestOptions,
+    );
+  }
+}

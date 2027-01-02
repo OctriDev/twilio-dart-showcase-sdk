@@ -646,3 +646,101 @@ Future<ListConferencesParticipantsResponse>
           options: requestOptions))
       .data;
 }
+
+/// Lists participants in a specific conference. Use `Muted`, `Hold`, and `Coaching` to filter participants by their
+/// current settings. Use `PageSize`, `Page`, and `PageToken` to paginate the results.
+///
+/// Retrieve a list of participants belonging to the account used to make the request
+///
+/// [accountSid] The SID of the
+///   [Account](https://www.twilio.com/docs/iam/api/account) that created the
+///   Participant resources to read.
+/// [conferenceSid] The SID of the conference with the participants to read.
+/// [muted] Whether to return only participants that are muted. Can be: `true`
+///   or `false`.
+/// [hold] Whether to return only participants that are on hold. Can be: `true`
+///   or `false`.
+/// [coaching] Whether to return only participants who are coaching another
+///   call. Can be: `true` or `false`.
+/// [pageSize] How many resources to return in each list page. The default is
+///   50, and the maximum is 1000.
+/// [page] The page index. This value is simply for client state.
+/// [pageToken] The page token. This is provided by the API.
+Stream<ApiV2010AccountConferenceParticipant> listConferencesParticipantsPaginated(
+  ClientConfig config,
+  {
+    required String accountSid,
+    required String conferenceSid,
+    bool? muted,
+    bool? hold,
+    bool? coaching,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  await for (
+    final sdkPage in listConferencesParticipantsPages(
+      config,
+      accountSid: accountSid,
+      conferenceSid: conferenceSid,
+      muted: muted,
+      hold: hold,
+      coaching: coaching,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  ) {
+    yield* Stream.fromIterable(sdkPage.items);
+  }
+}
+
+/// The pages of [listConferencesParticipantsPaginated], each with the answer it came in.
+Stream<SdkPage<ListConferencesParticipantsResponse, ApiV2010AccountConferenceParticipant>> listConferencesParticipantsPages(
+  ClientConfig config,
+  {
+    required String accountSid,
+    required String conferenceSid,
+    bool? muted,
+    bool? hold,
+    bool? coaching,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  var sdkResponse = await withRawResponse(
+    () => listConferencesParticipants(
+      config,
+      accountSid: accountSid,
+      conferenceSid: conferenceSid,
+      muted: muted,
+      hold: hold,
+      coaching: coaching,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  );
+  while (true) {
+    final sdkPage = sdkResponse.data;
+    final sdkItems = sdkPage.participants ?? [];
+    final sdkNextUrl = sdkPage.nextPageUri;
+    final sdkHasMore = sdkNextUrl != null && sdkNextUrl.isNotEmpty;
+    yield SdkPage(data: sdkPage, items: sdkItems, hasMore: sdkHasMore);
+    if (!sdkHasMore) return;
+    sdkResponse = await sdkRequest<ListConferencesParticipantsResponse>(
+      'GET',
+      sdkNextAddress(sdkResponse.url, sdkNextUrl),
+      config: config,
+      operationId: "listConferencesParticipants",
+      fromJsonRaw: (value) => ListConferencesParticipantsResponse.fromJson(value as Map<String, dynamic>),
+      options: requestOptions,
+    );
+  }
+}

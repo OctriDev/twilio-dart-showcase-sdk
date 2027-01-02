@@ -250,4 +250,33 @@ class ConferencesParticipantsNamespace {
     );
   }
 
+  /// Lists participants in a specific conference. Use `Muted`, `Hold`, and `Coaching` to filter participants by their
+  /// current settings. Use `PageSize`, `Page`, and `PageToken` to paginate the results.
+  ///
+  /// Retrieve a list of participants belonging to the account used to make the request
+  Stream<ApiV2010AccountConferenceParticipant> listPaginated({
+    required String accountSid,
+    required String conferenceSid,
+    bool? muted,
+    bool? hold,
+    bool? coaching,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }) async* {
+    yield* participants_methods.listConferencesParticipantsPaginated(
+      _config,
+      accountSid: accountSid,
+      conferenceSid: conferenceSid,
+      muted: muted,
+      hold: hold,
+      coaching: coaching,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    );
+  }
+
 }

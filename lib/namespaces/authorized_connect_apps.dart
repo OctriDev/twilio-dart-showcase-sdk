@@ -42,4 +42,25 @@ class AuthorizedConnectAppsNamespace {
     );
   }
 
+  /// Lists the Connect Apps authorized for an account. Use the pagination parameters to browse the account's authorized
+  /// apps and their granted permissions.
+  ///
+  /// Retrieve a list of authorized-connect-apps belonging to the account used to make the request
+  Stream<ApiV2010AccountAuthorizedConnectApp> listPaginated({
+    required String accountSid,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }) async* {
+    yield* authorized_connect_apps_methods.listAuthorizedConnectAppsPaginated(
+      _config,
+      accountSid: accountSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    );
+  }
+
 }

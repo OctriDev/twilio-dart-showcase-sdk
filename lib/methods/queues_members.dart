@@ -124,3 +124,83 @@ Future<ListQueuesMembersResponse> listQueuesMembers(ClientConfig config,
           options: requestOptions))
       .data;
 }
+
+/// Lists members of a specific queue. Use the page parameters to navigate the results and review each member's call,
+/// position, and wait time.
+///
+/// Retrieve the members of the queue
+///
+/// [accountSid] The SID of the
+///   [Account](https://www.twilio.com/docs/iam/api/account) that created the
+///   Member resource(s) to read.
+/// [queueSid] The SID of the Queue in which to find the members
+/// [pageSize] How many resources to return in each list page. The default is
+///   50, and the maximum is 1000.
+/// [page] The page index. This value is simply for client state.
+/// [pageToken] The page token. This is provided by the API.
+Stream<ApiV2010AccountQueueMember> listQueuesMembersPaginated(
+  ClientConfig config,
+  {
+    required String accountSid,
+    required String queueSid,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  await for (
+    final sdkPage in listQueuesMembersPages(
+      config,
+      accountSid: accountSid,
+      queueSid: queueSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  ) {
+    yield* Stream.fromIterable(sdkPage.items);
+  }
+}
+
+/// The pages of [listQueuesMembersPaginated], each with the answer it came in.
+Stream<SdkPage<ListQueuesMembersResponse, ApiV2010AccountQueueMember>> listQueuesMembersPages(
+  ClientConfig config,
+  {
+    required String accountSid,
+    required String queueSid,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  var sdkResponse = await withRawResponse(
+    () => listQueuesMembers(
+      config,
+      accountSid: accountSid,
+      queueSid: queueSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  );
+  while (true) {
+    final sdkPage = sdkResponse.data;
+    final sdkItems = sdkPage.queueMembers ?? [];
+    final sdkNextUrl = sdkPage.nextPageUri;
+    final sdkHasMore = sdkNextUrl != null && sdkNextUrl.isNotEmpty;
+    yield SdkPage(data: sdkPage, items: sdkItems, hasMore: sdkHasMore);
+    if (!sdkHasMore) return;
+    sdkResponse = await sdkRequest<ListQueuesMembersResponse>(
+      'GET',
+      sdkNextAddress(sdkResponse.url, sdkNextUrl),
+      config: config,
+      operationId: "listQueuesMembers",
+      fromJsonRaw: (value) => ListQueuesMembersResponse.fromJson(value as Map<String, dynamic>),
+      options: requestOptions,
+    );
+  }
+}

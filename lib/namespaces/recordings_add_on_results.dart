@@ -68,4 +68,27 @@ class RecordingsAddOnResultsNamespace {
     );
   }
 
+  /// Lists AddOnResults belonging to a recording. Use `PageSize` and `PageToken` to control which results are returned
+  /// and to navigate the paginated response.
+  ///
+  /// Retrieve a list of results belonging to the recording
+  Stream<ApiV2010AccountRecordingRecordingAddOnResult> listPaginated({
+    required String accountSid,
+    required String referenceSid,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }) async* {
+    yield* add_on_results_methods.listRecordingsAddOnResultsPaginated(
+      _config,
+      accountSid: accountSid,
+      referenceSid: referenceSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    );
+  }
+
 }

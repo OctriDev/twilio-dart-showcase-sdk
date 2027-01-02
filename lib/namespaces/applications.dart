@@ -75,6 +75,29 @@ class ApplicationsNamespace {
     );
   }
 
+  /// Lists application resources created by a specific account. Filter the results by `FriendlyName`, and use the
+  /// pagination parameters to navigate the list.
+  ///
+  /// Retrieve a list of applications representing an application within the requesting account
+  Stream<ApiV2010AccountApplication> listPaginated({
+    required String accountSid,
+    String? friendlyName,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }) async* {
+    yield* applications_methods.listApplicationsPaginated(
+      _config,
+      accountSid: accountSid,
+      friendlyName: friendlyName,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    );
+  }
+
   /// Delete the application by the specified application sid
   Future<void> delete(
       {required String accountSid,

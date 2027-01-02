@@ -47,6 +47,69 @@ Future<ListSipCredentialListsResponse>
       .data;
 }
 
+/// Lists SIP credential lists for the specified account. Use `PageSize` to control the number of resources on a page
+/// and `PageToken` to request a page identified by a token from the API. The response includes page metadata and a
+/// `credential_lists` array.
+///
+/// Get All Credential Lists
+///
+/// [accountSid] The unique id of the Account that is responsible for this
+///   resource.
+/// [pageSize] How many resources to return in each list page. The default is
+///   50, and the maximum is 1000.
+/// [page] The page index. This value is simply for client state.
+/// [pageToken] The page token. This is provided by the API.
+Stream<ApiV2010AccountSipSipCredentialList> listSipCredentialListsPaginated(
+  ClientConfig config,
+  {required String accountSid, int? pageSize, int? page, String? pageToken, RequestOptions? requestOptions}
+) async* {
+  await for (
+    final sdkPage in listSipCredentialListsPages(
+      config,
+      accountSid: accountSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  ) {
+    yield* Stream.fromIterable(sdkPage.items);
+  }
+}
+
+/// The pages of [listSipCredentialListsPaginated], each with the answer it came in.
+Stream<SdkPage<ListSipCredentialListsResponse, ApiV2010AccountSipSipCredentialList>> listSipCredentialListsPages(
+  ClientConfig config,
+  {required String accountSid, int? pageSize, int? page, String? pageToken, RequestOptions? requestOptions}
+) async* {
+  var sdkResponse = await withRawResponse(
+    () => listSipCredentialLists(
+      config,
+      accountSid: accountSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  );
+  while (true) {
+    final sdkPage = sdkResponse.data;
+    final sdkItems = sdkPage.credentialLists ?? [];
+    final sdkNextUrl = sdkPage.nextPageUri;
+    final sdkHasMore = sdkNextUrl != null && sdkNextUrl.isNotEmpty;
+    yield SdkPage(data: sdkPage, items: sdkItems, hasMore: sdkHasMore);
+    if (!sdkHasMore) return;
+    sdkResponse = await sdkRequest<ListSipCredentialListsResponse>(
+      'GET',
+      sdkNextAddress(sdkResponse.url, sdkNextUrl),
+      config: config,
+      operationId: "listSipCredentialLists",
+      fromJsonRaw: (value) => ListSipCredentialListsResponse.fromJson(value as Map<String, dynamic>),
+      options: requestOptions,
+    );
+  }
+}
+
 /// Creates a SIP credential list for the specified account. Provide a `FriendlyName` to describe the list; the schema
 /// requires this field and the documented description limits it to 64 characters. The response includes the created
 /// list's identifier and resource metadata.

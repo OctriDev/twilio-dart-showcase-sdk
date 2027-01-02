@@ -37,6 +37,27 @@ class SipDomainsNamespace {
     );
   }
 
+  /// Lists SIP domains belonging to an account. Use the page parameters to control which results you retrieve and how
+  /// many domains appear in each page.
+  ///
+  /// Retrieve a list of domains belonging to the account used to make the request
+  Stream<ApiV2010AccountSipSipDomain> listPaginated({
+    required String accountSid,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }) async* {
+    yield* domains_methods.listSipDomainsPaginated(
+      _config,
+      accountSid: accountSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    );
+  }
+
   /// Creates a SIP domain for an account. Supply `DomainName` and optionally configure its voice URLs, SIP
   /// registration, security, and emergency calling settings.
   ///

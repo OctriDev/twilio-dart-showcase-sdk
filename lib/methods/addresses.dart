@@ -122,6 +122,100 @@ Future<ListAddressesResponse> listAddresses(ClientConfig config,
       .data;
 }
 
+/// Lists address resources associated with a specific account. Filter the results by customer name, friendly name,
+/// emergency-calling status, or ISO country code, and use the pagination parameters to navigate the results.
+///
+/// [accountSid] The SID of the
+///   [Account](https://www.twilio.com/docs/iam/api/account) that is responsible
+///   for the Address resource to read.
+/// [customerName] The `customer_name` of the Address resources to read.
+/// [friendlyName] The string that identifies the Address resources to read.
+/// [emergencyEnabled] Whether the address can be associated to a number for
+///   emergency calling.
+/// [isoCountry] The ISO country code of the Address resources to read.
+/// [pageSize] How many resources to return in each list page. The default is
+///   50, and the maximum is 1000.
+/// [page] The page index. This value is simply for client state.
+/// [pageToken] The page token. This is provided by the API.
+Stream<ApiV2010AccountAddress> listAddressesPaginated(
+  ClientConfig config,
+  {
+    required String accountSid,
+    String? customerName,
+    String? friendlyName,
+    bool? emergencyEnabled,
+    String? isoCountry,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  await for (
+    final sdkPage in listAddressesPages(
+      config,
+      accountSid: accountSid,
+      customerName: customerName,
+      friendlyName: friendlyName,
+      emergencyEnabled: emergencyEnabled,
+      isoCountry: isoCountry,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  ) {
+    yield* Stream.fromIterable(sdkPage.items);
+  }
+}
+
+/// The pages of [listAddressesPaginated], each with the answer it came in.
+Stream<SdkPage<ListAddressesResponse, ApiV2010AccountAddress>> listAddressesPages(
+  ClientConfig config,
+  {
+    required String accountSid,
+    String? customerName,
+    String? friendlyName,
+    bool? emergencyEnabled,
+    String? isoCountry,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  var sdkResponse = await withRawResponse(
+    () => listAddresses(
+      config,
+      accountSid: accountSid,
+      customerName: customerName,
+      friendlyName: friendlyName,
+      emergencyEnabled: emergencyEnabled,
+      isoCountry: isoCountry,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  );
+  while (true) {
+    final sdkPage = sdkResponse.data;
+    final sdkItems = sdkPage.addresses ?? [];
+    final sdkNextUrl = sdkPage.nextPageUri;
+    final sdkHasMore = sdkNextUrl != null && sdkNextUrl.isNotEmpty;
+    yield SdkPage(data: sdkPage, items: sdkItems, hasMore: sdkHasMore);
+    if (!sdkHasMore) return;
+    sdkResponse = await sdkRequest<ListAddressesResponse>(
+      'GET',
+      sdkNextAddress(sdkResponse.url, sdkNextUrl),
+      config: config,
+      operationId: "listAddresses",
+      fromJsonRaw: (value) => ListAddressesResponse.fromJson(value as Map<String, dynamic>),
+      options: requestOptions,
+    );
+  }
+}
+
 /// Deletes a specific address resource associated with an account. Supply the account SID and address SID to identify
 /// the address to remove.
 ///

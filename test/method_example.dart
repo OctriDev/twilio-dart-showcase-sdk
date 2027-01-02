@@ -8,8 +8,12 @@ import 'dart:typed_data';
 import 'package:octridev_twilio/octridev_twilio.dart';
 import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
-/// The address of the mock server that ./scripts/test starts.
-final baseUrl = Platform.environment['SDK_METHOD_TEST_BASE_URL'] ?? '';
+/// The address of the mock server that ./scripts/test starts. Below /__example it
+/// answers only a request that carries the example of each parameter and of the body.
+final baseUrl = switch (Platform.environment['SDK_METHOD_TEST_BASE_URL']) {
+  null => '',
+  final address => '$address/__example',
+};
 
 /// Groups the tests of a resource, which need the mock server.
 void groupMethodTests(String resource, void Function(ClientConfig config) body) {

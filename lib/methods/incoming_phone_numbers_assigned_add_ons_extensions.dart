@@ -102,3 +102,89 @@ Future<ListIncomingPhoneNumbersAssignedAddOnsExtensionsResponse>
           options: requestOptions))
       .data;
 }
+
+/// Lists Extensions for an assigned Add-on on an incoming phone number. Use the account, phone number, and assigned
+/// Add-on SIDs to scope the list, and the paging parameters to select a page of results.
+///
+/// Retrieve a list of Extensions for the Assigned Add-on.
+///
+/// [accountSid] The SID of the
+///   [Account](https://www.twilio.com/docs/iam/api/account) that created the
+///   resources to read.
+/// [resourceSid] The SID of the Phone Number to which the Add-on is assigned.
+/// [assignedAddOnSid] The SID that uniquely identifies the assigned Add-on
+///   installation.
+/// [pageSize] How many resources to return in each list page. The default is
+///   50, and the maximum is 1000.
+/// [page] The page index. This value is simply for client state.
+/// [pageToken] The page token. This is provided by the API.
+Stream<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnIncomingPhoneNumberAssignedAddOnExtension> listIncomingPhoneNumbersAssignedAddOnsExtensionsPaginated(
+  ClientConfig config,
+  {
+    required String accountSid,
+    required String resourceSid,
+    required String assignedAddOnSid,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  await for (
+    final sdkPage in listIncomingPhoneNumbersAssignedAddOnsExtensionsPages(
+      config,
+      accountSid: accountSid,
+      resourceSid: resourceSid,
+      assignedAddOnSid: assignedAddOnSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  ) {
+    yield* Stream.fromIterable(sdkPage.items);
+  }
+}
+
+/// The pages of [listIncomingPhoneNumbersAssignedAddOnsExtensionsPaginated], each with the answer it came in.
+Stream<SdkPage<ListIncomingPhoneNumbersAssignedAddOnsExtensionsResponse, ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnIncomingPhoneNumberAssignedAddOnExtension>> listIncomingPhoneNumbersAssignedAddOnsExtensionsPages(
+  ClientConfig config,
+  {
+    required String accountSid,
+    required String resourceSid,
+    required String assignedAddOnSid,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  var sdkResponse = await withRawResponse(
+    () => listIncomingPhoneNumbersAssignedAddOnsExtensions(
+      config,
+      accountSid: accountSid,
+      resourceSid: resourceSid,
+      assignedAddOnSid: assignedAddOnSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  );
+  while (true) {
+    final sdkPage = sdkResponse.data;
+    final sdkItems = sdkPage.extensions ?? [];
+    final sdkNextUrl = sdkPage.nextPageUri;
+    final sdkHasMore = sdkNextUrl != null && sdkNextUrl.isNotEmpty;
+    yield SdkPage(data: sdkPage, items: sdkItems, hasMore: sdkHasMore);
+    if (!sdkHasMore) return;
+    sdkResponse = await sdkRequest<ListIncomingPhoneNumbersAssignedAddOnsExtensionsResponse>(
+      'GET',
+      sdkNextAddress(sdkResponse.url, sdkNextUrl),
+      config: config,
+      operationId: "listIncomingPhoneNumbersAssignedAddOnsExtensions",
+      fromJsonRaw: (value) => ListIncomingPhoneNumbersAssignedAddOnsExtensionsResponse.fromJson(value as Map<String, dynamic>),
+      options: requestOptions,
+    );
+  }
+}

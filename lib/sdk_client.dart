@@ -121,7 +121,7 @@ String _encodeFormBody(Map<Object?, Object?> fields, Set<String> bracketFields) 
       final wireValue = SdkUtils.toJsonValue(item);
       final text = wireValue is Map || wireValue is List
           ? SdkUtils.encodeJson(wireValue)
-          : '$wireValue';
+          : SdkUtils.scalarText(wireValue);
       pairs.add(
         '${Uri.encodeQueryComponent('$key')}=${Uri.encodeQueryComponent(text)}',
       );
@@ -192,7 +192,11 @@ Future<SdkResponse<T>> sdkRequest<T>(
   var (url, foreign) = _requestTarget(cfg, operationId, path);
 
   // Pre-resolve auth (OAuth2 fetch happens here, once per request).
-  final authResolved = foreign ? _AuthResolved({}, {}) : await _resolveAuth(cfg, operationId);
+  final authResolved = foreign ? _AuthResolved({}, {}) : await _resolveAuth(
+    cfg,
+    operationId,
+    [extraHeaders, options?.headers]
+  );
   final mergedQuery = authResolved.query.isEmpty
       ? query
       : {...?query, ...authResolved.query};
@@ -286,19 +290,22 @@ Future<SdkResponse<T>> sdkRequest<T>(
         return response;
       }
 
-      if (attempt < retry.maxAttempts &&
-          _shouldRetry(method, raw.statusCode, retry.retryOn)) {
-        await _sleepBackoff(retry, attempt, raw.headers['retry-after'], rng);
-        continue;
-      }
-
-      throw SdkHttpError.forStatus(
+      final failure = SdkHttpError.forStatus(
         raw.statusCode,
         raw.bodyBytes,
         headers: raw.headers,
         requestId: raw.requestId ?? '',
         errors: errors,
+        advice: _adviceFor(raw.statusCode, headers, url, foreign),
       );
+      final repeats = attempt < retry.maxAttempts &&
+          retry.retryOn.contains(raw.statusCode) &&
+          (_alwaysRetryableStatuses.contains(raw.statusCode) ||
+              _mayRepeatRequest(upperMethod, operationId, idempotencyKey));
+      final wait =
+          repeats ? _retryDelay(retry, attempt, failure.retryAfter, rng) : null;
+      if (wait == null) throw failure;
+      await Future<void>.delayed(wait);
     } on SdkHttpError catch (e) {
       throw _logError(cfg, upperMethod, path, operationId, e);
     } on SdkValidationError {
@@ -308,7 +315,7 @@ Future<SdkResponse<T>> sdkRequest<T>(
     } on SdkTimeoutError catch (e) {
       if (attempt < retry.maxAttempts &&
           _mayRepeatRequest(upperMethod, operationId, idempotencyKey)) {
-        await _sleepBackoff(retry, attempt, null, rng);
+        await Future<void>.delayed(_backoff(retry, attempt, rng));
         continue;
       }
       throw _logError(cfg, upperMethod, path, operationId, e);
@@ -316,7 +323,7 @@ Future<SdkResponse<T>> sdkRequest<T>(
       lastError = e;
       if (attempt < retry.maxAttempts &&
           _mayRepeatRequest(upperMethod, operationId, idempotencyKey)) {
-        await _sleepBackoff(retry, attempt, null, rng);
+        await Future<void>.delayed(_backoff(retry, attempt, rng));
         continue;
       }
       break;
@@ -611,7 +618,7 @@ List<int> _encodeMultipart(Map<String, Object?> fields, String boundary) {
         contentType = null;
       }
     }
-    if (value is Iterable && value is! String && value is! List<int>) {
+    if (value is Iterable) {
       for (final item in value) {
         append(key, item);
       }
@@ -632,7 +639,7 @@ List<int> _encodeMultipart(Map<String, Object?> fields, String boundary) {
     } else {
       final wireValue = SdkUtils.toJsonValue(value);
       payload = utf8.encode(
-        wireValue is bool ? (wireValue ? 'true' : 'false') : wireValue.toString(),
+        SdkUtils.scalarText(wireValue),
       );
     }
     out.add(utf8.encode('$disposition\r\n'));
@@ -719,6 +726,18 @@ String _withQuery(String url, Map<String, dynamic>? query) {
   return url.contains('?') ? '$url&${added.substring(1)}' : '$url$added';
 }
 
+/// What an error adds when the API refuses a request that carried no credential.
+/// Null when it had one, or went to another host.
+String? _adviceFor(
+    int statusCode, Map<String, String> headers, String url, bool foreign) {
+  final hadCredential = url != _withoutCredentialQuery(url) ||
+      headers.keys
+          .any((name) => _credentialHeaders.contains(name.toLowerCase()));
+  return foreign || hadCredential || (statusCode != 401 && statusCode != 403)
+      ? null
+      : 'The request carried no credential. Set auth.accountSidAuthToken, or TWILIO_ACCOUNT_SID and TWILIO_AUTH_TOKEN in the environment.';
+}
+
 /// [url] without the query parameters that carry a credential, the others as they were.
 String _withoutCredentialQuery(String url) {
   final start = url.indexOf('?');
@@ -740,6 +759,16 @@ String _withoutCredentialQuery(String url) {
   }
   final foreign = !_sameOrigin(Uri.parse(baseUrl), Uri.parse(path));
   return (foreign ? _withoutCredentialQuery(path) : path, foreign);
+}
+
+/// The address a next-page [link] names, read as a browser does: relative to
+/// the [page] it came from.
+String sdkNextAddress(String page, String link) {
+  final address = Uri.parse(page).resolve(link);
+  if (address.scheme != 'http' && address.scheme != 'https') {
+    throw SdkValidationError('next', 'link', "The next page '$link' is not an HTTP address");
+  }
+  return address.toString();
 }
 
 /// Sends a request and follows its redirects by the rules browsers use. A 3xx
@@ -880,10 +909,39 @@ class _AuthResolved {
   final Map<String, dynamic> query;
   _AuthResolved(this.headers, this.query);
 }
-Future<_AuthResolved> _resolveAuth(ClientConfig cfg, String operationId) async {
+/// The credentials of the caller, or the ones in the environment variables this
+/// API names when the caller gives none at all.
+ClientAuthConfig? _credentialsOf(
+    ClientAuthConfig? given, List<Map<String, String>?> callHeaders) {
+  final isGiven = [given?.headers, ...callHeaders].any(_carriesCredential) ||
+      [given?.accountSidAuthToken]
+          .any((credential) => credential != null);
+  if (isGiven) return given;
+  final environment = Platform.environment;
+  final accountSidAuthTokenUsername = _nonEmpty(environment['TWILIO_ACCOUNT_SID']);
+  final accountSidAuthTokenPassword = _nonEmpty(environment['TWILIO_AUTH_TOKEN']);
+  return ClientAuthConfig(
+    accountSidAuthToken: accountSidAuthTokenUsername == null || accountSidAuthTokenPassword == null
+        ? null
+        : BasicCredentials(username: accountSidAuthTokenUsername, password: accountSidAuthTokenPassword),
+  );
+}
+
+/// An empty credential counts as none.
+String? _nonEmpty(String? value) =>
+    value == null || value.isEmpty ? null : value;
+
+/// Whether the caller sends a credential in a header. A cookie can be one of the
+/// operation itself.
+bool _carriesCredential(Map<String, String>? headers) =>
+    headers?.keys.map((name) => name.toLowerCase()).any(
+        (name) => name != 'cookie' && _credentialHeaders.contains(name)) ??
+    false;
+
+Future<_AuthResolved> _resolveAuth(ClientConfig cfg, String operationId, List<Map<String, String>?> callHeaders) async {
   final headers = <String, String>{};
   final query = <String, dynamic>{};
-  final auth = cfg.auth;
+  final auth = _credentialsOf(cfg.auth, callHeaders);
 
   if (auth == null) return _AuthResolved(headers, query);
 
@@ -896,13 +954,7 @@ Future<_AuthResolved> _resolveAuth(ClientConfig cfg, String operationId) async {
   return _AuthResolved(headers, query);
 }
 
-bool _shouldRetry(String method, int statusCode, List<int> retryOn) {
-  if (!retryOn.contains(statusCode)) return false;
-  if (_idempotentMethods.contains(method)) return true;
-  return _alwaysRetryableStatuses.contains(statusCode);
-}
-
-/// An attempt that produced no response may already have been applied, so a
+/// An attempt that failed or got no response may already have been applied, so a
 /// non-idempotent method is repeated only with a key sent to an operation
 /// that declares the server deduplicates on it.
 bool _mayRepeatRequest(
@@ -912,29 +964,25 @@ bool _mayRepeatRequest(
       _idempotencyKeyOperations.contains(operationId);
 }
 
-Future<void> _sleepBackoff(
-  RetryConfig retry,
-  int attempt,
-  String? retryAfter,
-  Random rng,
-) async {
-  Duration delay;
+/// The longest wait a server can ask for, unless the longest backoff is longer.
+const _maxRetryAfter = Duration(minutes: 1);
 
-  if (retryAfter != null) {
-    final seconds = int.tryParse(retryAfter.trim());
-    if (seconds != null && seconds > 0) {
-      delay = Duration(seconds: seconds);
-      if (delay > retry.maxBackoff) delay = retry.maxBackoff;
-      await Future<void>.delayed(delay);
-      return;
-    }
+/// The wait before the next attempt: as long as the server asks for. Null when
+/// that is more than the SDK waits, since an earlier attempt would fail too.
+Duration? _retryDelay(
+    RetryConfig retry, int attempt, Duration? asked, Random rng) {
+  if (asked == null || asked == Duration.zero) {
+    return _backoff(retry, attempt, rng);
   }
+  return asked <= retry.maxBackoff || asked <= _maxRetryAfter ? asked : null;
+}
 
-  final exp = retry.backoff * pow(2, attempt - 1);
-  final jitterMs = rng.nextInt(retry.backoff.inMilliseconds);
-  delay = exp + Duration(milliseconds: jitterMs);
-  if (delay > retry.maxBackoff) delay = retry.maxBackoff;
-  await Future<void>.delayed(delay);
+Duration _backoff(RetryConfig retry, int attempt, Random rng) {
+  final backoffMs = retry.backoff.inMilliseconds;
+  final jitterMs = backoffMs > 0 ? rng.nextInt(backoffMs) : 0;
+  final wait =
+      retry.backoff * pow(2, attempt - 1) + Duration(milliseconds: jitterMs);
+  return wait > retry.maxBackoff ? retry.maxBackoff : wait;
 }
 
 /// One Server-Sent Event yielded by [sdkStream]. [data] is JSON-decoded when
@@ -990,7 +1038,11 @@ Stream<SdkStreamEvent> sdkStream(
   final timeout = options?.timeout ?? cfg.timeout ?? const Duration(seconds: 30);
   var (url, foreign) = _requestTarget(cfg, operationId, path);
 
-  final authResolved = foreign ? _AuthResolved({}, {}) : await _resolveAuth(cfg, operationId);
+  final authResolved = foreign ? _AuthResolved({}, {}) : await _resolveAuth(
+    cfg,
+    operationId,
+    [extraHeaders, options?.headers]
+  );
   final mergedQuery = authResolved.query.isEmpty
       ? query
       : {...?query, ...authResolved.query};
@@ -1039,6 +1091,7 @@ Stream<SdkStreamEvent> sdkStream(
         headers: respHeaders,
         requestId: _findRequestIdLocal(respHeaders) ?? '',
         errors: errors,
+        advice: _adviceFor(resp.statusCode, headers, url, foreign),
       );
     }
     // A server that ignored the stream flag answers with plain JSON, which the

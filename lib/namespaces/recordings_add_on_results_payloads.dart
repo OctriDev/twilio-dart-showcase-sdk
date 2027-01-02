@@ -69,6 +69,31 @@ class RecordingsAddOnResultsPayloadsNamespace {
     );
   }
 
+  /// Lists payloads belonging to an AddOnResult for a recording. Use `PageSize` and `PageToken` to control which
+  /// payloads are returned and to navigate the paginated response.
+  ///
+  /// Retrieve a list of payloads belonging to the AddOnResult
+  Stream<ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayload> listPaginated({
+    required String accountSid,
+    required String referenceSid,
+    required String addOnResultSid,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }) async* {
+    yield* payloads_methods.listRecordingsAddOnResultsPayloadsPaginated(
+      _config,
+      accountSid: accountSid,
+      referenceSid: referenceSid,
+      addOnResultSid: addOnResultSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    );
+  }
+
   /// Retrieves the stored data for a payload belonging to an AddOnResult for a recording. Use the account, recording,
   /// result, and payload SIDs to identify the data resource; the response provides a redirect to the stored payload
   /// data.

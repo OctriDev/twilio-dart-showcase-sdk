@@ -80,6 +80,113 @@ Future<ListUsageRecordsResponse> listUsageRecords(ClientConfig config,
       .data;
 }
 
+/// Lists usage records for the account identified by `AccountSid`. Use `Category`, `StartDate`, and `EndDate` to filter
+/// the records, and `IncludeSubaccounts` to control whether usage from subaccounts is included.
+///
+/// Retrieve a list of usage-records belonging to the account used to make the request
+///
+/// [accountSid] The SID of the
+///   [Account](https://www.twilio.com/docs/iam/api/account) that created the
+///   UsageRecord resources to read.
+/// [category] The [usage
+///   category](https://www.twilio.com/docs/usage/api/usage-record#usage-categories)
+///   of the UsageRecord resources to read. Only UsageRecord resources in the
+///   specified category are retrieved.
+/// [startDate] Only include usage that has occurred on or after this date.
+///   Specify the date in GMT and format as `YYYY-MM-DD`. You can also specify
+///   offsets from the current date, such as: `-30days`, which will set the start
+///   date to be 30 days before the current date.
+/// [endDate] Only include usage that occurred on or before this date. Specify
+///   the date in GMT and format as `YYYY-MM-DD`. You can also specify offsets
+///   from the current date, such as: `+30days`, which will set the end date to 30
+///   days from the current date.
+/// [includeSubaccounts] Whether to include usage from the master account and
+///   all its subaccounts. Can be: `true` (the default) to include usage from the
+///   master account and all subaccounts or `false` to retrieve usage from only
+///   the specified account.
+/// [pageSize] How many resources to return in each list page. The default is
+///   50, and the maximum is 1000.
+/// [page] The page index. This value is simply for client state.
+/// [pageToken] The page token. This is provided by the API.
+Stream<ApiV2010AccountUsageUsageRecord> listUsageRecordsPaginated(
+  ClientConfig config,
+  {
+    required String accountSid,
+    String? category,
+    String? startDate,
+    String? endDate,
+    bool? includeSubaccounts,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  await for (
+    final sdkPage in listUsageRecordsPages(
+      config,
+      accountSid: accountSid,
+      category: category,
+      startDate: startDate,
+      endDate: endDate,
+      includeSubaccounts: includeSubaccounts,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  ) {
+    yield* Stream.fromIterable(sdkPage.items);
+  }
+}
+
+/// The pages of [listUsageRecordsPaginated], each with the answer it came in.
+Stream<SdkPage<ListUsageRecordsResponse, ApiV2010AccountUsageUsageRecord>> listUsageRecordsPages(
+  ClientConfig config,
+  {
+    required String accountSid,
+    String? category,
+    String? startDate,
+    String? endDate,
+    bool? includeSubaccounts,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  var sdkResponse = await withRawResponse(
+    () => listUsageRecords(
+      config,
+      accountSid: accountSid,
+      category: category,
+      startDate: startDate,
+      endDate: endDate,
+      includeSubaccounts: includeSubaccounts,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  );
+  while (true) {
+    final sdkPage = sdkResponse.data;
+    final sdkItems = sdkPage.usageRecords ?? [];
+    final sdkNextUrl = sdkPage.nextPageUri;
+    final sdkHasMore = sdkNextUrl != null && sdkNextUrl.isNotEmpty;
+    yield SdkPage(data: sdkPage, items: sdkItems, hasMore: sdkHasMore);
+    if (!sdkHasMore) return;
+    sdkResponse = await sdkRequest<ListUsageRecordsResponse>(
+      'GET',
+      sdkNextAddress(sdkResponse.url, sdkNextUrl),
+      config: config,
+      operationId: "listUsageRecords",
+      fromJsonRaw: (value) => ListUsageRecordsResponse.fromJson(value as Map<String, dynamic>),
+      options: requestOptions,
+    );
+  }
+}
+
 /// Lists all-time usage records for the account identified by `AccountSid`. Use `Category`, `StartDate`, and `EndDate`
 /// to filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is included.
 ///
@@ -152,6 +259,111 @@ Future<ListUsageRecordsAllTimeResponse>
       .data;
 }
 
+/// Lists all-time usage records for the account identified by `AccountSid`. Use `Category`, `StartDate`, and `EndDate`
+/// to filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is included.
+///
+/// [accountSid] The SID of the
+///   [Account](https://www.twilio.com/docs/iam/api/account) that created the
+///   UsageRecord resources to read.
+/// [category] The [usage
+///   category](https://www.twilio.com/docs/usage/api/usage-record#usage-categories)
+///   of the UsageRecord resources to read. Only UsageRecord resources in the
+///   specified category are retrieved.
+/// [startDate] Only include usage that has occurred on or after this date.
+///   Specify the date in GMT and format as `YYYY-MM-DD`. You can also specify
+///   offsets from the current date, such as: `-30days`, which will set the start
+///   date to be 30 days before the current date.
+/// [endDate] Only include usage that occurred on or before this date. Specify
+///   the date in GMT and format as `YYYY-MM-DD`. You can also specify offsets
+///   from the current date, such as: `+30days`, which will set the end date to 30
+///   days from the current date.
+/// [includeSubaccounts] Whether to include usage from the master account and
+///   all its subaccounts. Can be: `true` (the default) to include usage from the
+///   master account and all subaccounts or `false` to retrieve usage from only
+///   the specified account.
+/// [pageSize] How many resources to return in each list page. The default is
+///   50, and the maximum is 1000.
+/// [page] The page index. This value is simply for client state.
+/// [pageToken] The page token. This is provided by the API.
+Stream<ApiV2010AccountUsageUsageRecordUsageRecordAllTime> listUsageRecordsAllTimePaginated(
+  ClientConfig config,
+  {
+    required String accountSid,
+    String? category,
+    String? startDate,
+    String? endDate,
+    bool? includeSubaccounts,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  await for (
+    final sdkPage in listUsageRecordsAllTimePages(
+      config,
+      accountSid: accountSid,
+      category: category,
+      startDate: startDate,
+      endDate: endDate,
+      includeSubaccounts: includeSubaccounts,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  ) {
+    yield* Stream.fromIterable(sdkPage.items);
+  }
+}
+
+/// The pages of [listUsageRecordsAllTimePaginated], each with the answer it came in.
+Stream<SdkPage<ListUsageRecordsAllTimeResponse, ApiV2010AccountUsageUsageRecordUsageRecordAllTime>> listUsageRecordsAllTimePages(
+  ClientConfig config,
+  {
+    required String accountSid,
+    String? category,
+    String? startDate,
+    String? endDate,
+    bool? includeSubaccounts,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  var sdkResponse = await withRawResponse(
+    () => listUsageRecordsAllTime(
+      config,
+      accountSid: accountSid,
+      category: category,
+      startDate: startDate,
+      endDate: endDate,
+      includeSubaccounts: includeSubaccounts,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  );
+  while (true) {
+    final sdkPage = sdkResponse.data;
+    final sdkItems = sdkPage.usageRecords ?? [];
+    final sdkNextUrl = sdkPage.nextPageUri;
+    final sdkHasMore = sdkNextUrl != null && sdkNextUrl.isNotEmpty;
+    yield SdkPage(data: sdkPage, items: sdkItems, hasMore: sdkHasMore);
+    if (!sdkHasMore) return;
+    sdkResponse = await sdkRequest<ListUsageRecordsAllTimeResponse>(
+      'GET',
+      sdkNextAddress(sdkResponse.url, sdkNextUrl),
+      config: config,
+      operationId: "listUsageRecordsAllTime",
+      fromJsonRaw: (value) => ListUsageRecordsAllTimeResponse.fromJson(value as Map<String, dynamic>),
+      options: requestOptions,
+    );
+  }
+}
+
 /// Lists daily usage records for the account identified by `AccountSid`. Use `Category`, `StartDate`, and `EndDate` to
 /// filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is included.
 ///
@@ -221,6 +433,111 @@ Future<ListUsageRecordsDailyResponse> listUsageRecordsDaily(ClientConfig config,
           fromJsonRaw: (value) => ListUsageRecordsDailyResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
+}
+
+/// Lists daily usage records for the account identified by `AccountSid`. Use `Category`, `StartDate`, and `EndDate` to
+/// filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is included.
+///
+/// [accountSid] The SID of the
+///   [Account](https://www.twilio.com/docs/iam/api/account) that created the
+///   UsageRecord resources to read.
+/// [category] The [usage
+///   category](https://www.twilio.com/docs/usage/api/usage-record#usage-categories)
+///   of the UsageRecord resources to read. Only UsageRecord resources in the
+///   specified category are retrieved.
+/// [startDate] Only include usage that has occurred on or after this date.
+///   Specify the date in GMT and format as `YYYY-MM-DD`. You can also specify
+///   offsets from the current date, such as: `-30days`, which will set the start
+///   date to be 30 days before the current date.
+/// [endDate] Only include usage that occurred on or before this date. Specify
+///   the date in GMT and format as `YYYY-MM-DD`. You can also specify offsets
+///   from the current date, such as: `+30days`, which will set the end date to 30
+///   days from the current date.
+/// [includeSubaccounts] Whether to include usage from the master account and
+///   all its subaccounts. Can be: `true` (the default) to include usage from the
+///   master account and all subaccounts or `false` to retrieve usage from only
+///   the specified account.
+/// [pageSize] How many resources to return in each list page. The default is
+///   50, and the maximum is 1000.
+/// [page] The page index. This value is simply for client state.
+/// [pageToken] The page token. This is provided by the API.
+Stream<ApiV2010AccountUsageUsageRecordUsageRecordDaily> listUsageRecordsDailyPaginated(
+  ClientConfig config,
+  {
+    required String accountSid,
+    String? category,
+    String? startDate,
+    String? endDate,
+    bool? includeSubaccounts,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  await for (
+    final sdkPage in listUsageRecordsDailyPages(
+      config,
+      accountSid: accountSid,
+      category: category,
+      startDate: startDate,
+      endDate: endDate,
+      includeSubaccounts: includeSubaccounts,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  ) {
+    yield* Stream.fromIterable(sdkPage.items);
+  }
+}
+
+/// The pages of [listUsageRecordsDailyPaginated], each with the answer it came in.
+Stream<SdkPage<ListUsageRecordsDailyResponse, ApiV2010AccountUsageUsageRecordUsageRecordDaily>> listUsageRecordsDailyPages(
+  ClientConfig config,
+  {
+    required String accountSid,
+    String? category,
+    String? startDate,
+    String? endDate,
+    bool? includeSubaccounts,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  var sdkResponse = await withRawResponse(
+    () => listUsageRecordsDaily(
+      config,
+      accountSid: accountSid,
+      category: category,
+      startDate: startDate,
+      endDate: endDate,
+      includeSubaccounts: includeSubaccounts,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  );
+  while (true) {
+    final sdkPage = sdkResponse.data;
+    final sdkItems = sdkPage.usageRecords ?? [];
+    final sdkNextUrl = sdkPage.nextPageUri;
+    final sdkHasMore = sdkNextUrl != null && sdkNextUrl.isNotEmpty;
+    yield SdkPage(data: sdkPage, items: sdkItems, hasMore: sdkHasMore);
+    if (!sdkHasMore) return;
+    sdkResponse = await sdkRequest<ListUsageRecordsDailyResponse>(
+      'GET',
+      sdkNextAddress(sdkResponse.url, sdkNextUrl),
+      config: config,
+      operationId: "listUsageRecordsDaily",
+      fromJsonRaw: (value) => ListUsageRecordsDailyResponse.fromJson(value as Map<String, dynamic>),
+      options: requestOptions,
+    );
+  }
 }
 
 /// Lists usage records for the previous month for the account identified by `AccountSid`. Use `Category`, `StartDate`,
@@ -295,6 +612,111 @@ Future<ListUsageRecordsLastMonthResponse>
       .data;
 }
 
+/// Lists usage records for the previous month for the account identified by `AccountSid`. Use `Category`, `StartDate`,
+/// and `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is included.
+///
+/// [accountSid] The SID of the
+///   [Account](https://www.twilio.com/docs/iam/api/account) that created the
+///   UsageRecord resources to read.
+/// [category] The [usage
+///   category](https://www.twilio.com/docs/usage/api/usage-record#usage-categories)
+///   of the UsageRecord resources to read. Only UsageRecord resources in the
+///   specified category are retrieved.
+/// [startDate] Only include usage that has occurred on or after this date.
+///   Specify the date in GMT and format as `YYYY-MM-DD`. You can also specify
+///   offsets from the current date, such as: `-30days`, which will set the start
+///   date to be 30 days before the current date.
+/// [endDate] Only include usage that occurred on or before this date. Specify
+///   the date in GMT and format as `YYYY-MM-DD`. You can also specify offsets
+///   from the current date, such as: `+30days`, which will set the end date to 30
+///   days from the current date.
+/// [includeSubaccounts] Whether to include usage from the master account and
+///   all its subaccounts. Can be: `true` (the default) to include usage from the
+///   master account and all subaccounts or `false` to retrieve usage from only
+///   the specified account.
+/// [pageSize] How many resources to return in each list page. The default is
+///   50, and the maximum is 1000.
+/// [page] The page index. This value is simply for client state.
+/// [pageToken] The page token. This is provided by the API.
+Stream<ApiV2010AccountUsageUsageRecordUsageRecordLastMonth> listUsageRecordsLastMonthPaginated(
+  ClientConfig config,
+  {
+    required String accountSid,
+    String? category,
+    String? startDate,
+    String? endDate,
+    bool? includeSubaccounts,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  await for (
+    final sdkPage in listUsageRecordsLastMonthPages(
+      config,
+      accountSid: accountSid,
+      category: category,
+      startDate: startDate,
+      endDate: endDate,
+      includeSubaccounts: includeSubaccounts,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  ) {
+    yield* Stream.fromIterable(sdkPage.items);
+  }
+}
+
+/// The pages of [listUsageRecordsLastMonthPaginated], each with the answer it came in.
+Stream<SdkPage<ListUsageRecordsLastMonthResponse, ApiV2010AccountUsageUsageRecordUsageRecordLastMonth>> listUsageRecordsLastMonthPages(
+  ClientConfig config,
+  {
+    required String accountSid,
+    String? category,
+    String? startDate,
+    String? endDate,
+    bool? includeSubaccounts,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  var sdkResponse = await withRawResponse(
+    () => listUsageRecordsLastMonth(
+      config,
+      accountSid: accountSid,
+      category: category,
+      startDate: startDate,
+      endDate: endDate,
+      includeSubaccounts: includeSubaccounts,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  );
+  while (true) {
+    final sdkPage = sdkResponse.data;
+    final sdkItems = sdkPage.usageRecords ?? [];
+    final sdkNextUrl = sdkPage.nextPageUri;
+    final sdkHasMore = sdkNextUrl != null && sdkNextUrl.isNotEmpty;
+    yield SdkPage(data: sdkPage, items: sdkItems, hasMore: sdkHasMore);
+    if (!sdkHasMore) return;
+    sdkResponse = await sdkRequest<ListUsageRecordsLastMonthResponse>(
+      'GET',
+      sdkNextAddress(sdkResponse.url, sdkNextUrl),
+      config: config,
+      operationId: "listUsageRecordsLastMonth",
+      fromJsonRaw: (value) => ListUsageRecordsLastMonthResponse.fromJson(value as Map<String, dynamic>),
+      options: requestOptions,
+    );
+  }
+}
+
 /// Lists monthly usage records for the account identified by `AccountSid`. Use `Category`, `StartDate`, and `EndDate`
 /// to filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is included.
 ///
@@ -365,6 +787,111 @@ Future<ListUsageRecordsMonthlyResponse>
           fromJsonRaw: (value) => ListUsageRecordsMonthlyResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
+}
+
+/// Lists monthly usage records for the account identified by `AccountSid`. Use `Category`, `StartDate`, and `EndDate`
+/// to filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is included.
+///
+/// [accountSid] The SID of the
+///   [Account](https://www.twilio.com/docs/iam/api/account) that created the
+///   UsageRecord resources to read.
+/// [category] The [usage
+///   category](https://www.twilio.com/docs/usage/api/usage-record#usage-categories)
+///   of the UsageRecord resources to read. Only UsageRecord resources in the
+///   specified category are retrieved.
+/// [startDate] Only include usage that has occurred on or after this date.
+///   Specify the date in GMT and format as `YYYY-MM-DD`. You can also specify
+///   offsets from the current date, such as: `-30days`, which will set the start
+///   date to be 30 days before the current date.
+/// [endDate] Only include usage that occurred on or before this date. Specify
+///   the date in GMT and format as `YYYY-MM-DD`. You can also specify offsets
+///   from the current date, such as: `+30days`, which will set the end date to 30
+///   days from the current date.
+/// [includeSubaccounts] Whether to include usage from the master account and
+///   all its subaccounts. Can be: `true` (the default) to include usage from the
+///   master account and all subaccounts or `false` to retrieve usage from only
+///   the specified account.
+/// [pageSize] How many resources to return in each list page. The default is
+///   50, and the maximum is 1000.
+/// [page] The page index. This value is simply for client state.
+/// [pageToken] The page token. This is provided by the API.
+Stream<ApiV2010AccountUsageUsageRecordUsageRecordMonthly> listUsageRecordsMonthlyPaginated(
+  ClientConfig config,
+  {
+    required String accountSid,
+    String? category,
+    String? startDate,
+    String? endDate,
+    bool? includeSubaccounts,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  await for (
+    final sdkPage in listUsageRecordsMonthlyPages(
+      config,
+      accountSid: accountSid,
+      category: category,
+      startDate: startDate,
+      endDate: endDate,
+      includeSubaccounts: includeSubaccounts,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  ) {
+    yield* Stream.fromIterable(sdkPage.items);
+  }
+}
+
+/// The pages of [listUsageRecordsMonthlyPaginated], each with the answer it came in.
+Stream<SdkPage<ListUsageRecordsMonthlyResponse, ApiV2010AccountUsageUsageRecordUsageRecordMonthly>> listUsageRecordsMonthlyPages(
+  ClientConfig config,
+  {
+    required String accountSid,
+    String? category,
+    String? startDate,
+    String? endDate,
+    bool? includeSubaccounts,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  var sdkResponse = await withRawResponse(
+    () => listUsageRecordsMonthly(
+      config,
+      accountSid: accountSid,
+      category: category,
+      startDate: startDate,
+      endDate: endDate,
+      includeSubaccounts: includeSubaccounts,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  );
+  while (true) {
+    final sdkPage = sdkResponse.data;
+    final sdkItems = sdkPage.usageRecords ?? [];
+    final sdkNextUrl = sdkPage.nextPageUri;
+    final sdkHasMore = sdkNextUrl != null && sdkNextUrl.isNotEmpty;
+    yield SdkPage(data: sdkPage, items: sdkItems, hasMore: sdkHasMore);
+    if (!sdkHasMore) return;
+    sdkResponse = await sdkRequest<ListUsageRecordsMonthlyResponse>(
+      'GET',
+      sdkNextAddress(sdkResponse.url, sdkNextUrl),
+      config: config,
+      operationId: "listUsageRecordsMonthly",
+      fromJsonRaw: (value) => ListUsageRecordsMonthlyResponse.fromJson(value as Map<String, dynamic>),
+      options: requestOptions,
+    );
+  }
 }
 
 /// Lists usage records for the current month for the account identified by `AccountSid`. Use `Category`, `StartDate`,
@@ -439,6 +966,111 @@ Future<ListUsageRecordsThisMonthResponse>
       .data;
 }
 
+/// Lists usage records for the current month for the account identified by `AccountSid`. Use `Category`, `StartDate`,
+/// and `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is included.
+///
+/// [accountSid] The SID of the
+///   [Account](https://www.twilio.com/docs/iam/api/account) that created the
+///   UsageRecord resources to read.
+/// [category] The [usage
+///   category](https://www.twilio.com/docs/usage/api/usage-record#usage-categories)
+///   of the UsageRecord resources to read. Only UsageRecord resources in the
+///   specified category are retrieved.
+/// [startDate] Only include usage that has occurred on or after this date.
+///   Specify the date in GMT and format as `YYYY-MM-DD`. You can also specify
+///   offsets from the current date, such as: `-30days`, which will set the start
+///   date to be 30 days before the current date.
+/// [endDate] Only include usage that occurred on or before this date. Specify
+///   the date in GMT and format as `YYYY-MM-DD`. You can also specify offsets
+///   from the current date, such as: `+30days`, which will set the end date to 30
+///   days from the current date.
+/// [includeSubaccounts] Whether to include usage from the master account and
+///   all its subaccounts. Can be: `true` (the default) to include usage from the
+///   master account and all subaccounts or `false` to retrieve usage from only
+///   the specified account.
+/// [pageSize] How many resources to return in each list page. The default is
+///   50, and the maximum is 1000.
+/// [page] The page index. This value is simply for client state.
+/// [pageToken] The page token. This is provided by the API.
+Stream<ApiV2010AccountUsageUsageRecordUsageRecordThisMonth> listUsageRecordsThisMonthPaginated(
+  ClientConfig config,
+  {
+    required String accountSid,
+    String? category,
+    String? startDate,
+    String? endDate,
+    bool? includeSubaccounts,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  await for (
+    final sdkPage in listUsageRecordsThisMonthPages(
+      config,
+      accountSid: accountSid,
+      category: category,
+      startDate: startDate,
+      endDate: endDate,
+      includeSubaccounts: includeSubaccounts,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  ) {
+    yield* Stream.fromIterable(sdkPage.items);
+  }
+}
+
+/// The pages of [listUsageRecordsThisMonthPaginated], each with the answer it came in.
+Stream<SdkPage<ListUsageRecordsThisMonthResponse, ApiV2010AccountUsageUsageRecordUsageRecordThisMonth>> listUsageRecordsThisMonthPages(
+  ClientConfig config,
+  {
+    required String accountSid,
+    String? category,
+    String? startDate,
+    String? endDate,
+    bool? includeSubaccounts,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  var sdkResponse = await withRawResponse(
+    () => listUsageRecordsThisMonth(
+      config,
+      accountSid: accountSid,
+      category: category,
+      startDate: startDate,
+      endDate: endDate,
+      includeSubaccounts: includeSubaccounts,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  );
+  while (true) {
+    final sdkPage = sdkResponse.data;
+    final sdkItems = sdkPage.usageRecords ?? [];
+    final sdkNextUrl = sdkPage.nextPageUri;
+    final sdkHasMore = sdkNextUrl != null && sdkNextUrl.isNotEmpty;
+    yield SdkPage(data: sdkPage, items: sdkItems, hasMore: sdkHasMore);
+    if (!sdkHasMore) return;
+    sdkResponse = await sdkRequest<ListUsageRecordsThisMonthResponse>(
+      'GET',
+      sdkNextAddress(sdkResponse.url, sdkNextUrl),
+      config: config,
+      operationId: "listUsageRecordsThisMonth",
+      fromJsonRaw: (value) => ListUsageRecordsThisMonthResponse.fromJson(value as Map<String, dynamic>),
+      options: requestOptions,
+    );
+  }
+}
+
 /// Lists usage records for the current day for the account identified by `AccountSid`. Use `Category`, `StartDate`, and
 /// `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is included.
 ///
@@ -508,6 +1140,111 @@ Future<ListUsageRecordsTodayResponse> listUsageRecordsToday(ClientConfig config,
           fromJsonRaw: (value) => ListUsageRecordsTodayResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
+}
+
+/// Lists usage records for the current day for the account identified by `AccountSid`. Use `Category`, `StartDate`, and
+/// `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is included.
+///
+/// [accountSid] The SID of the
+///   [Account](https://www.twilio.com/docs/iam/api/account) that created the
+///   UsageRecord resources to read.
+/// [category] The [usage
+///   category](https://www.twilio.com/docs/usage/api/usage-record#usage-categories)
+///   of the UsageRecord resources to read. Only UsageRecord resources in the
+///   specified category are retrieved.
+/// [startDate] Only include usage that has occurred on or after this date.
+///   Specify the date in GMT and format as `YYYY-MM-DD`. You can also specify
+///   offsets from the current date, such as: `-30days`, which will set the start
+///   date to be 30 days before the current date.
+/// [endDate] Only include usage that occurred on or before this date. Specify
+///   the date in GMT and format as `YYYY-MM-DD`. You can also specify offsets
+///   from the current date, such as: `+30days`, which will set the end date to 30
+///   days from the current date.
+/// [includeSubaccounts] Whether to include usage from the master account and
+///   all its subaccounts. Can be: `true` (the default) to include usage from the
+///   master account and all subaccounts or `false` to retrieve usage from only
+///   the specified account.
+/// [pageSize] How many resources to return in each list page. The default is
+///   50, and the maximum is 1000.
+/// [page] The page index. This value is simply for client state.
+/// [pageToken] The page token. This is provided by the API.
+Stream<ApiV2010AccountUsageUsageRecordUsageRecordToday> listUsageRecordsTodayPaginated(
+  ClientConfig config,
+  {
+    required String accountSid,
+    String? category,
+    String? startDate,
+    String? endDate,
+    bool? includeSubaccounts,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  await for (
+    final sdkPage in listUsageRecordsTodayPages(
+      config,
+      accountSid: accountSid,
+      category: category,
+      startDate: startDate,
+      endDate: endDate,
+      includeSubaccounts: includeSubaccounts,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  ) {
+    yield* Stream.fromIterable(sdkPage.items);
+  }
+}
+
+/// The pages of [listUsageRecordsTodayPaginated], each with the answer it came in.
+Stream<SdkPage<ListUsageRecordsTodayResponse, ApiV2010AccountUsageUsageRecordUsageRecordToday>> listUsageRecordsTodayPages(
+  ClientConfig config,
+  {
+    required String accountSid,
+    String? category,
+    String? startDate,
+    String? endDate,
+    bool? includeSubaccounts,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  var sdkResponse = await withRawResponse(
+    () => listUsageRecordsToday(
+      config,
+      accountSid: accountSid,
+      category: category,
+      startDate: startDate,
+      endDate: endDate,
+      includeSubaccounts: includeSubaccounts,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  );
+  while (true) {
+    final sdkPage = sdkResponse.data;
+    final sdkItems = sdkPage.usageRecords ?? [];
+    final sdkNextUrl = sdkPage.nextPageUri;
+    final sdkHasMore = sdkNextUrl != null && sdkNextUrl.isNotEmpty;
+    yield SdkPage(data: sdkPage, items: sdkItems, hasMore: sdkHasMore);
+    if (!sdkHasMore) return;
+    sdkResponse = await sdkRequest<ListUsageRecordsTodayResponse>(
+      'GET',
+      sdkNextAddress(sdkResponse.url, sdkNextUrl),
+      config: config,
+      operationId: "listUsageRecordsToday",
+      fromJsonRaw: (value) => ListUsageRecordsTodayResponse.fromJson(value as Map<String, dynamic>),
+      options: requestOptions,
+    );
+  }
 }
 
 /// Lists yearly usage records for the account identified by `AccountSid`. Use `Category`, `StartDate`, and `EndDate` to
@@ -582,6 +1319,111 @@ Future<ListUsageRecordsYearlyResponse>
       .data;
 }
 
+/// Lists yearly usage records for the account identified by `AccountSid`. Use `Category`, `StartDate`, and `EndDate` to
+/// filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is included.
+///
+/// [accountSid] The SID of the
+///   [Account](https://www.twilio.com/docs/iam/api/account) that created the
+///   UsageRecord resources to read.
+/// [category] The [usage
+///   category](https://www.twilio.com/docs/usage/api/usage-record#usage-categories)
+///   of the UsageRecord resources to read. Only UsageRecord resources in the
+///   specified category are retrieved.
+/// [startDate] Only include usage that has occurred on or after this date.
+///   Specify the date in GMT and format as `YYYY-MM-DD`. You can also specify
+///   offsets from the current date, such as: `-30days`, which will set the start
+///   date to be 30 days before the current date.
+/// [endDate] Only include usage that occurred on or before this date. Specify
+///   the date in GMT and format as `YYYY-MM-DD`. You can also specify offsets
+///   from the current date, such as: `+30days`, which will set the end date to 30
+///   days from the current date.
+/// [includeSubaccounts] Whether to include usage from the master account and
+///   all its subaccounts. Can be: `true` (the default) to include usage from the
+///   master account and all subaccounts or `false` to retrieve usage from only
+///   the specified account.
+/// [pageSize] How many resources to return in each list page. The default is
+///   50, and the maximum is 1000.
+/// [page] The page index. This value is simply for client state.
+/// [pageToken] The page token. This is provided by the API.
+Stream<ApiV2010AccountUsageUsageRecordUsageRecordYearly> listUsageRecordsYearlyPaginated(
+  ClientConfig config,
+  {
+    required String accountSid,
+    String? category,
+    String? startDate,
+    String? endDate,
+    bool? includeSubaccounts,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  await for (
+    final sdkPage in listUsageRecordsYearlyPages(
+      config,
+      accountSid: accountSid,
+      category: category,
+      startDate: startDate,
+      endDate: endDate,
+      includeSubaccounts: includeSubaccounts,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  ) {
+    yield* Stream.fromIterable(sdkPage.items);
+  }
+}
+
+/// The pages of [listUsageRecordsYearlyPaginated], each with the answer it came in.
+Stream<SdkPage<ListUsageRecordsYearlyResponse, ApiV2010AccountUsageUsageRecordUsageRecordYearly>> listUsageRecordsYearlyPages(
+  ClientConfig config,
+  {
+    required String accountSid,
+    String? category,
+    String? startDate,
+    String? endDate,
+    bool? includeSubaccounts,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  var sdkResponse = await withRawResponse(
+    () => listUsageRecordsYearly(
+      config,
+      accountSid: accountSid,
+      category: category,
+      startDate: startDate,
+      endDate: endDate,
+      includeSubaccounts: includeSubaccounts,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  );
+  while (true) {
+    final sdkPage = sdkResponse.data;
+    final sdkItems = sdkPage.usageRecords ?? [];
+    final sdkNextUrl = sdkPage.nextPageUri;
+    final sdkHasMore = sdkNextUrl != null && sdkNextUrl.isNotEmpty;
+    yield SdkPage(data: sdkPage, items: sdkItems, hasMore: sdkHasMore);
+    if (!sdkHasMore) return;
+    sdkResponse = await sdkRequest<ListUsageRecordsYearlyResponse>(
+      'GET',
+      sdkNextAddress(sdkResponse.url, sdkNextUrl),
+      config: config,
+      operationId: "listUsageRecordsYearly",
+      fromJsonRaw: (value) => ListUsageRecordsYearlyResponse.fromJson(value as Map<String, dynamic>),
+      options: requestOptions,
+    );
+  }
+}
+
 /// Lists usage records for the previous day for the account identified by `AccountSid`. Use `Category`, `StartDate`,
 /// and `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is included.
 ///
@@ -652,4 +1494,109 @@ Future<ListUsageRecordsYesterdayResponse>
           fromJsonRaw: (value) => ListUsageRecordsYesterdayResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
+}
+
+/// Lists usage records for the previous day for the account identified by `AccountSid`. Use `Category`, `StartDate`,
+/// and `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is included.
+///
+/// [accountSid] The SID of the
+///   [Account](https://www.twilio.com/docs/iam/api/account) that created the
+///   UsageRecord resources to read.
+/// [category] The [usage
+///   category](https://www.twilio.com/docs/usage/api/usage-record#usage-categories)
+///   of the UsageRecord resources to read. Only UsageRecord resources in the
+///   specified category are retrieved.
+/// [startDate] Only include usage that has occurred on or after this date.
+///   Specify the date in GMT and format as `YYYY-MM-DD`. You can also specify
+///   offsets from the current date, such as: `-30days`, which will set the start
+///   date to be 30 days before the current date.
+/// [endDate] Only include usage that occurred on or before this date. Specify
+///   the date in GMT and format as `YYYY-MM-DD`. You can also specify offsets
+///   from the current date, such as: `+30days`, which will set the end date to 30
+///   days from the current date.
+/// [includeSubaccounts] Whether to include usage from the master account and
+///   all its subaccounts. Can be: `true` (the default) to include usage from the
+///   master account and all subaccounts or `false` to retrieve usage from only
+///   the specified account.
+/// [pageSize] How many resources to return in each list page. The default is
+///   50, and the maximum is 1000.
+/// [page] The page index. This value is simply for client state.
+/// [pageToken] The page token. This is provided by the API.
+Stream<ApiV2010AccountUsageUsageRecordUsageRecordYesterday> listUsageRecordsYesterdayPaginated(
+  ClientConfig config,
+  {
+    required String accountSid,
+    String? category,
+    String? startDate,
+    String? endDate,
+    bool? includeSubaccounts,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  await for (
+    final sdkPage in listUsageRecordsYesterdayPages(
+      config,
+      accountSid: accountSid,
+      category: category,
+      startDate: startDate,
+      endDate: endDate,
+      includeSubaccounts: includeSubaccounts,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  ) {
+    yield* Stream.fromIterable(sdkPage.items);
+  }
+}
+
+/// The pages of [listUsageRecordsYesterdayPaginated], each with the answer it came in.
+Stream<SdkPage<ListUsageRecordsYesterdayResponse, ApiV2010AccountUsageUsageRecordUsageRecordYesterday>> listUsageRecordsYesterdayPages(
+  ClientConfig config,
+  {
+    required String accountSid,
+    String? category,
+    String? startDate,
+    String? endDate,
+    bool? includeSubaccounts,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  var sdkResponse = await withRawResponse(
+    () => listUsageRecordsYesterday(
+      config,
+      accountSid: accountSid,
+      category: category,
+      startDate: startDate,
+      endDate: endDate,
+      includeSubaccounts: includeSubaccounts,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  );
+  while (true) {
+    final sdkPage = sdkResponse.data;
+    final sdkItems = sdkPage.usageRecords ?? [];
+    final sdkNextUrl = sdkPage.nextPageUri;
+    final sdkHasMore = sdkNextUrl != null && sdkNextUrl.isNotEmpty;
+    yield SdkPage(data: sdkPage, items: sdkItems, hasMore: sdkHasMore);
+    if (!sdkHasMore) return;
+    sdkResponse = await sdkRequest<ListUsageRecordsYesterdayResponse>(
+      'GET',
+      sdkNextAddress(sdkResponse.url, sdkNextUrl),
+      config: config,
+      operationId: "listUsageRecordsYesterday",
+      fromJsonRaw: (value) => ListUsageRecordsYesterdayResponse.fromJson(value as Map<String, dynamic>),
+      options: requestOptions,
+    );
+  }
 }

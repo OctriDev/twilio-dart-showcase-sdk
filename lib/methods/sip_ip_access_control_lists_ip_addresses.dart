@@ -55,6 +55,88 @@ Future<ListSipIpAccessControlListsIpAddressesResponse>
       .data;
 }
 
+/// Lists the IP addresses associated with an IP access control list. Use the account and list identifiers to select the
+/// list, and the pagination parameters to navigate its associated addresses. The response includes address resources
+/// and pagination metadata.
+///
+/// Read multiple IpAddress resources.
+///
+/// [accountSid] The unique id of the
+///   [Account](https://www.twilio.com/docs/iam/api/account) responsible for this
+///   resource.
+/// [ipAccessControlListSid] The IpAccessControlList Sid that identifies the
+///   IpAddress resources to read.
+/// [pageSize] How many resources to return in each list page. The default is
+///   50, and the maximum is 1000.
+/// [page] The page index. This value is simply for client state.
+/// [pageToken] The page token. This is provided by the API.
+Stream<ApiV2010AccountSipSipIpAccessControlListSipIpAddress> listSipIpAccessControlListsIpAddressesPaginated(
+  ClientConfig config,
+  {
+    required String accountSid,
+    required String ipAccessControlListSid,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  await for (
+    final sdkPage in listSipIpAccessControlListsIpAddressesPages(
+      config,
+      accountSid: accountSid,
+      ipAccessControlListSid: ipAccessControlListSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  ) {
+    yield* Stream.fromIterable(sdkPage.items);
+  }
+}
+
+/// The pages of [listSipIpAccessControlListsIpAddressesPaginated], each with the answer it came in.
+Stream<SdkPage<ListSipIpAccessControlListsIpAddressesResponse, ApiV2010AccountSipSipIpAccessControlListSipIpAddress>> listSipIpAccessControlListsIpAddressesPages(
+  ClientConfig config,
+  {
+    required String accountSid,
+    required String ipAccessControlListSid,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  var sdkResponse = await withRawResponse(
+    () => listSipIpAccessControlListsIpAddresses(
+      config,
+      accountSid: accountSid,
+      ipAccessControlListSid: ipAccessControlListSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  );
+  while (true) {
+    final sdkPage = sdkResponse.data;
+    final sdkItems = sdkPage.ipAddresses ?? [];
+    final sdkNextUrl = sdkPage.nextPageUri;
+    final sdkHasMore = sdkNextUrl != null && sdkNextUrl.isNotEmpty;
+    yield SdkPage(data: sdkPage, items: sdkItems, hasMore: sdkHasMore);
+    if (!sdkHasMore) return;
+    sdkResponse = await sdkRequest<ListSipIpAccessControlListsIpAddressesResponse>(
+      'GET',
+      sdkNextAddress(sdkResponse.url, sdkNextUrl),
+      config: config,
+      operationId: "listSipIpAccessControlListsIpAddresses",
+      fromJsonRaw: (value) => ListSipIpAccessControlListsIpAddressesResponse.fromJson(value as Map<String, dynamic>),
+      options: requestOptions,
+    );
+  }
+}
+
 /// Creates an IP address resource in an IP access control list. Provide `FriendlyName` and an IPv4 address in
 /// `IpAddress`; optionally set `CidrPrefixLength` to specify the address prefix. The prefix defaults to the full
 /// address when omitted.

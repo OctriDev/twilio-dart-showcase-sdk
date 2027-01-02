@@ -66,6 +66,64 @@ Future<ListSigningKeysResponse> listSigningKeys(ClientConfig config,
       .data;
 }
 
+/// Lists signing keys for an account. Use the paging parameters to control which results are returned and to continue
+/// through the paginated list. The response includes signing key records and page metadata.
+///
+/// [pageSize] How many resources to return in each list page. The default is
+///   50, and the maximum is 1000.
+/// [page] The page index. This value is simply for client state.
+/// [pageToken] The page token. This is provided by the API.
+Stream<ApiV2010AccountSigningKey> listSigningKeysPaginated(
+  ClientConfig config,
+  {required String accountSid, int? pageSize, int? page, String? pageToken, RequestOptions? requestOptions}
+) async* {
+  await for (
+    final sdkPage in listSigningKeysPages(
+      config,
+      accountSid: accountSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  ) {
+    yield* Stream.fromIterable(sdkPage.items);
+  }
+}
+
+/// The pages of [listSigningKeysPaginated], each with the answer it came in.
+Stream<SdkPage<ListSigningKeysResponse, ApiV2010AccountSigningKey>> listSigningKeysPages(
+  ClientConfig config,
+  {required String accountSid, int? pageSize, int? page, String? pageToken, RequestOptions? requestOptions}
+) async* {
+  var sdkResponse = await withRawResponse(
+    () => listSigningKeys(
+      config,
+      accountSid: accountSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  );
+  while (true) {
+    final sdkPage = sdkResponse.data;
+    final sdkItems = sdkPage.signingKeys ?? [];
+    final sdkNextUrl = sdkPage.nextPageUri;
+    final sdkHasMore = sdkNextUrl != null && sdkNextUrl.isNotEmpty;
+    yield SdkPage(data: sdkPage, items: sdkItems, hasMore: sdkHasMore);
+    if (!sdkHasMore) return;
+    sdkResponse = await sdkRequest<ListSigningKeysResponse>(
+      'GET',
+      sdkNextAddress(sdkResponse.url, sdkNextUrl),
+      config: config,
+      operationId: "listSigningKeys",
+      fromJsonRaw: (value) => ListSigningKeysResponse.fromJson(value as Map<String, dynamic>),
+      options: requestOptions,
+    );
+  }
+}
+
 /// Retrieves a specific signing key from an account. Use `AccountSid` and `Sid` to identify the account and signing
 /// key; both identifiers must match their documented SID formats.
 Future<ApiV2010AccountSigningKey> fetchSigningKeys(ClientConfig config,

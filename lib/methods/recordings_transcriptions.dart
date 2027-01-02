@@ -122,3 +122,83 @@ Future<ListRecordingsTranscriptionsResponse>
           options: requestOptions))
       .data;
 }
+
+/// Lists transcriptions associated with a specific recording. Use `PageSize`, `Page`, and `PageToken` to control
+/// pagination; `PageSize` defaults to 50 when omitted.
+///
+/// [accountSid] The SID of the
+///   [Account](https://www.twilio.com/docs/iam/api/account) that created the
+///   Transcription resources to read.
+/// [recordingSid] The SID of the
+///   [Recording](https://www.twilio.com/docs/voice/api/recording) that created
+///   the transcriptions to read.
+/// [pageSize] How many resources to return in each list page. The default is
+///   50, and the maximum is 1000.
+/// [page] The page index. This value is simply for client state.
+/// [pageToken] The page token. This is provided by the API.
+Stream<ApiV2010AccountRecordingRecordingTranscription> listRecordingsTranscriptionsPaginated(
+  ClientConfig config,
+  {
+    required String accountSid,
+    required String recordingSid,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  await for (
+    final sdkPage in listRecordingsTranscriptionsPages(
+      config,
+      accountSid: accountSid,
+      recordingSid: recordingSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  ) {
+    yield* Stream.fromIterable(sdkPage.items);
+  }
+}
+
+/// The pages of [listRecordingsTranscriptionsPaginated], each with the answer it came in.
+Stream<SdkPage<ListRecordingsTranscriptionsResponse, ApiV2010AccountRecordingRecordingTranscription>> listRecordingsTranscriptionsPages(
+  ClientConfig config,
+  {
+    required String accountSid,
+    required String recordingSid,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  var sdkResponse = await withRawResponse(
+    () => listRecordingsTranscriptions(
+      config,
+      accountSid: accountSid,
+      recordingSid: recordingSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  );
+  while (true) {
+    final sdkPage = sdkResponse.data;
+    final sdkItems = sdkPage.transcriptions ?? [];
+    final sdkNextUrl = sdkPage.nextPageUri;
+    final sdkHasMore = sdkNextUrl != null && sdkNextUrl.isNotEmpty;
+    yield SdkPage(data: sdkPage, items: sdkItems, hasMore: sdkHasMore);
+    if (!sdkHasMore) return;
+    sdkResponse = await sdkRequest<ListRecordingsTranscriptionsResponse>(
+      'GET',
+      sdkNextAddress(sdkResponse.url, sdkNextUrl),
+      config: config,
+      operationId: "listRecordingsTranscriptions",
+      fromJsonRaw: (value) => ListRecordingsTranscriptionsResponse.fromJson(value as Map<String, dynamic>),
+      options: requestOptions,
+    );
+  }
+}

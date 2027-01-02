@@ -156,3 +156,82 @@ Future<ListSipDomainsIpAccessControlListMappingsResponse>
           options: requestOptions))
       .data;
 }
+
+/// Lists IP access control list mappings for a SIP domain. Use the pagination parameters to control the page size and
+/// track the requested page. The response includes mapping resources and pagination metadata.
+///
+/// Retrieve a list of IpAccessControlListMapping resources.
+///
+/// [accountSid] The unique id of the Account that is responsible for this
+///   resource.
+/// [domainSid] A 34 character string that uniquely identifies the SIP domain.
+/// [pageSize] How many resources to return in each list page. The default is
+///   50, and the maximum is 1000.
+/// [page] The page index. This value is simply for client state.
+/// [pageToken] The page token. This is provided by the API.
+Stream<ApiV2010AccountSipSipDomainSipIpAccessControlListMapping> listSipDomainsIpAccessControlListMappingsPaginated(
+  ClientConfig config,
+  {
+    required String accountSid,
+    required String domainSid,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  await for (
+    final sdkPage in listSipDomainsIpAccessControlListMappingsPages(
+      config,
+      accountSid: accountSid,
+      domainSid: domainSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  ) {
+    yield* Stream.fromIterable(sdkPage.items);
+  }
+}
+
+/// The pages of [listSipDomainsIpAccessControlListMappingsPaginated], each with the answer it came in.
+Stream<SdkPage<ListSipDomainsIpAccessControlListMappingsResponse, ApiV2010AccountSipSipDomainSipIpAccessControlListMapping>> listSipDomainsIpAccessControlListMappingsPages(
+  ClientConfig config,
+  {
+    required String accountSid,
+    required String domainSid,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  var sdkResponse = await withRawResponse(
+    () => listSipDomainsIpAccessControlListMappings(
+      config,
+      accountSid: accountSid,
+      domainSid: domainSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  );
+  while (true) {
+    final sdkPage = sdkResponse.data;
+    final sdkItems = sdkPage.ipAccessControlListMappings ?? [];
+    final sdkNextUrl = sdkPage.nextPageUri;
+    final sdkHasMore = sdkNextUrl != null && sdkNextUrl.isNotEmpty;
+    yield SdkPage(data: sdkPage, items: sdkItems, hasMore: sdkHasMore);
+    if (!sdkHasMore) return;
+    sdkResponse = await sdkRequest<ListSipDomainsIpAccessControlListMappingsResponse>(
+      'GET',
+      sdkNextAddress(sdkResponse.url, sdkNextUrl),
+      config: config,
+      operationId: "listSipDomainsIpAccessControlListMappings",
+      fromJsonRaw: (value) => ListSipDomainsIpAccessControlListMappingsResponse.fromJson(value as Map<String, dynamic>),
+      options: requestOptions,
+    );
+  }
+}

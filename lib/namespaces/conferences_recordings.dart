@@ -34,6 +34,35 @@ class ConferencesRecordingsNamespace {
     );
   }
 
+  /// Lists recordings associated with a conference. Use the date filter to narrow results and the page parameters to
+  /// navigate through the conference's recordings.
+  ///
+  /// Retrieve a list of recordings belonging to the call used to make the request
+  Stream<ApiV2010AccountConferenceConferenceRecording> listPaginated({
+    required String accountSid,
+    required String conferenceSid,
+    String? dateCreated,
+    String? dateCreated_,
+    String? dateCreated_2,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }) async* {
+    yield* recordings_methods_import.listConferencesRecordingsPaginated(
+      _config,
+      accountSid: accountSid,
+      conferenceSid: conferenceSid,
+      dateCreated: dateCreated,
+      dateCreated_: dateCreated_,
+      dateCreated_2: dateCreated_2,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    );
+  }
+
   /// Updates the status of a conference recording and, when pausing it, can control how the pause is recorded. Supply
   /// `Status` to select the recording state; use `Twilio.CURRENT` as `Sid` to target the active recording.
   ///

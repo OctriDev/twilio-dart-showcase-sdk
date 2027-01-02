@@ -65,6 +65,35 @@ class CallsRecordingsNamespace {
     );
   }
 
+  /// Lists recordings associated with a specific call. Use the date filters to narrow the results to recordings created
+  /// on or around a given date, and use the page parameters to navigate the list.
+  ///
+  /// Retrieve a list of recordings belonging to the call used to make the request
+  Stream<ApiV2010AccountCallCallRecording> listPaginated({
+    required String accountSid,
+    required String callSid,
+    String? dateCreated,
+    String? dateCreated_,
+    String? dateCreated_2,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }) async* {
+    yield* recordings_methods.listCallsRecordingsPaginated(
+      _config,
+      accountSid: accountSid,
+      callSid: callSid,
+      dateCreated: dateCreated,
+      dateCreated_: dateCreated_,
+      dateCreated_2: dateCreated_2,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    );
+  }
+
   /// Updates the status or pause behavior of a recording associated with a call. Supply the required `Status` field to
   /// pause, stop, or resume the recording, and use `Twilio.CURRENT` as the recording identifier to target the current
   /// active recording.

@@ -4,6 +4,8 @@
 // SDK Error Hierarchy
 
 import 'dart:convert';
+import 'dart:io' show HttpDate;
+import 'dart:math' show max;
 
 /// Base class for all SDK errors.
 abstract class SdkError implements Exception {
@@ -37,6 +39,10 @@ class SdkHttpError extends SdkError {
   /// or null when it declares none or the body does not fit it. Narrow it with
   /// `is`.
   final Object? data;
+
+  // What to set, when the request carried no credential.
+  String? _advice;
+
   SdkHttpError(
     this.statusCode,
     this.rawBody, {
@@ -45,6 +51,21 @@ class SdkHttpError extends SdkError {
     this.statusText = '',
     this.data,
   });
+
+  /// How long the server asks to wait before the next call, or null when it
+  /// does not say.
+  Duration? get retryAfter {
+    final value = headers['retry-after']?.trim();
+    if (value == null) return null;
+    final seconds = int.tryParse(value);
+    if (seconds != null) return Duration(seconds: max(seconds, 0));
+    try {
+      final wait = HttpDate.parse(value).difference(DateTime.now());
+      return wait.isNegative ? Duration.zero : wait;
+    } on Exception {
+      return null;
+    }
+  }
 
   /// Builds the status-specific subclass, or the base class for other statuses.
   /// [errors] maps each declared error status (`404`, `4XX`, `default`) to the
@@ -56,6 +77,7 @@ class SdkHttpError extends SdkError {
     String requestId = '',
     String statusText = '',
     Map<String, Object? Function(Object?)> errors = const {},
+    String? advice,
   }) {
     final create = statusCode >= 500 ? SdkInternalServerError.new : _statusErrors[statusCode] ?? SdkHttpError.new;
     final status = '$statusCode';
@@ -75,7 +97,8 @@ class SdkHttpError extends SdkError {
       requestId: requestId.isEmpty ? _bodyRequestId(rawBody) : requestId,
       statusText: statusText,
       data: data,
-    );
+    )
+      .._advice = advice;
   }
 
   /// The `request_id` an error body carries, for responses whose headers name none.
@@ -98,7 +121,9 @@ class SdkHttpError extends SdkError {
   String get message {
     final status = 'HTTP $statusCode${statusText.trim().isEmpty ? '' : ' ${statusText.trim()}'}';
     final detail = _httpErrorDetail();
-    return detail == null ? status : '$status: $detail';
+    final message = detail == null ? status : '$status: $detail';
+    if (_advice == null) return message;
+    return '${message.endsWith('.') ? message.substring(0, message.length - 1) : message}. $_advice';
   }
 
   String? _httpErrorDetail() {
@@ -232,13 +257,6 @@ class SdkUnprocessableEntityError extends SdkHttpError {
 /// Returned for an HTTP 429 response.
 class SdkRateLimitError extends SdkHttpError {
   SdkRateLimitError(super.statusCode, super.rawBody, {super.headers, super.requestId, super.statusText, super.data});
-
-  /// How long the server asks to wait before the next call, or null when it
-  /// names no number of seconds.
-  Duration? get retryAfter {
-    final seconds = int.tryParse(headers['retry-after'] ?? '');
-    return seconds == null ? null : Duration(seconds: seconds);
-  }
 }
 
 /// Returned for any HTTP 5xx response.

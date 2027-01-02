@@ -120,3 +120,113 @@ Future<ListCallsNotificationsResponse>
           options: requestOptions))
       .data;
 }
+
+/// Lists notifications associated with a specific call. Filter by log level or message date, and use the page
+/// parameters to navigate the results.
+///
+/// [accountSid] The SID of the
+///   [Account](https://www.twilio.com/docs/iam/api/account) that created the Call
+///   Notification resources to read.
+/// [callSid] The [Call](https://www.twilio.com/docs/voice/api/call-resource)
+///   SID of the Call Notification resources to read.
+/// [log] Only read notifications of the specified log level. Can be: `0` to
+///   read only ERROR notifications or `1` to read only WARNING notifications. By
+///   default, all notifications are read.
+/// [messageDate] Only show notifications for the specified date, formatted as
+///   `YYYY-MM-DD`. You can also specify an inequality, such as `&lt;=YYYY-MM-DD`
+///   for messages logged at or before midnight on a date, or `&gt;=YYYY-MM-DD`
+///   for messages logged at or after midnight on a date.
+/// [messageDate_] Only show notifications for the specified date, formatted as
+///   `YYYY-MM-DD`. You can also specify an inequality, such as `&lt;=YYYY-MM-DD`
+///   for messages logged at or before midnight on a date, or `&gt;=YYYY-MM-DD`
+///   for messages logged at or after midnight on a date.
+/// [messageDate_2] Only show notifications for the specified date, formatted as
+///   `YYYY-MM-DD`. You can also specify an inequality, such as `&lt;=YYYY-MM-DD`
+///   for messages logged at or before midnight on a date, or `&gt;=YYYY-MM-DD`
+///   for messages logged at or after midnight on a date.
+/// [pageSize] How many resources to return in each list page. The default is
+///   50, and the maximum is 1000.
+/// [page] The page index. This value is simply for client state.
+/// [pageToken] The page token. This is provided by the API.
+Stream<ApiV2010AccountCallCallNotification> listCallsNotificationsPaginated(
+  ClientConfig config,
+  {
+    required String accountSid,
+    required String callSid,
+    int? log,
+    String? messageDate,
+    String? messageDate_,
+    String? messageDate_2,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  await for (
+    final sdkPage in listCallsNotificationsPages(
+      config,
+      accountSid: accountSid,
+      callSid: callSid,
+      log: log,
+      messageDate: messageDate,
+      messageDate_: messageDate_,
+      messageDate_2: messageDate_2,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  ) {
+    yield* Stream.fromIterable(sdkPage.items);
+  }
+}
+
+/// The pages of [listCallsNotificationsPaginated], each with the answer it came in.
+Stream<SdkPage<ListCallsNotificationsResponse, ApiV2010AccountCallCallNotification>> listCallsNotificationsPages(
+  ClientConfig config,
+  {
+    required String accountSid,
+    required String callSid,
+    int? log,
+    String? messageDate,
+    String? messageDate_,
+    String? messageDate_2,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  var sdkResponse = await withRawResponse(
+    () => listCallsNotifications(
+      config,
+      accountSid: accountSid,
+      callSid: callSid,
+      log: log,
+      messageDate: messageDate,
+      messageDate_: messageDate_,
+      messageDate_2: messageDate_2,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  );
+  while (true) {
+    final sdkPage = sdkResponse.data;
+    final sdkItems = sdkPage.notifications ?? [];
+    final sdkNextUrl = sdkPage.nextPageUri;
+    final sdkHasMore = sdkNextUrl != null && sdkNextUrl.isNotEmpty;
+    yield SdkPage(data: sdkPage, items: sdkItems, hasMore: sdkHasMore);
+    if (!sdkHasMore) return;
+    sdkResponse = await sdkRequest<ListCallsNotificationsResponse>(
+      'GET',
+      sdkNextAddress(sdkResponse.url, sdkNextUrl),
+      config: config,
+      operationId: "listCallsNotifications",
+      fromJsonRaw: (value) => ListCallsNotificationsResponse.fromJson(value as Map<String, dynamic>),
+      options: requestOptions,
+    );
+  }
+}

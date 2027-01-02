@@ -151,3 +151,89 @@ Future<ListShortCodesResponse> listShortCodes(ClientConfig config,
           options: requestOptions))
       .data;
 }
+
+/// Lists short codes belonging to an account. Filter the results by `FriendlyName` or match numbers with `ShortCode`,
+/// which supports partial numbers and `*` as a wildcard; use the pagination parameters to retrieve additional pages.
+///
+/// Retrieve a list of short-codes belonging to the account used to make the request
+///
+/// [accountSid] The SID of the
+///   [Account](https://www.twilio.com/docs/iam/api/account) that created the
+///   ShortCode resource(s) to read.
+/// [friendlyName] The string that identifies the ShortCode resources to read.
+/// [shortCode] Only show the ShortCode resources that match this pattern. You
+///   can specify partial numbers and use '*' as a wildcard for any digit.
+/// [pageSize] How many resources to return in each list page. The default is
+///   50, and the maximum is 1000.
+/// [page] The page index. This value is simply for client state.
+/// [pageToken] The page token. This is provided by the API.
+Stream<ApiV2010AccountShortCode> listShortCodesPaginated(
+  ClientConfig config,
+  {
+    required String accountSid,
+    String? friendlyName,
+    String? shortCode,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  await for (
+    final sdkPage in listShortCodesPages(
+      config,
+      accountSid: accountSid,
+      friendlyName: friendlyName,
+      shortCode: shortCode,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  ) {
+    yield* Stream.fromIterable(sdkPage.items);
+  }
+}
+
+/// The pages of [listShortCodesPaginated], each with the answer it came in.
+Stream<SdkPage<ListShortCodesResponse, ApiV2010AccountShortCode>> listShortCodesPages(
+  ClientConfig config,
+  {
+    required String accountSid,
+    String? friendlyName,
+    String? shortCode,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  var sdkResponse = await withRawResponse(
+    () => listShortCodes(
+      config,
+      accountSid: accountSid,
+      friendlyName: friendlyName,
+      shortCode: shortCode,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  );
+  while (true) {
+    final sdkPage = sdkResponse.data;
+    final sdkItems = sdkPage.shortCodes ?? [];
+    final sdkNextUrl = sdkPage.nextPageUri;
+    final sdkHasMore = sdkNextUrl != null && sdkNextUrl.isNotEmpty;
+    yield SdkPage(data: sdkPage, items: sdkItems, hasMore: sdkHasMore);
+    if (!sdkHasMore) return;
+    sdkResponse = await sdkRequest<ListShortCodesResponse>(
+      'GET',
+      sdkNextAddress(sdkResponse.url, sdkNextUrl),
+      config: config,
+      operationId: "listShortCodes",
+      fromJsonRaw: (value) => ListShortCodesResponse.fromJson(value as Map<String, dynamic>),
+      options: requestOptions,
+    );
+  }
+}

@@ -165,6 +165,114 @@ Future<ListCallsRecordingsResponse> listCallsRecordings(ClientConfig config,
       .data;
 }
 
+/// Lists recordings associated with a specific call. Use the date filters to narrow the results to recordings created
+/// on or around a given date, and use the page parameters to navigate the list.
+///
+/// Retrieve a list of recordings belonging to the call used to make the request
+///
+/// [accountSid] The SID of the
+///   [Account](https://www.twilio.com/docs/iam/api/account) that created the
+///   Recording resources to read.
+/// [callSid] The [Call](https://www.twilio.com/docs/voice/api/call-resource)
+///   SID of the resources to read.
+/// [dateCreated] The `date_created` value, specified as `YYYY-MM-DD`, of the
+///   resources to read. You can also specify inequality:
+///   `DateCreated&lt;=YYYY-MM-DD` will return recordings generated at or before
+///   midnight on a given date, and `DateCreated&gt;=YYYY-MM-DD` returns
+///   recordings generated at or after midnight on a date.
+/// [dateCreated_] The `date_created` value, specified as `YYYY-MM-DD`, of the
+///   resources to read. You can also specify inequality:
+///   `DateCreated&lt;=YYYY-MM-DD` will return recordings generated at or before
+///   midnight on a given date, and `DateCreated&gt;=YYYY-MM-DD` returns
+///   recordings generated at or after midnight on a date.
+/// [dateCreated_2] The `date_created` value, specified as `YYYY-MM-DD`, of the
+///   resources to read. You can also specify inequality:
+///   `DateCreated&lt;=YYYY-MM-DD` will return recordings generated at or before
+///   midnight on a given date, and `DateCreated&gt;=YYYY-MM-DD` returns
+///   recordings generated at or after midnight on a date.
+/// [pageSize] How many resources to return in each list page. The default is
+///   50, and the maximum is 1000.
+/// [page] The page index. This value is simply for client state.
+/// [pageToken] The page token. This is provided by the API.
+Stream<ApiV2010AccountCallCallRecording> listCallsRecordingsPaginated(
+  ClientConfig config,
+  {
+    required String accountSid,
+    required String callSid,
+    String? dateCreated,
+    String? dateCreated_,
+    String? dateCreated_2,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  await for (
+    final sdkPage in listCallsRecordingsPages(
+      config,
+      accountSid: accountSid,
+      callSid: callSid,
+      dateCreated: dateCreated,
+      dateCreated_: dateCreated_,
+      dateCreated_2: dateCreated_2,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  ) {
+    yield* Stream.fromIterable(sdkPage.items);
+  }
+}
+
+/// The pages of [listCallsRecordingsPaginated], each with the answer it came in.
+Stream<SdkPage<ListCallsRecordingsResponse, ApiV2010AccountCallCallRecording>> listCallsRecordingsPages(
+  ClientConfig config,
+  {
+    required String accountSid,
+    required String callSid,
+    String? dateCreated,
+    String? dateCreated_,
+    String? dateCreated_2,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  var sdkResponse = await withRawResponse(
+    () => listCallsRecordings(
+      config,
+      accountSid: accountSid,
+      callSid: callSid,
+      dateCreated: dateCreated,
+      dateCreated_: dateCreated_,
+      dateCreated_2: dateCreated_2,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  );
+  while (true) {
+    final sdkPage = sdkResponse.data;
+    final sdkItems = sdkPage.recordings ?? [];
+    final sdkNextUrl = sdkPage.nextPageUri;
+    final sdkHasMore = sdkNextUrl != null && sdkNextUrl.isNotEmpty;
+    yield SdkPage(data: sdkPage, items: sdkItems, hasMore: sdkHasMore);
+    if (!sdkHasMore) return;
+    sdkResponse = await sdkRequest<ListCallsRecordingsResponse>(
+      'GET',
+      sdkNextAddress(sdkResponse.url, sdkNextUrl),
+      config: config,
+      operationId: "listCallsRecordings",
+      fromJsonRaw: (value) => ListCallsRecordingsResponse.fromJson(value as Map<String, dynamic>),
+      options: requestOptions,
+    );
+  }
+}
+
 /// Updates the status or pause behavior of a recording associated with a call. Supply the required `Status` field to
 /// pause, stop, or resume the recording, and use `Twilio.CURRENT` as the recording identifier to target the current
 /// active recording.

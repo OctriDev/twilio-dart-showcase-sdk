@@ -68,4 +68,27 @@ class QueuesMembersNamespace {
     );
   }
 
+  /// Lists members of a specific queue. Use the page parameters to navigate the results and review each member's call,
+  /// position, and wait time.
+  ///
+  /// Retrieve the members of the queue
+  Stream<ApiV2010AccountQueueMember> listPaginated({
+    required String accountSid,
+    required String queueSid,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }) async* {
+    yield* members_methods.listQueuesMembersPaginated(
+      _config,
+      accountSid: accountSid,
+      queueSid: queueSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    );
+  }
+
 }

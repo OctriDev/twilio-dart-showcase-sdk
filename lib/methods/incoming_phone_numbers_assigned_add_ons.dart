@@ -123,6 +123,86 @@ Future<ListIncomingPhoneNumbersAssignedAddOnsResponse>
       .data;
 }
 
+/// Lists add-on installations assigned to an incoming phone number. Use the account SID and phone number SID to scope
+/// the results, and use the page parameters to navigate the list.
+///
+/// Retrieve a list of Add-on installations currently assigned to this Number.
+///
+/// [accountSid] The SID of the
+///   [Account](https://www.twilio.com/docs/iam/api/account) that created the
+///   resources to read.
+/// [resourceSid] The SID of the Phone Number to which the Add-on is assigned.
+/// [pageSize] How many resources to return in each list page. The default is
+///   50, and the maximum is 1000.
+/// [page] The page index. This value is simply for client state.
+/// [pageToken] The page token. This is provided by the API.
+Stream<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn> listIncomingPhoneNumbersAssignedAddOnsPaginated(
+  ClientConfig config,
+  {
+    required String accountSid,
+    required String resourceSid,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  await for (
+    final sdkPage in listIncomingPhoneNumbersAssignedAddOnsPages(
+      config,
+      accountSid: accountSid,
+      resourceSid: resourceSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  ) {
+    yield* Stream.fromIterable(sdkPage.items);
+  }
+}
+
+/// The pages of [listIncomingPhoneNumbersAssignedAddOnsPaginated], each with the answer it came in.
+Stream<SdkPage<ListIncomingPhoneNumbersAssignedAddOnsResponse, ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn>> listIncomingPhoneNumbersAssignedAddOnsPages(
+  ClientConfig config,
+  {
+    required String accountSid,
+    required String resourceSid,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  var sdkResponse = await withRawResponse(
+    () => listIncomingPhoneNumbersAssignedAddOns(
+      config,
+      accountSid: accountSid,
+      resourceSid: resourceSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  );
+  while (true) {
+    final sdkPage = sdkResponse.data;
+    final sdkItems = sdkPage.assignedAddOns ?? [];
+    final sdkNextUrl = sdkPage.nextPageUri;
+    final sdkHasMore = sdkNextUrl != null && sdkNextUrl.isNotEmpty;
+    yield SdkPage(data: sdkPage, items: sdkItems, hasMore: sdkHasMore);
+    if (!sdkHasMore) return;
+    sdkResponse = await sdkRequest<ListIncomingPhoneNumbersAssignedAddOnsResponse>(
+      'GET',
+      sdkNextAddress(sdkResponse.url, sdkNextUrl),
+      config: config,
+      operationId: "listIncomingPhoneNumbersAssignedAddOns",
+      fromJsonRaw: (value) => ListIncomingPhoneNumbersAssignedAddOnsResponse.fromJson(value as Map<String, dynamic>),
+      options: requestOptions,
+    );
+  }
+}
+
 /// Assign an Add-on installation to the Number specified.
 ///
 /// [accountSid] The SID of the

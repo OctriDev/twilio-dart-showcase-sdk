@@ -46,6 +46,30 @@ class SipDomainsCredentialListMappingsNamespace {
     );
   }
 
+  /// Lists credential list mappings for a specified SIP domain and account. Use `PageSize` to control the number of
+  /// resources on a page and `PageToken` to request a page identified by a token from the API. The response includes
+  /// page metadata and a `credential_list_mappings` array.
+  ///
+  /// Read multiple CredentialListMapping resources from an account.
+  Stream<ApiV2010AccountSipSipDomainSipCredentialListMapping> listPaginated({
+    required String accountSid,
+    required String domainSid,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }) async* {
+    yield* credential_list_mappings_methods.listSipDomainsCredentialListMappingsPaginated(
+      _config,
+      accountSid: accountSid,
+      domainSid: domainSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    );
+  }
+
   /// Retrieves a credential list mapping for a SIP domain in an account. Use the account, domain, and mapping
   /// identifiers to select the resource; each identifier has a required 34-character format.
   ///

@@ -50,3 +50,82 @@ Future<ListAddressesDependentPhoneNumbersResponse>
           options: requestOptions))
       .data;
 }
+
+/// Lists phone numbers that depend on a specified address in an account. Use the account and address SIDs to scope the
+/// results, and use the page parameters to navigate the list.
+///
+/// [accountSid] The SID of the
+///   [Account](https://www.twilio.com/docs/iam/api/account) that created the
+///   DependentPhoneNumber resources to read.
+/// [addressSid] The SID of the Address resource associated with the phone
+///   number.
+/// [pageSize] How many resources to return in each list page. The default is
+///   50, and the maximum is 1000.
+/// [page] The page index. This value is simply for client state.
+/// [pageToken] The page token. This is provided by the API.
+Stream<ApiV2010AccountAddressDependentPhoneNumber> listAddressesDependentPhoneNumbersPaginated(
+  ClientConfig config,
+  {
+    required String accountSid,
+    required String addressSid,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  await for (
+    final sdkPage in listAddressesDependentPhoneNumbersPages(
+      config,
+      accountSid: accountSid,
+      addressSid: addressSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  ) {
+    yield* Stream.fromIterable(sdkPage.items);
+  }
+}
+
+/// The pages of [listAddressesDependentPhoneNumbersPaginated], each with the answer it came in.
+Stream<SdkPage<ListAddressesDependentPhoneNumbersResponse, ApiV2010AccountAddressDependentPhoneNumber>> listAddressesDependentPhoneNumbersPages(
+  ClientConfig config,
+  {
+    required String accountSid,
+    required String addressSid,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  var sdkResponse = await withRawResponse(
+    () => listAddressesDependentPhoneNumbers(
+      config,
+      accountSid: accountSid,
+      addressSid: addressSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  );
+  while (true) {
+    final sdkPage = sdkResponse.data;
+    final sdkItems = sdkPage.dependentPhoneNumbers ?? [];
+    final sdkNextUrl = sdkPage.nextPageUri;
+    final sdkHasMore = sdkNextUrl != null && sdkNextUrl.isNotEmpty;
+    yield SdkPage(data: sdkPage, items: sdkItems, hasMore: sdkHasMore);
+    if (!sdkHasMore) return;
+    sdkResponse = await sdkRequest<ListAddressesDependentPhoneNumbersResponse>(
+      'GET',
+      sdkNextAddress(sdkResponse.url, sdkNextUrl),
+      config: config,
+      operationId: "listAddressesDependentPhoneNumbers",
+      fromJsonRaw: (value) => ListAddressesDependentPhoneNumbersResponse.fromJson(value as Map<String, dynamic>),
+      options: requestOptions,
+    );
+  }
+}

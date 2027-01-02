@@ -85,4 +85,27 @@ class SipDomainsIpAccessControlListMappingsNamespace {
     );
   }
 
+  /// Lists IP access control list mappings for a SIP domain. Use the pagination parameters to control the page size and
+  /// track the requested page. The response includes mapping resources and pagination metadata.
+  ///
+  /// Retrieve a list of IpAccessControlListMapping resources.
+  Stream<ApiV2010AccountSipSipDomainSipIpAccessControlListMapping> listPaginated({
+    required String accountSid,
+    required String domainSid,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }) async* {
+    yield* ip_access_control_list_mappings_methods.listSipDomainsIpAccessControlListMappingsPaginated(
+      _config,
+      accountSid: accountSid,
+      domainSid: domainSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    );
+  }
+
 }

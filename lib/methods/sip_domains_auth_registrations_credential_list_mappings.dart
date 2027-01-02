@@ -91,6 +91,86 @@ Future<ListSipDomainsAuthRegistrationsCredentialListMappingsResponse>
       .data;
 }
 
+/// Lists credential list mappings associated with a SIP domain. Use `PageSize`, `Page`, and `PageToken` to control
+/// pagination through the results.
+///
+/// Retrieve a list of credential list mappings belonging to the domain used in the request
+///
+/// [accountSid] The SID of the
+///   [Account](https://www.twilio.com/docs/iam/api/account) that created the
+///   CredentialListMapping resources to read.
+/// [domainSid] The SID of the SIP domain that contains the resources to read.
+/// [pageSize] How many resources to return in each list page. The default is
+///   50, and the maximum is 1000.
+/// [page] The page index. This value is simply for client state.
+/// [pageToken] The page token. This is provided by the API.
+Stream<ApiV2010AccountSipSipDomainSipAuthSipAuthRegistrationsSipAuthRegistrationsCredentialListMapping> listSipDomainsAuthRegistrationsCredentialListMappingsPaginated(
+  ClientConfig config,
+  {
+    required String accountSid,
+    required String domainSid,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  await for (
+    final sdkPage in listSipDomainsAuthRegistrationsCredentialListMappingsPages(
+      config,
+      accountSid: accountSid,
+      domainSid: domainSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  ) {
+    yield* Stream.fromIterable(sdkPage.items);
+  }
+}
+
+/// The pages of [listSipDomainsAuthRegistrationsCredentialListMappingsPaginated], each with the answer it came in.
+Stream<SdkPage<ListSipDomainsAuthRegistrationsCredentialListMappingsResponse, ApiV2010AccountSipSipDomainSipAuthSipAuthRegistrationsSipAuthRegistrationsCredentialListMapping>> listSipDomainsAuthRegistrationsCredentialListMappingsPages(
+  ClientConfig config,
+  {
+    required String accountSid,
+    required String domainSid,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  var sdkResponse = await withRawResponse(
+    () => listSipDomainsAuthRegistrationsCredentialListMappings(
+      config,
+      accountSid: accountSid,
+      domainSid: domainSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  );
+  while (true) {
+    final sdkPage = sdkResponse.data;
+    final sdkItems = sdkPage.contents ?? [];
+    final sdkNextUrl = sdkPage.nextPageUri;
+    final sdkHasMore = sdkNextUrl != null && sdkNextUrl.isNotEmpty;
+    yield SdkPage(data: sdkPage, items: sdkItems, hasMore: sdkHasMore);
+    if (!sdkHasMore) return;
+    sdkResponse = await sdkRequest<ListSipDomainsAuthRegistrationsCredentialListMappingsResponse>(
+      'GET',
+      sdkNextAddress(sdkResponse.url, sdkNextUrl),
+      config: config,
+      operationId: "listSipDomainsAuthRegistrationsCredentialListMappings",
+      fromJsonRaw: (value) => ListSipDomainsAuthRegistrationsCredentialListMappingsResponse.fromJson(value as Map<String, dynamic>),
+      options: requestOptions,
+    );
+  }
+}
+
 /// Retrieves a specific credential list mapping from a SIP domain. Provide the account, domain, and mapping SIDs to
 /// identify the mapping to fetch.
 ///

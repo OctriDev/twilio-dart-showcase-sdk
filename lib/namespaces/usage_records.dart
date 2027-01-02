@@ -34,6 +34,35 @@ class UsageRecordsNamespace {
     );
   }
 
+  /// Lists usage records for the account identified by `AccountSid`. Use `Category`, `StartDate`, and `EndDate` to
+  /// filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is included.
+  ///
+  /// Retrieve a list of usage-records belonging to the account used to make the request
+  Stream<ApiV2010AccountUsageUsageRecord> listPaginated({
+    required String accountSid,
+    String? category,
+    String? startDate,
+    String? endDate,
+    bool? includeSubaccounts,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }) async* {
+    yield* usage_records_methods.listUsageRecordsPaginated(
+      _config,
+      accountSid: accountSid,
+      category: category,
+      startDate: startDate,
+      endDate: endDate,
+      includeSubaccounts: includeSubaccounts,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    );
+  }
+
   /// Lists all-time usage records for the account identified by `AccountSid`. Use `Category`, `StartDate`, and
   /// `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is included.
   Future<ListUsageRecordsAllTimeResponse> listAllTime(
@@ -60,6 +89,33 @@ class UsageRecordsNamespace {
     );
   }
 
+  /// Lists all-time usage records for the account identified by `AccountSid`. Use `Category`, `StartDate`, and
+  /// `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is included.
+  Stream<ApiV2010AccountUsageUsageRecordUsageRecordAllTime> listAllTimePaginated({
+    required String accountSid,
+    String? category,
+    String? startDate,
+    String? endDate,
+    bool? includeSubaccounts,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }) async* {
+    yield* usage_records_methods.listUsageRecordsAllTimePaginated(
+      _config,
+      accountSid: accountSid,
+      category: category,
+      startDate: startDate,
+      endDate: endDate,
+      includeSubaccounts: includeSubaccounts,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    );
+  }
+
   /// Lists daily usage records for the account identified by `AccountSid`. Use `Category`, `StartDate`, and `EndDate`
   /// to filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is included.
   Future<ListUsageRecordsDailyResponse> listDaily(
@@ -73,6 +129,33 @@ class UsageRecordsNamespace {
       String? pageToken,
       RequestOptions? requestOptions}) async {
     return usage_records_methods.listUsageRecordsDaily(
+      _config,
+      accountSid: accountSid,
+      category: category,
+      startDate: startDate,
+      endDate: endDate,
+      includeSubaccounts: includeSubaccounts,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    );
+  }
+
+  /// Lists daily usage records for the account identified by `AccountSid`. Use `Category`, `StartDate`, and `EndDate`
+  /// to filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is included.
+  Stream<ApiV2010AccountUsageUsageRecordUsageRecordDaily> listDailyPaginated({
+    required String accountSid,
+    String? category,
+    String? startDate,
+    String? endDate,
+    bool? includeSubaccounts,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }) async* {
+    yield* usage_records_methods.listUsageRecordsDailyPaginated(
       _config,
       accountSid: accountSid,
       category: category,
@@ -113,6 +196,34 @@ class UsageRecordsNamespace {
     );
   }
 
+  /// Lists usage records for the previous month for the account identified by `AccountSid`. Use `Category`,
+  /// `StartDate`, and `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from
+  /// subaccounts is included.
+  Stream<ApiV2010AccountUsageUsageRecordUsageRecordLastMonth> listLastMonthPaginated({
+    required String accountSid,
+    String? category,
+    String? startDate,
+    String? endDate,
+    bool? includeSubaccounts,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }) async* {
+    yield* usage_records_methods.listUsageRecordsLastMonthPaginated(
+      _config,
+      accountSid: accountSid,
+      category: category,
+      startDate: startDate,
+      endDate: endDate,
+      includeSubaccounts: includeSubaccounts,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    );
+  }
+
   /// Lists monthly usage records for the account identified by `AccountSid`. Use `Category`, `StartDate`, and `EndDate`
   /// to filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is included.
   Future<ListUsageRecordsMonthlyResponse> listMonthly(
@@ -126,6 +237,33 @@ class UsageRecordsNamespace {
       String? pageToken,
       RequestOptions? requestOptions}) async {
     return usage_records_methods.listUsageRecordsMonthly(
+      _config,
+      accountSid: accountSid,
+      category: category,
+      startDate: startDate,
+      endDate: endDate,
+      includeSubaccounts: includeSubaccounts,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    );
+  }
+
+  /// Lists monthly usage records for the account identified by `AccountSid`. Use `Category`, `StartDate`, and `EndDate`
+  /// to filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is included.
+  Stream<ApiV2010AccountUsageUsageRecordUsageRecordMonthly> listMonthlyPaginated({
+    required String accountSid,
+    String? category,
+    String? startDate,
+    String? endDate,
+    bool? includeSubaccounts,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }) async* {
+    yield* usage_records_methods.listUsageRecordsMonthlyPaginated(
       _config,
       accountSid: accountSid,
       category: category,
@@ -166,6 +304,34 @@ class UsageRecordsNamespace {
     );
   }
 
+  /// Lists usage records for the current month for the account identified by `AccountSid`. Use `Category`, `StartDate`,
+  /// and `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is
+  /// included.
+  Stream<ApiV2010AccountUsageUsageRecordUsageRecordThisMonth> listThisMonthPaginated({
+    required String accountSid,
+    String? category,
+    String? startDate,
+    String? endDate,
+    bool? includeSubaccounts,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }) async* {
+    yield* usage_records_methods.listUsageRecordsThisMonthPaginated(
+      _config,
+      accountSid: accountSid,
+      category: category,
+      startDate: startDate,
+      endDate: endDate,
+      includeSubaccounts: includeSubaccounts,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    );
+  }
+
   /// Lists usage records for the current day for the account identified by `AccountSid`. Use `Category`, `StartDate`,
   /// and `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is
   /// included.
@@ -180,6 +346,34 @@ class UsageRecordsNamespace {
       String? pageToken,
       RequestOptions? requestOptions}) async {
     return usage_records_methods.listUsageRecordsToday(
+      _config,
+      accountSid: accountSid,
+      category: category,
+      startDate: startDate,
+      endDate: endDate,
+      includeSubaccounts: includeSubaccounts,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    );
+  }
+
+  /// Lists usage records for the current day for the account identified by `AccountSid`. Use `Category`, `StartDate`,
+  /// and `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is
+  /// included.
+  Stream<ApiV2010AccountUsageUsageRecordUsageRecordToday> listTodayPaginated({
+    required String accountSid,
+    String? category,
+    String? startDate,
+    String? endDate,
+    bool? includeSubaccounts,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }) async* {
+    yield* usage_records_methods.listUsageRecordsTodayPaginated(
       _config,
       accountSid: accountSid,
       category: category,
@@ -219,6 +413,33 @@ class UsageRecordsNamespace {
     );
   }
 
+  /// Lists yearly usage records for the account identified by `AccountSid`. Use `Category`, `StartDate`, and `EndDate`
+  /// to filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is included.
+  Stream<ApiV2010AccountUsageUsageRecordUsageRecordYearly> listYearlyPaginated({
+    required String accountSid,
+    String? category,
+    String? startDate,
+    String? endDate,
+    bool? includeSubaccounts,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }) async* {
+    yield* usage_records_methods.listUsageRecordsYearlyPaginated(
+      _config,
+      accountSid: accountSid,
+      category: category,
+      startDate: startDate,
+      endDate: endDate,
+      includeSubaccounts: includeSubaccounts,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    );
+  }
+
   /// Lists usage records for the previous day for the account identified by `AccountSid`. Use `Category`, `StartDate`,
   /// and `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is
   /// included.
@@ -233,6 +454,34 @@ class UsageRecordsNamespace {
       String? pageToken,
       RequestOptions? requestOptions}) async {
     return usage_records_methods.listUsageRecordsYesterday(
+      _config,
+      accountSid: accountSid,
+      category: category,
+      startDate: startDate,
+      endDate: endDate,
+      includeSubaccounts: includeSubaccounts,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    );
+  }
+
+  /// Lists usage records for the previous day for the account identified by `AccountSid`. Use `Category`, `StartDate`,
+  /// and `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is
+  /// included.
+  Stream<ApiV2010AccountUsageUsageRecordUsageRecordYesterday> listYesterdayPaginated({
+    required String accountSid,
+    String? category,
+    String? startDate,
+    String? endDate,
+    bool? includeSubaccounts,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }) async* {
+    yield* usage_records_methods.listUsageRecordsYesterdayPaginated(
       _config,
       accountSid: accountSid,
       category: category,

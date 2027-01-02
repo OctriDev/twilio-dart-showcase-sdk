@@ -129,6 +129,35 @@ class IncomingPhoneNumbersNamespace {
     );
   }
 
+  /// Lists incoming phone numbers belonging to an account. Filter the results by beta status, friendly name, phone
+  /// number, or origin, and use the page parameters to navigate the list.
+  ///
+  /// Retrieve a list of incoming-phone-numbers belonging to the account used to make the request.
+  Stream<ApiV2010AccountIncomingPhoneNumber> listPaginated({
+    required String accountSid,
+    bool? beta,
+    String? friendlyName,
+    String? phoneNumber,
+    String? origin,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }) async* {
+    yield* incoming_phone_numbers_methods.listIncomingPhoneNumbersPaginated(
+      _config,
+      accountSid: accountSid,
+      beta: beta,
+      friendlyName: friendlyName,
+      phoneNumber: phoneNumber,
+      origin: origin,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    );
+  }
+
   /// Creates a new incoming phone number by purchasing it for an account. Configure optional SMS and voice handling
   /// settings in the form-encoded body. An application SID takes precedence over the corresponding URL settings.
   ///
@@ -204,6 +233,33 @@ class IncomingPhoneNumbersNamespace {
       String? pageToken,
       RequestOptions? requestOptions}) async {
     return incoming_phone_numbers_methods.listIncomingPhoneNumbersLocal(
+      _config,
+      accountSid: accountSid,
+      beta: beta,
+      friendlyName: friendlyName,
+      phoneNumber: phoneNumber,
+      origin: origin,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    );
+  }
+
+  /// Lists local incoming phone numbers available to an account. Use the filters to narrow results by name, phone
+  /// number, or origin, and the paging parameters to select a page of results.
+  Stream<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberLocal> listLocalPaginated({
+    required String accountSid,
+    bool? beta,
+    String? friendlyName,
+    String? phoneNumber,
+    String? origin,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }) async* {
+    yield* incoming_phone_numbers_methods.listIncomingPhoneNumbersLocalPaginated(
       _config,
       accountSid: accountSid,
       beta: beta,
@@ -302,6 +358,33 @@ class IncomingPhoneNumbersNamespace {
     );
   }
 
+  /// Lists mobile incoming phone numbers available to an account. Use the filters to narrow results by name, phone
+  /// number, or origin, and the paging parameters to select a page of results.
+  Stream<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberMobile> listMobilePaginated({
+    required String accountSid,
+    bool? beta,
+    String? friendlyName,
+    String? phoneNumber,
+    String? origin,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }) async* {
+    yield* incoming_phone_numbers_methods.listIncomingPhoneNumbersMobilePaginated(
+      _config,
+      accountSid: accountSid,
+      beta: beta,
+      friendlyName: friendlyName,
+      phoneNumber: phoneNumber,
+      origin: origin,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    );
+  }
+
   /// Creates a mobile incoming phone number for an account. Supply `PhoneNumber` in E.164 format and configure optional
   /// voice, SMS, and callback settings as needed. The response includes the created phone number resource and its SID.
   Future<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberMobile>
@@ -375,6 +458,33 @@ class IncomingPhoneNumbersNamespace {
           String? pageToken,
           RequestOptions? requestOptions}) async {
     return incoming_phone_numbers_methods.listIncomingPhoneNumbersTollFree(
+      _config,
+      accountSid: accountSid,
+      beta: beta,
+      friendlyName: friendlyName,
+      phoneNumber: phoneNumber,
+      origin: origin,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    );
+  }
+
+  /// Lists toll-free incoming phone numbers available to an account. Use the filters to narrow results by name, phone
+  /// number, or origin, and the paging parameters to select a page of results.
+  Stream<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberTollFree> listTollFreePaginated({
+    required String accountSid,
+    bool? beta,
+    String? friendlyName,
+    String? phoneNumber,
+    String? origin,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }) async* {
+    yield* incoming_phone_numbers_methods.listIncomingPhoneNumbersTollFreePaginated(
       _config,
       accountSid: accountSid,
       beta: beta,

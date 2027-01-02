@@ -124,3 +124,83 @@ Future<ListRecordingsAddOnResultsResponse>
           options: requestOptions))
       .data;
 }
+
+/// Lists AddOnResults belonging to a recording. Use `PageSize` and `PageToken` to control which results are returned
+/// and to navigate the paginated response.
+///
+/// Retrieve a list of results belonging to the recording
+///
+/// [accountSid] The SID of the
+///   [Account](https://www.twilio.com/docs/iam/api/account) that created the
+///   Recording AddOnResult resources to read.
+/// [referenceSid] The SID of the recording to which the result to read belongs.
+/// [pageSize] How many resources to return in each list page. The default is
+///   50, and the maximum is 1000.
+/// [page] The page index. This value is simply for client state.
+/// [pageToken] The page token. This is provided by the API.
+Stream<ApiV2010AccountRecordingRecordingAddOnResult> listRecordingsAddOnResultsPaginated(
+  ClientConfig config,
+  {
+    required String accountSid,
+    required String referenceSid,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  await for (
+    final sdkPage in listRecordingsAddOnResultsPages(
+      config,
+      accountSid: accountSid,
+      referenceSid: referenceSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  ) {
+    yield* Stream.fromIterable(sdkPage.items);
+  }
+}
+
+/// The pages of [listRecordingsAddOnResultsPaginated], each with the answer it came in.
+Stream<SdkPage<ListRecordingsAddOnResultsResponse, ApiV2010AccountRecordingRecordingAddOnResult>> listRecordingsAddOnResultsPages(
+  ClientConfig config,
+  {
+    required String accountSid,
+    required String referenceSid,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }
+) async* {
+  var sdkResponse = await withRawResponse(
+    () => listRecordingsAddOnResults(
+      config,
+      accountSid: accountSid,
+      referenceSid: referenceSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    )
+  );
+  while (true) {
+    final sdkPage = sdkResponse.data;
+    final sdkItems = sdkPage.addOnResults ?? [];
+    final sdkNextUrl = sdkPage.nextPageUri;
+    final sdkHasMore = sdkNextUrl != null && sdkNextUrl.isNotEmpty;
+    yield SdkPage(data: sdkPage, items: sdkItems, hasMore: sdkHasMore);
+    if (!sdkHasMore) return;
+    sdkResponse = await sdkRequest<ListRecordingsAddOnResultsResponse>(
+      'GET',
+      sdkNextAddress(sdkResponse.url, sdkNextUrl),
+      config: config,
+      operationId: "listRecordingsAddOnResults",
+      fromJsonRaw: (value) => ListRecordingsAddOnResultsResponse.fromJson(value as Map<String, dynamic>),
+      options: requestOptions,
+    );
+  }
+}

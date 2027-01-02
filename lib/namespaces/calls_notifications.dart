@@ -50,4 +50,33 @@ class CallsNotificationsNamespace {
     );
   }
 
+  /// Lists notifications associated with a specific call. Filter by log level or message date, and use the page
+  /// parameters to navigate the results.
+  Stream<ApiV2010AccountCallCallNotification> listPaginated({
+    required String accountSid,
+    required String callSid,
+    int? log,
+    String? messageDate,
+    String? messageDate_,
+    String? messageDate_2,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }) async* {
+    yield* notifications_methods.listCallsNotificationsPaginated(
+      _config,
+      accountSid: accountSid,
+      callSid: callSid,
+      log: log,
+      messageDate: messageDate,
+      messageDate_: messageDate_,
+      messageDate_2: messageDate_2,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    );
+  }
+
 }

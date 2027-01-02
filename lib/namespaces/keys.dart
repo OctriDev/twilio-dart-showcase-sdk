@@ -57,6 +57,25 @@ class KeysNamespace {
     );
   }
 
+  /// Lists API Keys created by a specific account. Use the page parameters to navigate the results, and set `PageSize`
+  /// to control how many keys each page contains.
+  Stream<ApiV2010AccountKey> listPaginated({
+    required String accountSid,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }) async* {
+    yield* keys_methods.listKeysPaginated(
+      _config,
+      accountSid: accountSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    );
+  }
+
   /// Creates a new API Key for an account. Optionally provide `FriendlyName` to label the key; the response includes
   /// its secret, which is returned only when the key is first created.
   Future<ApiV2010AccountNewKey> create(

@@ -59,4 +59,25 @@ class RecordingsTranscriptionsNamespace {
     );
   }
 
+  /// Lists transcriptions associated with a specific recording. Use `PageSize`, `Page`, and `PageToken` to control
+  /// pagination; `PageSize` defaults to 50 when omitted.
+  Stream<ApiV2010AccountRecordingRecordingTranscription> listPaginated({
+    required String accountSid,
+    required String recordingSid,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }) async* {
+    yield* transcriptions_methods_import.listRecordingsTranscriptionsPaginated(
+      _config,
+      accountSid: accountSid,
+      recordingSid: recordingSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    );
+  }
+
 }

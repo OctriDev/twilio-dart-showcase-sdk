@@ -90,4 +90,25 @@ class ConnectAppsNamespace {
     );
   }
 
+  /// Lists Connect Apps belonging to the specified account. Use the page parameters to navigate through the account's
+  /// Connect Apps.
+  ///
+  /// Retrieve a list of connect-apps belonging to the account used to make the request
+  Stream<ApiV2010AccountConnectApp> listPaginated({
+    required String accountSid,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions,
+  }) async* {
+    yield* connect_apps_methods.listConnectAppsPaginated(
+      _config,
+      accountSid: accountSid,
+      pageSize: pageSize,
+      page: page,
+      pageToken: pageToken,
+      requestOptions: requestOptions,
+    );
+  }
+
 }
