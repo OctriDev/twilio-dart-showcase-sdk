@@ -13,14 +13,16 @@ ClientAuthConfig readCredentials(Map<String, String> environment) {
   final json = environment['OCTRIDEV_TWILIO_AUTH'];
   if (json != null && json.isNotEmpty) return _parse(json);
   return ClientAuthConfig(
-    accountSidAuthToken: _basic(environment['TWILIO_ACCOUNT_SID'], environment['TWILIO_AUTH_TOKEN']),
+    accountSidAuthToken: _basic(
+        environment['TWILIO_ACCOUNT_SID'], environment['TWILIO_AUTH_TOKEN']),
   );
 }
 
 ClientAuthConfig _parse(String json) {
   try {
     final values = jsonDecode(json) as Map<String, dynamic>;
-    if (values.keys.any((name) => !const {'accountSidAuthToken'}.contains(name))) {
+    if (values.keys
+        .any((name) => !const {'accountSidAuthToken'}.contains(name))) {
       throw const FormatException();
     }
     return ClientAuthConfig(

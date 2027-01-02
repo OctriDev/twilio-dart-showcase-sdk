@@ -6,6 +6,7 @@ part of '../twilio.dart';
 class UsageTriggersNamespace {
   final ClientConfig _config;
   UsageTriggersNamespace(ClientConfig config) : _config = config;
+
   /// Retrieves a specific usage trigger for the account identified by `AccountSid`. Use the `Sid` value to select the
   /// trigger whose configuration and current state you need to inspect.
   ///
@@ -142,5 +143,4 @@ class UsageTriggersNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

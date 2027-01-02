@@ -10,7 +10,8 @@ import 'output.dart';
 const List<DartCliCommand> api20100401MonthlyCommands = [
   DartCliCommand(
     name: 'list-usage-records-monthly',
-    summary: 'Lists monthly usage records for the account identified by `AccountSid`.',
+    summary:
+        'Lists monthly usage records for the account identified by `AccountSid`.',
     flags: [
       DartCliFlag('--account-sid', required: true),
       DartCliFlag('--category'),
@@ -25,17 +26,16 @@ const List<DartCliCommand> api20100401MonthlyCommands = [
   ),
 ];
 
-Future<void> _runListUsageRecordsMonthly(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.usageRecords.listMonthly(
-      accountSid: arguments.requiredText('--account-sid'),
-      category: arguments.optionalText('--category'),
-      startDate: arguments.optionalText('--start-date'),
-      endDate: arguments.optionalText('--end-date'),
-      includeSubaccounts: arguments.optionalBool('--include-subaccounts'),
-      pageSize: arguments.optionalInt('--page-size'),
-      page: arguments.optionalInt('--page'),
-      pageToken: arguments.optionalText('--page-token'),
-    )
-  );
+Future<void> _runListUsageRecordsMonthly(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.usageRecords.listMonthly(
+    accountSid: arguments.requiredText('--account-sid'),
+    category: arguments.optionalText('--category'),
+    startDate: arguments.optionalText('--start-date'),
+    endDate: arguments.optionalText('--end-date'),
+    includeSubaccounts: arguments.optionalBool('--include-subaccounts'),
+    pageSize: arguments.optionalInt('--page-size'),
+    page: arguments.optionalInt('--page'),
+    pageToken: arguments.optionalText('--page-token'),
+  ));
 }

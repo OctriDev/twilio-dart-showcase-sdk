@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_twilio/octridev_twilio.dart';
-import 'package:octridev_twilio/methods/short_codes.dart' as short_codes_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_twilio/methods/short_codes.dart'
+    as short_codes_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -44,7 +46,8 @@ void main() {
         smsUrl: 'https://example.com',
         smsMethod: UpdateShortCodesRequestBodySmsMethod.fromJson('POST'),
         smsFallbackUrl: 'https://example.com',
-        smsFallbackMethod: UpdateShortCodesRequestBodySmsFallbackMethod.fromJson('POST'),
+        smsFallbackMethod:
+            UpdateShortCodesRequestBodySmsFallbackMethod.fromJson('POST'),
       );
       example.expectAnswer(actual);
     });

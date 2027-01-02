@@ -6,14 +6,19 @@ part of 'api20100401_member.dart';
 class ApiV2010AccountQueueMember implements SdkJsonModel {
   /// The SID of the [Call](https://www.twilio.com/docs/voice/api/call-resource) the Member resource is associated with.
   final String? callSid;
+
   /// The date that the member was enqueued, given in RFC 2822 format.
   final String? dateEnqueued;
+
   /// This member's current position in the queue.
   final int? position;
+
   /// The URI of the resource, relative to `https://api.twilio.com`.
   final String? uri;
+
   /// The number of seconds the member has been in the queue.
   final int? waitTime;
+
   /// The SID of the Queue the member is in.
   final String? queueSid;
 
@@ -42,31 +47,45 @@ class ApiV2010AccountQueueMember implements SdkJsonModel {
     Object? uri = sdkOmittedValue,
     Object? waitTime = sdkOmittedValue,
     Object? queueSid = sdkOmittedValue,
-  }) => ApiV2010AccountQueueMember(
-    callSid: identical(callSid, sdkOmittedValue) ? this.callSid : callSid as String?,
-    dateEnqueued: identical(dateEnqueued, sdkOmittedValue) ? this.dateEnqueued : dateEnqueued as String?,
-    position: identical(position, sdkOmittedValue) ? this.position : position as int?,
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-    waitTime: identical(waitTime, sdkOmittedValue) ? this.waitTime : waitTime as int?,
-    queueSid: identical(queueSid, sdkOmittedValue) ? this.queueSid : queueSid as String?,
-  );
+  }) =>
+      ApiV2010AccountQueueMember(
+        callSid: identical(callSid, sdkOmittedValue)
+            ? this.callSid
+            : callSid as String?,
+        dateEnqueued: identical(dateEnqueued, sdkOmittedValue)
+            ? this.dateEnqueued
+            : dateEnqueued as String?,
+        position: identical(position, sdkOmittedValue)
+            ? this.position
+            : position as int?,
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+        waitTime: identical(waitTime, sdkOmittedValue)
+            ? this.waitTime
+            : waitTime as int?,
+        queueSid: identical(queueSid, sdkOmittedValue)
+            ? this.queueSid
+            : queueSid as String?,
+      );
 
-  factory ApiV2010AccountQueueMember.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiV2010AccountQueueMember(
-    callSid: json['call_sid'] as String?,
-    dateEnqueued: json['date_enqueued'] as String?,
-    position: (json['position'] as num?)?.toInt(),
-    uri: json['uri'] as String?,
-    waitTime: (json['wait_time'] as num?)?.toInt(),
-    queueSid: json['queue_sid'] as String?,
-  ), json);
+  factory ApiV2010AccountQueueMember.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiV2010AccountQueueMember(
+            callSid: json['call_sid'] as String?,
+            dateEnqueued: json['date_enqueued'] as String?,
+            position: (json['position'] as num?)?.toInt(),
+            uri: json['uri'] as String?,
+            waitTime: (json['wait_time'] as num?)?.toInt(),
+            queueSid: json['queue_sid'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (callSid case final value?) 'call_sid': value,
-    if (dateEnqueued case final value?) 'date_enqueued': value,
-    if (position case final value?) 'position': value,
-    if (uri case final value?) 'uri': value,
-    if (waitTime case final value?) 'wait_time': value,
-    if (queueSid case final value?) 'queue_sid': value,
-  };
+        if (callSid case final value?) 'call_sid': value,
+        if (dateEnqueued case final value?) 'date_enqueued': value,
+        if (position case final value?) 'position': value,
+        if (uri case final value?) 'uri': value,
+        if (waitTime case final value?) 'wait_time': value,
+        if (queueSid case final value?) 'queue_sid': value,
+      };
 }

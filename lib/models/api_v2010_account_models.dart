@@ -3,13 +3,16 @@
 
 part of 'api_v2010_account.dart';
 
-class ApiV2010AccountOutgoingCallerIdSmsVerificationSendCodeAttemptsItem implements SdkJsonModel {
+class ApiV2010AccountOutgoingCallerIdSmsVerificationSendCodeAttemptsItem
+    implements SdkJsonModel {
   /// The SID of the verification attempt.
   final String? attemptSid;
+
   /// The date and time of the attempt in ISO 8601 format.
   final String? time;
 
-  const ApiV2010AccountOutgoingCallerIdSmsVerificationSendCodeAttemptsItem({this.attemptSid, this.time});
+  const ApiV2010AccountOutgoingCallerIdSmsVerificationSendCodeAttemptsItem(
+      {this.attemptSid, this.time});
 
   ApiV2010AccountOutgoingCallerIdSmsVerificationSendCodeAttemptsItem Function({
     String? attemptSid,
@@ -19,80 +22,107 @@ class ApiV2010AccountOutgoingCallerIdSmsVerificationSendCodeAttemptsItem impleme
   ApiV2010AccountOutgoingCallerIdSmsVerificationSendCodeAttemptsItem _copyWith({
     Object? attemptSid = sdkOmittedValue,
     Object? time = sdkOmittedValue,
-  }) => ApiV2010AccountOutgoingCallerIdSmsVerificationSendCodeAttemptsItem(
-    attemptSid: identical(attemptSid, sdkOmittedValue) ? this.attemptSid : attemptSid as String?,
-    time: identical(time, sdkOmittedValue) ? this.time : time as String?,
-  );
+  }) =>
+      ApiV2010AccountOutgoingCallerIdSmsVerificationSendCodeAttemptsItem(
+        attemptSid: identical(attemptSid, sdkOmittedValue)
+            ? this.attemptSid
+            : attemptSid as String?,
+        time: identical(time, sdkOmittedValue) ? this.time : time as String?,
+      );
 
-  factory ApiV2010AccountOutgoingCallerIdSmsVerificationSendCodeAttemptsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiV2010AccountOutgoingCallerIdSmsVerificationSendCodeAttemptsItem(
-    attemptSid: json['attempt_sid'] as String?,
-    time: json['time'] as String?,
-  ), json);
+  factory ApiV2010AccountOutgoingCallerIdSmsVerificationSendCodeAttemptsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiV2010AccountOutgoingCallerIdSmsVerificationSendCodeAttemptsItem(
+            attemptSid: json['attempt_sid'] as String?,
+            time: json['time'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (attemptSid case final value?) 'attempt_sid': value,
-    if (time case final value?) 'time': value,
-  };
+        if (attemptSid case final value?) 'attempt_sid': value,
+        if (time case final value?) 'time': value,
+      };
 }
 
 class ApiV2010AccountOutgoingCallerIdSmsVerification implements SdkJsonModel {
   /// The phone number being verified in [E.164](https://www.twilio.com/docs/glossary/what-e164) format.
   final String? phoneNumber;
+
   /// The SID that uniquely identifies the verification.
   final String? verificationSid;
+
   /// An array of verification attempt objects containing the channel attempted and the channel-specific transaction
   /// SID.
-  final List<ApiV2010AccountOutgoingCallerIdSmsVerificationSendCodeAttemptsItem>? sendCodeAttempts;
+  final List<
+          ApiV2010AccountOutgoingCallerIdSmsVerificationSendCodeAttemptsItem>?
+      sendCodeAttempts;
 
-  const ApiV2010AccountOutgoingCallerIdSmsVerification({this.phoneNumber, this.verificationSid, this.sendCodeAttempts});
+  const ApiV2010AccountOutgoingCallerIdSmsVerification(
+      {this.phoneNumber, this.verificationSid, this.sendCodeAttempts});
 
   ApiV2010AccountOutgoingCallerIdSmsVerification Function({
     String? phoneNumber,
     String? verificationSid,
-    List<ApiV2010AccountOutgoingCallerIdSmsVerificationSendCodeAttemptsItem>? sendCodeAttempts,
+    List<ApiV2010AccountOutgoingCallerIdSmsVerificationSendCodeAttemptsItem>?
+        sendCodeAttempts,
   }) get copyWith => _copyWith;
 
   ApiV2010AccountOutgoingCallerIdSmsVerification _copyWith({
     Object? phoneNumber = sdkOmittedValue,
     Object? verificationSid = sdkOmittedValue,
     Object? sendCodeAttempts = sdkOmittedValue,
-  }) => ApiV2010AccountOutgoingCallerIdSmsVerification(
-    phoneNumber: identical(phoneNumber, sdkOmittedValue) ? this.phoneNumber : phoneNumber as String?,
-    verificationSid: identical(verificationSid, sdkOmittedValue) ? this.verificationSid : verificationSid as String?,
-    sendCodeAttempts: identical(
-      sendCodeAttempts,
-      sdkOmittedValue,
-    )
-      ? this.sendCodeAttempts
-      : sendCodeAttempts as List<ApiV2010AccountOutgoingCallerIdSmsVerificationSendCodeAttemptsItem>?,
-  );
+  }) =>
+      ApiV2010AccountOutgoingCallerIdSmsVerification(
+        phoneNumber: identical(phoneNumber, sdkOmittedValue)
+            ? this.phoneNumber
+            : phoneNumber as String?,
+        verificationSid: identical(verificationSid, sdkOmittedValue)
+            ? this.verificationSid
+            : verificationSid as String?,
+        sendCodeAttempts: identical(
+          sendCodeAttempts,
+          sdkOmittedValue,
+        )
+            ? this.sendCodeAttempts
+            : sendCodeAttempts as List<
+                ApiV2010AccountOutgoingCallerIdSmsVerificationSendCodeAttemptsItem>?,
+      );
 
-  factory ApiV2010AccountOutgoingCallerIdSmsVerification.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiV2010AccountOutgoingCallerIdSmsVerification(
-    phoneNumber: json['phone_number'] as String?,
-    verificationSid: json['verification_sid'] as String?,
-    sendCodeAttempts: (json['send_code_attempts'] as List?)?.map(
-      (e) => ApiV2010AccountOutgoingCallerIdSmsVerificationSendCodeAttemptsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ApiV2010AccountOutgoingCallerIdSmsVerification.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiV2010AccountOutgoingCallerIdSmsVerification(
+            phoneNumber: json['phone_number'] as String?,
+            verificationSid: json['verification_sid'] as String?,
+            sendCodeAttempts: (json['send_code_attempts'] as List?)
+                ?.map((e) =>
+                    ApiV2010AccountOutgoingCallerIdSmsVerificationSendCodeAttemptsItem
+                        .fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (phoneNumber case final value?) 'phone_number': value,
-    if (verificationSid case final value?) 'verification_sid': value,
-    if (sendCodeAttempts case final value?) 'send_code_attempts': value.map((item) => item.toJson()).toList(),
-  };
+        if (phoneNumber case final value?) 'phone_number': value,
+        if (verificationSid case final value?) 'verification_sid': value,
+        if (sendCodeAttempts case final value?)
+          'send_code_attempts': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class ApiV2010AccountOutgoingCallerIdVerificationCheck implements SdkJsonModel {
   /// The phone number being verified in [E.164](https://www.twilio.com/docs/glossary/what-e164) format.
   final String? phoneNumber;
+
   /// The SID that uniquely identifies the verification.
   final String? verificationSid;
+
   /// The status of the verification. Can be: `pending`, `approved`, or `failed`.
   final String? status;
+
   /// The SID of the OutgoingCallerId resource created when verification is approved.
   final String? callerIdSid;
 
@@ -115,104 +145,142 @@ class ApiV2010AccountOutgoingCallerIdVerificationCheck implements SdkJsonModel {
     Object? verificationSid = sdkOmittedValue,
     Object? status = sdkOmittedValue,
     Object? callerIdSid = sdkOmittedValue,
-  }) => ApiV2010AccountOutgoingCallerIdVerificationCheck(
-    phoneNumber: identical(phoneNumber, sdkOmittedValue) ? this.phoneNumber : phoneNumber as String?,
-    verificationSid: identical(verificationSid, sdkOmittedValue) ? this.verificationSid : verificationSid as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as String?,
-    callerIdSid: identical(callerIdSid, sdkOmittedValue) ? this.callerIdSid : callerIdSid as String?,
-  );
+  }) =>
+      ApiV2010AccountOutgoingCallerIdVerificationCheck(
+        phoneNumber: identical(phoneNumber, sdkOmittedValue)
+            ? this.phoneNumber
+            : phoneNumber as String?,
+        verificationSid: identical(verificationSid, sdkOmittedValue)
+            ? this.verificationSid
+            : verificationSid as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as String?,
+        callerIdSid: identical(callerIdSid, sdkOmittedValue)
+            ? this.callerIdSid
+            : callerIdSid as String?,
+      );
 
-  factory ApiV2010AccountOutgoingCallerIdVerificationCheck.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiV2010AccountOutgoingCallerIdVerificationCheck(
-    phoneNumber: json['phone_number'] as String?,
-    verificationSid: json['verification_sid'] as String?,
-    status: json['status'] as String?,
-    callerIdSid: json['caller_id_sid'] as String?,
-  ), json);
+  factory ApiV2010AccountOutgoingCallerIdVerificationCheck.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiV2010AccountOutgoingCallerIdVerificationCheck(
+            phoneNumber: json['phone_number'] as String?,
+            verificationSid: json['verification_sid'] as String?,
+            status: json['status'] as String?,
+            callerIdSid: json['caller_id_sid'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (phoneNumber case final value?) 'phone_number': value,
-    if (verificationSid case final value?) 'verification_sid': value,
-    if (status case final value?) 'status': value,
-    if (callerIdSid case final value?) 'caller_id_sid': value,
-  };
+        if (phoneNumber case final value?) 'phone_number': value,
+        if (verificationSid case final value?) 'verification_sid': value,
+        if (status case final value?) 'status': value,
+        if (callerIdSid case final value?) 'caller_id_sid': value,
+      };
 }
 
 class ApiV2010AccountSip implements SdkJsonModel {
   final Map<String, dynamic> additionalProperties;
 
-  const ApiV2010AccountSip({this.additionalProperties = const <String, dynamic>{}});
+  const ApiV2010AccountSip(
+      {this.additionalProperties = const <String, dynamic>{}});
 
-  factory ApiV2010AccountSip.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiV2010AccountSip(
-    additionalProperties: Map.of(json)..removeWhere((key, _) => const <String>{}.contains(key)),
-  ), json);
+  factory ApiV2010AccountSip.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiV2010AccountSip(
+            additionalProperties: Map.of(json)
+              ..removeWhere((key, _) => const <String>{}.contains(key)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...additionalProperties,
-  };
+        ...additionalProperties,
+      };
 }
 
 class ApiV2010AccountSipSipDomainSipAuth implements SdkJsonModel {
   final Map<String, dynamic> additionalProperties;
 
-  const ApiV2010AccountSipSipDomainSipAuth({this.additionalProperties = const <String, dynamic>{}});
+  const ApiV2010AccountSipSipDomainSipAuth(
+      {this.additionalProperties = const <String, dynamic>{}});
 
-  factory ApiV2010AccountSipSipDomainSipAuth.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiV2010AccountSipSipDomainSipAuth(
-    additionalProperties: Map.of(json)..removeWhere((key, _) => const <String>{}.contains(key)),
-  ), json);
+  factory ApiV2010AccountSipSipDomainSipAuth.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiV2010AccountSipSipDomainSipAuth(
+            additionalProperties: Map.of(json)
+              ..removeWhere((key, _) => const <String>{}.contains(key)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...additionalProperties,
-  };
+        ...additionalProperties,
+      };
 }
 
 class ApiV2010AccountSipSipDomainSipAuthSipAuthCalls implements SdkJsonModel {
   final Map<String, dynamic> additionalProperties;
 
-  const ApiV2010AccountSipSipDomainSipAuthSipAuthCalls({this.additionalProperties = const <String, dynamic>{}});
+  const ApiV2010AccountSipSipDomainSipAuthSipAuthCalls(
+      {this.additionalProperties = const <String, dynamic>{}});
 
-  factory ApiV2010AccountSipSipDomainSipAuthSipAuthCalls.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiV2010AccountSipSipDomainSipAuthSipAuthCalls(
-    additionalProperties: Map.of(json)..removeWhere((key, _) => const <String>{}.contains(key)),
-  ), json);
+  factory ApiV2010AccountSipSipDomainSipAuthSipAuthCalls.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiV2010AccountSipSipDomainSipAuthSipAuthCalls(
+            additionalProperties: Map.of(json)
+              ..removeWhere((key, _) => const <String>{}.contains(key)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...additionalProperties,
-  };
+        ...additionalProperties,
+      };
 }
 
-class ApiV2010AccountSipSipDomainSipAuthSipAuthRegistrations implements SdkJsonModel {
+class ApiV2010AccountSipSipDomainSipAuthSipAuthRegistrations
+    implements SdkJsonModel {
   final Map<String, dynamic> additionalProperties;
 
-  const ApiV2010AccountSipSipDomainSipAuthSipAuthRegistrations({this.additionalProperties = const <String, dynamic>{}});
+  const ApiV2010AccountSipSipDomainSipAuthSipAuthRegistrations(
+      {this.additionalProperties = const <String, dynamic>{}});
 
-  factory ApiV2010AccountSipSipDomainSipAuthSipAuthRegistrations.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiV2010AccountSipSipDomainSipAuthSipAuthRegistrations(
-    additionalProperties: Map.of(json)..removeWhere((key, _) => const <String>{}.contains(key)),
-  ), json);
+  factory ApiV2010AccountSipSipDomainSipAuthSipAuthRegistrations.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiV2010AccountSipSipDomainSipAuthSipAuthRegistrations(
+            additionalProperties: Map.of(json)
+              ..removeWhere((key, _) => const <String>{}.contains(key)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...additionalProperties,
-  };
+        ...additionalProperties,
+      };
 }
 
 class ApiV2010AccountUsage implements SdkJsonModel {
   final Map<String, dynamic> additionalProperties;
 
-  const ApiV2010AccountUsage({this.additionalProperties = const <String, dynamic>{}});
+  const ApiV2010AccountUsage(
+      {this.additionalProperties = const <String, dynamic>{}});
 
-  factory ApiV2010AccountUsage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiV2010AccountUsage(
-    additionalProperties: Map.of(json)..removeWhere((key, _) => const <String>{}.contains(key)),
-  ), json);
+  factory ApiV2010AccountUsage.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiV2010AccountUsage(
+            additionalProperties: Map.of(json)
+              ..removeWhere((key, _) => const <String>{}.contains(key)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...additionalProperties,
-  };
+        ...additionalProperties,
+      };
 }

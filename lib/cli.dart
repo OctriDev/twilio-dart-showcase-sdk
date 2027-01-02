@@ -167,7 +167,9 @@ const List<DartCliCommand> cliCommands = [
 
 String renderCliHelp() {
   final width = cliCommands.fold(
-      0, (width, command) => command.name.length > width ? command.name.length : width);
+      0,
+      (width, command) =>
+          command.name.length > width ? command.name.length : width);
   final buffer = StringBuffer()
     ..writeln('Usage: octridev_twilio <command> [options]')
     ..writeln()
@@ -178,10 +180,10 @@ String renderCliHelp() {
   buffer
     ..writeln()
     ..writeln('Environment:')
-    ..writeln('  OCTRIDEV_TWILIO_BASE_URL  The address of the API, when it is not the usual one.')
     ..writeln(
-      '  OCTRIDEV_TWILIO_AUTH      The credentials as JSON, such as {"accountSidAuthToken":{"username":"...","password":"..."}}.'
-    )
+        '  OCTRIDEV_TWILIO_BASE_URL  The address of the API, when it is not the usual one.')
+    ..writeln(
+        '  OCTRIDEV_TWILIO_AUTH      The credentials as JSON, such as {"accountSidAuthToken":{"username":"...","password":"..."}}.')
     ..writeln('  TWILIO_ACCOUNT_SID        The user name.')
     ..writeln('  TWILIO_AUTH_TOKEN         The password.');
   return buffer.toString();

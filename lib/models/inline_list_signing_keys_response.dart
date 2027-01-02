@@ -49,47 +49,63 @@ class ListSigningKeysResponse implements SdkJsonModel {
     Object? start = sdkOmittedValue,
     Object? uri = sdkOmittedValue,
     Object? signingKeys = sdkOmittedValue,
-  }) => ListSigningKeysResponse(
-    end: identical(end, sdkOmittedValue) ? this.end : end as int?,
-    firstPageUri: identical(firstPageUri, sdkOmittedValue) ? this.firstPageUri : firstPageUri as String?,
-    nextPageUri: identical(nextPageUri, sdkOmittedValue) ? this.nextPageUri : nextPageUri as String?,
-    page: identical(page, sdkOmittedValue) ? this.page : page as int?,
-    pageSize: identical(pageSize, sdkOmittedValue) ? this.pageSize : pageSize as int?,
-    previousPageUri: identical(previousPageUri, sdkOmittedValue) ? this.previousPageUri : previousPageUri as String?,
-    start: identical(start, sdkOmittedValue) ? this.start : start as int?,
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-    signingKeys: identical(
-      signingKeys,
-      sdkOmittedValue,
-    ) ? this.signingKeys : signingKeys as List<ApiV2010AccountSigningKey>?,
-  );
+  }) =>
+      ListSigningKeysResponse(
+        end: identical(end, sdkOmittedValue) ? this.end : end as int?,
+        firstPageUri: identical(firstPageUri, sdkOmittedValue)
+            ? this.firstPageUri
+            : firstPageUri as String?,
+        nextPageUri: identical(nextPageUri, sdkOmittedValue)
+            ? this.nextPageUri
+            : nextPageUri as String?,
+        page: identical(page, sdkOmittedValue) ? this.page : page as int?,
+        pageSize: identical(pageSize, sdkOmittedValue)
+            ? this.pageSize
+            : pageSize as int?,
+        previousPageUri: identical(previousPageUri, sdkOmittedValue)
+            ? this.previousPageUri
+            : previousPageUri as String?,
+        start: identical(start, sdkOmittedValue) ? this.start : start as int?,
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+        signingKeys: identical(
+          signingKeys,
+          sdkOmittedValue,
+        )
+            ? this.signingKeys
+            : signingKeys as List<ApiV2010AccountSigningKey>?,
+      );
 
-  factory ListSigningKeysResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListSigningKeysResponse(
-    end: (json['end'] as num?)?.toInt(),
-    firstPageUri: json['first_page_uri'] as String?,
-    nextPageUri: json['next_page_uri'] as String?,
-    page: (json['page'] as num?)?.toInt(),
-    pageSize: (json['page_size'] as num?)?.toInt(),
-    previousPageUri: json['previous_page_uri'] as String?,
-    start: (json['start'] as num?)?.toInt(),
-    uri: json['uri'] as String?,
-    signingKeys: (json['signing_keys'] as List?)?.map(
-      (e) => ApiV2010AccountSigningKey.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ListSigningKeysResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListSigningKeysResponse(
+            end: (json['end'] as num?)?.toInt(),
+            firstPageUri: json['first_page_uri'] as String?,
+            nextPageUri: json['next_page_uri'] as String?,
+            page: (json['page'] as num?)?.toInt(),
+            pageSize: (json['page_size'] as num?)?.toInt(),
+            previousPageUri: json['previous_page_uri'] as String?,
+            start: (json['start'] as num?)?.toInt(),
+            uri: json['uri'] as String?,
+            signingKeys: (json['signing_keys'] as List?)
+                ?.map((e) => ApiV2010AccountSigningKey.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (end case final value?) 'end': value,
-    if (firstPageUri case final value?) 'first_page_uri': value,
-    if (nextPageUri case final value?) 'next_page_uri': value,
-    if (page case final value?) 'page': value,
-    if (pageSize case final value?) 'page_size': value,
-    if (previousPageUri case final value?) 'previous_page_uri': value,
-    if (start case final value?) 'start': value,
-    if (uri case final value?) 'uri': value,
-    if (signingKeys case final value?) 'signing_keys': value.map((item) => item.toJson()).toList(),
-  };
+        if (end case final value?) 'end': value,
+        if (firstPageUri case final value?) 'first_page_uri': value,
+        if (nextPageUri case final value?) 'next_page_uri': value,
+        if (page case final value?) 'page': value,
+        if (pageSize case final value?) 'page_size': value,
+        if (previousPageUri case final value?) 'previous_page_uri': value,
+        if (start case final value?) 'start': value,
+        if (uri case final value?) 'uri': value,
+        if (signingKeys case final value?)
+          'signing_keys': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class UpdateSigningKeysRequestBody implements SdkJsonModel {
@@ -97,21 +113,28 @@ class UpdateSigningKeysRequestBody implements SdkJsonModel {
 
   const UpdateSigningKeysRequestBody({this.friendlyName});
 
-  UpdateSigningKeysRequestBody Function({String? friendlyName}) get copyWith => _copyWith;
+  UpdateSigningKeysRequestBody Function({String? friendlyName}) get copyWith =>
+      _copyWith;
 
-  UpdateSigningKeysRequestBody _copyWith({Object? friendlyName = sdkOmittedValue}) => UpdateSigningKeysRequestBody(
-    friendlyName: identical(friendlyName, sdkOmittedValue) ? this.friendlyName : friendlyName as String?,
-  );
+  UpdateSigningKeysRequestBody _copyWith(
+          {Object? friendlyName = sdkOmittedValue}) =>
+      UpdateSigningKeysRequestBody(
+        friendlyName: identical(friendlyName, sdkOmittedValue)
+            ? this.friendlyName
+            : friendlyName as String?,
+      );
 
   factory UpdateSigningKeysRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UpdateSigningKeysRequestBody(
-    friendlyName: json['FriendlyName'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          UpdateSigningKeysRequestBody(
+            friendlyName: json['FriendlyName'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (friendlyName case final value?) 'FriendlyName': value,
-  };
+        if (friendlyName case final value?) 'FriendlyName': value,
+      };
 }
 
 class ListNotificationsResponse implements SdkJsonModel {
@@ -159,47 +182,63 @@ class ListNotificationsResponse implements SdkJsonModel {
     Object? start = sdkOmittedValue,
     Object? uri = sdkOmittedValue,
     Object? notifications = sdkOmittedValue,
-  }) => ListNotificationsResponse(
-    end: identical(end, sdkOmittedValue) ? this.end : end as int?,
-    firstPageUri: identical(firstPageUri, sdkOmittedValue) ? this.firstPageUri : firstPageUri as String?,
-    nextPageUri: identical(nextPageUri, sdkOmittedValue) ? this.nextPageUri : nextPageUri as String?,
-    page: identical(page, sdkOmittedValue) ? this.page : page as int?,
-    pageSize: identical(pageSize, sdkOmittedValue) ? this.pageSize : pageSize as int?,
-    previousPageUri: identical(previousPageUri, sdkOmittedValue) ? this.previousPageUri : previousPageUri as String?,
-    start: identical(start, sdkOmittedValue) ? this.start : start as int?,
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-    notifications: identical(
-      notifications,
-      sdkOmittedValue,
-    ) ? this.notifications : notifications as List<ApiV2010AccountNotification>?,
-  );
+  }) =>
+      ListNotificationsResponse(
+        end: identical(end, sdkOmittedValue) ? this.end : end as int?,
+        firstPageUri: identical(firstPageUri, sdkOmittedValue)
+            ? this.firstPageUri
+            : firstPageUri as String?,
+        nextPageUri: identical(nextPageUri, sdkOmittedValue)
+            ? this.nextPageUri
+            : nextPageUri as String?,
+        page: identical(page, sdkOmittedValue) ? this.page : page as int?,
+        pageSize: identical(pageSize, sdkOmittedValue)
+            ? this.pageSize
+            : pageSize as int?,
+        previousPageUri: identical(previousPageUri, sdkOmittedValue)
+            ? this.previousPageUri
+            : previousPageUri as String?,
+        start: identical(start, sdkOmittedValue) ? this.start : start as int?,
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+        notifications: identical(
+          notifications,
+          sdkOmittedValue,
+        )
+            ? this.notifications
+            : notifications as List<ApiV2010AccountNotification>?,
+      );
 
-  factory ListNotificationsResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListNotificationsResponse(
-    end: (json['end'] as num?)?.toInt(),
-    firstPageUri: json['first_page_uri'] as String?,
-    nextPageUri: json['next_page_uri'] as String?,
-    page: (json['page'] as num?)?.toInt(),
-    pageSize: (json['page_size'] as num?)?.toInt(),
-    previousPageUri: json['previous_page_uri'] as String?,
-    start: (json['start'] as num?)?.toInt(),
-    uri: json['uri'] as String?,
-    notifications: (json['notifications'] as List?)?.map(
-      (e) => ApiV2010AccountNotification.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ListNotificationsResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListNotificationsResponse(
+            end: (json['end'] as num?)?.toInt(),
+            firstPageUri: json['first_page_uri'] as String?,
+            nextPageUri: json['next_page_uri'] as String?,
+            page: (json['page'] as num?)?.toInt(),
+            pageSize: (json['page_size'] as num?)?.toInt(),
+            previousPageUri: json['previous_page_uri'] as String?,
+            start: (json['start'] as num?)?.toInt(),
+            uri: json['uri'] as String?,
+            notifications: (json['notifications'] as List?)
+                ?.map((e) => ApiV2010AccountNotification.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (end case final value?) 'end': value,
-    if (firstPageUri case final value?) 'first_page_uri': value,
-    if (nextPageUri case final value?) 'next_page_uri': value,
-    if (page case final value?) 'page': value,
-    if (pageSize case final value?) 'page_size': value,
-    if (previousPageUri case final value?) 'previous_page_uri': value,
-    if (start case final value?) 'start': value,
-    if (uri case final value?) 'uri': value,
-    if (notifications case final value?) 'notifications': value.map((item) => item.toJson()).toList(),
-  };
+        if (end case final value?) 'end': value,
+        if (firstPageUri case final value?) 'first_page_uri': value,
+        if (nextPageUri case final value?) 'next_page_uri': value,
+        if (page case final value?) 'page': value,
+        if (pageSize case final value?) 'page_size': value,
+        if (previousPageUri case final value?) 'previous_page_uri': value,
+        if (start case final value?) 'start': value,
+        if (uri case final value?) 'uri': value,
+        if (notifications case final value?)
+          'notifications': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class UpdateOutgoingCallerIdsRequestBody implements SdkJsonModel {
@@ -208,23 +247,29 @@ class UpdateOutgoingCallerIdsRequestBody implements SdkJsonModel {
 
   const UpdateOutgoingCallerIdsRequestBody({this.friendlyName});
 
-  UpdateOutgoingCallerIdsRequestBody Function({String? friendlyName}) get copyWith => _copyWith;
+  UpdateOutgoingCallerIdsRequestBody Function({String? friendlyName})
+      get copyWith => _copyWith;
 
   UpdateOutgoingCallerIdsRequestBody _copyWith(
-    {Object? friendlyName = sdkOmittedValue}
-  ) => UpdateOutgoingCallerIdsRequestBody(
-    friendlyName: identical(friendlyName, sdkOmittedValue) ? this.friendlyName : friendlyName as String?,
-  );
+          {Object? friendlyName = sdkOmittedValue}) =>
+      UpdateOutgoingCallerIdsRequestBody(
+        friendlyName: identical(friendlyName, sdkOmittedValue)
+            ? this.friendlyName
+            : friendlyName as String?,
+      );
 
-  factory UpdateOutgoingCallerIdsRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UpdateOutgoingCallerIdsRequestBody(
-    friendlyName: json['FriendlyName'] as String?,
-  ), json);
+  factory UpdateOutgoingCallerIdsRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UpdateOutgoingCallerIdsRequestBody(
+            friendlyName: json['FriendlyName'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (friendlyName case final value?) 'FriendlyName': value,
-  };
+        if (friendlyName case final value?) 'FriendlyName': value,
+      };
 }
 
 class ListOutgoingCallerIdsResponse implements SdkJsonModel {
@@ -272,67 +317,88 @@ class ListOutgoingCallerIdsResponse implements SdkJsonModel {
     Object? start = sdkOmittedValue,
     Object? uri = sdkOmittedValue,
     Object? outgoingCallerIds = sdkOmittedValue,
-  }) => ListOutgoingCallerIdsResponse(
-    end: identical(end, sdkOmittedValue) ? this.end : end as int?,
-    firstPageUri: identical(firstPageUri, sdkOmittedValue) ? this.firstPageUri : firstPageUri as String?,
-    nextPageUri: identical(nextPageUri, sdkOmittedValue) ? this.nextPageUri : nextPageUri as String?,
-    page: identical(page, sdkOmittedValue) ? this.page : page as int?,
-    pageSize: identical(pageSize, sdkOmittedValue) ? this.pageSize : pageSize as int?,
-    previousPageUri: identical(previousPageUri, sdkOmittedValue) ? this.previousPageUri : previousPageUri as String?,
-    start: identical(start, sdkOmittedValue) ? this.start : start as int?,
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-    outgoingCallerIds: identical(
-      outgoingCallerIds,
-      sdkOmittedValue,
-    ) ? this.outgoingCallerIds : outgoingCallerIds as List<ApiV2010AccountOutgoingCallerId>?,
-  );
+  }) =>
+      ListOutgoingCallerIdsResponse(
+        end: identical(end, sdkOmittedValue) ? this.end : end as int?,
+        firstPageUri: identical(firstPageUri, sdkOmittedValue)
+            ? this.firstPageUri
+            : firstPageUri as String?,
+        nextPageUri: identical(nextPageUri, sdkOmittedValue)
+            ? this.nextPageUri
+            : nextPageUri as String?,
+        page: identical(page, sdkOmittedValue) ? this.page : page as int?,
+        pageSize: identical(pageSize, sdkOmittedValue)
+            ? this.pageSize
+            : pageSize as int?,
+        previousPageUri: identical(previousPageUri, sdkOmittedValue)
+            ? this.previousPageUri
+            : previousPageUri as String?,
+        start: identical(start, sdkOmittedValue) ? this.start : start as int?,
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+        outgoingCallerIds: identical(
+          outgoingCallerIds,
+          sdkOmittedValue,
+        )
+            ? this.outgoingCallerIds
+            : outgoingCallerIds as List<ApiV2010AccountOutgoingCallerId>?,
+      );
 
   factory ListOutgoingCallerIdsResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListOutgoingCallerIdsResponse(
-    end: (json['end'] as num?)?.toInt(),
-    firstPageUri: json['first_page_uri'] as String?,
-    nextPageUri: json['next_page_uri'] as String?,
-    page: (json['page'] as num?)?.toInt(),
-    pageSize: (json['page_size'] as num?)?.toInt(),
-    previousPageUri: json['previous_page_uri'] as String?,
-    start: (json['start'] as num?)?.toInt(),
-    uri: json['uri'] as String?,
-    outgoingCallerIds: (json['outgoing_caller_ids'] as List?)?.map(
-      (e) => ApiV2010AccountOutgoingCallerId.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+      sdkKeepRawJson(
+          ListOutgoingCallerIdsResponse(
+            end: (json['end'] as num?)?.toInt(),
+            firstPageUri: json['first_page_uri'] as String?,
+            nextPageUri: json['next_page_uri'] as String?,
+            page: (json['page'] as num?)?.toInt(),
+            pageSize: (json['page_size'] as num?)?.toInt(),
+            previousPageUri: json['previous_page_uri'] as String?,
+            start: (json['start'] as num?)?.toInt(),
+            uri: json['uri'] as String?,
+            outgoingCallerIds: (json['outgoing_caller_ids'] as List?)
+                ?.map((e) => ApiV2010AccountOutgoingCallerId.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (end case final value?) 'end': value,
-    if (firstPageUri case final value?) 'first_page_uri': value,
-    if (nextPageUri case final value?) 'next_page_uri': value,
-    if (page case final value?) 'page': value,
-    if (pageSize case final value?) 'page_size': value,
-    if (previousPageUri case final value?) 'previous_page_uri': value,
-    if (start case final value?) 'start': value,
-    if (uri case final value?) 'uri': value,
-    if (outgoingCallerIds case final value?) 'outgoing_caller_ids': value.map((item) => item.toJson()).toList(),
-  };
+        if (end case final value?) 'end': value,
+        if (firstPageUri case final value?) 'first_page_uri': value,
+        if (nextPageUri case final value?) 'next_page_uri': value,
+        if (page case final value?) 'page': value,
+        if (pageSize case final value?) 'page_size': value,
+        if (previousPageUri case final value?) 'previous_page_uri': value,
+        if (start case final value?) 'start': value,
+        if (uri case final value?) 'uri': value,
+        if (outgoingCallerIds case final value?)
+          'outgoing_caller_ids': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class CreateValidationRequestsRequestBody implements SdkJsonModel {
   /// The phone number to verify in [E.164](https://www.twilio.com/docs/glossary/what-e164) format, which consists of a +
   /// followed by the country code and subscriber number.
   final String phoneNumber;
+
   /// A descriptive string that you create to describe the new caller ID resource. It can be up to 64 characters long.
   /// The default value is a formatted version of the phone number.
   final String? friendlyName;
+
   /// The number of seconds to delay before initiating the verification call. Can be an integer between `0` and `60`,
   /// inclusive. The default is `0`.
   final int? callDelay;
+
   /// The digits to dial after connecting the verification call.
   final String? extension_;
+
   /// The URL we should call using the `status_callback_method` to send status information about the verification
   /// process to your application.
   final String? statusCallback;
+
   /// The HTTP method we should use to call `status_callback`. Can be: `GET` or `POST`, and the default is `POST`.
-  final CreateValidationRequestsRequestBodyStatusCallbackMethod? statusCallbackMethod;
+  final CreateValidationRequestsRequestBodyStatusCallbackMethod?
+      statusCallbackMethod;
 
   const CreateValidationRequestsRequestBody({
     required this.phoneNumber,
@@ -349,7 +415,8 @@ class CreateValidationRequestsRequestBody implements SdkJsonModel {
     int? callDelay,
     String? extension_,
     String? statusCallback,
-    CreateValidationRequestsRequestBodyStatusCallbackMethod? statusCallbackMethod,
+    CreateValidationRequestsRequestBodyStatusCallbackMethod?
+        statusCallbackMethod,
   }) get copyWith => _copyWith;
 
   CreateValidationRequestsRequestBody _copyWith({
@@ -359,37 +426,57 @@ class CreateValidationRequestsRequestBody implements SdkJsonModel {
     Object? extension_ = sdkOmittedValue,
     Object? statusCallback = sdkOmittedValue,
     Object? statusCallbackMethod = sdkOmittedValue,
-  }) => CreateValidationRequestsRequestBody(
-    phoneNumber: identical(phoneNumber, sdkOmittedValue) ? this.phoneNumber : phoneNumber as String,
-    friendlyName: identical(friendlyName, sdkOmittedValue) ? this.friendlyName : friendlyName as String?,
-    callDelay: identical(callDelay, sdkOmittedValue) ? this.callDelay : callDelay as int?,
-    extension_: identical(extension_, sdkOmittedValue) ? this.extension_ : extension_ as String?,
-    statusCallback: identical(statusCallback, sdkOmittedValue) ? this.statusCallback : statusCallback as String?,
-    statusCallbackMethod: identical(
-      statusCallbackMethod,
-      sdkOmittedValue,
-    ) ? this.statusCallbackMethod : statusCallbackMethod as CreateValidationRequestsRequestBodyStatusCallbackMethod?,
-  );
+  }) =>
+      CreateValidationRequestsRequestBody(
+        phoneNumber: identical(phoneNumber, sdkOmittedValue)
+            ? this.phoneNumber
+            : phoneNumber as String,
+        friendlyName: identical(friendlyName, sdkOmittedValue)
+            ? this.friendlyName
+            : friendlyName as String?,
+        callDelay: identical(callDelay, sdkOmittedValue)
+            ? this.callDelay
+            : callDelay as int?,
+        extension_: identical(extension_, sdkOmittedValue)
+            ? this.extension_
+            : extension_ as String?,
+        statusCallback: identical(statusCallback, sdkOmittedValue)
+            ? this.statusCallback
+            : statusCallback as String?,
+        statusCallbackMethod: identical(
+          statusCallbackMethod,
+          sdkOmittedValue,
+        )
+            ? this.statusCallbackMethod
+            : statusCallbackMethod
+                as CreateValidationRequestsRequestBodyStatusCallbackMethod?,
+      );
 
-  factory CreateValidationRequestsRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateValidationRequestsRequestBody(
-    phoneNumber: sdkRequired<String>(json['PhoneNumber'] as String?, 'PhoneNumber'),
-    friendlyName: json['FriendlyName'] as String?,
-    callDelay: (json['CallDelay'] as num?)?.toInt(),
-    extension_: json['Extension'] as String?,
-    statusCallback: json['StatusCallback'] as String?,
-    statusCallbackMethod: json['StatusCallbackMethod'] != null
-      ? CreateValidationRequestsRequestBodyStatusCallbackMethod.fromJson(json['StatusCallbackMethod'] as String)
-      : null,
-  ), json);
+  factory CreateValidationRequestsRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateValidationRequestsRequestBody(
+            phoneNumber: sdkRequired<String>(
+                json['PhoneNumber'] as String?, 'PhoneNumber'),
+            friendlyName: json['FriendlyName'] as String?,
+            callDelay: (json['CallDelay'] as num?)?.toInt(),
+            extension_: json['Extension'] as String?,
+            statusCallback: json['StatusCallback'] as String?,
+            statusCallbackMethod: json['StatusCallbackMethod'] != null
+                ? CreateValidationRequestsRequestBodyStatusCallbackMethod
+                    .fromJson(json['StatusCallbackMethod'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'PhoneNumber': phoneNumber,
-    if (friendlyName case final value?) 'FriendlyName': value,
-    if (callDelay case final value?) 'CallDelay': value,
-    if (extension_ case final value?) 'Extension': value,
-    if (statusCallback case final value?) 'StatusCallback': value,
-    if (statusCallbackMethod case final value?) 'StatusCallbackMethod': value.toJson(),
-  };
+        'PhoneNumber': phoneNumber,
+        if (friendlyName case final value?) 'FriendlyName': value,
+        if (callDelay case final value?) 'CallDelay': value,
+        if (extension_ case final value?) 'Extension': value,
+        if (statusCallback case final value?) 'StatusCallback': value,
+        if (statusCallbackMethod case final value?)
+          'StatusCallbackMethod': value.toJson(),
+      };
 }

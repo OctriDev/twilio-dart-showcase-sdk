@@ -20,13 +20,18 @@ const List<DartCliCommand> api20100401RecordingCommands = [
   ),
   DartCliCommand(
     name: 'delete-recordings',
-    summary: 'Deletes a recording from an account. Use `AccountSid` and `Sid` to identify the account and recording to remove.',
-    flags: [DartCliFlag('--account-sid', required: true), DartCliFlag('--sid', required: true)],
+    summary:
+        'Deletes a recording from an account. Use `AccountSid` and `Sid` to identify the account and recording to remove.',
+    flags: [
+      DartCliFlag('--account-sid', required: true),
+      DartCliFlag('--sid', required: true)
+    ],
     run: _runDeleteRecordings,
   ),
   DartCliCommand(
     name: 'list-recordings',
-    summary: 'Lists recordings belonging to the account identified by `AccountSid`.',
+    summary:
+        'Lists recordings belonging to the account identified by `AccountSid`.',
     flags: [
       DartCliFlag('--account-sid', required: true),
       DartCliFlag('--date-created'),
@@ -41,36 +46,35 @@ const List<DartCliCommand> api20100401RecordingCommands = [
   ),
 ];
 
-Future<void> _runFetchRecordings(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.recordings.fetch(
-      accountSid: arguments.requiredText('--account-sid'),
-      sid: arguments.requiredText('--sid'),
-      includeSoftDeleted: arguments.optionalBool('--include-soft-deleted'),
-    )
-  );
+Future<void> _runFetchRecordings(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.recordings.fetch(
+    accountSid: arguments.requiredText('--account-sid'),
+    sid: arguments.requiredText('--sid'),
+    includeSoftDeleted: arguments.optionalBool('--include-soft-deleted'),
+  ));
 }
 
-Future<void> _runDeleteRecordings(DartCliArguments arguments, Twilio client) async {
+Future<void> _runDeleteRecordings(
+    DartCliArguments arguments, Twilio client) async {
   await client.recordings.delete(
     accountSid: arguments.requiredText('--account-sid'),
     sid: arguments.requiredText('--sid'),
   );
 }
 
-Future<void> _runListRecordings(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.recordings.list(
-      accountSid: arguments.requiredText('--account-sid'),
-      dateCreated: arguments.optionalText('--date-created'),
-      dateCreated_: arguments.optionalText('--date-created'),
-      dateCreated_2: arguments.optionalText('--date-created'),
-      callSid: arguments.optionalText('--call-sid'),
-      conferenceSid: arguments.optionalText('--conference-sid'),
-      includeSoftDeleted: arguments.optionalBool('--include-soft-deleted'),
-      pageSize: arguments.optionalInt('--page-size'),
-      page: arguments.optionalInt('--page'),
-      pageToken: arguments.optionalText('--page-token'),
-    )
-  );
+Future<void> _runListRecordings(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.recordings.list(
+    accountSid: arguments.requiredText('--account-sid'),
+    dateCreated: arguments.optionalText('--date-created'),
+    dateCreated_: arguments.optionalText('--date-created'),
+    dateCreated_2: arguments.optionalText('--date-created'),
+    callSid: arguments.optionalText('--call-sid'),
+    conferenceSid: arguments.optionalText('--conference-sid'),
+    includeSoftDeleted: arguments.optionalBool('--include-soft-deleted'),
+    pageSize: arguments.optionalInt('--page-size'),
+    page: arguments.optionalInt('--page'),
+    pageToken: arguments.optionalText('--page-token'),
+  ));
 }

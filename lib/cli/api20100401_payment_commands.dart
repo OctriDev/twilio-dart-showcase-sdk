@@ -10,7 +10,8 @@ import 'output.dart';
 const List<DartCliCommand> api20100401PaymentCommands = [
   DartCliCommand(
     name: 'create-calls-payments',
-    summary: 'create an instance of payments. This will start a new payments session',
+    summary:
+        'create an instance of payments. This will start a new payments session',
     flags: [
       DartCliFlag('--account-sid', required: true),
       DartCliFlag('--call-sid', required: true),
@@ -37,7 +38,8 @@ const List<DartCliCommand> api20100401PaymentCommands = [
   ),
   DartCliCommand(
     name: 'update-calls-payments',
-    summary: 'update an instance of payments with different phases of payment flows.',
+    summary:
+        'update an instance of payments with different phases of payment flows.',
     flags: [
       DartCliFlag('--account-sid', required: true),
       DartCliFlag('--call-sid', required: true),
@@ -51,52 +53,54 @@ const List<DartCliCommand> api20100401PaymentCommands = [
   ),
 ];
 
-Future<void> _runCreateCallsPayments(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.calls.payments.create(
-      accountSid: arguments.requiredText('--account-sid'),
-      callSid: arguments.requiredText('--call-sid'),
-      idempotencyKey: arguments.requiredText('--idempotency-key'),
-      statusCallback: arguments.requiredText('--status-callback'),
-      bankAccountType: arguments.optionalJson(
-        '--bank-account-type',
-        (json) => PaymentsEnumBankAccountType.fromJson(json as String),
-      ),
-      chargeAmount: arguments.optionalDouble('--charge-amount'),
-      currency: arguments.optionalText('--currency'),
-      description: arguments.optionalText('--description'),
-      input: arguments.optionalText('--input'),
-      minPostalCodeLength: arguments.optionalInt('--min-postal-code-length'),
-      parameter: arguments.optionalJson('--parameter', (json) => json),
-      paymentConnector: arguments.optionalText('--payment-connector'),
-      paymentMethod: arguments.optionalJson(
-        '--payment-method',
-        (json) => PaymentsEnumPaymentMethod.fromJson(json as String),
-      ),
-      postalCode: arguments.optionalBool('--postal-code'),
-      securityCode: arguments.optionalBool('--security-code'),
-      timeout: arguments.optionalInt('--timeout'),
-      tokenType: arguments.optionalJson('--token-type', (json) => PaymentsEnumTokenType.fromJson(json as String)),
-      validCardTypes: arguments.optionalText('--valid-card-types'),
-      requireMatchingInputs: arguments.optionalText('--require-matching-inputs'),
-      confirmation: arguments.optionalJson(
-        '--confirmation',
-        (json) => CreateCallsPaymentsRequestBodyConfirmation.fromJson(json as String),
-      ),
-    )
-  );
+Future<void> _runCreateCallsPayments(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.calls.payments.create(
+    accountSid: arguments.requiredText('--account-sid'),
+    callSid: arguments.requiredText('--call-sid'),
+    idempotencyKey: arguments.requiredText('--idempotency-key'),
+    statusCallback: arguments.requiredText('--status-callback'),
+    bankAccountType: arguments.optionalJson(
+      '--bank-account-type',
+      (json) => PaymentsEnumBankAccountType.fromJson(json as String),
+    ),
+    chargeAmount: arguments.optionalDouble('--charge-amount'),
+    currency: arguments.optionalText('--currency'),
+    description: arguments.optionalText('--description'),
+    input: arguments.optionalText('--input'),
+    minPostalCodeLength: arguments.optionalInt('--min-postal-code-length'),
+    parameter: arguments.optionalJson('--parameter', (json) => json),
+    paymentConnector: arguments.optionalText('--payment-connector'),
+    paymentMethod: arguments.optionalJson(
+      '--payment-method',
+      (json) => PaymentsEnumPaymentMethod.fromJson(json as String),
+    ),
+    postalCode: arguments.optionalBool('--postal-code'),
+    securityCode: arguments.optionalBool('--security-code'),
+    timeout: arguments.optionalInt('--timeout'),
+    tokenType: arguments.optionalJson('--token-type',
+        (json) => PaymentsEnumTokenType.fromJson(json as String)),
+    validCardTypes: arguments.optionalText('--valid-card-types'),
+    requireMatchingInputs: arguments.optionalText('--require-matching-inputs'),
+    confirmation: arguments.optionalJson(
+      '--confirmation',
+      (json) =>
+          CreateCallsPaymentsRequestBodyConfirmation.fromJson(json as String),
+    ),
+  ));
 }
 
-Future<void> _runUpdateCallsPayments(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.calls.payments.update(
-      accountSid: arguments.requiredText('--account-sid'),
-      callSid: arguments.requiredText('--call-sid'),
-      sid: arguments.requiredText('--sid'),
-      idempotencyKey: arguments.requiredText('--idempotency-key'),
-      statusCallback: arguments.requiredText('--status-callback'),
-      capture: arguments.optionalJson('--capture', (json) => PaymentsEnumCapture.fromJson(json as String)),
-      status: arguments.optionalJson('--status', (json) => PaymentsEnumStatus.fromJson(json as String)),
-    )
-  );
+Future<void> _runUpdateCallsPayments(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.calls.payments.update(
+    accountSid: arguments.requiredText('--account-sid'),
+    callSid: arguments.requiredText('--call-sid'),
+    sid: arguments.requiredText('--sid'),
+    idempotencyKey: arguments.requiredText('--idempotency-key'),
+    statusCallback: arguments.requiredText('--status-callback'),
+    capture: arguments.optionalJson(
+        '--capture', (json) => PaymentsEnumCapture.fromJson(json as String)),
+    status: arguments.optionalJson(
+        '--status', (json) => PaymentsEnumStatus.fromJson(json as String)),
+  ));
 }

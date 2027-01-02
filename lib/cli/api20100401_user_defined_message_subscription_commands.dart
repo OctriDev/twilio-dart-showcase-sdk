@@ -32,22 +32,24 @@ const List<DartCliCommand> api20100401UserDefinedMessageSubscriptionCommands = [
   ),
 ];
 
-Future<void> _runCreateCallUserDefinedMessageSubscription(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.calls.userDefinedMessageSubscriptions.create(
-      accountSid: arguments.requiredText('--account-sid'),
-      callSid: arguments.requiredText('--call-sid'),
-      callback: arguments.requiredText('--callback'),
-      idempotencyKey: arguments.optionalText('--idempotency-key'),
-      method: arguments.optionalJson(
-        '--method',
-        (json) => CreateCallUserDefinedMessageSubscriptionRequestBodyMethod.fromJson(json as String),
-      ),
-    )
-  );
+Future<void> _runCreateCallUserDefinedMessageSubscription(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.calls.userDefinedMessageSubscriptions.create(
+    accountSid: arguments.requiredText('--account-sid'),
+    callSid: arguments.requiredText('--call-sid'),
+    callback: arguments.requiredText('--callback'),
+    idempotencyKey: arguments.optionalText('--idempotency-key'),
+    method: arguments.optionalJson(
+      '--method',
+      (json) =>
+          CreateCallUserDefinedMessageSubscriptionRequestBodyMethod.fromJson(
+              json as String),
+    ),
+  ));
 }
 
-Future<void> _runDeleteCallsUserDefinedMessageSubscriptions(DartCliArguments arguments, Twilio client) async {
+Future<void> _runDeleteCallsUserDefinedMessageSubscriptions(
+    DartCliArguments arguments, Twilio client) async {
   await client.calls.userDefinedMessageSubscriptions.delete(
     accountSid: arguments.requiredText('--account-sid'),
     callSid: arguments.requiredText('--call-sid'),

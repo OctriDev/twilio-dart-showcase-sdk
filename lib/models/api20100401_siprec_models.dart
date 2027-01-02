@@ -6,18 +6,24 @@ part of 'api20100401_siprec.dart';
 class ApiV2010AccountCallSiprec implements SdkJsonModel {
   /// The SID of the Siprec resource.
   final String? sid;
+
   /// The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created this Siprec resource.
   final String? accountSid;
+
   /// The SID of the [Call](https://www.twilio.com/docs/voice/api/call-resource) the Siprec resource is associated with.
   final String? callSid;
+
   /// The user-specified name of this Siprec, if one was given when the Siprec was created. This may be used to stop the
   /// Siprec.
   final String? name;
+
   /// The status - one of `stopped`, `in-progress`
   final SiprecEnumStatus? status;
+
   /// The date and time in GMT that this resource was last updated, specified in [RFC
   /// 2822](https://www.ietf.org/rfc/rfc2822.txt) format.
   final String? dateUpdated;
+
   /// The URI of the resource, relative to `https://api.twilio.com`.
   final String? uri;
 
@@ -49,41 +55,54 @@ class ApiV2010AccountCallSiprec implements SdkJsonModel {
     Object? status = sdkOmittedValue,
     Object? dateUpdated = sdkOmittedValue,
     Object? uri = sdkOmittedValue,
-  }) => ApiV2010AccountCallSiprec(
-    sid: identical(sid, sdkOmittedValue) ? this.sid : sid as String?,
-    accountSid: identical(accountSid, sdkOmittedValue) ? this.accountSid : accountSid as String?,
-    callSid: identical(callSid, sdkOmittedValue) ? this.callSid : callSid as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as SiprecEnumStatus?,
-    dateUpdated: identical(dateUpdated, sdkOmittedValue) ? this.dateUpdated : dateUpdated as String?,
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-  );
+  }) =>
+      ApiV2010AccountCallSiprec(
+        sid: identical(sid, sdkOmittedValue) ? this.sid : sid as String?,
+        accountSid: identical(accountSid, sdkOmittedValue)
+            ? this.accountSid
+            : accountSid as String?,
+        callSid: identical(callSid, sdkOmittedValue)
+            ? this.callSid
+            : callSid as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as SiprecEnumStatus?,
+        dateUpdated: identical(dateUpdated, sdkOmittedValue)
+            ? this.dateUpdated
+            : dateUpdated as String?,
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+      );
 
-  factory ApiV2010AccountCallSiprec.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiV2010AccountCallSiprec(
-    sid: json['sid'] as String?,
-    accountSid: json['account_sid'] as String?,
-    callSid: json['call_sid'] as String?,
-    name: json['name'] as String?,
-    status: json['status'] != null ? SiprecEnumStatus.fromJson(json['status'] as String) : null,
-    dateUpdated: json['date_updated'] as String?,
-    uri: json['uri'] as String?,
-  ), json);
+  factory ApiV2010AccountCallSiprec.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiV2010AccountCallSiprec(
+            sid: json['sid'] as String?,
+            accountSid: json['account_sid'] as String?,
+            callSid: json['call_sid'] as String?,
+            name: json['name'] as String?,
+            status: json['status'] != null
+                ? SiprecEnumStatus.fromJson(json['status'] as String)
+                : null,
+            dateUpdated: json['date_updated'] as String?,
+            uri: json['uri'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (sid case final value?) 'sid': value,
-    if (accountSid case final value?) 'account_sid': value,
-    if (callSid case final value?) 'call_sid': value,
-    if (name case final value?) 'name': value,
-    if (status case final value?) 'status': value.toJson(),
-    if (dateUpdated case final value?) 'date_updated': value,
-    if (uri case final value?) 'uri': value,
-  };
+        if (sid case final value?) 'sid': value,
+        if (accountSid case final value?) 'account_sid': value,
+        if (callSid case final value?) 'call_sid': value,
+        if (name case final value?) 'name': value,
+        if (status case final value?) 'status': value.toJson(),
+        if (dateUpdated case final value?) 'date_updated': value,
+        if (uri case final value?) 'uri': value,
+      };
 }
 
 /// The status - one of `stopped`, `in-progress`
 final class SiprecEnumStatus {
-
   final String value;
 
   const SiprecEnumStatus._(this.value);
@@ -95,17 +114,19 @@ final class SiprecEnumStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SiprecEnumStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SiprecEnumStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// One of `inbound_track`, `outbound_track`, `both_tracks`.
 final class SiprecEnumTrack {
-
   final String value;
 
   const SiprecEnumTrack._(this.value);
@@ -118,30 +139,36 @@ final class SiprecEnumTrack {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SiprecEnumTrack && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SiprecEnumTrack && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class SiprecEnumUpdateStatus {
-
   final String value;
 
   const SiprecEnumUpdateStatus._(this.value);
 
-  factory SiprecEnumUpdateStatus.fromJson(String value) => SiprecEnumUpdateStatus._(value);
+  factory SiprecEnumUpdateStatus.fromJson(String value) =>
+      SiprecEnumUpdateStatus._(value);
 
   static const stopped = SiprecEnumUpdateStatus._('stopped');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SiprecEnumUpdateStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SiprecEnumUpdateStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

@@ -439,7 +439,8 @@ Future<ApiV2010AccountCallSiprec> createCallsSiprec(ClientConfig config,
     sdkValidateUri('StatusCallback', statusCallback);
   }
 
-  return (await sdkRequest<ApiV2010AccountCallSiprec>('POST',
+  return (await sdkRequest<ApiV2010AccountCallSiprec>(
+          'POST',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Calls'
               '/${SdkUtils.pathSegment('CallSid', callSid)}/Siprec.json',
@@ -651,7 +652,8 @@ Future<ApiV2010AccountCallSiprec> createCallsSiprec(ClientConfig config,
           },
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'createCallsSiprec',
-          fromJsonRaw: (value) => ApiV2010AccountCallSiprec.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountCallSiprec.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -680,7 +682,8 @@ Future<ApiV2010AccountCallSiprec> updateCallsSiprec(ClientConfig config,
   validateLength('CallSid', callSid, min: 34, max: 34);
   sdkValidatePattern('CallSid', callSid, '^CA[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountCallSiprec>('POST',
+  return (await sdkRequest<ApiV2010AccountCallSiprec>(
+          'POST',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Calls'
               '/${SdkUtils.pathSegment('CallSid', callSid)}/Siprec'
@@ -689,7 +692,8 @@ Future<ApiV2010AccountCallSiprec> updateCallsSiprec(ClientConfig config,
           body: {'Status': status},
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'updateCallsSiprec',
-          fromJsonRaw: (value) => ApiV2010AccountCallSiprec.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountCallSiprec.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }

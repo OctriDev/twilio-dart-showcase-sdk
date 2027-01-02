@@ -6,14 +6,14 @@ part of '../twilio.dart';
 class RecordingsTranscriptionsNamespace {
   final ClientConfig _config;
   RecordingsTranscriptionsNamespace(ClientConfig config) : _config = config;
+
   /// Retrieves a transcription created from a recording. Use the account, recording, and transcription SIDs to identify
   /// it, then inspect its status and transcription text when available.
-  Future<ApiV2010AccountRecordingRecordingTranscription>
-      fetch(
-          {required String accountSid,
-          required String recordingSid,
-          required String sid,
-          RequestOptions? requestOptions}) async {
+  Future<ApiV2010AccountRecordingRecordingTranscription> fetch(
+      {required String accountSid,
+      required String recordingSid,
+      required String sid,
+      RequestOptions? requestOptions}) async {
     return transcriptions_methods_import.fetchRecordingsTranscriptions(
       _config,
       accountSid: accountSid,
@@ -79,5 +79,4 @@ class RecordingsTranscriptionsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

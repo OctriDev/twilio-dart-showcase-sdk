@@ -22,7 +22,10 @@ const List<DartCliCommand> api20100401SigningKeyCommands = [
   DartCliCommand(
     name: 'fetch-signing-keys',
     summary: 'Retrieves a specific signing key from an account.',
-    flags: [DartCliFlag('--account-sid', required: true), DartCliFlag('--sid', required: true)],
+    flags: [
+      DartCliFlag('--account-sid', required: true),
+      DartCliFlag('--sid', required: true)
+    ],
     run: _runFetchSigningKeys,
   ),
   DartCliCommand(
@@ -38,42 +41,43 @@ const List<DartCliCommand> api20100401SigningKeyCommands = [
   DartCliCommand(
     name: 'delete-signing-keys',
     summary: 'Deletes a signing key from an account.',
-    flags: [DartCliFlag('--account-sid', required: true), DartCliFlag('--sid', required: true)],
+    flags: [
+      DartCliFlag('--account-sid', required: true),
+      DartCliFlag('--sid', required: true)
+    ],
     run: _runDeleteSigningKeys,
   ),
 ];
 
-Future<void> _runListSigningKeys(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.signingKeys.list(
-      accountSid: arguments.requiredText('--account-sid'),
-      pageSize: arguments.optionalInt('--page-size'),
-      page: arguments.optionalInt('--page'),
-      pageToken: arguments.optionalText('--page-token'),
-    )
-  );
+Future<void> _runListSigningKeys(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.signingKeys.list(
+    accountSid: arguments.requiredText('--account-sid'),
+    pageSize: arguments.optionalInt('--page-size'),
+    page: arguments.optionalInt('--page'),
+    pageToken: arguments.optionalText('--page-token'),
+  ));
 }
 
-Future<void> _runFetchSigningKeys(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.signingKeys.fetch(
-      accountSid: arguments.requiredText('--account-sid'),
-      sid: arguments.requiredText('--sid'),
-    )
-  );
+Future<void> _runFetchSigningKeys(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.signingKeys.fetch(
+    accountSid: arguments.requiredText('--account-sid'),
+    sid: arguments.requiredText('--sid'),
+  ));
 }
 
-Future<void> _runUpdateSigningKeys(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.signingKeys.update(
-      accountSid: arguments.requiredText('--account-sid'),
-      sid: arguments.requiredText('--sid'),
-      friendlyName: arguments.optionalText('--friendly-name'),
-    )
-  );
+Future<void> _runUpdateSigningKeys(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.signingKeys.update(
+    accountSid: arguments.requiredText('--account-sid'),
+    sid: arguments.requiredText('--sid'),
+    friendlyName: arguments.optionalText('--friendly-name'),
+  ));
 }
 
-Future<void> _runDeleteSigningKeys(DartCliArguments arguments, Twilio client) async {
+Future<void> _runDeleteSigningKeys(
+    DartCliArguments arguments, Twilio client) async {
   await client.signingKeys.delete(
     accountSid: arguments.requiredText('--account-sid'),
     sid: arguments.requiredText('--sid'),

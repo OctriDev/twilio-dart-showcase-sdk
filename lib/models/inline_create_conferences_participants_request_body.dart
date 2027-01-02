@@ -12,6 +12,7 @@ class CreateConferencesParticipantsRequestBody implements SdkJsonModel {
   /// number, `from` must also be a phone number. If `to` is sip address, this value of `from` should be a username
   /// portion to be used to populate the P-Asserted-Identity header that is passed to the SIP endpoint.
   final String from;
+
   /// The phone number, SIP address, Client, TwiML App identifier that received this call. Phone numbers are in
   /// [E.164](https://www.twilio.com/docs/glossary/what-e164) format (e.g., +16175551212). SIP addresses are formatted
   /// as `sip:name@company.com`. Client identifiers are formatted `client:name`. TwiML App identifiers are formatted
@@ -19,108 +20,146 @@ class CreateConferencesParticipantsRequestBody implements SdkJsonModel {
   /// parameters](https://www.twilio.com/docs/voice/api/conference-participant-resource#custom-parameters) may also be
   /// specified.
   final String to;
+
   /// The URL we should call using the `status_callback_method` to send status information to your application.
   final String? statusCallback;
+
   /// The HTTP method we should use to call `status_callback`. Can be: `GET` and `POST` and defaults to `POST`.
-  final CreateConferencesParticipantsRequestBodyStatusCallbackMethod? statusCallbackMethod;
+  final CreateConferencesParticipantsRequestBodyStatusCallbackMethod?
+      statusCallbackMethod;
+
   /// The conference state changes that should generate a call to `status_callback`. Can be: `initiated`, `ringing`,
   /// `answered`, and `completed`. Separate multiple values with a space. The default value is `completed`.
   final List<String>? statusCallbackEvent;
+
   /// A label for this participant. If one is supplied, it may subsequently be used to fetch, update or delete the
   /// participant.
   final String? label;
+
   /// The number of seconds that we should allow the phone to ring before assuming there is no answer. Can be an integer
   /// between `5` and `600`, inclusive. The default value is `60`. We always add a 5-second timeout buffer to outgoing
   /// calls, so value of 10 would result in an actual timeout that was closer to 15 seconds.
   final int? timeout;
+
   /// Whether to record the participant and their conferences, including the time between conferences. Can be `true` or
   /// `false` and the default is `false`.
   final bool? record;
+
   /// Whether the agent is muted in the conference. Can be `true` or `false` and the default is `false`.
   final bool? muted;
+
   /// Whether to play a notification beep to the conference when the participant joins. Can be: `true`, `false`,
   /// `onEnter`, or `onExit`. The default value is `true`.
   final String? beep;
+
   /// Whether to start the conference when the participant joins, if it has not already started. Can be: `true` or
   /// `false` and the default is `true`. If `false` and the conference has not started, the participant is muted and
   /// hears background music until another participant starts the conference.
   final bool? startConferenceOnEnter;
+
   /// Whether to end the conference when the participant leaves. Can be: `true` or `false` and defaults to `false`.
   final bool? endConferenceOnExit;
+
   /// The URL that Twilio calls using the `wait_method` before the conference has started. The URL may return an MP3
   /// file, a WAV file, or a TwiML document. The default value is the URL of our standard hold music. If you do not want
   /// anything to play while waiting for the conference to start, specify an empty string by setting `wait_url` to `''`.
   /// For more details on the allowable verbs within the `waitUrl`, see the `waitUrl` attribute in the
   /// [&lt;Conference&gt; TwiML instruction](https://www.twilio.com/docs/voice/twiml/conference#attributes-waiturl).
   final String? waitUrl;
+
   /// The HTTP method we should use to call `wait_url`. Can be `GET` or `POST` and the default is `POST`. When using a
   /// static audio file, this should be `GET` so that we can cache the file.
   final CreateConferencesParticipantsRequestBodyWaitMethod? waitMethod;
+
   /// Whether to allow an agent to hear the state of the outbound call, including ringing or disconnect messages. Can
   /// be: `true` or `false` and defaults to `true`.
   final bool? earlyMedia;
+
   /// The maximum number of participants in the conference. Can be a positive integer from `2` to `250`. The default
   /// value is `250`.
   final int? maxParticipants;
+
   /// Whether to record the conference the participant is joining. Can be: `true`, `false`, `record-from-start`, and
   /// `do-not-record`. The default value is `false`.
   final String? conferenceRecord;
+
   /// Whether to trim leading and trailing silence from the conference recording. Can be: `trim-silence` or
   /// `do-not-trim` and defaults to `trim-silence`.
   final String? conferenceTrim;
+
   /// The URL we should call using the `conference_status_callback_method` when the conference events in
   /// `conference_status_callback_event` occur. Only the value set by the first participant to join the conference is
   /// used. Subsequent `conference_status_callback` values are ignored.
   final String? conferenceStatusCallback;
+
   /// The HTTP method we should use to call `conference_status_callback`. Can be: `GET` or `POST` and defaults to
   /// `POST`.
-  final CreateConferencesParticipantsRequestBodyConferenceStatusCallbackMethod? conferenceStatusCallbackMethod;
+  final CreateConferencesParticipantsRequestBodyConferenceStatusCallbackMethod?
+      conferenceStatusCallbackMethod;
+
   /// The conference state changes that should generate a call to `conference_status_callback`. Can be: `start`, `end`,
   /// `join`, `leave`, `mute`, `hold`, `modify`, `speaker`, and `announcement`. Separate multiple values with a space.
   /// Defaults to `start end`.
   final List<String>? conferenceStatusCallbackEvent;
+
   /// The recording channels for the final recording. Can be: `mono` or `dual` and the default is `mono`.
   final String? recordingChannels;
+
   /// The URL that we should call using the `recording_status_callback_method` when the recording status changes.
   final String? recordingStatusCallback;
+
   /// The HTTP method we should use when we call `recording_status_callback`. Can be: `GET` or `POST` and defaults to
   /// `POST`.
-  final CreateConferencesParticipantsRequestBodyRecordingStatusCallbackMethod? recordingStatusCallbackMethod;
+  final CreateConferencesParticipantsRequestBodyRecordingStatusCallbackMethod?
+      recordingStatusCallbackMethod;
+
   /// The SIP username used for authentication.
   final String? sipAuthUsername;
+
   /// The SIP password for authentication.
   final String? sipAuthPassword;
+
   /// The
   /// [region](https://support.twilio.com/hc/en-us/articles/223132167-How-global-low-latency-routing-and-region-selection-work-for-conferences-and-Client-calls)
   /// where we should mix the recorded audio. Can be:`us1`, `us2`, `ie1`, `de1`, `sg1`, `br1`, `au1`, or `jp1`.
   final String? region;
+
   /// The URL we should call using the `conference_recording_status_callback_method` when the conference recording is
   /// available.
   final String? conferenceRecordingStatusCallback;
+
   /// The HTTP method we should use to call `conference_recording_status_callback`. Can be: `GET` or `POST` and defaults
   /// to `POST`.
-  final CreateConferencesParticipantsRequestBodyConferenceRecordingStatusCallbackMethod? conferenceRecordingStatusCallbackMethod;
+  final CreateConferencesParticipantsRequestBodyConferenceRecordingStatusCallbackMethod?
+      conferenceRecordingStatusCallbackMethod;
+
   /// The recording state changes that should generate a call to `recording_status_callback`. Can be: `started`,
   /// `in-progress`, `paused`, `resumed`, `stopped`, `completed`, `failed`, and `absent`. Separate multiple values with
   /// a space, ex: `'in-progress completed failed'`.
   final List<String>? recordingStatusCallbackEvent;
+
   /// The conference recording state changes that generate a call to `conference_recording_status_callback`. Can be:
   /// `in-progress`, `completed`, `failed`, and `absent`. Separate multiple values with a space, ex: `'in-progress
   /// completed failed'`
   final List<String>? conferenceRecordingStatusCallbackEvent;
+
   /// Whether the participant is coaching another call. Can be: `true` or `false`. If not present, defaults to `false`
   /// unless `call_sid_to_coach` is defined. If `true`, `call_sid_to_coach` must be defined.
   final bool? coaching;
+
   /// The SID of the participant who is being `coached`. The participant being coached is the only participant who can
   /// hear the participant who is `coaching`.
   final String? callSidToCoach;
+
   /// Jitter buffer size for the connecting participant. Twilio will use this setting to apply Jitter Buffer before
   /// participant's audio is mixed into the conference. Can be: `off`, `small`, `medium`, and `large`. Default to
   /// `large`.
   final String? jitterBufferSize;
+
   /// The SID of a BYOC (Bring Your Own Carrier) trunk to route this call with. Note that `byoc` is only meaningful when
   /// `to` is a phone number; it will otherwise be ignored. (Beta)
   final String? byoc;
+
   /// The phone number, Client identifier, or username portion of SIP address that made this call. Phone numbers are in
   /// [E.164](https://www.twilio.com/docs/glossary/what-e164) format (e.g., +16175551212). Client identifiers are
   /// formatted `client:name`. If using a phone number, it must be a Twilio number or a Verified [outgoing caller
@@ -128,56 +167,74 @@ class CreateConferencesParticipantsRequestBody implements SdkJsonModel {
   /// number, `callerId` must also be a phone number. If `to` is sip address, this value of `callerId` should be a
   /// username portion to be used to populate the From header that is passed to the SIP endpoint.
   final String? callerId;
+
   /// The Reason for the outgoing call. Use it to specify the purpose of the call that is presented on the called
   /// party's phone. (Branded Calls Beta)
   final String? callReason;
+
   /// The audio track to record for the call. Can be: `inbound`, `outbound` or `both`. The default is `both`. `inbound`
   /// records the audio that is received by Twilio. `outbound` records the audio that is sent from Twilio. `both`
   /// records the audio that is received and sent by Twilio.
   final String? recordingTrack;
+
   /// The identifier of the configuration to be used when creating and processing the recording
   final String? recordingConfigurationId;
+
   /// The maximum duration of the call in seconds. Constraints depend on account and configuration.
   final int? timeLimit;
+
   /// Whether to detect if a human, answering machine, or fax has picked up the call. Can be: `Enable` or
   /// `DetectMessageEnd`. Use `Enable` if you would like us to return `AnsweredBy` as soon as the called party is
   /// identified. Use `DetectMessageEnd`, if you would like to leave a message on an answering machine. For more
   /// information, see [Answering Machine Detection](https://www.twilio.com/docs/voice/answering-machine-detection).
   final String? machineDetection;
+
   /// The number of seconds that we should attempt to detect an answering machine before timing out and sending a voice
   /// request with `AnsweredBy` of `unknown`. The default timeout is 30 seconds.
   final int? machineDetectionTimeout;
+
   /// The number of milliseconds that is used as the measuring stick for the length of the speech activity, where
   /// durations lower than this value will be interpreted as a human and longer than this value as a machine. Possible
   /// Values: 1000-6000. Default: 2400.
   final int? machineDetectionSpeechThreshold;
+
   /// The number of milliseconds of silence after speech activity at which point the speech activity is considered
   /// complete. Possible Values: 500-5000. Default: 1200.
   final int? machineDetectionSpeechEndThreshold;
+
   /// The number of milliseconds of initial silence after which an `unknown` AnsweredBy result will be returned.
   /// Possible Values: 2000-10000. Default: 5000.
   final int? machineDetectionSilenceTimeout;
+
   /// The URL that we should call using the `amd_status_callback_method` to notify customer application whether the call
   /// was answered by human, machine or fax.
   final String? amdStatusCallback;
+
   /// The HTTP method we should use when calling the `amd_status_callback` URL. Can be: `GET` or `POST` and the default
   /// is `POST`.
-  final CreateConferencesParticipantsRequestBodyAmdStatusCallbackMethod? amdStatusCallbackMethod;
+  final CreateConferencesParticipantsRequestBodyAmdStatusCallbackMethod?
+      amdStatusCallbackMethod;
+
   /// Whether to trim any leading and trailing silence from the participant recording. Can be: `trim-silence` or
   /// `do-not-trim` and the default is `trim-silence`.
   final String? trim;
+
   /// A token string needed to invoke a forwarded call. A call_token is generated when an incoming call is received on a
   /// Twilio number. Pass an incoming call's call_token value to a forwarded call via the call_token parameter when
   /// creating a new call. A forwarded call should bear the same CallerID of the original incoming call.
   final String? callToken;
+
   /// The STIR/SHAKEN passport for this call, provided as a base64 encoded string. Multiple passports (at max 5) are
   /// comma separated and provided as base64 encoded string
   final String? passports;
+
   /// The URL that we should use to deliver `push call notification`.
   final String? clientNotificationUrl;
+
   /// The name that populates the display name in the From header. Must be between 2 and 255 characters. Only applicable
   /// for calls to sip address.
   final String? callerDisplayName;
+
   /// The emergency caller's GPS coordinates in decimal degrees format.
   /// Format: "latitude longitude" (space-separated)
   /// - Latitude: decimal degrees, range -90.0 to +90.0 (negative for South, positive for North)
@@ -185,26 +242,33 @@ class CreateConferencesParticipantsRequestBody implements SdkJsonModel {
   /// - Precision: up to 6 decimal places recommended for meter-level accuracy
   /// Note: If the value exceeds 150 characters, only the first 150 characters will be used.
   final String? emergencyCallerPosition;
+
   /// The emergency caller's physical location description within a building or facility.
   /// Note: If the value exceeds 20 characters, only the first 20 characters will be used.
   final String? emergencyCallerLocation;
+
   /// The emergency caller's organization or entity name.
   /// Note: If the value exceeds 20 characters, only the first 20 characters will be used.
   final String? emergencyName;
+
   /// The emergency caller's street address including street number and street name.
   /// Note: If the value exceeds 60 characters, only the first 60 characters will be used.
   final String? emergencyAddress;
+
   /// The emergency caller's postal code or ZIP code.
   /// Note: If the value exceeds 20 characters, only the first 20 characters will be used.
   final String? emergencyZipCode;
+
   /// The emergency caller's city or municipality name.
   /// Should be the official city name as recognized by local authorities.
   /// Used in combination with state and country for emergency call routing.
   /// Note: If the value exceeds 20 characters, only the first 20 characters will be used.
   final String? emergencyCity;
+
   /// The emergency caller's state or province.
   /// Note: If the value exceeds 20 characters, only the first 20 characters will be used.
   final String? emergencyState;
+
   /// The emergency caller's country. Currently supported US and CA only.
   /// Note: If the value exceeds 20 characters, only the first 20 characters will be used.
   final String? emergencyCountry;
@@ -276,7 +340,8 @@ class CreateConferencesParticipantsRequestBody implements SdkJsonModel {
     String from,
     String to,
     String? statusCallback,
-    CreateConferencesParticipantsRequestBodyStatusCallbackMethod? statusCallbackMethod,
+    CreateConferencesParticipantsRequestBodyStatusCallbackMethod?
+        statusCallbackMethod,
     List<String>? statusCallbackEvent,
     String? label,
     int? timeout,
@@ -292,16 +357,19 @@ class CreateConferencesParticipantsRequestBody implements SdkJsonModel {
     String? conferenceRecord,
     String? conferenceTrim,
     String? conferenceStatusCallback,
-    CreateConferencesParticipantsRequestBodyConferenceStatusCallbackMethod? conferenceStatusCallbackMethod,
+    CreateConferencesParticipantsRequestBodyConferenceStatusCallbackMethod?
+        conferenceStatusCallbackMethod,
     List<String>? conferenceStatusCallbackEvent,
     String? recordingChannels,
     String? recordingStatusCallback,
-    CreateConferencesParticipantsRequestBodyRecordingStatusCallbackMethod? recordingStatusCallbackMethod,
+    CreateConferencesParticipantsRequestBodyRecordingStatusCallbackMethod?
+        recordingStatusCallbackMethod,
     String? sipAuthUsername,
     String? sipAuthPassword,
     String? region,
     String? conferenceRecordingStatusCallback,
-    CreateConferencesParticipantsRequestBodyConferenceRecordingStatusCallbackMethod? conferenceRecordingStatusCallbackMethod,
+    CreateConferencesParticipantsRequestBodyConferenceRecordingStatusCallbackMethod?
+        conferenceRecordingStatusCallbackMethod,
     List<String>? recordingStatusCallbackEvent,
     List<String>? conferenceRecordingStatusCallbackEvent,
     bool? coaching,
@@ -319,7 +387,8 @@ class CreateConferencesParticipantsRequestBody implements SdkJsonModel {
     int? machineDetectionSpeechEndThreshold,
     int? machineDetectionSilenceTimeout,
     String? amdStatusCallback,
-    CreateConferencesParticipantsRequestBodyAmdStatusCallbackMethod? amdStatusCallbackMethod,
+    CreateConferencesParticipantsRequestBodyAmdStatusCallbackMethod?
+        amdStatusCallbackMethod,
     String? trim,
     String? callToken,
     String? passports,
@@ -396,321 +465,468 @@ class CreateConferencesParticipantsRequestBody implements SdkJsonModel {
     Object? emergencyCity = sdkOmittedValue,
     Object? emergencyState = sdkOmittedValue,
     Object? emergencyCountry = sdkOmittedValue,
-  }) => CreateConferencesParticipantsRequestBody(
-    from: identical(from, sdkOmittedValue) ? this.from : from as String,
-    to: identical(to, sdkOmittedValue) ? this.to : to as String,
-    statusCallback: identical(statusCallback, sdkOmittedValue) ? this.statusCallback : statusCallback as String?,
-    statusCallbackMethod: identical(
-      statusCallbackMethod,
-      sdkOmittedValue,
-    )
-      ? this.statusCallbackMethod
-      : statusCallbackMethod as CreateConferencesParticipantsRequestBodyStatusCallbackMethod?,
-    statusCallbackEvent: identical(
-      statusCallbackEvent,
-      sdkOmittedValue,
-    ) ? this.statusCallbackEvent : statusCallbackEvent as List<String>?,
-    label: identical(label, sdkOmittedValue) ? this.label : label as String?,
-    timeout: identical(timeout, sdkOmittedValue) ? this.timeout : timeout as int?,
-    record: identical(record, sdkOmittedValue) ? this.record : record as bool?,
-    muted: identical(muted, sdkOmittedValue) ? this.muted : muted as bool?,
-    beep: identical(beep, sdkOmittedValue) ? this.beep : beep as String?,
-    startConferenceOnEnter: identical(
-      startConferenceOnEnter,
-      sdkOmittedValue,
-    ) ? this.startConferenceOnEnter : startConferenceOnEnter as bool?,
-    endConferenceOnExit: identical(
-      endConferenceOnExit,
-      sdkOmittedValue,
-    ) ? this.endConferenceOnExit : endConferenceOnExit as bool?,
-    waitUrl: identical(waitUrl, sdkOmittedValue) ? this.waitUrl : waitUrl as String?,
-    waitMethod: identical(
-      waitMethod,
-      sdkOmittedValue,
-    ) ? this.waitMethod : waitMethod as CreateConferencesParticipantsRequestBodyWaitMethod?,
-    earlyMedia: identical(earlyMedia, sdkOmittedValue) ? this.earlyMedia : earlyMedia as bool?,
-    maxParticipants: identical(maxParticipants, sdkOmittedValue) ? this.maxParticipants : maxParticipants as int?,
-    conferenceRecord: identical(
-      conferenceRecord,
-      sdkOmittedValue,
-    ) ? this.conferenceRecord : conferenceRecord as String?,
-    conferenceTrim: identical(conferenceTrim, sdkOmittedValue) ? this.conferenceTrim : conferenceTrim as String?,
-    conferenceStatusCallback: identical(
-      conferenceStatusCallback,
-      sdkOmittedValue,
-    ) ? this.conferenceStatusCallback : conferenceStatusCallback as String?,
-    conferenceStatusCallbackMethod: identical(
-      conferenceStatusCallbackMethod,
-      sdkOmittedValue,
-    )
-      ? this.conferenceStatusCallbackMethod
-      : conferenceStatusCallbackMethod as CreateConferencesParticipantsRequestBodyConferenceStatusCallbackMethod?,
-    conferenceStatusCallbackEvent: identical(
-      conferenceStatusCallbackEvent,
-      sdkOmittedValue,
-    ) ? this.conferenceStatusCallbackEvent : conferenceStatusCallbackEvent as List<String>?,
-    recordingChannels: identical(
-      recordingChannels,
-      sdkOmittedValue,
-    ) ? this.recordingChannels : recordingChannels as String?,
-    recordingStatusCallback: identical(
-      recordingStatusCallback,
-      sdkOmittedValue,
-    ) ? this.recordingStatusCallback : recordingStatusCallback as String?,
-    recordingStatusCallbackMethod: identical(
-      recordingStatusCallbackMethod,
-      sdkOmittedValue,
-    )
-      ? this.recordingStatusCallbackMethod
-      : recordingStatusCallbackMethod as CreateConferencesParticipantsRequestBodyRecordingStatusCallbackMethod?,
-    sipAuthUsername: identical(sipAuthUsername, sdkOmittedValue) ? this.sipAuthUsername : sipAuthUsername as String?,
-    sipAuthPassword: identical(sipAuthPassword, sdkOmittedValue) ? this.sipAuthPassword : sipAuthPassword as String?,
-    region: identical(region, sdkOmittedValue) ? this.region : region as String?,
-    conferenceRecordingStatusCallback: identical(
-      conferenceRecordingStatusCallback,
-      sdkOmittedValue,
-    ) ? this.conferenceRecordingStatusCallback : conferenceRecordingStatusCallback as String?,
-    conferenceRecordingStatusCallbackMethod: identical(
-      conferenceRecordingStatusCallbackMethod,
-      sdkOmittedValue,
-    )
-      ? this.conferenceRecordingStatusCallbackMethod
-      : conferenceRecordingStatusCallbackMethod as CreateConferencesParticipantsRequestBodyConferenceRecordingStatusCallbackMethod?,
-    recordingStatusCallbackEvent: identical(
-      recordingStatusCallbackEvent,
-      sdkOmittedValue,
-    ) ? this.recordingStatusCallbackEvent : recordingStatusCallbackEvent as List<String>?,
-    conferenceRecordingStatusCallbackEvent: identical(
-      conferenceRecordingStatusCallbackEvent,
-      sdkOmittedValue,
-    ) ? this.conferenceRecordingStatusCallbackEvent : conferenceRecordingStatusCallbackEvent as List<String>?,
-    coaching: identical(coaching, sdkOmittedValue) ? this.coaching : coaching as bool?,
-    callSidToCoach: identical(callSidToCoach, sdkOmittedValue) ? this.callSidToCoach : callSidToCoach as String?,
-    jitterBufferSize: identical(
-      jitterBufferSize,
-      sdkOmittedValue,
-    ) ? this.jitterBufferSize : jitterBufferSize as String?,
-    byoc: identical(byoc, sdkOmittedValue) ? this.byoc : byoc as String?,
-    callerId: identical(callerId, sdkOmittedValue) ? this.callerId : callerId as String?,
-    callReason: identical(callReason, sdkOmittedValue) ? this.callReason : callReason as String?,
-    recordingTrack: identical(recordingTrack, sdkOmittedValue) ? this.recordingTrack : recordingTrack as String?,
-    recordingConfigurationId: identical(
-      recordingConfigurationId,
-      sdkOmittedValue,
-    ) ? this.recordingConfigurationId : recordingConfigurationId as String?,
-    timeLimit: identical(timeLimit, sdkOmittedValue) ? this.timeLimit : timeLimit as int?,
-    machineDetection: identical(
-      machineDetection,
-      sdkOmittedValue,
-    ) ? this.machineDetection : machineDetection as String?,
-    machineDetectionTimeout: identical(
-      machineDetectionTimeout,
-      sdkOmittedValue,
-    ) ? this.machineDetectionTimeout : machineDetectionTimeout as int?,
-    machineDetectionSpeechThreshold: identical(
-      machineDetectionSpeechThreshold,
-      sdkOmittedValue,
-    ) ? this.machineDetectionSpeechThreshold : machineDetectionSpeechThreshold as int?,
-    machineDetectionSpeechEndThreshold: identical(
-      machineDetectionSpeechEndThreshold,
-      sdkOmittedValue,
-    ) ? this.machineDetectionSpeechEndThreshold : machineDetectionSpeechEndThreshold as int?,
-    machineDetectionSilenceTimeout: identical(
-      machineDetectionSilenceTimeout,
-      sdkOmittedValue,
-    ) ? this.machineDetectionSilenceTimeout : machineDetectionSilenceTimeout as int?,
-    amdStatusCallback: identical(
-      amdStatusCallback,
-      sdkOmittedValue,
-    ) ? this.amdStatusCallback : amdStatusCallback as String?,
-    amdStatusCallbackMethod: identical(
-      amdStatusCallbackMethod,
-      sdkOmittedValue,
-    )
-      ? this.amdStatusCallbackMethod
-      : amdStatusCallbackMethod as CreateConferencesParticipantsRequestBodyAmdStatusCallbackMethod?,
-    trim: identical(trim, sdkOmittedValue) ? this.trim : trim as String?,
-    callToken: identical(callToken, sdkOmittedValue) ? this.callToken : callToken as String?,
-    passports: identical(passports, sdkOmittedValue) ? this.passports : passports as String?,
-    clientNotificationUrl: identical(
-      clientNotificationUrl,
-      sdkOmittedValue,
-    ) ? this.clientNotificationUrl : clientNotificationUrl as String?,
-    callerDisplayName: identical(
-      callerDisplayName,
-      sdkOmittedValue,
-    ) ? this.callerDisplayName : callerDisplayName as String?,
-    emergencyCallerPosition: identical(
-      emergencyCallerPosition,
-      sdkOmittedValue,
-    ) ? this.emergencyCallerPosition : emergencyCallerPosition as String?,
-    emergencyCallerLocation: identical(
-      emergencyCallerLocation,
-      sdkOmittedValue,
-    ) ? this.emergencyCallerLocation : emergencyCallerLocation as String?,
-    emergencyName: identical(emergencyName, sdkOmittedValue) ? this.emergencyName : emergencyName as String?,
-    emergencyAddress: identical(
-      emergencyAddress,
-      sdkOmittedValue,
-    ) ? this.emergencyAddress : emergencyAddress as String?,
-    emergencyZipCode: identical(
-      emergencyZipCode,
-      sdkOmittedValue,
-    ) ? this.emergencyZipCode : emergencyZipCode as String?,
-    emergencyCity: identical(emergencyCity, sdkOmittedValue) ? this.emergencyCity : emergencyCity as String?,
-    emergencyState: identical(emergencyState, sdkOmittedValue) ? this.emergencyState : emergencyState as String?,
-    emergencyCountry: identical(
-      emergencyCountry,
-      sdkOmittedValue,
-    ) ? this.emergencyCountry : emergencyCountry as String?,
-  );
+  }) =>
+      CreateConferencesParticipantsRequestBody(
+        from: identical(from, sdkOmittedValue) ? this.from : from as String,
+        to: identical(to, sdkOmittedValue) ? this.to : to as String,
+        statusCallback: identical(statusCallback, sdkOmittedValue)
+            ? this.statusCallback
+            : statusCallback as String?,
+        statusCallbackMethod: identical(
+          statusCallbackMethod,
+          sdkOmittedValue,
+        )
+            ? this.statusCallbackMethod
+            : statusCallbackMethod
+                as CreateConferencesParticipantsRequestBodyStatusCallbackMethod?,
+        statusCallbackEvent: identical(
+          statusCallbackEvent,
+          sdkOmittedValue,
+        )
+            ? this.statusCallbackEvent
+            : statusCallbackEvent as List<String>?,
+        label:
+            identical(label, sdkOmittedValue) ? this.label : label as String?,
+        timeout: identical(timeout, sdkOmittedValue)
+            ? this.timeout
+            : timeout as int?,
+        record:
+            identical(record, sdkOmittedValue) ? this.record : record as bool?,
+        muted: identical(muted, sdkOmittedValue) ? this.muted : muted as bool?,
+        beep: identical(beep, sdkOmittedValue) ? this.beep : beep as String?,
+        startConferenceOnEnter: identical(
+          startConferenceOnEnter,
+          sdkOmittedValue,
+        )
+            ? this.startConferenceOnEnter
+            : startConferenceOnEnter as bool?,
+        endConferenceOnExit: identical(
+          endConferenceOnExit,
+          sdkOmittedValue,
+        )
+            ? this.endConferenceOnExit
+            : endConferenceOnExit as bool?,
+        waitUrl: identical(waitUrl, sdkOmittedValue)
+            ? this.waitUrl
+            : waitUrl as String?,
+        waitMethod: identical(
+          waitMethod,
+          sdkOmittedValue,
+        )
+            ? this.waitMethod
+            : waitMethod as CreateConferencesParticipantsRequestBodyWaitMethod?,
+        earlyMedia: identical(earlyMedia, sdkOmittedValue)
+            ? this.earlyMedia
+            : earlyMedia as bool?,
+        maxParticipants: identical(maxParticipants, sdkOmittedValue)
+            ? this.maxParticipants
+            : maxParticipants as int?,
+        conferenceRecord: identical(
+          conferenceRecord,
+          sdkOmittedValue,
+        )
+            ? this.conferenceRecord
+            : conferenceRecord as String?,
+        conferenceTrim: identical(conferenceTrim, sdkOmittedValue)
+            ? this.conferenceTrim
+            : conferenceTrim as String?,
+        conferenceStatusCallback: identical(
+          conferenceStatusCallback,
+          sdkOmittedValue,
+        )
+            ? this.conferenceStatusCallback
+            : conferenceStatusCallback as String?,
+        conferenceStatusCallbackMethod: identical(
+          conferenceStatusCallbackMethod,
+          sdkOmittedValue,
+        )
+            ? this.conferenceStatusCallbackMethod
+            : conferenceStatusCallbackMethod
+                as CreateConferencesParticipantsRequestBodyConferenceStatusCallbackMethod?,
+        conferenceStatusCallbackEvent: identical(
+          conferenceStatusCallbackEvent,
+          sdkOmittedValue,
+        )
+            ? this.conferenceStatusCallbackEvent
+            : conferenceStatusCallbackEvent as List<String>?,
+        recordingChannels: identical(
+          recordingChannels,
+          sdkOmittedValue,
+        )
+            ? this.recordingChannels
+            : recordingChannels as String?,
+        recordingStatusCallback: identical(
+          recordingStatusCallback,
+          sdkOmittedValue,
+        )
+            ? this.recordingStatusCallback
+            : recordingStatusCallback as String?,
+        recordingStatusCallbackMethod: identical(
+          recordingStatusCallbackMethod,
+          sdkOmittedValue,
+        )
+            ? this.recordingStatusCallbackMethod
+            : recordingStatusCallbackMethod
+                as CreateConferencesParticipantsRequestBodyRecordingStatusCallbackMethod?,
+        sipAuthUsername: identical(sipAuthUsername, sdkOmittedValue)
+            ? this.sipAuthUsername
+            : sipAuthUsername as String?,
+        sipAuthPassword: identical(sipAuthPassword, sdkOmittedValue)
+            ? this.sipAuthPassword
+            : sipAuthPassword as String?,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as String?,
+        conferenceRecordingStatusCallback: identical(
+          conferenceRecordingStatusCallback,
+          sdkOmittedValue,
+        )
+            ? this.conferenceRecordingStatusCallback
+            : conferenceRecordingStatusCallback as String?,
+        conferenceRecordingStatusCallbackMethod: identical(
+          conferenceRecordingStatusCallbackMethod,
+          sdkOmittedValue,
+        )
+            ? this.conferenceRecordingStatusCallbackMethod
+            : conferenceRecordingStatusCallbackMethod
+                as CreateConferencesParticipantsRequestBodyConferenceRecordingStatusCallbackMethod?,
+        recordingStatusCallbackEvent: identical(
+          recordingStatusCallbackEvent,
+          sdkOmittedValue,
+        )
+            ? this.recordingStatusCallbackEvent
+            : recordingStatusCallbackEvent as List<String>?,
+        conferenceRecordingStatusCallbackEvent: identical(
+          conferenceRecordingStatusCallbackEvent,
+          sdkOmittedValue,
+        )
+            ? this.conferenceRecordingStatusCallbackEvent
+            : conferenceRecordingStatusCallbackEvent as List<String>?,
+        coaching: identical(coaching, sdkOmittedValue)
+            ? this.coaching
+            : coaching as bool?,
+        callSidToCoach: identical(callSidToCoach, sdkOmittedValue)
+            ? this.callSidToCoach
+            : callSidToCoach as String?,
+        jitterBufferSize: identical(
+          jitterBufferSize,
+          sdkOmittedValue,
+        )
+            ? this.jitterBufferSize
+            : jitterBufferSize as String?,
+        byoc: identical(byoc, sdkOmittedValue) ? this.byoc : byoc as String?,
+        callerId: identical(callerId, sdkOmittedValue)
+            ? this.callerId
+            : callerId as String?,
+        callReason: identical(callReason, sdkOmittedValue)
+            ? this.callReason
+            : callReason as String?,
+        recordingTrack: identical(recordingTrack, sdkOmittedValue)
+            ? this.recordingTrack
+            : recordingTrack as String?,
+        recordingConfigurationId: identical(
+          recordingConfigurationId,
+          sdkOmittedValue,
+        )
+            ? this.recordingConfigurationId
+            : recordingConfigurationId as String?,
+        timeLimit: identical(timeLimit, sdkOmittedValue)
+            ? this.timeLimit
+            : timeLimit as int?,
+        machineDetection: identical(
+          machineDetection,
+          sdkOmittedValue,
+        )
+            ? this.machineDetection
+            : machineDetection as String?,
+        machineDetectionTimeout: identical(
+          machineDetectionTimeout,
+          sdkOmittedValue,
+        )
+            ? this.machineDetectionTimeout
+            : machineDetectionTimeout as int?,
+        machineDetectionSpeechThreshold: identical(
+          machineDetectionSpeechThreshold,
+          sdkOmittedValue,
+        )
+            ? this.machineDetectionSpeechThreshold
+            : machineDetectionSpeechThreshold as int?,
+        machineDetectionSpeechEndThreshold: identical(
+          machineDetectionSpeechEndThreshold,
+          sdkOmittedValue,
+        )
+            ? this.machineDetectionSpeechEndThreshold
+            : machineDetectionSpeechEndThreshold as int?,
+        machineDetectionSilenceTimeout: identical(
+          machineDetectionSilenceTimeout,
+          sdkOmittedValue,
+        )
+            ? this.machineDetectionSilenceTimeout
+            : machineDetectionSilenceTimeout as int?,
+        amdStatusCallback: identical(
+          amdStatusCallback,
+          sdkOmittedValue,
+        )
+            ? this.amdStatusCallback
+            : amdStatusCallback as String?,
+        amdStatusCallbackMethod: identical(
+          amdStatusCallbackMethod,
+          sdkOmittedValue,
+        )
+            ? this.amdStatusCallbackMethod
+            : amdStatusCallbackMethod
+                as CreateConferencesParticipantsRequestBodyAmdStatusCallbackMethod?,
+        trim: identical(trim, sdkOmittedValue) ? this.trim : trim as String?,
+        callToken: identical(callToken, sdkOmittedValue)
+            ? this.callToken
+            : callToken as String?,
+        passports: identical(passports, sdkOmittedValue)
+            ? this.passports
+            : passports as String?,
+        clientNotificationUrl: identical(
+          clientNotificationUrl,
+          sdkOmittedValue,
+        )
+            ? this.clientNotificationUrl
+            : clientNotificationUrl as String?,
+        callerDisplayName: identical(
+          callerDisplayName,
+          sdkOmittedValue,
+        )
+            ? this.callerDisplayName
+            : callerDisplayName as String?,
+        emergencyCallerPosition: identical(
+          emergencyCallerPosition,
+          sdkOmittedValue,
+        )
+            ? this.emergencyCallerPosition
+            : emergencyCallerPosition as String?,
+        emergencyCallerLocation: identical(
+          emergencyCallerLocation,
+          sdkOmittedValue,
+        )
+            ? this.emergencyCallerLocation
+            : emergencyCallerLocation as String?,
+        emergencyName: identical(emergencyName, sdkOmittedValue)
+            ? this.emergencyName
+            : emergencyName as String?,
+        emergencyAddress: identical(
+          emergencyAddress,
+          sdkOmittedValue,
+        )
+            ? this.emergencyAddress
+            : emergencyAddress as String?,
+        emergencyZipCode: identical(
+          emergencyZipCode,
+          sdkOmittedValue,
+        )
+            ? this.emergencyZipCode
+            : emergencyZipCode as String?,
+        emergencyCity: identical(emergencyCity, sdkOmittedValue)
+            ? this.emergencyCity
+            : emergencyCity as String?,
+        emergencyState: identical(emergencyState, sdkOmittedValue)
+            ? this.emergencyState
+            : emergencyState as String?,
+        emergencyCountry: identical(
+          emergencyCountry,
+          sdkOmittedValue,
+        )
+            ? this.emergencyCountry
+            : emergencyCountry as String?,
+      );
 
-  factory CreateConferencesParticipantsRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateConferencesParticipantsRequestBody(
-    from: sdkRequired<String>(json['From'] as String?, 'From'),
-    to: sdkRequired<String>(json['To'] as String?, 'To'),
-    statusCallback: json['StatusCallback'] as String?,
-    statusCallbackMethod: json['StatusCallbackMethod'] != null
-      ? CreateConferencesParticipantsRequestBodyStatusCallbackMethod.fromJson(json['StatusCallbackMethod'] as String)
-      : null,
-    statusCallbackEvent: (json['StatusCallbackEvent'] as List?)?.map((e) => e as String).toList(),
-    label: json['Label'] as String?,
-    timeout: (json['Timeout'] as num?)?.toInt(),
-    record: json['Record'] as bool?,
-    muted: json['Muted'] as bool?,
-    beep: json['Beep'] as String?,
-    startConferenceOnEnter: json['StartConferenceOnEnter'] as bool?,
-    endConferenceOnExit: json['EndConferenceOnExit'] as bool?,
-    waitUrl: json['WaitUrl'] as String?,
-    waitMethod: json['WaitMethod'] != null
-      ? CreateConferencesParticipantsRequestBodyWaitMethod.fromJson(json['WaitMethod'] as String)
-      : null,
-    earlyMedia: json['EarlyMedia'] as bool?,
-    maxParticipants: (json['MaxParticipants'] as num?)?.toInt(),
-    conferenceRecord: json['ConferenceRecord'] as String?,
-    conferenceTrim: json['ConferenceTrim'] as String?,
-    conferenceStatusCallback: json['ConferenceStatusCallback'] as String?,
-    conferenceStatusCallbackMethod: json['ConferenceStatusCallbackMethod'] != null
-      ? CreateConferencesParticipantsRequestBodyConferenceStatusCallbackMethod.fromJson(
-      json['ConferenceStatusCallbackMethod'] as String
-    ) : null,
-    conferenceStatusCallbackEvent: (json['ConferenceStatusCallbackEvent'] as List?)?.map((e) => e as String).toList(),
-    recordingChannels: json['RecordingChannels'] as String?,
-    recordingStatusCallback: json['RecordingStatusCallback'] as String?,
-    recordingStatusCallbackMethod: json['RecordingStatusCallbackMethod'] != null
-      ? CreateConferencesParticipantsRequestBodyRecordingStatusCallbackMethod.fromJson(
-      json['RecordingStatusCallbackMethod'] as String
-    ) : null,
-    sipAuthUsername: json['SipAuthUsername'] as String?,
-    sipAuthPassword: json['SipAuthPassword'] as String?,
-    region: json['Region'] as String?,
-    conferenceRecordingStatusCallback: json['ConferenceRecordingStatusCallback'] as String?,
-    conferenceRecordingStatusCallbackMethod: json[
-      'ConferenceRecordingStatusCallbackMethod'
-    ] != null ? CreateConferencesParticipantsRequestBodyConferenceRecordingStatusCallbackMethod.fromJson(
-      json['ConferenceRecordingStatusCallbackMethod'] as String
-    ) : null,
-    recordingStatusCallbackEvent: (json['RecordingStatusCallbackEvent'] as List?)?.map((e) => e as String).toList(),
-    conferenceRecordingStatusCallbackEvent: (
-      json['ConferenceRecordingStatusCallbackEvent'] as List?
-    )?.map((e) => e as String).toList(),
-    coaching: json['Coaching'] as bool?,
-    callSidToCoach: json['CallSidToCoach'] as String?,
-    jitterBufferSize: json['JitterBufferSize'] as String?,
-    byoc: json['Byoc'] as String?,
-    callerId: json['CallerId'] as String?,
-    callReason: json['CallReason'] as String?,
-    recordingTrack: json['RecordingTrack'] as String?,
-    recordingConfigurationId: json['RecordingConfigurationId'] as String?,
-    timeLimit: (json['TimeLimit'] as num?)?.toInt(),
-    machineDetection: json['MachineDetection'] as String?,
-    machineDetectionTimeout: (json['MachineDetectionTimeout'] as num?)?.toInt(),
-    machineDetectionSpeechThreshold: (json['MachineDetectionSpeechThreshold'] as num?)?.toInt(),
-    machineDetectionSpeechEndThreshold: (json['MachineDetectionSpeechEndThreshold'] as num?)?.toInt(),
-    machineDetectionSilenceTimeout: (json['MachineDetectionSilenceTimeout'] as num?)?.toInt(),
-    amdStatusCallback: json['AmdStatusCallback'] as String?,
-    amdStatusCallbackMethod: json['AmdStatusCallbackMethod'] != null
-      ? CreateConferencesParticipantsRequestBodyAmdStatusCallbackMethod.fromJson(
-      json['AmdStatusCallbackMethod'] as String
-    ) : null,
-    trim: json['Trim'] as String?,
-    callToken: json['CallToken'] as String?,
-    passports: json['Passports'] as String?,
-    clientNotificationUrl: json['ClientNotificationUrl'] as String?,
-    callerDisplayName: json['CallerDisplayName'] as String?,
-    emergencyCallerPosition: json['EmergencyCallerPosition'] as String?,
-    emergencyCallerLocation: json['EmergencyCallerLocation'] as String?,
-    emergencyName: json['EmergencyName'] as String?,
-    emergencyAddress: json['EmergencyAddress'] as String?,
-    emergencyZipCode: json['EmergencyZipCode'] as String?,
-    emergencyCity: json['EmergencyCity'] as String?,
-    emergencyState: json['EmergencyState'] as String?,
-    emergencyCountry: json['EmergencyCountry'] as String?,
-  ), json);
+  factory CreateConferencesParticipantsRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateConferencesParticipantsRequestBody(
+            from: sdkRequired<String>(json['From'] as String?, 'From'),
+            to: sdkRequired<String>(json['To'] as String?, 'To'),
+            statusCallback: json['StatusCallback'] as String?,
+            statusCallbackMethod: json['StatusCallbackMethod'] != null
+                ? CreateConferencesParticipantsRequestBodyStatusCallbackMethod
+                    .fromJson(json['StatusCallbackMethod'] as String)
+                : null,
+            statusCallbackEvent: (json['StatusCallbackEvent'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            label: json['Label'] as String?,
+            timeout: (json['Timeout'] as num?)?.toInt(),
+            record: json['Record'] as bool?,
+            muted: json['Muted'] as bool?,
+            beep: json['Beep'] as String?,
+            startConferenceOnEnter: json['StartConferenceOnEnter'] as bool?,
+            endConferenceOnExit: json['EndConferenceOnExit'] as bool?,
+            waitUrl: json['WaitUrl'] as String?,
+            waitMethod: json['WaitMethod'] != null
+                ? CreateConferencesParticipantsRequestBodyWaitMethod.fromJson(
+                    json['WaitMethod'] as String)
+                : null,
+            earlyMedia: json['EarlyMedia'] as bool?,
+            maxParticipants: (json['MaxParticipants'] as num?)?.toInt(),
+            conferenceRecord: json['ConferenceRecord'] as String?,
+            conferenceTrim: json['ConferenceTrim'] as String?,
+            conferenceStatusCallback:
+                json['ConferenceStatusCallback'] as String?,
+            conferenceStatusCallbackMethod: json[
+                        'ConferenceStatusCallbackMethod'] !=
+                    null
+                ? CreateConferencesParticipantsRequestBodyConferenceStatusCallbackMethod
+                    .fromJson(json['ConferenceStatusCallbackMethod'] as String)
+                : null,
+            conferenceStatusCallbackEvent:
+                (json['ConferenceStatusCallbackEvent'] as List?)
+                    ?.map((e) => e as String)
+                    .toList(),
+            recordingChannels: json['RecordingChannels'] as String?,
+            recordingStatusCallback: json['RecordingStatusCallback'] as String?,
+            recordingStatusCallbackMethod: json[
+                        'RecordingStatusCallbackMethod'] !=
+                    null
+                ? CreateConferencesParticipantsRequestBodyRecordingStatusCallbackMethod
+                    .fromJson(json['RecordingStatusCallbackMethod'] as String)
+                : null,
+            sipAuthUsername: json['SipAuthUsername'] as String?,
+            sipAuthPassword: json['SipAuthPassword'] as String?,
+            region: json['Region'] as String?,
+            conferenceRecordingStatusCallback:
+                json['ConferenceRecordingStatusCallback'] as String?,
+            conferenceRecordingStatusCallbackMethod: json[
+                        'ConferenceRecordingStatusCallbackMethod'] !=
+                    null
+                ? CreateConferencesParticipantsRequestBodyConferenceRecordingStatusCallbackMethod
+                    .fromJson(json['ConferenceRecordingStatusCallbackMethod']
+                        as String)
+                : null,
+            recordingStatusCallbackEvent:
+                (json['RecordingStatusCallbackEvent'] as List?)
+                    ?.map((e) => e as String)
+                    .toList(),
+            conferenceRecordingStatusCallbackEvent:
+                (json['ConferenceRecordingStatusCallbackEvent'] as List?)
+                    ?.map((e) => e as String)
+                    .toList(),
+            coaching: json['Coaching'] as bool?,
+            callSidToCoach: json['CallSidToCoach'] as String?,
+            jitterBufferSize: json['JitterBufferSize'] as String?,
+            byoc: json['Byoc'] as String?,
+            callerId: json['CallerId'] as String?,
+            callReason: json['CallReason'] as String?,
+            recordingTrack: json['RecordingTrack'] as String?,
+            recordingConfigurationId:
+                json['RecordingConfigurationId'] as String?,
+            timeLimit: (json['TimeLimit'] as num?)?.toInt(),
+            machineDetection: json['MachineDetection'] as String?,
+            machineDetectionTimeout:
+                (json['MachineDetectionTimeout'] as num?)?.toInt(),
+            machineDetectionSpeechThreshold:
+                (json['MachineDetectionSpeechThreshold'] as num?)?.toInt(),
+            machineDetectionSpeechEndThreshold:
+                (json['MachineDetectionSpeechEndThreshold'] as num?)?.toInt(),
+            machineDetectionSilenceTimeout:
+                (json['MachineDetectionSilenceTimeout'] as num?)?.toInt(),
+            amdStatusCallback: json['AmdStatusCallback'] as String?,
+            amdStatusCallbackMethod: json['AmdStatusCallbackMethod'] != null
+                ? CreateConferencesParticipantsRequestBodyAmdStatusCallbackMethod
+                    .fromJson(json['AmdStatusCallbackMethod'] as String)
+                : null,
+            trim: json['Trim'] as String?,
+            callToken: json['CallToken'] as String?,
+            passports: json['Passports'] as String?,
+            clientNotificationUrl: json['ClientNotificationUrl'] as String?,
+            callerDisplayName: json['CallerDisplayName'] as String?,
+            emergencyCallerPosition: json['EmergencyCallerPosition'] as String?,
+            emergencyCallerLocation: json['EmergencyCallerLocation'] as String?,
+            emergencyName: json['EmergencyName'] as String?,
+            emergencyAddress: json['EmergencyAddress'] as String?,
+            emergencyZipCode: json['EmergencyZipCode'] as String?,
+            emergencyCity: json['EmergencyCity'] as String?,
+            emergencyState: json['EmergencyState'] as String?,
+            emergencyCountry: json['EmergencyCountry'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'From': from,
-    'To': to,
-    if (statusCallback case final value?) 'StatusCallback': value,
-    if (statusCallbackMethod case final value?) 'StatusCallbackMethod': value.toJson(),
-    if (statusCallbackEvent case final value?) 'StatusCallbackEvent': value,
-    if (label case final value?) 'Label': value,
-    if (timeout case final value?) 'Timeout': value,
-    if (record case final value?) 'Record': value,
-    if (muted case final value?) 'Muted': value,
-    if (beep case final value?) 'Beep': value,
-    if (startConferenceOnEnter case final value?) 'StartConferenceOnEnter': value,
-    if (endConferenceOnExit case final value?) 'EndConferenceOnExit': value,
-    if (waitUrl case final value?) 'WaitUrl': value,
-    if (waitMethod case final value?) 'WaitMethod': value.toJson(),
-    if (earlyMedia case final value?) 'EarlyMedia': value,
-    if (maxParticipants case final value?) 'MaxParticipants': value,
-    if (conferenceRecord case final value?) 'ConferenceRecord': value,
-    if (conferenceTrim case final value?) 'ConferenceTrim': value,
-    if (conferenceStatusCallback case final value?) 'ConferenceStatusCallback': value,
-    if (conferenceStatusCallbackMethod case final value?) 'ConferenceStatusCallbackMethod': value.toJson(),
-    if (conferenceStatusCallbackEvent case final value?) 'ConferenceStatusCallbackEvent': value,
-    if (recordingChannels case final value?) 'RecordingChannels': value,
-    if (recordingStatusCallback case final value?) 'RecordingStatusCallback': value,
-    if (recordingStatusCallbackMethod case final value?) 'RecordingStatusCallbackMethod': value.toJson(),
-    if (sipAuthUsername case final value?) 'SipAuthUsername': value,
-    if (sipAuthPassword case final value?) 'SipAuthPassword': value,
-    if (region case final value?) 'Region': value,
-    if (conferenceRecordingStatusCallback case final value?) 'ConferenceRecordingStatusCallback': value,
-    if (
-      conferenceRecordingStatusCallbackMethod case final value?
-    ) 'ConferenceRecordingStatusCallbackMethod': value.toJson(),
-    if (recordingStatusCallbackEvent case final value?) 'RecordingStatusCallbackEvent': value,
-    if (conferenceRecordingStatusCallbackEvent case final value?) 'ConferenceRecordingStatusCallbackEvent': value,
-    if (coaching case final value?) 'Coaching': value,
-    if (callSidToCoach case final value?) 'CallSidToCoach': value,
-    if (jitterBufferSize case final value?) 'JitterBufferSize': value,
-    if (byoc case final value?) 'Byoc': value,
-    if (callerId case final value?) 'CallerId': value,
-    if (callReason case final value?) 'CallReason': value,
-    if (recordingTrack case final value?) 'RecordingTrack': value,
-    if (recordingConfigurationId case final value?) 'RecordingConfigurationId': value,
-    if (timeLimit case final value?) 'TimeLimit': value,
-    if (machineDetection case final value?) 'MachineDetection': value,
-    if (machineDetectionTimeout case final value?) 'MachineDetectionTimeout': value,
-    if (machineDetectionSpeechThreshold case final value?) 'MachineDetectionSpeechThreshold': value,
-    if (machineDetectionSpeechEndThreshold case final value?) 'MachineDetectionSpeechEndThreshold': value,
-    if (machineDetectionSilenceTimeout case final value?) 'MachineDetectionSilenceTimeout': value,
-    if (amdStatusCallback case final value?) 'AmdStatusCallback': value,
-    if (amdStatusCallbackMethod case final value?) 'AmdStatusCallbackMethod': value.toJson(),
-    if (trim case final value?) 'Trim': value,
-    if (callToken case final value?) 'CallToken': value,
-    if (passports case final value?) 'Passports': value,
-    if (clientNotificationUrl case final value?) 'ClientNotificationUrl': value,
-    if (callerDisplayName case final value?) 'CallerDisplayName': value,
-    if (emergencyCallerPosition case final value?) 'EmergencyCallerPosition': value,
-    if (emergencyCallerLocation case final value?) 'EmergencyCallerLocation': value,
-    if (emergencyName case final value?) 'EmergencyName': value,
-    if (emergencyAddress case final value?) 'EmergencyAddress': value,
-    if (emergencyZipCode case final value?) 'EmergencyZipCode': value,
-    if (emergencyCity case final value?) 'EmergencyCity': value,
-    if (emergencyState case final value?) 'EmergencyState': value,
-    if (emergencyCountry case final value?) 'EmergencyCountry': value,
-  };
+        'From': from,
+        'To': to,
+        if (statusCallback case final value?) 'StatusCallback': value,
+        if (statusCallbackMethod case final value?)
+          'StatusCallbackMethod': value.toJson(),
+        if (statusCallbackEvent case final value?) 'StatusCallbackEvent': value,
+        if (label case final value?) 'Label': value,
+        if (timeout case final value?) 'Timeout': value,
+        if (record case final value?) 'Record': value,
+        if (muted case final value?) 'Muted': value,
+        if (beep case final value?) 'Beep': value,
+        if (startConferenceOnEnter case final value?)
+          'StartConferenceOnEnter': value,
+        if (endConferenceOnExit case final value?) 'EndConferenceOnExit': value,
+        if (waitUrl case final value?) 'WaitUrl': value,
+        if (waitMethod case final value?) 'WaitMethod': value.toJson(),
+        if (earlyMedia case final value?) 'EarlyMedia': value,
+        if (maxParticipants case final value?) 'MaxParticipants': value,
+        if (conferenceRecord case final value?) 'ConferenceRecord': value,
+        if (conferenceTrim case final value?) 'ConferenceTrim': value,
+        if (conferenceStatusCallback case final value?)
+          'ConferenceStatusCallback': value,
+        if (conferenceStatusCallbackMethod case final value?)
+          'ConferenceStatusCallbackMethod': value.toJson(),
+        if (conferenceStatusCallbackEvent case final value?)
+          'ConferenceStatusCallbackEvent': value,
+        if (recordingChannels case final value?) 'RecordingChannels': value,
+        if (recordingStatusCallback case final value?)
+          'RecordingStatusCallback': value,
+        if (recordingStatusCallbackMethod case final value?)
+          'RecordingStatusCallbackMethod': value.toJson(),
+        if (sipAuthUsername case final value?) 'SipAuthUsername': value,
+        if (sipAuthPassword case final value?) 'SipAuthPassword': value,
+        if (region case final value?) 'Region': value,
+        if (conferenceRecordingStatusCallback case final value?)
+          'ConferenceRecordingStatusCallback': value,
+        if (conferenceRecordingStatusCallbackMethod case final value?)
+          'ConferenceRecordingStatusCallbackMethod': value.toJson(),
+        if (recordingStatusCallbackEvent case final value?)
+          'RecordingStatusCallbackEvent': value,
+        if (conferenceRecordingStatusCallbackEvent case final value?)
+          'ConferenceRecordingStatusCallbackEvent': value,
+        if (coaching case final value?) 'Coaching': value,
+        if (callSidToCoach case final value?) 'CallSidToCoach': value,
+        if (jitterBufferSize case final value?) 'JitterBufferSize': value,
+        if (byoc case final value?) 'Byoc': value,
+        if (callerId case final value?) 'CallerId': value,
+        if (callReason case final value?) 'CallReason': value,
+        if (recordingTrack case final value?) 'RecordingTrack': value,
+        if (recordingConfigurationId case final value?)
+          'RecordingConfigurationId': value,
+        if (timeLimit case final value?) 'TimeLimit': value,
+        if (machineDetection case final value?) 'MachineDetection': value,
+        if (machineDetectionTimeout case final value?)
+          'MachineDetectionTimeout': value,
+        if (machineDetectionSpeechThreshold case final value?)
+          'MachineDetectionSpeechThreshold': value,
+        if (machineDetectionSpeechEndThreshold case final value?)
+          'MachineDetectionSpeechEndThreshold': value,
+        if (machineDetectionSilenceTimeout case final value?)
+          'MachineDetectionSilenceTimeout': value,
+        if (amdStatusCallback case final value?) 'AmdStatusCallback': value,
+        if (amdStatusCallbackMethod case final value?)
+          'AmdStatusCallbackMethod': value.toJson(),
+        if (trim case final value?) 'Trim': value,
+        if (callToken case final value?) 'CallToken': value,
+        if (passports case final value?) 'Passports': value,
+        if (clientNotificationUrl case final value?)
+          'ClientNotificationUrl': value,
+        if (callerDisplayName case final value?) 'CallerDisplayName': value,
+        if (emergencyCallerPosition case final value?)
+          'EmergencyCallerPosition': value,
+        if (emergencyCallerLocation case final value?)
+          'EmergencyCallerLocation': value,
+        if (emergencyName case final value?) 'EmergencyName': value,
+        if (emergencyAddress case final value?) 'EmergencyAddress': value,
+        if (emergencyZipCode case final value?) 'EmergencyZipCode': value,
+        if (emergencyCity case final value?) 'EmergencyCity': value,
+        if (emergencyState case final value?) 'EmergencyState': value,
+        if (emergencyCountry case final value?) 'EmergencyCountry': value,
+      };
 }

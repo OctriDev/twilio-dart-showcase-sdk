@@ -103,7 +103,8 @@ Future<ApiV2010AccountCallPayments> createCallsPayments(ClientConfig config,
   sdkValidatePattern('CallSid', callSid, '^CA[0-9a-fA-F]{32}\$');
   sdkValidateUri('StatusCallback', statusCallback);
 
-  return (await sdkRequest<ApiV2010AccountCallPayments>('POST',
+  return (await sdkRequest<ApiV2010AccountCallPayments>(
+          'POST',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Calls'
               '/${SdkUtils.pathSegment('CallSid', callSid)}/Payments.json',
@@ -130,7 +131,8 @@ Future<ApiV2010AccountCallPayments> createCallsPayments(ClientConfig config,
           },
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'createCallsPayments',
-          fromJsonRaw: (value) => ApiV2010AccountCallPayments.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiV2010AccountCallPayments.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -179,7 +181,8 @@ Future<ApiV2010AccountCallPayments> updateCallsPayments(ClientConfig config,
   sdkValidatePattern('Sid', sid, '^PK[0-9a-fA-F]{32}\$');
   sdkValidateUri('StatusCallback', statusCallback);
 
-  return (await sdkRequest<ApiV2010AccountCallPayments>('POST',
+  return (await sdkRequest<ApiV2010AccountCallPayments>(
+          'POST',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Calls'
               '/${SdkUtils.pathSegment('CallSid', callSid)}/Payments'
@@ -193,7 +196,8 @@ Future<ApiV2010AccountCallPayments> updateCallsPayments(ClientConfig config,
           },
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'updateCallsPayments',
-          fromJsonRaw: (value) => ApiV2010AccountCallPayments.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiV2010AccountCallPayments.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }

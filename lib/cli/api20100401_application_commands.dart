@@ -47,13 +47,19 @@ const List<DartCliCommand> api20100401ApplicationCommands = [
   DartCliCommand(
     name: 'delete-applications',
     summary: 'Delete the application by the specified application sid',
-    flags: [DartCliFlag('--account-sid', required: true), DartCliFlag('--sid', required: true)],
+    flags: [
+      DartCliFlag('--account-sid', required: true),
+      DartCliFlag('--sid', required: true)
+    ],
     run: _runDeleteApplications,
   ),
   DartCliCommand(
     name: 'fetch-applications',
     summary: 'Retrieves an application from an account by its SID.',
-    flags: [DartCliFlag('--account-sid', required: true), DartCliFlag('--sid', required: true)],
+    flags: [
+      DartCliFlag('--account-sid', required: true),
+      DartCliFlag('--sid', required: true)
+    ],
     run: _runFetchApplications,
   ),
   DartCliCommand(
@@ -83,109 +89,116 @@ const List<DartCliCommand> api20100401ApplicationCommands = [
   ),
 ];
 
-Future<void> _runCreateApplications(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.applications.create(
-      accountSid: arguments.requiredText('--account-sid'),
-      apiVersion: arguments.optionalText('--api-version'),
-      voiceUrl: arguments.optionalText('--voice-url'),
-      voiceMethod: arguments.optionalJson(
-        '--voice-method',
-        (json) => CreateApplicationsRequestBodyVoiceMethod.fromJson(json as String),
-      ),
-      voiceFallbackUrl: arguments.optionalText('--voice-fallback-url'),
-      voiceFallbackMethod: arguments.optionalJson(
-        '--voice-fallback-method',
-        (json) => CreateApplicationsRequestBodyVoiceFallbackMethod.fromJson(json as String),
-      ),
-      statusCallback: arguments.optionalText('--status-callback'),
-      statusCallbackMethod: arguments.optionalJson(
-        '--status-callback-method',
-        (json) => CreateApplicationsRequestBodyStatusCallbackMethod.fromJson(json as String),
-      ),
-      voiceCallerIdLookup: arguments.optionalBool('--voice-caller-id-lookup'),
-      smsUrl: arguments.optionalText('--sms-url'),
-      smsMethod: arguments.optionalJson(
-        '--sms-method',
-        (json) => CreateApplicationsRequestBodySmsMethod.fromJson(json as String),
-      ),
-      smsFallbackUrl: arguments.optionalText('--sms-fallback-url'),
-      smsFallbackMethod: arguments.optionalJson(
-        '--sms-fallback-method',
-        (json) => CreateApplicationsRequestBodySmsFallbackMethod.fromJson(json as String),
-      ),
-      smsStatusCallback: arguments.optionalText('--sms-status-callback'),
-      messageStatusCallback: arguments.optionalText('--message-status-callback'),
-      friendlyName: arguments.optionalText('--friendly-name'),
-      publicApplicationConnectEnabled: arguments.optionalBool('--public-application-connect-enabled'),
-    )
-  );
+Future<void> _runCreateApplications(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.applications.create(
+    accountSid: arguments.requiredText('--account-sid'),
+    apiVersion: arguments.optionalText('--api-version'),
+    voiceUrl: arguments.optionalText('--voice-url'),
+    voiceMethod: arguments.optionalJson(
+      '--voice-method',
+      (json) =>
+          CreateApplicationsRequestBodyVoiceMethod.fromJson(json as String),
+    ),
+    voiceFallbackUrl: arguments.optionalText('--voice-fallback-url'),
+    voiceFallbackMethod: arguments.optionalJson(
+      '--voice-fallback-method',
+      (json) => CreateApplicationsRequestBodyVoiceFallbackMethod.fromJson(
+          json as String),
+    ),
+    statusCallback: arguments.optionalText('--status-callback'),
+    statusCallbackMethod: arguments.optionalJson(
+      '--status-callback-method',
+      (json) => CreateApplicationsRequestBodyStatusCallbackMethod.fromJson(
+          json as String),
+    ),
+    voiceCallerIdLookup: arguments.optionalBool('--voice-caller-id-lookup'),
+    smsUrl: arguments.optionalText('--sms-url'),
+    smsMethod: arguments.optionalJson(
+      '--sms-method',
+      (json) => CreateApplicationsRequestBodySmsMethod.fromJson(json as String),
+    ),
+    smsFallbackUrl: arguments.optionalText('--sms-fallback-url'),
+    smsFallbackMethod: arguments.optionalJson(
+      '--sms-fallback-method',
+      (json) => CreateApplicationsRequestBodySmsFallbackMethod.fromJson(
+          json as String),
+    ),
+    smsStatusCallback: arguments.optionalText('--sms-status-callback'),
+    messageStatusCallback: arguments.optionalText('--message-status-callback'),
+    friendlyName: arguments.optionalText('--friendly-name'),
+    publicApplicationConnectEnabled:
+        arguments.optionalBool('--public-application-connect-enabled'),
+  ));
 }
 
-Future<void> _runListApplications(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.applications.list(
-      accountSid: arguments.requiredText('--account-sid'),
-      friendlyName: arguments.optionalText('--friendly-name'),
-      pageSize: arguments.optionalInt('--page-size'),
-      page: arguments.optionalInt('--page'),
-      pageToken: arguments.optionalText('--page-token'),
-    )
-  );
+Future<void> _runListApplications(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.applications.list(
+    accountSid: arguments.requiredText('--account-sid'),
+    friendlyName: arguments.optionalText('--friendly-name'),
+    pageSize: arguments.optionalInt('--page-size'),
+    page: arguments.optionalInt('--page'),
+    pageToken: arguments.optionalText('--page-token'),
+  ));
 }
 
-Future<void> _runDeleteApplications(DartCliArguments arguments, Twilio client) async {
+Future<void> _runDeleteApplications(
+    DartCliArguments arguments, Twilio client) async {
   await client.applications.delete(
     accountSid: arguments.requiredText('--account-sid'),
     sid: arguments.requiredText('--sid'),
   );
 }
 
-Future<void> _runFetchApplications(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.applications.fetch(
-      accountSid: arguments.requiredText('--account-sid'),
-      sid: arguments.requiredText('--sid'),
-    )
-  );
+Future<void> _runFetchApplications(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.applications.fetch(
+    accountSid: arguments.requiredText('--account-sid'),
+    sid: arguments.requiredText('--sid'),
+  ));
 }
 
-Future<void> _runUpdateApplications(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.applications.update(
-      accountSid: arguments.requiredText('--account-sid'),
-      sid: arguments.requiredText('--sid'),
-      friendlyName: arguments.optionalText('--friendly-name'),
-      apiVersion: arguments.optionalText('--api-version'),
-      voiceUrl: arguments.optionalText('--voice-url'),
-      voiceMethod: arguments.optionalJson(
-        '--voice-method',
-        (json) => UpdateApplicationsRequestBodyVoiceMethod.fromJson(json as String),
-      ),
-      voiceFallbackUrl: arguments.optionalText('--voice-fallback-url'),
-      voiceFallbackMethod: arguments.optionalJson(
-        '--voice-fallback-method',
-        (json) => UpdateApplicationsRequestBodyVoiceFallbackMethod.fromJson(json as String),
-      ),
-      statusCallback: arguments.optionalText('--status-callback'),
-      statusCallbackMethod: arguments.optionalJson(
-        '--status-callback-method',
-        (json) => UpdateApplicationsRequestBodyStatusCallbackMethod.fromJson(json as String),
-      ),
-      voiceCallerIdLookup: arguments.optionalBool('--voice-caller-id-lookup'),
-      smsUrl: arguments.optionalText('--sms-url'),
-      smsMethod: arguments.optionalJson(
-        '--sms-method',
-        (json) => UpdateApplicationsRequestBodySmsMethod.fromJson(json as String),
-      ),
-      smsFallbackUrl: arguments.optionalText('--sms-fallback-url'),
-      smsFallbackMethod: arguments.optionalJson(
-        '--sms-fallback-method',
-        (json) => UpdateApplicationsRequestBodySmsFallbackMethod.fromJson(json as String),
-      ),
-      smsStatusCallback: arguments.optionalText('--sms-status-callback'),
-      messageStatusCallback: arguments.optionalText('--message-status-callback'),
-      publicApplicationConnectEnabled: arguments.optionalBool('--public-application-connect-enabled'),
-    )
-  );
+Future<void> _runUpdateApplications(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.applications.update(
+    accountSid: arguments.requiredText('--account-sid'),
+    sid: arguments.requiredText('--sid'),
+    friendlyName: arguments.optionalText('--friendly-name'),
+    apiVersion: arguments.optionalText('--api-version'),
+    voiceUrl: arguments.optionalText('--voice-url'),
+    voiceMethod: arguments.optionalJson(
+      '--voice-method',
+      (json) =>
+          UpdateApplicationsRequestBodyVoiceMethod.fromJson(json as String),
+    ),
+    voiceFallbackUrl: arguments.optionalText('--voice-fallback-url'),
+    voiceFallbackMethod: arguments.optionalJson(
+      '--voice-fallback-method',
+      (json) => UpdateApplicationsRequestBodyVoiceFallbackMethod.fromJson(
+          json as String),
+    ),
+    statusCallback: arguments.optionalText('--status-callback'),
+    statusCallbackMethod: arguments.optionalJson(
+      '--status-callback-method',
+      (json) => UpdateApplicationsRequestBodyStatusCallbackMethod.fromJson(
+          json as String),
+    ),
+    voiceCallerIdLookup: arguments.optionalBool('--voice-caller-id-lookup'),
+    smsUrl: arguments.optionalText('--sms-url'),
+    smsMethod: arguments.optionalJson(
+      '--sms-method',
+      (json) => UpdateApplicationsRequestBodySmsMethod.fromJson(json as String),
+    ),
+    smsFallbackUrl: arguments.optionalText('--sms-fallback-url'),
+    smsFallbackMethod: arguments.optionalJson(
+      '--sms-fallback-method',
+      (json) => UpdateApplicationsRequestBodySmsFallbackMethod.fromJson(
+          json as String),
+    ),
+    smsStatusCallback: arguments.optionalText('--sms-status-callback'),
+    messageStatusCallback: arguments.optionalText('--message-status-callback'),
+    publicApplicationConnectEnabled:
+        arguments.optionalBool('--public-application-connect-enabled'),
+  ));
 }

@@ -49,48 +49,66 @@ class ListAuthorizedConnectAppsResponse implements SdkJsonModel {
     Object? start = sdkOmittedValue,
     Object? uri = sdkOmittedValue,
     Object? authorizedConnectApps = sdkOmittedValue,
-  }) => ListAuthorizedConnectAppsResponse(
-    end: identical(end, sdkOmittedValue) ? this.end : end as int?,
-    firstPageUri: identical(firstPageUri, sdkOmittedValue) ? this.firstPageUri : firstPageUri as String?,
-    nextPageUri: identical(nextPageUri, sdkOmittedValue) ? this.nextPageUri : nextPageUri as String?,
-    page: identical(page, sdkOmittedValue) ? this.page : page as int?,
-    pageSize: identical(pageSize, sdkOmittedValue) ? this.pageSize : pageSize as int?,
-    previousPageUri: identical(previousPageUri, sdkOmittedValue) ? this.previousPageUri : previousPageUri as String?,
-    start: identical(start, sdkOmittedValue) ? this.start : start as int?,
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-    authorizedConnectApps: identical(
-      authorizedConnectApps,
-      sdkOmittedValue,
-    ) ? this.authorizedConnectApps : authorizedConnectApps as List<ApiV2010AccountAuthorizedConnectApp>?,
-  );
+  }) =>
+      ListAuthorizedConnectAppsResponse(
+        end: identical(end, sdkOmittedValue) ? this.end : end as int?,
+        firstPageUri: identical(firstPageUri, sdkOmittedValue)
+            ? this.firstPageUri
+            : firstPageUri as String?,
+        nextPageUri: identical(nextPageUri, sdkOmittedValue)
+            ? this.nextPageUri
+            : nextPageUri as String?,
+        page: identical(page, sdkOmittedValue) ? this.page : page as int?,
+        pageSize: identical(pageSize, sdkOmittedValue)
+            ? this.pageSize
+            : pageSize as int?,
+        previousPageUri: identical(previousPageUri, sdkOmittedValue)
+            ? this.previousPageUri
+            : previousPageUri as String?,
+        start: identical(start, sdkOmittedValue) ? this.start : start as int?,
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+        authorizedConnectApps: identical(
+          authorizedConnectApps,
+          sdkOmittedValue,
+        )
+            ? this.authorizedConnectApps
+            : authorizedConnectApps
+                as List<ApiV2010AccountAuthorizedConnectApp>?,
+      );
 
-  factory ListAuthorizedConnectAppsResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListAuthorizedConnectAppsResponse(
-    end: (json['end'] as num?)?.toInt(),
-    firstPageUri: json['first_page_uri'] as String?,
-    nextPageUri: json['next_page_uri'] as String?,
-    page: (json['page'] as num?)?.toInt(),
-    pageSize: (json['page_size'] as num?)?.toInt(),
-    previousPageUri: json['previous_page_uri'] as String?,
-    start: (json['start'] as num?)?.toInt(),
-    uri: json['uri'] as String?,
-    authorizedConnectApps: (json['authorized_connect_apps'] as List?)?.map(
-      (e) => ApiV2010AccountAuthorizedConnectApp.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ListAuthorizedConnectAppsResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListAuthorizedConnectAppsResponse(
+            end: (json['end'] as num?)?.toInt(),
+            firstPageUri: json['first_page_uri'] as String?,
+            nextPageUri: json['next_page_uri'] as String?,
+            page: (json['page'] as num?)?.toInt(),
+            pageSize: (json['page_size'] as num?)?.toInt(),
+            previousPageUri: json['previous_page_uri'] as String?,
+            start: (json['start'] as num?)?.toInt(),
+            uri: json['uri'] as String?,
+            authorizedConnectApps: (json['authorized_connect_apps'] as List?)
+                ?.map((e) => ApiV2010AccountAuthorizedConnectApp.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (end case final value?) 'end': value,
-    if (firstPageUri case final value?) 'first_page_uri': value,
-    if (nextPageUri case final value?) 'next_page_uri': value,
-    if (page case final value?) 'page': value,
-    if (pageSize case final value?) 'page_size': value,
-    if (previousPageUri case final value?) 'previous_page_uri': value,
-    if (start case final value?) 'start': value,
-    if (uri case final value?) 'uri': value,
-    if (authorizedConnectApps case final value?) 'authorized_connect_apps': value.map((item) => item.toJson()).toList(),
-  };
+        if (end case final value?) 'end': value,
+        if (firstPageUri case final value?) 'first_page_uri': value,
+        if (nextPageUri case final value?) 'next_page_uri': value,
+        if (page case final value?) 'page': value,
+        if (pageSize case final value?) 'page_size': value,
+        if (previousPageUri case final value?) 'previous_page_uri': value,
+        if (start case final value?) 'start': value,
+        if (uri case final value?) 'uri': value,
+        if (authorizedConnectApps case final value?)
+          'authorized_connect_apps':
+              value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class ListAvailablePhoneNumbersResponse implements SdkJsonModel {
@@ -107,27 +125,36 @@ class ListAvailablePhoneNumbersResponse implements SdkJsonModel {
   ListAvailablePhoneNumbersResponse _copyWith({
     Object? countries = sdkOmittedValue,
     Object? uri = sdkOmittedValue,
-  }) => ListAvailablePhoneNumbersResponse(
-    countries: identical(
-      countries,
-      sdkOmittedValue,
-    ) ? this.countries : countries as List<ApiV2010AccountAvailablePhoneNumberCountry>?,
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-  );
+  }) =>
+      ListAvailablePhoneNumbersResponse(
+        countries: identical(
+          countries,
+          sdkOmittedValue,
+        )
+            ? this.countries
+            : countries as List<ApiV2010AccountAvailablePhoneNumberCountry>?,
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+      );
 
-  factory ListAvailablePhoneNumbersResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListAvailablePhoneNumbersResponse(
-    countries: (json['countries'] as List?)?.map(
-      (e) => ApiV2010AccountAvailablePhoneNumberCountry.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    uri: json['uri'] as String?,
-  ), json);
+  factory ListAvailablePhoneNumbersResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListAvailablePhoneNumbersResponse(
+            countries: (json['countries'] as List?)
+                ?.map((e) =>
+                    ApiV2010AccountAvailablePhoneNumberCountry.fromJson(
+                        e as Map<String, dynamic>))
+                .toList(),
+            uri: json['uri'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (countries case final value?) 'countries': value.map((item) => item.toJson()).toList(),
-    if (uri case final value?) 'uri': value,
-  };
+        if (countries case final value?)
+          'countries': value.map((item) => item.toJson()).toList(),
+        if (uri case final value?) 'uri': value,
+      };
 }
 
 class ListAvailablePhoneNumbersLocalResponse implements SdkJsonModel {
@@ -139,7 +166,9 @@ class ListAvailablePhoneNumbersLocalResponse implements SdkJsonModel {
   final String? previousPageUri;
   final int? start;
   final String? uri;
-  final List<ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberLocal>? availablePhoneNumbers;
+  final List<
+          ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberLocal>?
+      availablePhoneNumbers;
 
   const ListAvailablePhoneNumbersLocalResponse({
     this.end,
@@ -162,7 +191,8 @@ class ListAvailablePhoneNumbersLocalResponse implements SdkJsonModel {
     String? previousPageUri,
     int? start,
     String? uri,
-    List<ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberLocal>? availablePhoneNumbers,
+    List<ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberLocal>?
+        availablePhoneNumbers,
   }) get copyWith => _copyWith;
 
   ListAvailablePhoneNumbersLocalResponse _copyWith({
@@ -175,53 +205,71 @@ class ListAvailablePhoneNumbersLocalResponse implements SdkJsonModel {
     Object? start = sdkOmittedValue,
     Object? uri = sdkOmittedValue,
     Object? availablePhoneNumbers = sdkOmittedValue,
-  }) => ListAvailablePhoneNumbersLocalResponse(
-    end: identical(end, sdkOmittedValue) ? this.end : end as int?,
-    firstPageUri: identical(firstPageUri, sdkOmittedValue) ? this.firstPageUri : firstPageUri as String?,
-    nextPageUri: identical(nextPageUri, sdkOmittedValue) ? this.nextPageUri : nextPageUri as String?,
-    page: identical(page, sdkOmittedValue) ? this.page : page as int?,
-    pageSize: identical(pageSize, sdkOmittedValue) ? this.pageSize : pageSize as int?,
-    previousPageUri: identical(previousPageUri, sdkOmittedValue) ? this.previousPageUri : previousPageUri as String?,
-    start: identical(start, sdkOmittedValue) ? this.start : start as int?,
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-    availablePhoneNumbers: identical(
-      availablePhoneNumbers,
-      sdkOmittedValue,
-    )
-      ? this.availablePhoneNumbers
-      : availablePhoneNumbers as List<ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberLocal>?,
-  );
+  }) =>
+      ListAvailablePhoneNumbersLocalResponse(
+        end: identical(end, sdkOmittedValue) ? this.end : end as int?,
+        firstPageUri: identical(firstPageUri, sdkOmittedValue)
+            ? this.firstPageUri
+            : firstPageUri as String?,
+        nextPageUri: identical(nextPageUri, sdkOmittedValue)
+            ? this.nextPageUri
+            : nextPageUri as String?,
+        page: identical(page, sdkOmittedValue) ? this.page : page as int?,
+        pageSize: identical(pageSize, sdkOmittedValue)
+            ? this.pageSize
+            : pageSize as int?,
+        previousPageUri: identical(previousPageUri, sdkOmittedValue)
+            ? this.previousPageUri
+            : previousPageUri as String?,
+        start: identical(start, sdkOmittedValue) ? this.start : start as int?,
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+        availablePhoneNumbers: identical(
+          availablePhoneNumbers,
+          sdkOmittedValue,
+        )
+            ? this.availablePhoneNumbers
+            : availablePhoneNumbers as List<
+                ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberLocal>?,
+      );
 
-  factory ListAvailablePhoneNumbersLocalResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListAvailablePhoneNumbersLocalResponse(
-    end: (json['end'] as num?)?.toInt(),
-    firstPageUri: json['first_page_uri'] as String?,
-    nextPageUri: json['next_page_uri'] as String?,
-    page: (json['page'] as num?)?.toInt(),
-    pageSize: (json['page_size'] as num?)?.toInt(),
-    previousPageUri: json['previous_page_uri'] as String?,
-    start: (json['start'] as num?)?.toInt(),
-    uri: json['uri'] as String?,
-    availablePhoneNumbers: (json['available_phone_numbers'] as List?)?.map(
-      (e) => ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberLocal.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ListAvailablePhoneNumbersLocalResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListAvailablePhoneNumbersLocalResponse(
+            end: (json['end'] as num?)?.toInt(),
+            firstPageUri: json['first_page_uri'] as String?,
+            nextPageUri: json['next_page_uri'] as String?,
+            page: (json['page'] as num?)?.toInt(),
+            pageSize: (json['page_size'] as num?)?.toInt(),
+            previousPageUri: json['previous_page_uri'] as String?,
+            start: (json['start'] as num?)?.toInt(),
+            uri: json['uri'] as String?,
+            availablePhoneNumbers: (json['available_phone_numbers'] as List?)
+                ?.map((e) =>
+                    ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberLocal
+                        .fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (end case final value?) 'end': value,
-    if (firstPageUri case final value?) 'first_page_uri': value,
-    if (nextPageUri case final value?) 'next_page_uri': value,
-    if (page case final value?) 'page': value,
-    if (pageSize case final value?) 'page_size': value,
-    if (previousPageUri case final value?) 'previous_page_uri': value,
-    if (start case final value?) 'start': value,
-    if (uri case final value?) 'uri': value,
-    if (availablePhoneNumbers case final value?) 'available_phone_numbers': value.map((item) => item.toJson()).toList(),
-  };
+        if (end case final value?) 'end': value,
+        if (firstPageUri case final value?) 'first_page_uri': value,
+        if (nextPageUri case final value?) 'next_page_uri': value,
+        if (page case final value?) 'page': value,
+        if (pageSize case final value?) 'page_size': value,
+        if (previousPageUri case final value?) 'previous_page_uri': value,
+        if (start case final value?) 'start': value,
+        if (uri case final value?) 'uri': value,
+        if (availablePhoneNumbers case final value?)
+          'available_phone_numbers':
+              value.map((item) => item.toJson()).toList(),
+      };
 }
 
-class ListAvailablePhoneNumbersMachineToMachineResponse implements SdkJsonModel {
+class ListAvailablePhoneNumbersMachineToMachineResponse
+    implements SdkJsonModel {
   final int? end;
   final String? firstPageUri;
   final String? nextPageUri;
@@ -230,7 +278,9 @@ class ListAvailablePhoneNumbersMachineToMachineResponse implements SdkJsonModel 
   final String? previousPageUri;
   final int? start;
   final String? uri;
-  final List<ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberMachineToMachine>? availablePhoneNumbers;
+  final List<
+          ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberMachineToMachine>?
+      availablePhoneNumbers;
 
   const ListAvailablePhoneNumbersMachineToMachineResponse({
     this.end,
@@ -253,7 +303,8 @@ class ListAvailablePhoneNumbersMachineToMachineResponse implements SdkJsonModel 
     String? previousPageUri,
     int? start,
     String? uri,
-    List<ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberMachineToMachine>? availablePhoneNumbers,
+    List<ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberMachineToMachine>?
+        availablePhoneNumbers,
   }) get copyWith => _copyWith;
 
   ListAvailablePhoneNumbersMachineToMachineResponse _copyWith({
@@ -266,50 +317,67 @@ class ListAvailablePhoneNumbersMachineToMachineResponse implements SdkJsonModel 
     Object? start = sdkOmittedValue,
     Object? uri = sdkOmittedValue,
     Object? availablePhoneNumbers = sdkOmittedValue,
-  }) => ListAvailablePhoneNumbersMachineToMachineResponse(
-    end: identical(end, sdkOmittedValue) ? this.end : end as int?,
-    firstPageUri: identical(firstPageUri, sdkOmittedValue) ? this.firstPageUri : firstPageUri as String?,
-    nextPageUri: identical(nextPageUri, sdkOmittedValue) ? this.nextPageUri : nextPageUri as String?,
-    page: identical(page, sdkOmittedValue) ? this.page : page as int?,
-    pageSize: identical(pageSize, sdkOmittedValue) ? this.pageSize : pageSize as int?,
-    previousPageUri: identical(previousPageUri, sdkOmittedValue) ? this.previousPageUri : previousPageUri as String?,
-    start: identical(start, sdkOmittedValue) ? this.start : start as int?,
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-    availablePhoneNumbers: identical(
-      availablePhoneNumbers,
-      sdkOmittedValue,
-    )
-      ? this.availablePhoneNumbers
-      : availablePhoneNumbers as List<ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberMachineToMachine>?,
-  );
+  }) =>
+      ListAvailablePhoneNumbersMachineToMachineResponse(
+        end: identical(end, sdkOmittedValue) ? this.end : end as int?,
+        firstPageUri: identical(firstPageUri, sdkOmittedValue)
+            ? this.firstPageUri
+            : firstPageUri as String?,
+        nextPageUri: identical(nextPageUri, sdkOmittedValue)
+            ? this.nextPageUri
+            : nextPageUri as String?,
+        page: identical(page, sdkOmittedValue) ? this.page : page as int?,
+        pageSize: identical(pageSize, sdkOmittedValue)
+            ? this.pageSize
+            : pageSize as int?,
+        previousPageUri: identical(previousPageUri, sdkOmittedValue)
+            ? this.previousPageUri
+            : previousPageUri as String?,
+        start: identical(start, sdkOmittedValue) ? this.start : start as int?,
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+        availablePhoneNumbers: identical(
+          availablePhoneNumbers,
+          sdkOmittedValue,
+        )
+            ? this.availablePhoneNumbers
+            : availablePhoneNumbers as List<
+                ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberMachineToMachine>?,
+      );
 
-  factory ListAvailablePhoneNumbersMachineToMachineResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListAvailablePhoneNumbersMachineToMachineResponse(
-    end: (json['end'] as num?)?.toInt(),
-    firstPageUri: json['first_page_uri'] as String?,
-    nextPageUri: json['next_page_uri'] as String?,
-    page: (json['page'] as num?)?.toInt(),
-    pageSize: (json['page_size'] as num?)?.toInt(),
-    previousPageUri: json['previous_page_uri'] as String?,
-    start: (json['start'] as num?)?.toInt(),
-    uri: json['uri'] as String?,
-    availablePhoneNumbers: (json['available_phone_numbers'] as List?)?.map(
-      (e) => ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberMachineToMachine.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ListAvailablePhoneNumbersMachineToMachineResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListAvailablePhoneNumbersMachineToMachineResponse(
+            end: (json['end'] as num?)?.toInt(),
+            firstPageUri: json['first_page_uri'] as String?,
+            nextPageUri: json['next_page_uri'] as String?,
+            page: (json['page'] as num?)?.toInt(),
+            pageSize: (json['page_size'] as num?)?.toInt(),
+            previousPageUri: json['previous_page_uri'] as String?,
+            start: (json['start'] as num?)?.toInt(),
+            uri: json['uri'] as String?,
+            availablePhoneNumbers: (json['available_phone_numbers'] as List?)
+                ?.map((e) =>
+                    ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberMachineToMachine
+                        .fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (end case final value?) 'end': value,
-    if (firstPageUri case final value?) 'first_page_uri': value,
-    if (nextPageUri case final value?) 'next_page_uri': value,
-    if (page case final value?) 'page': value,
-    if (pageSize case final value?) 'page_size': value,
-    if (previousPageUri case final value?) 'previous_page_uri': value,
-    if (start case final value?) 'start': value,
-    if (uri case final value?) 'uri': value,
-    if (availablePhoneNumbers case final value?) 'available_phone_numbers': value.map((item) => item.toJson()).toList(),
-  };
+        if (end case final value?) 'end': value,
+        if (firstPageUri case final value?) 'first_page_uri': value,
+        if (nextPageUri case final value?) 'next_page_uri': value,
+        if (page case final value?) 'page': value,
+        if (pageSize case final value?) 'page_size': value,
+        if (previousPageUri case final value?) 'previous_page_uri': value,
+        if (start case final value?) 'start': value,
+        if (uri case final value?) 'uri': value,
+        if (availablePhoneNumbers case final value?)
+          'available_phone_numbers':
+              value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class ListAvailablePhoneNumbersMobileResponse implements SdkJsonModel {
@@ -321,7 +389,9 @@ class ListAvailablePhoneNumbersMobileResponse implements SdkJsonModel {
   final String? previousPageUri;
   final int? start;
   final String? uri;
-  final List<ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberMobile>? availablePhoneNumbers;
+  final List<
+          ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberMobile>?
+      availablePhoneNumbers;
 
   const ListAvailablePhoneNumbersMobileResponse({
     this.end,
@@ -344,7 +414,8 @@ class ListAvailablePhoneNumbersMobileResponse implements SdkJsonModel {
     String? previousPageUri,
     int? start,
     String? uri,
-    List<ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberMobile>? availablePhoneNumbers,
+    List<ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberMobile>?
+        availablePhoneNumbers,
   }) get copyWith => _copyWith;
 
   ListAvailablePhoneNumbersMobileResponse _copyWith({
@@ -357,50 +428,67 @@ class ListAvailablePhoneNumbersMobileResponse implements SdkJsonModel {
     Object? start = sdkOmittedValue,
     Object? uri = sdkOmittedValue,
     Object? availablePhoneNumbers = sdkOmittedValue,
-  }) => ListAvailablePhoneNumbersMobileResponse(
-    end: identical(end, sdkOmittedValue) ? this.end : end as int?,
-    firstPageUri: identical(firstPageUri, sdkOmittedValue) ? this.firstPageUri : firstPageUri as String?,
-    nextPageUri: identical(nextPageUri, sdkOmittedValue) ? this.nextPageUri : nextPageUri as String?,
-    page: identical(page, sdkOmittedValue) ? this.page : page as int?,
-    pageSize: identical(pageSize, sdkOmittedValue) ? this.pageSize : pageSize as int?,
-    previousPageUri: identical(previousPageUri, sdkOmittedValue) ? this.previousPageUri : previousPageUri as String?,
-    start: identical(start, sdkOmittedValue) ? this.start : start as int?,
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-    availablePhoneNumbers: identical(
-      availablePhoneNumbers,
-      sdkOmittedValue,
-    )
-      ? this.availablePhoneNumbers
-      : availablePhoneNumbers as List<ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberMobile>?,
-  );
+  }) =>
+      ListAvailablePhoneNumbersMobileResponse(
+        end: identical(end, sdkOmittedValue) ? this.end : end as int?,
+        firstPageUri: identical(firstPageUri, sdkOmittedValue)
+            ? this.firstPageUri
+            : firstPageUri as String?,
+        nextPageUri: identical(nextPageUri, sdkOmittedValue)
+            ? this.nextPageUri
+            : nextPageUri as String?,
+        page: identical(page, sdkOmittedValue) ? this.page : page as int?,
+        pageSize: identical(pageSize, sdkOmittedValue)
+            ? this.pageSize
+            : pageSize as int?,
+        previousPageUri: identical(previousPageUri, sdkOmittedValue)
+            ? this.previousPageUri
+            : previousPageUri as String?,
+        start: identical(start, sdkOmittedValue) ? this.start : start as int?,
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+        availablePhoneNumbers: identical(
+          availablePhoneNumbers,
+          sdkOmittedValue,
+        )
+            ? this.availablePhoneNumbers
+            : availablePhoneNumbers as List<
+                ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberMobile>?,
+      );
 
-  factory ListAvailablePhoneNumbersMobileResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListAvailablePhoneNumbersMobileResponse(
-    end: (json['end'] as num?)?.toInt(),
-    firstPageUri: json['first_page_uri'] as String?,
-    nextPageUri: json['next_page_uri'] as String?,
-    page: (json['page'] as num?)?.toInt(),
-    pageSize: (json['page_size'] as num?)?.toInt(),
-    previousPageUri: json['previous_page_uri'] as String?,
-    start: (json['start'] as num?)?.toInt(),
-    uri: json['uri'] as String?,
-    availablePhoneNumbers: (json['available_phone_numbers'] as List?)?.map(
-      (e) => ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberMobile.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ListAvailablePhoneNumbersMobileResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListAvailablePhoneNumbersMobileResponse(
+            end: (json['end'] as num?)?.toInt(),
+            firstPageUri: json['first_page_uri'] as String?,
+            nextPageUri: json['next_page_uri'] as String?,
+            page: (json['page'] as num?)?.toInt(),
+            pageSize: (json['page_size'] as num?)?.toInt(),
+            previousPageUri: json['previous_page_uri'] as String?,
+            start: (json['start'] as num?)?.toInt(),
+            uri: json['uri'] as String?,
+            availablePhoneNumbers: (json['available_phone_numbers'] as List?)
+                ?.map((e) =>
+                    ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberMobile
+                        .fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (end case final value?) 'end': value,
-    if (firstPageUri case final value?) 'first_page_uri': value,
-    if (nextPageUri case final value?) 'next_page_uri': value,
-    if (page case final value?) 'page': value,
-    if (pageSize case final value?) 'page_size': value,
-    if (previousPageUri case final value?) 'previous_page_uri': value,
-    if (start case final value?) 'start': value,
-    if (uri case final value?) 'uri': value,
-    if (availablePhoneNumbers case final value?) 'available_phone_numbers': value.map((item) => item.toJson()).toList(),
-  };
+        if (end case final value?) 'end': value,
+        if (firstPageUri case final value?) 'first_page_uri': value,
+        if (nextPageUri case final value?) 'next_page_uri': value,
+        if (page case final value?) 'page': value,
+        if (pageSize case final value?) 'page_size': value,
+        if (previousPageUri case final value?) 'previous_page_uri': value,
+        if (start case final value?) 'start': value,
+        if (uri case final value?) 'uri': value,
+        if (availablePhoneNumbers case final value?)
+          'available_phone_numbers':
+              value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class ListAvailablePhoneNumbersNationalResponse implements SdkJsonModel {
@@ -412,7 +500,9 @@ class ListAvailablePhoneNumbersNationalResponse implements SdkJsonModel {
   final String? previousPageUri;
   final int? start;
   final String? uri;
-  final List<ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberNational>? availablePhoneNumbers;
+  final List<
+          ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberNational>?
+      availablePhoneNumbers;
 
   const ListAvailablePhoneNumbersNationalResponse({
     this.end,
@@ -435,7 +525,8 @@ class ListAvailablePhoneNumbersNationalResponse implements SdkJsonModel {
     String? previousPageUri,
     int? start,
     String? uri,
-    List<ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberNational>? availablePhoneNumbers,
+    List<ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberNational>?
+        availablePhoneNumbers,
   }) get copyWith => _copyWith;
 
   ListAvailablePhoneNumbersNationalResponse _copyWith({
@@ -448,48 +539,65 @@ class ListAvailablePhoneNumbersNationalResponse implements SdkJsonModel {
     Object? start = sdkOmittedValue,
     Object? uri = sdkOmittedValue,
     Object? availablePhoneNumbers = sdkOmittedValue,
-  }) => ListAvailablePhoneNumbersNationalResponse(
-    end: identical(end, sdkOmittedValue) ? this.end : end as int?,
-    firstPageUri: identical(firstPageUri, sdkOmittedValue) ? this.firstPageUri : firstPageUri as String?,
-    nextPageUri: identical(nextPageUri, sdkOmittedValue) ? this.nextPageUri : nextPageUri as String?,
-    page: identical(page, sdkOmittedValue) ? this.page : page as int?,
-    pageSize: identical(pageSize, sdkOmittedValue) ? this.pageSize : pageSize as int?,
-    previousPageUri: identical(previousPageUri, sdkOmittedValue) ? this.previousPageUri : previousPageUri as String?,
-    start: identical(start, sdkOmittedValue) ? this.start : start as int?,
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-    availablePhoneNumbers: identical(
-      availablePhoneNumbers,
-      sdkOmittedValue,
-    )
-      ? this.availablePhoneNumbers
-      : availablePhoneNumbers as List<ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberNational>?,
-  );
+  }) =>
+      ListAvailablePhoneNumbersNationalResponse(
+        end: identical(end, sdkOmittedValue) ? this.end : end as int?,
+        firstPageUri: identical(firstPageUri, sdkOmittedValue)
+            ? this.firstPageUri
+            : firstPageUri as String?,
+        nextPageUri: identical(nextPageUri, sdkOmittedValue)
+            ? this.nextPageUri
+            : nextPageUri as String?,
+        page: identical(page, sdkOmittedValue) ? this.page : page as int?,
+        pageSize: identical(pageSize, sdkOmittedValue)
+            ? this.pageSize
+            : pageSize as int?,
+        previousPageUri: identical(previousPageUri, sdkOmittedValue)
+            ? this.previousPageUri
+            : previousPageUri as String?,
+        start: identical(start, sdkOmittedValue) ? this.start : start as int?,
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+        availablePhoneNumbers: identical(
+          availablePhoneNumbers,
+          sdkOmittedValue,
+        )
+            ? this.availablePhoneNumbers
+            : availablePhoneNumbers as List<
+                ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberNational>?,
+      );
 
-  factory ListAvailablePhoneNumbersNationalResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListAvailablePhoneNumbersNationalResponse(
-    end: (json['end'] as num?)?.toInt(),
-    firstPageUri: json['first_page_uri'] as String?,
-    nextPageUri: json['next_page_uri'] as String?,
-    page: (json['page'] as num?)?.toInt(),
-    pageSize: (json['page_size'] as num?)?.toInt(),
-    previousPageUri: json['previous_page_uri'] as String?,
-    start: (json['start'] as num?)?.toInt(),
-    uri: json['uri'] as String?,
-    availablePhoneNumbers: (json['available_phone_numbers'] as List?)?.map(
-      (e) => ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberNational.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ListAvailablePhoneNumbersNationalResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListAvailablePhoneNumbersNationalResponse(
+            end: (json['end'] as num?)?.toInt(),
+            firstPageUri: json['first_page_uri'] as String?,
+            nextPageUri: json['next_page_uri'] as String?,
+            page: (json['page'] as num?)?.toInt(),
+            pageSize: (json['page_size'] as num?)?.toInt(),
+            previousPageUri: json['previous_page_uri'] as String?,
+            start: (json['start'] as num?)?.toInt(),
+            uri: json['uri'] as String?,
+            availablePhoneNumbers: (json['available_phone_numbers'] as List?)
+                ?.map((e) =>
+                    ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberNational
+                        .fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (end case final value?) 'end': value,
-    if (firstPageUri case final value?) 'first_page_uri': value,
-    if (nextPageUri case final value?) 'next_page_uri': value,
-    if (page case final value?) 'page': value,
-    if (pageSize case final value?) 'page_size': value,
-    if (previousPageUri case final value?) 'previous_page_uri': value,
-    if (start case final value?) 'start': value,
-    if (uri case final value?) 'uri': value,
-    if (availablePhoneNumbers case final value?) 'available_phone_numbers': value.map((item) => item.toJson()).toList(),
-  };
+        if (end case final value?) 'end': value,
+        if (firstPageUri case final value?) 'first_page_uri': value,
+        if (nextPageUri case final value?) 'next_page_uri': value,
+        if (page case final value?) 'page': value,
+        if (pageSize case final value?) 'page_size': value,
+        if (previousPageUri case final value?) 'previous_page_uri': value,
+        if (start case final value?) 'start': value,
+        if (uri case final value?) 'uri': value,
+        if (availablePhoneNumbers case final value?)
+          'available_phone_numbers':
+              value.map((item) => item.toJson()).toList(),
+      };
 }

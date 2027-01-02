@@ -20,7 +20,8 @@ const List<DartCliCommand> api20100401AddOnResultCommands = [
   ),
   DartCliCommand(
     name: 'delete-recordings-add-on-results',
-    summary: 'Deletes an AddOnResult associated with a recording and purges all payloads belonging to that result.',
+    summary:
+        'Deletes an AddOnResult associated with a recording and purges all payloads belonging to that result.',
     flags: [
       DartCliFlag('--account-sid', required: true),
       DartCliFlag('--reference-sid', required: true),
@@ -42,17 +43,17 @@ const List<DartCliCommand> api20100401AddOnResultCommands = [
   ),
 ];
 
-Future<void> _runFetchRecordingsAddOnResults(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.recordings.addOnResults.fetch(
-      accountSid: arguments.requiredText('--account-sid'),
-      referenceSid: arguments.requiredText('--reference-sid'),
-      sid: arguments.requiredText('--sid'),
-    )
-  );
+Future<void> _runFetchRecordingsAddOnResults(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.recordings.addOnResults.fetch(
+    accountSid: arguments.requiredText('--account-sid'),
+    referenceSid: arguments.requiredText('--reference-sid'),
+    sid: arguments.requiredText('--sid'),
+  ));
 }
 
-Future<void> _runDeleteRecordingsAddOnResults(DartCliArguments arguments, Twilio client) async {
+Future<void> _runDeleteRecordingsAddOnResults(
+    DartCliArguments arguments, Twilio client) async {
   await client.recordings.addOnResults.delete(
     accountSid: arguments.requiredText('--account-sid'),
     referenceSid: arguments.requiredText('--reference-sid'),
@@ -60,14 +61,13 @@ Future<void> _runDeleteRecordingsAddOnResults(DartCliArguments arguments, Twilio
   );
 }
 
-Future<void> _runListRecordingsAddOnResults(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.recordings.addOnResults.list(
-      accountSid: arguments.requiredText('--account-sid'),
-      referenceSid: arguments.requiredText('--reference-sid'),
-      pageSize: arguments.optionalInt('--page-size'),
-      page: arguments.optionalInt('--page'),
-      pageToken: arguments.optionalText('--page-token'),
-    )
-  );
+Future<void> _runListRecordingsAddOnResults(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.recordings.addOnResults.list(
+    accountSid: arguments.requiredText('--account-sid'),
+    referenceSid: arguments.requiredText('--reference-sid'),
+    pageSize: arguments.optionalInt('--page-size'),
+    page: arguments.optionalInt('--page'),
+    pageToken: arguments.optionalText('--page-token'),
+  ));
 }

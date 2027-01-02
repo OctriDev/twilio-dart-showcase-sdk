@@ -37,7 +37,8 @@ Future<ApiV2010AccountCallUserDefinedMessageSubscription>
   sdkValidatePattern('CallSid', callSid, '^CA[0-9a-fA-F]{32}\$');
   sdkValidateUri('Callback', callback);
 
-  return (await sdkRequest<ApiV2010AccountCallUserDefinedMessageSubscription>('POST',
+  return (await sdkRequest<ApiV2010AccountCallUserDefinedMessageSubscription>(
+          'POST',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Calls'
               '/${SdkUtils.pathSegment('CallSid', callSid)}'
@@ -50,7 +51,9 @@ Future<ApiV2010AccountCallUserDefinedMessageSubscription>
           },
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'createCallUserDefinedMessageSubscription',
-          fromJsonRaw: (value) => ApiV2010AccountCallUserDefinedMessageSubscription.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountCallUserDefinedMessageSubscription.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -78,7 +81,8 @@ Future<void> deleteCallsUserDefinedMessageSubscriptions(ClientConfig config,
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^ZY[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Calls'
               '/${SdkUtils.pathSegment('CallSid', callSid)}'

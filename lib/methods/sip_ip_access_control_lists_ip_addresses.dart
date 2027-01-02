@@ -32,8 +32,10 @@ Future<ListSipIpAccessControlListsIpAddressesResponse>
         RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
-  validateLength('IpAccessControlListSid', ipAccessControlListSid, min: 34, max: 34);
-  sdkValidatePattern('IpAccessControlListSid', ipAccessControlListSid, '^AL[0-9a-fA-F]{32}\$');
+  validateLength('IpAccessControlListSid', ipAccessControlListSid,
+      min: 34, max: 34);
+  sdkValidatePattern(
+      'IpAccessControlListSid', ipAccessControlListSid, '^AL[0-9a-fA-F]{32}\$');
   if (pageSize != null) {
     validateRange('PageSize', pageSize, min: 1, max: 1000);
   }
@@ -41,7 +43,8 @@ Future<ListSipIpAccessControlListsIpAddressesResponse>
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListSipIpAccessControlListsIpAddressesResponse>('GET',
+  return (await sdkRequest<ListSipIpAccessControlListsIpAddressesResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/SIP'
               '/IpAccessControlLists'
@@ -50,7 +53,9 @@ Future<ListSipIpAccessControlListsIpAddressesResponse>
           config: config,
           query: {'PageSize': pageSize, 'Page': page, 'PageToken': pageToken},
           operationId: 'listSipIpAccessControlListsIpAddresses',
-          fromJsonRaw: (value) => ListSipIpAccessControlListsIpAddressesResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListSipIpAccessControlListsIpAddressesResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -70,55 +75,52 @@ Future<ListSipIpAccessControlListsIpAddressesResponse>
 ///   50, and the maximum is 1000.
 /// [page] The page index. This value is simply for client state.
 /// [pageToken] The page token. This is provided by the API.
-Stream<ApiV2010AccountSipSipIpAccessControlListSipIpAddress> listSipIpAccessControlListsIpAddressesPaginated(
-  ClientConfig config,
-  {
-    required String accountSid,
-    required String ipAccessControlListSid,
-    int? pageSize,
-    int? page,
-    String? pageToken,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in listSipIpAccessControlListsIpAddressesPages(
-      config,
-      accountSid: accountSid,
-      ipAccessControlListSid: ipAccessControlListSid,
-      pageSize: pageSize,
-      page: page,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  ) {
+Stream<ApiV2010AccountSipSipIpAccessControlListSipIpAddress>
+    listSipIpAccessControlListsIpAddressesPaginated(
+  ClientConfig config, {
+  required String accountSid,
+  required String ipAccessControlListSid,
+  int? pageSize,
+  int? page,
+  String? pageToken,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in listSipIpAccessControlListsIpAddressesPages(
+    config,
+    accountSid: accountSid,
+    ipAccessControlListSid: ipAccessControlListSid,
+    pageSize: pageSize,
+    page: page,
+    pageToken: pageToken,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listSipIpAccessControlListsIpAddressesPaginated], each with the answer it came in.
-Stream<SdkPage<ListSipIpAccessControlListsIpAddressesResponse, ApiV2010AccountSipSipIpAccessControlListSipIpAddress>> listSipIpAccessControlListsIpAddressesPages(
-  ClientConfig config,
-  {
-    required String accountSid,
-    required String ipAccessControlListSid,
-    int? pageSize,
-    int? page,
-    String? pageToken,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  var sdkResponse = await withRawResponse(
-    () => listSipIpAccessControlListsIpAddresses(
-      config,
-      accountSid: accountSid,
-      ipAccessControlListSid: ipAccessControlListSid,
-      pageSize: pageSize,
-      page: page,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  );
+Stream<
+        SdkPage<ListSipIpAccessControlListsIpAddressesResponse,
+            ApiV2010AccountSipSipIpAccessControlListSipIpAddress>>
+    listSipIpAccessControlListsIpAddressesPages(
+  ClientConfig config, {
+  required String accountSid,
+  required String ipAccessControlListSid,
+  int? pageSize,
+  int? page,
+  String? pageToken,
+  RequestOptions? requestOptions,
+}) async* {
+  var sdkResponse =
+      await withRawResponse(() => listSipIpAccessControlListsIpAddresses(
+            config,
+            accountSid: accountSid,
+            ipAccessControlListSid: ipAccessControlListSid,
+            pageSize: pageSize,
+            page: page,
+            pageToken: pageToken,
+            requestOptions: requestOptions,
+          ));
   while (true) {
     final sdkPage = sdkResponse.data;
     final sdkItems = sdkPage.ipAddresses ?? [];
@@ -126,12 +128,15 @@ Stream<SdkPage<ListSipIpAccessControlListsIpAddressesResponse, ApiV2010AccountSi
     final sdkHasMore = sdkNextUrl != null && sdkNextUrl.isNotEmpty;
     yield SdkPage(data: sdkPage, items: sdkItems, hasMore: sdkHasMore);
     if (!sdkHasMore) return;
-    sdkResponse = await sdkRequest<ListSipIpAccessControlListsIpAddressesResponse>(
+    sdkResponse =
+        await sdkRequest<ListSipIpAccessControlListsIpAddressesResponse>(
       'GET',
       sdkNextAddress(sdkResponse.url, sdkNextUrl),
       config: config,
       operationId: "listSipIpAccessControlListsIpAddresses",
-      fromJsonRaw: (value) => ListSipIpAccessControlListsIpAddressesResponse.fromJson(value as Map<String, dynamic>),
+      fromJsonRaw: (value) =>
+          ListSipIpAccessControlListsIpAddressesResponse.fromJson(
+              value as Map<String, dynamic>),
       options: requestOptions,
     );
   }
@@ -166,10 +171,14 @@ Future<ApiV2010AccountSipSipIpAccessControlListSipIpAddress>
         RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
-  validateLength('IpAccessControlListSid', ipAccessControlListSid, min: 34, max: 34);
-  sdkValidatePattern('IpAccessControlListSid', ipAccessControlListSid, '^AL[0-9a-fA-F]{32}\$');
+  validateLength('IpAccessControlListSid', ipAccessControlListSid,
+      min: 34, max: 34);
+  sdkValidatePattern(
+      'IpAccessControlListSid', ipAccessControlListSid, '^AL[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountSipSipIpAccessControlListSipIpAddress>('POST',
+  return (await sdkRequest<
+              ApiV2010AccountSipSipIpAccessControlListSipIpAddress>(
+          'POST',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/SIP'
               '/IpAccessControlLists'
@@ -183,7 +192,9 @@ Future<ApiV2010AccountSipSipIpAccessControlListSipIpAddress>
           },
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'createSipIpAccessControlListsIpAddresses',
-          fromJsonRaw: (value) => ApiV2010AccountSipSipIpAccessControlListSipIpAddress.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountSipSipIpAccessControlListSipIpAddress.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -209,12 +220,16 @@ Future<ApiV2010AccountSipSipIpAccessControlListSipIpAddress>
         RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
-  validateLength('IpAccessControlListSid', ipAccessControlListSid, min: 34, max: 34);
-  sdkValidatePattern('IpAccessControlListSid', ipAccessControlListSid, '^AL[0-9a-fA-F]{32}\$');
+  validateLength('IpAccessControlListSid', ipAccessControlListSid,
+      min: 34, max: 34);
+  sdkValidatePattern(
+      'IpAccessControlListSid', ipAccessControlListSid, '^AL[0-9a-fA-F]{32}\$');
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^IP[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountSipSipIpAccessControlListSipIpAddress>('GET',
+  return (await sdkRequest<
+              ApiV2010AccountSipSipIpAccessControlListSipIpAddress>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/SIP'
               '/IpAccessControlLists'
@@ -222,7 +237,9 @@ Future<ApiV2010AccountSipSipIpAccessControlListSipIpAddress>
               '/IpAddresses/${SdkUtils.pathSegment('Sid', sid)}.json',
           config: config,
           operationId: 'fetchSipIpAccessControlListsIpAddresses',
-          fromJsonRaw: (value) => ApiV2010AccountSipSipIpAccessControlListSipIpAddress.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountSipSipIpAccessControlListSipIpAddress.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -258,12 +275,16 @@ Future<ApiV2010AccountSipSipIpAccessControlListSipIpAddress>
         RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
-  validateLength('IpAccessControlListSid', ipAccessControlListSid, min: 34, max: 34);
-  sdkValidatePattern('IpAccessControlListSid', ipAccessControlListSid, '^AL[0-9a-fA-F]{32}\$');
+  validateLength('IpAccessControlListSid', ipAccessControlListSid,
+      min: 34, max: 34);
+  sdkValidatePattern(
+      'IpAccessControlListSid', ipAccessControlListSid, '^AL[0-9a-fA-F]{32}\$');
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^IP[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountSipSipIpAccessControlListSipIpAddress>('POST',
+  return (await sdkRequest<
+              ApiV2010AccountSipSipIpAccessControlListSipIpAddress>(
+          'POST',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/SIP'
               '/IpAccessControlLists'
@@ -277,7 +298,9 @@ Future<ApiV2010AccountSipSipIpAccessControlListSipIpAddress>
           },
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'updateSipIpAccessControlListsIpAddresses',
-          fromJsonRaw: (value) => ApiV2010AccountSipSipIpAccessControlListSipIpAddress.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountSipSipIpAccessControlListSipIpAddress.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -300,12 +323,15 @@ Future<void> deleteSipIpAccessControlListsIpAddresses(ClientConfig config,
     RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
-  validateLength('IpAccessControlListSid', ipAccessControlListSid, min: 34, max: 34);
-  sdkValidatePattern('IpAccessControlListSid', ipAccessControlListSid, '^AL[0-9a-fA-F]{32}\$');
+  validateLength('IpAccessControlListSid', ipAccessControlListSid,
+      min: 34, max: 34);
+  sdkValidatePattern(
+      'IpAccessControlListSid', ipAccessControlListSid, '^AL[0-9a-fA-F]{32}\$');
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^IP[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/SIP'
               '/IpAccessControlLists'

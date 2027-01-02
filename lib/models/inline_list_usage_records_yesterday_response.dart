@@ -49,59 +49,79 @@ class ListUsageRecordsYesterdayResponse implements SdkJsonModel {
     Object? start = sdkOmittedValue,
     Object? uri = sdkOmittedValue,
     Object? usageRecords = sdkOmittedValue,
-  }) => ListUsageRecordsYesterdayResponse(
-    end: identical(end, sdkOmittedValue) ? this.end : end as int?,
-    firstPageUri: identical(firstPageUri, sdkOmittedValue) ? this.firstPageUri : firstPageUri as String?,
-    nextPageUri: identical(nextPageUri, sdkOmittedValue) ? this.nextPageUri : nextPageUri as String?,
-    page: identical(page, sdkOmittedValue) ? this.page : page as int?,
-    pageSize: identical(pageSize, sdkOmittedValue) ? this.pageSize : pageSize as int?,
-    previousPageUri: identical(previousPageUri, sdkOmittedValue) ? this.previousPageUri : previousPageUri as String?,
-    start: identical(start, sdkOmittedValue) ? this.start : start as int?,
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-    usageRecords: identical(
-      usageRecords,
-      sdkOmittedValue,
-    ) ? this.usageRecords : usageRecords as List<ApiV2010AccountUsageUsageRecordUsageRecordYesterday>?,
-  );
+  }) =>
+      ListUsageRecordsYesterdayResponse(
+        end: identical(end, sdkOmittedValue) ? this.end : end as int?,
+        firstPageUri: identical(firstPageUri, sdkOmittedValue)
+            ? this.firstPageUri
+            : firstPageUri as String?,
+        nextPageUri: identical(nextPageUri, sdkOmittedValue)
+            ? this.nextPageUri
+            : nextPageUri as String?,
+        page: identical(page, sdkOmittedValue) ? this.page : page as int?,
+        pageSize: identical(pageSize, sdkOmittedValue)
+            ? this.pageSize
+            : pageSize as int?,
+        previousPageUri: identical(previousPageUri, sdkOmittedValue)
+            ? this.previousPageUri
+            : previousPageUri as String?,
+        start: identical(start, sdkOmittedValue) ? this.start : start as int?,
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+        usageRecords: identical(
+          usageRecords,
+          sdkOmittedValue,
+        )
+            ? this.usageRecords
+            : usageRecords
+                as List<ApiV2010AccountUsageUsageRecordUsageRecordYesterday>?,
+      );
 
-  factory ListUsageRecordsYesterdayResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListUsageRecordsYesterdayResponse(
-    end: (json['end'] as num?)?.toInt(),
-    firstPageUri: json['first_page_uri'] as String?,
-    nextPageUri: json['next_page_uri'] as String?,
-    page: (json['page'] as num?)?.toInt(),
-    pageSize: (json['page_size'] as num?)?.toInt(),
-    previousPageUri: json['previous_page_uri'] as String?,
-    start: (json['start'] as num?)?.toInt(),
-    uri: json['uri'] as String?,
-    usageRecords: (json['usage_records'] as List?)?.map(
-      (e) => ApiV2010AccountUsageUsageRecordUsageRecordYesterday.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ListUsageRecordsYesterdayResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListUsageRecordsYesterdayResponse(
+            end: (json['end'] as num?)?.toInt(),
+            firstPageUri: json['first_page_uri'] as String?,
+            nextPageUri: json['next_page_uri'] as String?,
+            page: (json['page'] as num?)?.toInt(),
+            pageSize: (json['page_size'] as num?)?.toInt(),
+            previousPageUri: json['previous_page_uri'] as String?,
+            start: (json['start'] as num?)?.toInt(),
+            uri: json['uri'] as String?,
+            usageRecords: (json['usage_records'] as List?)
+                ?.map((e) => ApiV2010AccountUsageUsageRecordUsageRecordYesterday
+                    .fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (end case final value?) 'end': value,
-    if (firstPageUri case final value?) 'first_page_uri': value,
-    if (nextPageUri case final value?) 'next_page_uri': value,
-    if (page case final value?) 'page': value,
-    if (pageSize case final value?) 'page_size': value,
-    if (previousPageUri case final value?) 'previous_page_uri': value,
-    if (start case final value?) 'start': value,
-    if (uri case final value?) 'uri': value,
-    if (usageRecords case final value?) 'usage_records': value.map((item) => item.toJson()).toList(),
-  };
+        if (end case final value?) 'end': value,
+        if (firstPageUri case final value?) 'first_page_uri': value,
+        if (nextPageUri case final value?) 'next_page_uri': value,
+        if (page case final value?) 'page': value,
+        if (pageSize case final value?) 'page_size': value,
+        if (previousPageUri case final value?) 'previous_page_uri': value,
+        if (start case final value?) 'start': value,
+        if (uri case final value?) 'uri': value,
+        if (usageRecords case final value?)
+          'usage_records': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class UpdateUsageTriggersRequestBody implements SdkJsonModel {
   /// The HTTP method we should use to call `callback_url`. Can be: `GET` or `POST` and the default is `POST`.
   final UpdateUsageTriggersRequestBodyCallbackMethod? callbackMethod;
+
   /// The URL we should call using `callback_method` when the trigger fires.
   final String? callbackUrl;
+
   /// A descriptive string that you create to describe the resource. It can be up to 64 characters long.
   final String? friendlyName;
 
-  const UpdateUsageTriggersRequestBody({this.callbackMethod, this.callbackUrl, this.friendlyName});
+  const UpdateUsageTriggersRequestBody(
+      {this.callbackMethod, this.callbackUrl, this.friendlyName});
 
   UpdateUsageTriggersRequestBody Function({
     UpdateUsageTriggersRequestBodyCallbackMethod? callbackMethod,
@@ -113,48 +133,64 @@ class UpdateUsageTriggersRequestBody implements SdkJsonModel {
     Object? callbackMethod = sdkOmittedValue,
     Object? callbackUrl = sdkOmittedValue,
     Object? friendlyName = sdkOmittedValue,
-  }) => UpdateUsageTriggersRequestBody(
-    callbackMethod: identical(
-      callbackMethod,
-      sdkOmittedValue,
-    ) ? this.callbackMethod : callbackMethod as UpdateUsageTriggersRequestBodyCallbackMethod?,
-    callbackUrl: identical(callbackUrl, sdkOmittedValue) ? this.callbackUrl : callbackUrl as String?,
-    friendlyName: identical(friendlyName, sdkOmittedValue) ? this.friendlyName : friendlyName as String?,
-  );
+  }) =>
+      UpdateUsageTriggersRequestBody(
+        callbackMethod: identical(
+          callbackMethod,
+          sdkOmittedValue,
+        )
+            ? this.callbackMethod
+            : callbackMethod as UpdateUsageTriggersRequestBodyCallbackMethod?,
+        callbackUrl: identical(callbackUrl, sdkOmittedValue)
+            ? this.callbackUrl
+            : callbackUrl as String?,
+        friendlyName: identical(friendlyName, sdkOmittedValue)
+            ? this.friendlyName
+            : friendlyName as String?,
+      );
 
   factory UpdateUsageTriggersRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UpdateUsageTriggersRequestBody(
-    callbackMethod: json['CallbackMethod'] != null
-      ? UpdateUsageTriggersRequestBodyCallbackMethod.fromJson(json['CallbackMethod'] as String)
-      : null,
-    callbackUrl: json['CallbackUrl'] as String?,
-    friendlyName: json['FriendlyName'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          UpdateUsageTriggersRequestBody(
+            callbackMethod: json['CallbackMethod'] != null
+                ? UpdateUsageTriggersRequestBodyCallbackMethod.fromJson(
+                    json['CallbackMethod'] as String)
+                : null,
+            callbackUrl: json['CallbackUrl'] as String?,
+            friendlyName: json['FriendlyName'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (callbackMethod case final value?) 'CallbackMethod': value.toJson(),
-    if (callbackUrl case final value?) 'CallbackUrl': value,
-    if (friendlyName case final value?) 'FriendlyName': value,
-  };
+        if (callbackMethod case final value?) 'CallbackMethod': value.toJson(),
+        if (callbackUrl case final value?) 'CallbackUrl': value,
+        if (friendlyName case final value?) 'FriendlyName': value,
+      };
 }
 
 class CreateUsageTriggersRequestBody implements SdkJsonModel {
   /// The URL we should call using `callback_method` when the trigger fires.
   final String callbackUrl;
+
   /// The usage value at which the trigger should fire. For convenience, you can use an offset value such as `+30` to
   /// specify a trigger_value that is 30 units more than the current usage value. Be sure to urlencode a `+` as `%2B`.
   final String triggerValue;
+
   /// The usage category that the trigger should watch. Use one of the supported [usage
   /// categories](https://www.twilio.com/docs/usage/api/usage-record#usage-categories) for this value.
   final String usageCategory;
+
   /// The HTTP method we should use to call `callback_url`. Can be: `GET` or `POST` and the default is `POST`.
   final CreateUsageTriggersRequestBodyCallbackMethod? callbackMethod;
+
   /// A descriptive string that you create to describe the resource. It can be up to 64 characters long.
   final String? friendlyName;
+
   /// The frequency of a recurring UsageTrigger. Can be: `daily`, `monthly`, or `yearly` for recurring triggers or empty
   /// for non-recurring triggers. A trigger will only fire once during each period. Recurring times are in GMT.
   final UsageTriggerEnumRecurring? recurring;
+
   /// The field in the [UsageRecord](https://www.twilio.com/docs/usage/api/usage-record) resource that fires the
   /// trigger. Can be: `count`, `usage`, or `price`, as described in the [UsageRecords
   /// documentation](https://www.twilio.com/docs/usage/api/usage-record#usage-count-price).
@@ -188,42 +224,69 @@ class CreateUsageTriggersRequestBody implements SdkJsonModel {
     Object? friendlyName = sdkOmittedValue,
     Object? recurring = sdkOmittedValue,
     Object? triggerBy = sdkOmittedValue,
-  }) => CreateUsageTriggersRequestBody(
-    callbackUrl: identical(callbackUrl, sdkOmittedValue) ? this.callbackUrl : callbackUrl as String,
-    triggerValue: identical(triggerValue, sdkOmittedValue) ? this.triggerValue : triggerValue as String,
-    usageCategory: identical(usageCategory, sdkOmittedValue) ? this.usageCategory : usageCategory as String,
-    callbackMethod: identical(
-      callbackMethod,
-      sdkOmittedValue,
-    ) ? this.callbackMethod : callbackMethod as CreateUsageTriggersRequestBodyCallbackMethod?,
-    friendlyName: identical(friendlyName, sdkOmittedValue) ? this.friendlyName : friendlyName as String?,
-    recurring: identical(recurring, sdkOmittedValue) ? this.recurring : recurring as UsageTriggerEnumRecurring?,
-    triggerBy: identical(triggerBy, sdkOmittedValue) ? this.triggerBy : triggerBy as UsageTriggerEnumTriggerField?,
-  );
+  }) =>
+      CreateUsageTriggersRequestBody(
+        callbackUrl: identical(callbackUrl, sdkOmittedValue)
+            ? this.callbackUrl
+            : callbackUrl as String,
+        triggerValue: identical(triggerValue, sdkOmittedValue)
+            ? this.triggerValue
+            : triggerValue as String,
+        usageCategory: identical(usageCategory, sdkOmittedValue)
+            ? this.usageCategory
+            : usageCategory as String,
+        callbackMethod: identical(
+          callbackMethod,
+          sdkOmittedValue,
+        )
+            ? this.callbackMethod
+            : callbackMethod as CreateUsageTriggersRequestBodyCallbackMethod?,
+        friendlyName: identical(friendlyName, sdkOmittedValue)
+            ? this.friendlyName
+            : friendlyName as String?,
+        recurring: identical(recurring, sdkOmittedValue)
+            ? this.recurring
+            : recurring as UsageTriggerEnumRecurring?,
+        triggerBy: identical(triggerBy, sdkOmittedValue)
+            ? this.triggerBy
+            : triggerBy as UsageTriggerEnumTriggerField?,
+      );
 
   factory CreateUsageTriggersRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateUsageTriggersRequestBody(
-    callbackUrl: sdkRequired<String>(json['CallbackUrl'] as String?, 'CallbackUrl'),
-    triggerValue: sdkRequired<String>(json['TriggerValue'] as String?, 'TriggerValue'),
-    usageCategory: sdkRequired<String>(json['UsageCategory'] as String?, 'UsageCategory'),
-    callbackMethod: json['CallbackMethod'] != null
-      ? CreateUsageTriggersRequestBodyCallbackMethod.fromJson(json['CallbackMethod'] as String)
-      : null,
-    friendlyName: json['FriendlyName'] as String?,
-    recurring: json['Recurring'] != null ? UsageTriggerEnumRecurring.fromJson(json['Recurring'] as String) : null,
-    triggerBy: json['TriggerBy'] != null ? UsageTriggerEnumTriggerField.fromJson(json['TriggerBy'] as String) : null,
-  ), json);
+      sdkKeepRawJson(
+          CreateUsageTriggersRequestBody(
+            callbackUrl: sdkRequired<String>(
+                json['CallbackUrl'] as String?, 'CallbackUrl'),
+            triggerValue: sdkRequired<String>(
+                json['TriggerValue'] as String?, 'TriggerValue'),
+            usageCategory: sdkRequired<String>(
+                json['UsageCategory'] as String?, 'UsageCategory'),
+            callbackMethod: json['CallbackMethod'] != null
+                ? CreateUsageTriggersRequestBodyCallbackMethod.fromJson(
+                    json['CallbackMethod'] as String)
+                : null,
+            friendlyName: json['FriendlyName'] as String?,
+            recurring: json['Recurring'] != null
+                ? UsageTriggerEnumRecurring.fromJson(
+                    json['Recurring'] as String)
+                : null,
+            triggerBy: json['TriggerBy'] != null
+                ? UsageTriggerEnumTriggerField.fromJson(
+                    json['TriggerBy'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'CallbackUrl': callbackUrl,
-    'TriggerValue': triggerValue,
-    'UsageCategory': usageCategory,
-    if (callbackMethod case final value?) 'CallbackMethod': value.toJson(),
-    if (friendlyName case final value?) 'FriendlyName': value,
-    if (recurring case final value?) 'Recurring': value.toJson(),
-    if (triggerBy case final value?) 'TriggerBy': value.toJson(),
-  };
+        'CallbackUrl': callbackUrl,
+        'TriggerValue': triggerValue,
+        'UsageCategory': usageCategory,
+        if (callbackMethod case final value?) 'CallbackMethod': value.toJson(),
+        if (friendlyName case final value?) 'FriendlyName': value,
+        if (recurring case final value?) 'Recurring': value.toJson(),
+        if (triggerBy case final value?) 'TriggerBy': value.toJson(),
+      };
 }
 
 class ListUsageTriggersResponse implements SdkJsonModel {
@@ -271,57 +334,75 @@ class ListUsageTriggersResponse implements SdkJsonModel {
     Object? start = sdkOmittedValue,
     Object? uri = sdkOmittedValue,
     Object? usageTriggers = sdkOmittedValue,
-  }) => ListUsageTriggersResponse(
-    end: identical(end, sdkOmittedValue) ? this.end : end as int?,
-    firstPageUri: identical(firstPageUri, sdkOmittedValue) ? this.firstPageUri : firstPageUri as String?,
-    nextPageUri: identical(nextPageUri, sdkOmittedValue) ? this.nextPageUri : nextPageUri as String?,
-    page: identical(page, sdkOmittedValue) ? this.page : page as int?,
-    pageSize: identical(pageSize, sdkOmittedValue) ? this.pageSize : pageSize as int?,
-    previousPageUri: identical(previousPageUri, sdkOmittedValue) ? this.previousPageUri : previousPageUri as String?,
-    start: identical(start, sdkOmittedValue) ? this.start : start as int?,
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-    usageTriggers: identical(
-      usageTriggers,
-      sdkOmittedValue,
-    ) ? this.usageTriggers : usageTriggers as List<ApiV2010AccountUsageUsageTrigger>?,
-  );
+  }) =>
+      ListUsageTriggersResponse(
+        end: identical(end, sdkOmittedValue) ? this.end : end as int?,
+        firstPageUri: identical(firstPageUri, sdkOmittedValue)
+            ? this.firstPageUri
+            : firstPageUri as String?,
+        nextPageUri: identical(nextPageUri, sdkOmittedValue)
+            ? this.nextPageUri
+            : nextPageUri as String?,
+        page: identical(page, sdkOmittedValue) ? this.page : page as int?,
+        pageSize: identical(pageSize, sdkOmittedValue)
+            ? this.pageSize
+            : pageSize as int?,
+        previousPageUri: identical(previousPageUri, sdkOmittedValue)
+            ? this.previousPageUri
+            : previousPageUri as String?,
+        start: identical(start, sdkOmittedValue) ? this.start : start as int?,
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+        usageTriggers: identical(
+          usageTriggers,
+          sdkOmittedValue,
+        )
+            ? this.usageTriggers
+            : usageTriggers as List<ApiV2010AccountUsageUsageTrigger>?,
+      );
 
-  factory ListUsageTriggersResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListUsageTriggersResponse(
-    end: (json['end'] as num?)?.toInt(),
-    firstPageUri: json['first_page_uri'] as String?,
-    nextPageUri: json['next_page_uri'] as String?,
-    page: (json['page'] as num?)?.toInt(),
-    pageSize: (json['page_size'] as num?)?.toInt(),
-    previousPageUri: json['previous_page_uri'] as String?,
-    start: (json['start'] as num?)?.toInt(),
-    uri: json['uri'] as String?,
-    usageTriggers: (json['usage_triggers'] as List?)?.map(
-      (e) => ApiV2010AccountUsageUsageTrigger.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ListUsageTriggersResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListUsageTriggersResponse(
+            end: (json['end'] as num?)?.toInt(),
+            firstPageUri: json['first_page_uri'] as String?,
+            nextPageUri: json['next_page_uri'] as String?,
+            page: (json['page'] as num?)?.toInt(),
+            pageSize: (json['page_size'] as num?)?.toInt(),
+            previousPageUri: json['previous_page_uri'] as String?,
+            start: (json['start'] as num?)?.toInt(),
+            uri: json['uri'] as String?,
+            usageTriggers: (json['usage_triggers'] as List?)
+                ?.map((e) => ApiV2010AccountUsageUsageTrigger.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (end case final value?) 'end': value,
-    if (firstPageUri case final value?) 'first_page_uri': value,
-    if (nextPageUri case final value?) 'next_page_uri': value,
-    if (page case final value?) 'page': value,
-    if (pageSize case final value?) 'page_size': value,
-    if (previousPageUri case final value?) 'previous_page_uri': value,
-    if (start case final value?) 'start': value,
-    if (uri case final value?) 'uri': value,
-    if (usageTriggers case final value?) 'usage_triggers': value.map((item) => item.toJson()).toList(),
-  };
+        if (end case final value?) 'end': value,
+        if (firstPageUri case final value?) 'first_page_uri': value,
+        if (nextPageUri case final value?) 'next_page_uri': value,
+        if (page case final value?) 'page': value,
+        if (pageSize case final value?) 'page_size': value,
+        if (previousPageUri case final value?) 'previous_page_uri': value,
+        if (start case final value?) 'start': value,
+        if (uri case final value?) 'uri': value,
+        if (usageTriggers case final value?)
+          'usage_triggers': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class CreateCallsUserDefinedMessagesRequestBody implements SdkJsonModel {
   /// The User Defined Message in the form of URL-encoded JSON string.
   final String content;
+
   /// A unique string value to identify API call. This should be a unique string value per API call and can be a
   /// randomly generated.
   final String? idempotencyKey;
 
-  const CreateCallsUserDefinedMessagesRequestBody({required this.content, this.idempotencyKey});
+  const CreateCallsUserDefinedMessagesRequestBody(
+      {required this.content, this.idempotencyKey});
 
   CreateCallsUserDefinedMessagesRequestBody Function({
     String content,
@@ -331,35 +412,47 @@ class CreateCallsUserDefinedMessagesRequestBody implements SdkJsonModel {
   CreateCallsUserDefinedMessagesRequestBody _copyWith({
     Object? content = sdkOmittedValue,
     Object? idempotencyKey = sdkOmittedValue,
-  }) => CreateCallsUserDefinedMessagesRequestBody(
-    content: identical(content, sdkOmittedValue) ? this.content : content as String,
-    idempotencyKey: identical(idempotencyKey, sdkOmittedValue) ? this.idempotencyKey : idempotencyKey as String?,
-  );
+  }) =>
+      CreateCallsUserDefinedMessagesRequestBody(
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as String,
+        idempotencyKey: identical(idempotencyKey, sdkOmittedValue)
+            ? this.idempotencyKey
+            : idempotencyKey as String?,
+      );
 
-  factory CreateCallsUserDefinedMessagesRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateCallsUserDefinedMessagesRequestBody(
-    content: sdkRequired<String>(json['Content'] as String?, 'Content'),
-    idempotencyKey: json['IdempotencyKey'] as String?,
-  ), json);
+  factory CreateCallsUserDefinedMessagesRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateCallsUserDefinedMessagesRequestBody(
+            content: sdkRequired<String>(json['Content'] as String?, 'Content'),
+            idempotencyKey: json['IdempotencyKey'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'Content': content,
-    if (idempotencyKey case final value?) 'IdempotencyKey': value,
-  };
+        'Content': content,
+        if (idempotencyKey case final value?) 'IdempotencyKey': value,
+      };
 }
 
-class CreateCallUserDefinedMessageSubscriptionRequestBody implements SdkJsonModel {
+class CreateCallUserDefinedMessageSubscriptionRequestBody
+    implements SdkJsonModel {
   /// The URL we should call using the `method` to send user defined events to your application. URLs must contain a
   /// valid hostname (underscores are not permitted).
   final String callback;
+
   /// A unique string value to identify API call. This should be a unique string value per API call and can be a
   /// randomly generated.
   final String? idempotencyKey;
+
   /// The HTTP method Twilio will use when requesting the above `Url`. Either `GET` or `POST`. Default is `POST`.
   final CreateCallUserDefinedMessageSubscriptionRequestBodyMethod? method;
 
-  const CreateCallUserDefinedMessageSubscriptionRequestBody({required this.callback, this.idempotencyKey, this.method});
+  const CreateCallUserDefinedMessageSubscriptionRequestBody(
+      {required this.callback, this.idempotencyKey, this.method});
 
   CreateCallUserDefinedMessageSubscriptionRequestBody Function({
     String callback,
@@ -371,28 +464,41 @@ class CreateCallUserDefinedMessageSubscriptionRequestBody implements SdkJsonMode
     Object? callback = sdkOmittedValue,
     Object? idempotencyKey = sdkOmittedValue,
     Object? method = sdkOmittedValue,
-  }) => CreateCallUserDefinedMessageSubscriptionRequestBody(
-    callback: identical(callback, sdkOmittedValue) ? this.callback : callback as String,
-    idempotencyKey: identical(idempotencyKey, sdkOmittedValue) ? this.idempotencyKey : idempotencyKey as String?,
-    method: identical(
-      method,
-      sdkOmittedValue,
-    ) ? this.method : method as CreateCallUserDefinedMessageSubscriptionRequestBodyMethod?,
-  );
+  }) =>
+      CreateCallUserDefinedMessageSubscriptionRequestBody(
+        callback: identical(callback, sdkOmittedValue)
+            ? this.callback
+            : callback as String,
+        idempotencyKey: identical(idempotencyKey, sdkOmittedValue)
+            ? this.idempotencyKey
+            : idempotencyKey as String?,
+        method: identical(
+          method,
+          sdkOmittedValue,
+        )
+            ? this.method
+            : method
+                as CreateCallUserDefinedMessageSubscriptionRequestBodyMethod?,
+      );
 
-  factory CreateCallUserDefinedMessageSubscriptionRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateCallUserDefinedMessageSubscriptionRequestBody(
-    callback: sdkRequired<String>(json['Callback'] as String?, 'Callback'),
-    idempotencyKey: json['IdempotencyKey'] as String?,
-    method: json['Method'] != null
-      ? CreateCallUserDefinedMessageSubscriptionRequestBodyMethod.fromJson(json['Method'] as String)
-      : null,
-  ), json);
+  factory CreateCallUserDefinedMessageSubscriptionRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateCallUserDefinedMessageSubscriptionRequestBody(
+            callback:
+                sdkRequired<String>(json['Callback'] as String?, 'Callback'),
+            idempotencyKey: json['IdempotencyKey'] as String?,
+            method: json['Method'] != null
+                ? CreateCallUserDefinedMessageSubscriptionRequestBodyMethod
+                    .fromJson(json['Method'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'Callback': callback,
-    if (idempotencyKey case final value?) 'IdempotencyKey': value,
-    if (method case final value?) 'Method': value.toJson(),
-  };
+        'Callback': callback,
+        if (idempotencyKey case final value?) 'IdempotencyKey': value,
+        if (method case final value?) 'Method': value.toJson(),
+      };
 }

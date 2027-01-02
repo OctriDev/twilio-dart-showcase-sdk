@@ -20,7 +20,8 @@ const List<DartCliCommand> api20100401CredentialListMappingCommands = [
   ),
   DartCliCommand(
     name: 'list-sip-domains-credential-list-mappings',
-    summary: 'Lists credential list mappings for a specified SIP domain and account.',
+    summary:
+        'Lists credential list mappings for a specified SIP domain and account.',
     flags: [
       DartCliFlag('--account-sid', required: true),
       DartCliFlag('--domain-sid', required: true),
@@ -32,7 +33,8 @@ const List<DartCliCommand> api20100401CredentialListMappingCommands = [
   ),
   DartCliCommand(
     name: 'fetch-sip-domains-credential-list-mappings',
-    summary: 'Retrieves a credential list mapping for a SIP domain in an account.',
+    summary:
+        'Retrieves a credential list mapping for a SIP domain in an account.',
     flags: [
       DartCliFlag('--account-sid', required: true),
       DartCliFlag('--domain-sid', required: true),
@@ -52,39 +54,37 @@ const List<DartCliCommand> api20100401CredentialListMappingCommands = [
   ),
 ];
 
-Future<void> _runCreateSipDomainsCredentialListMappings(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.sip.domains.credentialListMappings.create(
-      accountSid: arguments.requiredText('--account-sid'),
-      domainSid: arguments.requiredText('--domain-sid'),
-      credentialListSid: arguments.requiredText('--credential-list-sid'),
-    )
-  );
+Future<void> _runCreateSipDomainsCredentialListMappings(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.sip.domains.credentialListMappings.create(
+    accountSid: arguments.requiredText('--account-sid'),
+    domainSid: arguments.requiredText('--domain-sid'),
+    credentialListSid: arguments.requiredText('--credential-list-sid'),
+  ));
 }
 
-Future<void> _runListSipDomainsCredentialListMappings(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.sip.domains.credentialListMappings.list(
-      accountSid: arguments.requiredText('--account-sid'),
-      domainSid: arguments.requiredText('--domain-sid'),
-      pageSize: arguments.optionalInt('--page-size'),
-      page: arguments.optionalInt('--page'),
-      pageToken: arguments.optionalText('--page-token'),
-    )
-  );
+Future<void> _runListSipDomainsCredentialListMappings(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.sip.domains.credentialListMappings.list(
+    accountSid: arguments.requiredText('--account-sid'),
+    domainSid: arguments.requiredText('--domain-sid'),
+    pageSize: arguments.optionalInt('--page-size'),
+    page: arguments.optionalInt('--page'),
+    pageToken: arguments.optionalText('--page-token'),
+  ));
 }
 
-Future<void> _runFetchSipDomainsCredentialListMappings(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.sip.domains.credentialListMappings.fetch(
-      accountSid: arguments.requiredText('--account-sid'),
-      domainSid: arguments.requiredText('--domain-sid'),
-      sid: arguments.requiredText('--sid'),
-    )
-  );
+Future<void> _runFetchSipDomainsCredentialListMappings(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.sip.domains.credentialListMappings.fetch(
+    accountSid: arguments.requiredText('--account-sid'),
+    domainSid: arguments.requiredText('--domain-sid'),
+    sid: arguments.requiredText('--sid'),
+  ));
 }
 
-Future<void> _runDeleteSipDomainsCredentialListMappings(DartCliArguments arguments, Twilio client) async {
+Future<void> _runDeleteSipDomainsCredentialListMappings(
+    DartCliArguments arguments, Twilio client) async {
   await client.sip.domains.credentialListMappings.delete(
     accountSid: arguments.requiredText('--account-sid'),
     domainSid: arguments.requiredText('--domain-sid'),

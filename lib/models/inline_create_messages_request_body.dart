@@ -8,69 +8,88 @@ class CreateMessagesRequestBody implements SdkJsonModel {
   /// The recipient's phone number in [E.164](https://www.twilio.com/docs/glossary/what-e164) format (for SMS/MMS) or
   /// [channel address](https://www.twilio.com/docs/messaging/channels), e.g. `whatsapp:+15552229999`.
   final String to;
+
   /// The URL of the endpoint to which Twilio sends [Message status callback
   /// requests](https://www.twilio.com/docs/sms/api/message-resource#twilios-request-to-the-statuscallback-url). URL
   /// must contain a valid hostname and underscores are not allowed. If you include this parameter with the
   /// `messaging_service_sid`, Twilio uses this URL instead of the Status Callback URL of the [Messaging
   /// Service](https://www.twilio.com/docs/messaging/api/service-resource).
   final String? statusCallback;
+
   /// The SID of the associated [TwiML Application](https://www.twilio.com/docs/usage/api/applications). [Message status
   /// callback requests](https://www.twilio.com/docs/sms/api/message-resource#twilios-request-to-the-statuscallback-url)
   /// are sent to the TwiML App's `message_status_callback` URL. Note that the `status_callback` parameter of a request
   /// takes priority over the `application_sid` parameter; if both are included `application_sid` is ignored.
   final String? applicationSid;
+
   /// [OBSOLETE] This parameter will no longer have any effect as of 2024-06-03.
   final double? maxPrice;
+
   /// Boolean indicating whether or not you intend to provide delivery confirmation feedback to Twilio (used in
   /// conjunction with the [Message Feedback
   /// subresource](https://www.twilio.com/docs/sms/api/message-feedback-resource)). Default value is `false`.
   final bool? provideFeedback;
+
   /// Total number of attempts made (including this request) to send the message regardless of the provider used
   final int? attempt;
+
   /// The maximum length in seconds that the Message can remain in Twilio's outgoing message queue. If a queued Message
   /// exceeds the `validity_period`, the Message is not sent. Accepted values are integers from `1` to `36000`. Default
   /// value is `36000`. A `validity_period` greater than `5` is recommended. [Learn more about the validity
   /// period](https://www.twilio.com/blog/take-more-control-of-outbound-messages-using-validity-period-html)
   final int? validityPeriod;
+
   /// Reserved
   final bool? forceDelivery;
+
   /// Determines if the message content can be stored or redacted based on privacy settings
   final MessageEnumContentRetention? contentRetention;
+
   /// Determines if the address can be stored or obfuscated based on privacy settings
   final MessageEnumAddressRetention? addressRetention;
+
   /// Whether to detect Unicode characters that have a similar GSM-7 character and replace them. Can be: `true` or
   /// `false`.
   final bool? smartEncoded;
+
   /// Rich actions for non-SMS/MMS channels. Used for [sending location in WhatsApp
   /// messages](https://www.twilio.com/docs/whatsapp/message-features#location-messages-with-whatsapp).
   final List<String>? persistentAction;
   final MessageEnumTrafficType? trafficType;
+
   /// For Messaging Services with [Link Shortening
   /// configured](https://www.twilio.com/docs/messaging/features/link-shortening) only: A Boolean indicating whether or
   /// not Twilio should shorten links in the `body` of the Message. Default value is `false`. If `true`, the
   /// `messaging_service_sid` parameter must also be provided.
   final bool? shortenUrls;
+
   /// For Messaging Services only: Include this parameter with a value of `fixed` in conjuction with the `send_time`
   /// parameter in order to [schedule a Message](https://www.twilio.com/docs/messaging/features/message-scheduling).
   final MessageEnumScheduleType? scheduleType;
+
   /// The time that Twilio will send the message. Must be in ISO 8601 format.
   final String? sendAt;
+
   /// If set to `true`, Twilio delivers the message as a single MMS message, regardless of the presence of media.
   final bool? sendAsMms;
+
   /// For [Content Editor/API](https://www.twilio.com/docs/content) only: Key-value pairs of [Template
   /// variables](https://www.twilio.com/docs/content/using-variables-with-content-api) and their substitution values.
   /// `content_sid` parameter must also be provided. If values are not defined in the `content_variables` parameter, the
   /// [Template's default placeholder
   /// values](https://www.twilio.com/docs/content/content-api-resources#create-templates) are used.
   final String? contentVariables;
+
   /// Specifies the purpose or use case of the outbound communication. This parameter is used by Twilio's [Traffic
   /// Shaping](https://www.twilio.com/docs/messaging/features/traffic-shaping) and [Compliance
   /// Toolkit](https://www.twilio.com/docs/messaging/features/compliance-toolkit) products. Possible values include:
   /// `otp`, `notifications`, `marketing`, `fraud`, `security`, `customercare`, `delivery`, `education`, `polling`,
   /// `announcements`, and `events`.
   final String? messageIntent;
+
   /// Include this parameter with a value of `disable` to skip any kind of risk check on the respective message request.
   final MessageEnumRiskCheck? riskCheck;
+
   /// The sender's Twilio phone number (in [E.164](https://en.wikipedia.org/wiki/E.164) format), [alphanumeric sender
   /// ID](https://www.twilio.com/docs/sms/quickstart), [Wireless
   /// SIM](https://www.twilio.com/docs/iot/wireless/programmable-wireless-send-machine-machine-sms-commands), [short
@@ -80,6 +99,7 @@ class CreateMessagesRequestBody implements SdkJsonModel {
   /// are using `messaging_service_sid`, this parameter can be empty (Twilio assigns a `from` value from the Messaging
   /// Service's Sender Pool) or you can provide a specific sender from your Sender Pool.
   final String? from;
+
   /// A fallback SMS sender to use when the recipient cannot be reached over RCS. This parameter may only be used when
   /// also providing a [Messaging Service](https://twilio.com/docs/messaging/services) containing an RCS sender. The
   /// fallback SMS sender must be either a Twilio phone number (in [E.164](https://en.wikipedia.org/wiki/E.164) format),
@@ -87,17 +107,20 @@ class CreateMessagesRequestBody implements SdkJsonModel {
   /// code](https://www.twilio.com/en-us/messaging/channels/sms/short-codes), hosted within Twilio and belong to the
   /// Account creating the Message.
   final String? fallbackFrom;
+
   /// The SID of the [Messaging Service](https://www.twilio.com/docs/messaging/services) you want to associate with the
   /// Message. When this parameter is provided and the `from` parameter is omitted, Twilio selects the optimal sender
   /// from the Messaging Service's Sender Pool. You may also provide a `from` parameter if you want to use a specific
   /// Sender from the Sender Pool.
   final String? messagingServiceSid;
+
   /// The text content of the outgoing message. Can be up to 1,600 characters in length. SMS only: If the `body`
   /// contains more than 160 [GSM-7](https://www.twilio.com/docs/glossary/what-is-gsm-7-character-encoding) characters
   /// (or 70 [UCS-2](https://www.twilio.com/docs/glossary/what-is-ucs-2-character-encoding) characters), the message is
   /// segmented and charged accordingly. For long `body` text, consider using the [send_as_mms
   /// parameter](https://www.twilio.com/blog/mms-for-long-text-messages).
   final String? body;
+
   /// The URL of media to include in the Message content. `jpeg`, `jpg`, `gif`, and `png` file types are fully supported
   /// by Twilio and content is formatted for delivery on destination devices. The media size limit is 5 MB for supported
   /// file types (`jpeg`, `jpg`, `png`, `gif`) and 500 KB for [other
@@ -108,6 +131,7 @@ class CreateMessagesRequestBody implements SdkJsonModel {
   /// [carrier](https://support.twilio.com/hc/en-us/articles/223133707-Is-MMS-supported-for-all-carriers-in-US-and-Canada-)
   /// limits apply.
   final List<String>? mediaUrl;
+
   /// For [Content Editor/API](https://www.twilio.com/docs/content) only: The SID of the Content Template to be used
   /// with the Message, e.g., `HXXXXXXXXXXXXXXXXXXXXXXXXXXXXX`. If this parameter is not provided, a Content Template is
   /// not used. Find the SID in the Console on the Content Editor page. For Content API users, the SID is found in
@@ -201,117 +225,179 @@ class CreateMessagesRequestBody implements SdkJsonModel {
     Object? body = sdkOmittedValue,
     Object? mediaUrl = sdkOmittedValue,
     Object? contentSid = sdkOmittedValue,
-  }) => CreateMessagesRequestBody(
-    to: identical(to, sdkOmittedValue) ? this.to : to as String,
-    statusCallback: identical(statusCallback, sdkOmittedValue) ? this.statusCallback : statusCallback as String?,
-    applicationSid: identical(applicationSid, sdkOmittedValue) ? this.applicationSid : applicationSid as String?,
-    maxPrice: identical(maxPrice, sdkOmittedValue) ? this.maxPrice : maxPrice as double?,
-    provideFeedback: identical(provideFeedback, sdkOmittedValue) ? this.provideFeedback : provideFeedback as bool?,
-    attempt: identical(attempt, sdkOmittedValue) ? this.attempt : attempt as int?,
-    validityPeriod: identical(validityPeriod, sdkOmittedValue) ? this.validityPeriod : validityPeriod as int?,
-    forceDelivery: identical(forceDelivery, sdkOmittedValue) ? this.forceDelivery : forceDelivery as bool?,
-    contentRetention: identical(
-      contentRetention,
-      sdkOmittedValue,
-    ) ? this.contentRetention : contentRetention as MessageEnumContentRetention?,
-    addressRetention: identical(
-      addressRetention,
-      sdkOmittedValue,
-    ) ? this.addressRetention : addressRetention as MessageEnumAddressRetention?,
-    smartEncoded: identical(smartEncoded, sdkOmittedValue) ? this.smartEncoded : smartEncoded as bool?,
-    persistentAction: identical(
-      persistentAction,
-      sdkOmittedValue,
-    ) ? this.persistentAction : persistentAction as List<String>?,
-    trafficType: identical(trafficType, sdkOmittedValue) ? this.trafficType : trafficType as MessageEnumTrafficType?,
-    shortenUrls: identical(shortenUrls, sdkOmittedValue) ? this.shortenUrls : shortenUrls as bool?,
-    scheduleType: identical(
-      scheduleType,
-      sdkOmittedValue,
-    ) ? this.scheduleType : scheduleType as MessageEnumScheduleType?,
-    sendAt: identical(sendAt, sdkOmittedValue) ? this.sendAt : sendAt as String?,
-    sendAsMms: identical(sendAsMms, sdkOmittedValue) ? this.sendAsMms : sendAsMms as bool?,
-    contentVariables: identical(
-      contentVariables,
-      sdkOmittedValue,
-    ) ? this.contentVariables : contentVariables as String?,
-    messageIntent: identical(messageIntent, sdkOmittedValue) ? this.messageIntent : messageIntent as String?,
-    riskCheck: identical(riskCheck, sdkOmittedValue) ? this.riskCheck : riskCheck as MessageEnumRiskCheck?,
-    from: identical(from, sdkOmittedValue) ? this.from : from as String?,
-    fallbackFrom: identical(fallbackFrom, sdkOmittedValue) ? this.fallbackFrom : fallbackFrom as String?,
-    messagingServiceSid: identical(
-      messagingServiceSid,
-      sdkOmittedValue,
-    ) ? this.messagingServiceSid : messagingServiceSid as String?,
-    body: identical(body, sdkOmittedValue) ? this.body : body as String?,
-    mediaUrl: identical(mediaUrl, sdkOmittedValue) ? this.mediaUrl : mediaUrl as List<String>?,
-    contentSid: identical(contentSid, sdkOmittedValue) ? this.contentSid : contentSid as String?,
-  );
+  }) =>
+      CreateMessagesRequestBody(
+        to: identical(to, sdkOmittedValue) ? this.to : to as String,
+        statusCallback: identical(statusCallback, sdkOmittedValue)
+            ? this.statusCallback
+            : statusCallback as String?,
+        applicationSid: identical(applicationSid, sdkOmittedValue)
+            ? this.applicationSid
+            : applicationSid as String?,
+        maxPrice: identical(maxPrice, sdkOmittedValue)
+            ? this.maxPrice
+            : maxPrice as double?,
+        provideFeedback: identical(provideFeedback, sdkOmittedValue)
+            ? this.provideFeedback
+            : provideFeedback as bool?,
+        attempt: identical(attempt, sdkOmittedValue)
+            ? this.attempt
+            : attempt as int?,
+        validityPeriod: identical(validityPeriod, sdkOmittedValue)
+            ? this.validityPeriod
+            : validityPeriod as int?,
+        forceDelivery: identical(forceDelivery, sdkOmittedValue)
+            ? this.forceDelivery
+            : forceDelivery as bool?,
+        contentRetention: identical(
+          contentRetention,
+          sdkOmittedValue,
+        )
+            ? this.contentRetention
+            : contentRetention as MessageEnumContentRetention?,
+        addressRetention: identical(
+          addressRetention,
+          sdkOmittedValue,
+        )
+            ? this.addressRetention
+            : addressRetention as MessageEnumAddressRetention?,
+        smartEncoded: identical(smartEncoded, sdkOmittedValue)
+            ? this.smartEncoded
+            : smartEncoded as bool?,
+        persistentAction: identical(
+          persistentAction,
+          sdkOmittedValue,
+        )
+            ? this.persistentAction
+            : persistentAction as List<String>?,
+        trafficType: identical(trafficType, sdkOmittedValue)
+            ? this.trafficType
+            : trafficType as MessageEnumTrafficType?,
+        shortenUrls: identical(shortenUrls, sdkOmittedValue)
+            ? this.shortenUrls
+            : shortenUrls as bool?,
+        scheduleType: identical(
+          scheduleType,
+          sdkOmittedValue,
+        )
+            ? this.scheduleType
+            : scheduleType as MessageEnumScheduleType?,
+        sendAt: identical(sendAt, sdkOmittedValue)
+            ? this.sendAt
+            : sendAt as String?,
+        sendAsMms: identical(sendAsMms, sdkOmittedValue)
+            ? this.sendAsMms
+            : sendAsMms as bool?,
+        contentVariables: identical(
+          contentVariables,
+          sdkOmittedValue,
+        )
+            ? this.contentVariables
+            : contentVariables as String?,
+        messageIntent: identical(messageIntent, sdkOmittedValue)
+            ? this.messageIntent
+            : messageIntent as String?,
+        riskCheck: identical(riskCheck, sdkOmittedValue)
+            ? this.riskCheck
+            : riskCheck as MessageEnumRiskCheck?,
+        from: identical(from, sdkOmittedValue) ? this.from : from as String?,
+        fallbackFrom: identical(fallbackFrom, sdkOmittedValue)
+            ? this.fallbackFrom
+            : fallbackFrom as String?,
+        messagingServiceSid: identical(
+          messagingServiceSid,
+          sdkOmittedValue,
+        )
+            ? this.messagingServiceSid
+            : messagingServiceSid as String?,
+        body: identical(body, sdkOmittedValue) ? this.body : body as String?,
+        mediaUrl: identical(mediaUrl, sdkOmittedValue)
+            ? this.mediaUrl
+            : mediaUrl as List<String>?,
+        contentSid: identical(contentSid, sdkOmittedValue)
+            ? this.contentSid
+            : contentSid as String?,
+      );
 
-  factory CreateMessagesRequestBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateMessagesRequestBody(
-    to: sdkRequired<String>(json['To'] as String?, 'To'),
-    statusCallback: json['StatusCallback'] as String?,
-    applicationSid: json['ApplicationSid'] as String?,
-    maxPrice: (json['MaxPrice'] as num?)?.toDouble(),
-    provideFeedback: json['ProvideFeedback'] as bool?,
-    attempt: (json['Attempt'] as num?)?.toInt(),
-    validityPeriod: (json['ValidityPeriod'] as num?)?.toInt(),
-    forceDelivery: json['ForceDelivery'] as bool?,
-    contentRetention: json['ContentRetention'] != null
-      ? MessageEnumContentRetention.fromJson(json['ContentRetention'] as String)
-      : null,
-    addressRetention: json['AddressRetention'] != null
-      ? MessageEnumAddressRetention.fromJson(json['AddressRetention'] as String)
-      : null,
-    smartEncoded: json['SmartEncoded'] as bool?,
-    persistentAction: (json['PersistentAction'] as List?)?.map((e) => e as String).toList(),
-    trafficType: json['TrafficType'] != null ? MessageEnumTrafficType.fromJson(json['TrafficType'] as String) : null,
-    shortenUrls: json['ShortenUrls'] as bool?,
-    scheduleType: json['ScheduleType'] != null
-      ? MessageEnumScheduleType.fromJson(json['ScheduleType'] as String)
-      : null,
-    sendAt: json['SendAt'] as String?,
-    sendAsMms: json['SendAsMms'] as bool?,
-    contentVariables: json['ContentVariables'] as String?,
-    messageIntent: json['MessageIntent'] as String?,
-    riskCheck: json['RiskCheck'] != null ? MessageEnumRiskCheck.fromJson(json['RiskCheck'] as String) : null,
-    from: json['From'] as String?,
-    fallbackFrom: json['FallbackFrom'] as String?,
-    messagingServiceSid: json['MessagingServiceSid'] as String?,
-    body: json['Body'] as String?,
-    mediaUrl: (json['MediaUrl'] as List?)?.map((e) => e as String).toList(),
-    contentSid: json['ContentSid'] as String?,
-  ), json);
+  factory CreateMessagesRequestBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateMessagesRequestBody(
+            to: sdkRequired<String>(json['To'] as String?, 'To'),
+            statusCallback: json['StatusCallback'] as String?,
+            applicationSid: json['ApplicationSid'] as String?,
+            maxPrice: (json['MaxPrice'] as num?)?.toDouble(),
+            provideFeedback: json['ProvideFeedback'] as bool?,
+            attempt: (json['Attempt'] as num?)?.toInt(),
+            validityPeriod: (json['ValidityPeriod'] as num?)?.toInt(),
+            forceDelivery: json['ForceDelivery'] as bool?,
+            contentRetention: json['ContentRetention'] != null
+                ? MessageEnumContentRetention.fromJson(
+                    json['ContentRetention'] as String)
+                : null,
+            addressRetention: json['AddressRetention'] != null
+                ? MessageEnumAddressRetention.fromJson(
+                    json['AddressRetention'] as String)
+                : null,
+            smartEncoded: json['SmartEncoded'] as bool?,
+            persistentAction: (json['PersistentAction'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            trafficType: json['TrafficType'] != null
+                ? MessageEnumTrafficType.fromJson(json['TrafficType'] as String)
+                : null,
+            shortenUrls: json['ShortenUrls'] as bool?,
+            scheduleType: json['ScheduleType'] != null
+                ? MessageEnumScheduleType.fromJson(
+                    json['ScheduleType'] as String)
+                : null,
+            sendAt: json['SendAt'] as String?,
+            sendAsMms: json['SendAsMms'] as bool?,
+            contentVariables: json['ContentVariables'] as String?,
+            messageIntent: json['MessageIntent'] as String?,
+            riskCheck: json['RiskCheck'] != null
+                ? MessageEnumRiskCheck.fromJson(json['RiskCheck'] as String)
+                : null,
+            from: json['From'] as String?,
+            fallbackFrom: json['FallbackFrom'] as String?,
+            messagingServiceSid: json['MessagingServiceSid'] as String?,
+            body: json['Body'] as String?,
+            mediaUrl:
+                (json['MediaUrl'] as List?)?.map((e) => e as String).toList(),
+            contentSid: json['ContentSid'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'To': to,
-    if (statusCallback case final value?) 'StatusCallback': value,
-    if (applicationSid case final value?) 'ApplicationSid': value,
-    if (maxPrice case final value?) 'MaxPrice': value,
-    if (provideFeedback case final value?) 'ProvideFeedback': value,
-    if (attempt case final value?) 'Attempt': value,
-    if (validityPeriod case final value?) 'ValidityPeriod': value,
-    if (forceDelivery case final value?) 'ForceDelivery': value,
-    if (contentRetention case final value?) 'ContentRetention': value.toJson(),
-    if (addressRetention case final value?) 'AddressRetention': value.toJson(),
-    if (smartEncoded case final value?) 'SmartEncoded': value,
-    if (persistentAction case final value?) 'PersistentAction': value,
-    if (trafficType case final value?) 'TrafficType': value.toJson(),
-    if (shortenUrls case final value?) 'ShortenUrls': value,
-    if (scheduleType case final value?) 'ScheduleType': value.toJson(),
-    if (sendAt case final value?) 'SendAt': value,
-    if (sendAsMms case final value?) 'SendAsMms': value,
-    if (contentVariables case final value?) 'ContentVariables': value,
-    if (messageIntent case final value?) 'MessageIntent': value,
-    if (riskCheck case final value?) 'RiskCheck': value.toJson(),
-    if (from case final value?) 'From': value,
-    if (fallbackFrom case final value?) 'FallbackFrom': value,
-    if (messagingServiceSid case final value?) 'MessagingServiceSid': value,
-    if (body case final value?) 'Body': value,
-    if (mediaUrl case final value?) 'MediaUrl': value,
-    if (contentSid case final value?) 'ContentSid': value,
-  };
+        'To': to,
+        if (statusCallback case final value?) 'StatusCallback': value,
+        if (applicationSid case final value?) 'ApplicationSid': value,
+        if (maxPrice case final value?) 'MaxPrice': value,
+        if (provideFeedback case final value?) 'ProvideFeedback': value,
+        if (attempt case final value?) 'Attempt': value,
+        if (validityPeriod case final value?) 'ValidityPeriod': value,
+        if (forceDelivery case final value?) 'ForceDelivery': value,
+        if (contentRetention case final value?)
+          'ContentRetention': value.toJson(),
+        if (addressRetention case final value?)
+          'AddressRetention': value.toJson(),
+        if (smartEncoded case final value?) 'SmartEncoded': value,
+        if (persistentAction case final value?) 'PersistentAction': value,
+        if (trafficType case final value?) 'TrafficType': value.toJson(),
+        if (shortenUrls case final value?) 'ShortenUrls': value,
+        if (scheduleType case final value?) 'ScheduleType': value.toJson(),
+        if (sendAt case final value?) 'SendAt': value,
+        if (sendAsMms case final value?) 'SendAsMms': value,
+        if (contentVariables case final value?) 'ContentVariables': value,
+        if (messageIntent case final value?) 'MessageIntent': value,
+        if (riskCheck case final value?) 'RiskCheck': value.toJson(),
+        if (from case final value?) 'From': value,
+        if (fallbackFrom case final value?) 'FallbackFrom': value,
+        if (messagingServiceSid case final value?) 'MessagingServiceSid': value,
+        if (body case final value?) 'Body': value,
+        if (mediaUrl case final value?) 'MediaUrl': value,
+        if (contentSid case final value?) 'ContentSid': value,
+      };
 }
 
 class ListMessagesResponse implements SdkJsonModel {
@@ -359,44 +445,60 @@ class ListMessagesResponse implements SdkJsonModel {
     Object? start = sdkOmittedValue,
     Object? uri = sdkOmittedValue,
     Object? messages = sdkOmittedValue,
-  }) => ListMessagesResponse(
-    end: identical(end, sdkOmittedValue) ? this.end : end as int?,
-    firstPageUri: identical(firstPageUri, sdkOmittedValue) ? this.firstPageUri : firstPageUri as String?,
-    nextPageUri: identical(nextPageUri, sdkOmittedValue) ? this.nextPageUri : nextPageUri as String?,
-    page: identical(page, sdkOmittedValue) ? this.page : page as int?,
-    pageSize: identical(pageSize, sdkOmittedValue) ? this.pageSize : pageSize as int?,
-    previousPageUri: identical(previousPageUri, sdkOmittedValue) ? this.previousPageUri : previousPageUri as String?,
-    start: identical(start, sdkOmittedValue) ? this.start : start as int?,
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-    messages: identical(messages, sdkOmittedValue) ? this.messages : messages as List<ApiV2010AccountMessage>?,
-  );
+  }) =>
+      ListMessagesResponse(
+        end: identical(end, sdkOmittedValue) ? this.end : end as int?,
+        firstPageUri: identical(firstPageUri, sdkOmittedValue)
+            ? this.firstPageUri
+            : firstPageUri as String?,
+        nextPageUri: identical(nextPageUri, sdkOmittedValue)
+            ? this.nextPageUri
+            : nextPageUri as String?,
+        page: identical(page, sdkOmittedValue) ? this.page : page as int?,
+        pageSize: identical(pageSize, sdkOmittedValue)
+            ? this.pageSize
+            : pageSize as int?,
+        previousPageUri: identical(previousPageUri, sdkOmittedValue)
+            ? this.previousPageUri
+            : previousPageUri as String?,
+        start: identical(start, sdkOmittedValue) ? this.start : start as int?,
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+        messages: identical(messages, sdkOmittedValue)
+            ? this.messages
+            : messages as List<ApiV2010AccountMessage>?,
+      );
 
-  factory ListMessagesResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListMessagesResponse(
-    end: (json['end'] as num?)?.toInt(),
-    firstPageUri: json['first_page_uri'] as String?,
-    nextPageUri: json['next_page_uri'] as String?,
-    page: (json['page'] as num?)?.toInt(),
-    pageSize: (json['page_size'] as num?)?.toInt(),
-    previousPageUri: json['previous_page_uri'] as String?,
-    start: (json['start'] as num?)?.toInt(),
-    uri: json['uri'] as String?,
-    messages: (json['messages'] as List?)?.map(
-      (e) => ApiV2010AccountMessage.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ListMessagesResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListMessagesResponse(
+            end: (json['end'] as num?)?.toInt(),
+            firstPageUri: json['first_page_uri'] as String?,
+            nextPageUri: json['next_page_uri'] as String?,
+            page: (json['page'] as num?)?.toInt(),
+            pageSize: (json['page_size'] as num?)?.toInt(),
+            previousPageUri: json['previous_page_uri'] as String?,
+            start: (json['start'] as num?)?.toInt(),
+            uri: json['uri'] as String?,
+            messages: (json['messages'] as List?)
+                ?.map((e) =>
+                    ApiV2010AccountMessage.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (end case final value?) 'end': value,
-    if (firstPageUri case final value?) 'first_page_uri': value,
-    if (nextPageUri case final value?) 'next_page_uri': value,
-    if (page case final value?) 'page': value,
-    if (pageSize case final value?) 'page_size': value,
-    if (previousPageUri case final value?) 'previous_page_uri': value,
-    if (start case final value?) 'start': value,
-    if (uri case final value?) 'uri': value,
-    if (messages case final value?) 'messages': value.map((item) => item.toJson()).toList(),
-  };
+        if (end case final value?) 'end': value,
+        if (firstPageUri case final value?) 'first_page_uri': value,
+        if (nextPageUri case final value?) 'next_page_uri': value,
+        if (page case final value?) 'page': value,
+        if (pageSize case final value?) 'page_size': value,
+        if (previousPageUri case final value?) 'previous_page_uri': value,
+        if (start case final value?) 'start': value,
+        if (uri case final value?) 'uri': value,
+        if (messages case final value?)
+          'messages': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class UpdateMessagesRequestBody implements SdkJsonModel {
@@ -407,26 +509,36 @@ class UpdateMessagesRequestBody implements SdkJsonModel {
 
   const UpdateMessagesRequestBody({this.body, this.status});
 
-  UpdateMessagesRequestBody Function({String? body, MessageEnumUpdateStatus? status}) get copyWith => _copyWith;
+  UpdateMessagesRequestBody Function(
+      {String? body,
+      MessageEnumUpdateStatus? status}) get copyWith => _copyWith;
 
   UpdateMessagesRequestBody _copyWith({
     Object? body = sdkOmittedValue,
     Object? status = sdkOmittedValue,
-  }) => UpdateMessagesRequestBody(
-    body: identical(body, sdkOmittedValue) ? this.body : body as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as MessageEnumUpdateStatus?,
-  );
+  }) =>
+      UpdateMessagesRequestBody(
+        body: identical(body, sdkOmittedValue) ? this.body : body as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as MessageEnumUpdateStatus?,
+      );
 
-  factory UpdateMessagesRequestBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UpdateMessagesRequestBody(
-    body: json['Body'] as String?,
-    status: json['Status'] != null ? MessageEnumUpdateStatus.fromJson(json['Status'] as String) : null,
-  ), json);
+  factory UpdateMessagesRequestBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UpdateMessagesRequestBody(
+            body: json['Body'] as String?,
+            status: json['Status'] != null
+                ? MessageEnumUpdateStatus.fromJson(json['Status'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (body case final value?) 'Body': value,
-    if (status case final value?) 'Status': value.toJson(),
-  };
+        if (body case final value?) 'Body': value,
+        if (status case final value?) 'Status': value.toJson(),
+      };
 }
 
 class CreateMessagesFeedbackRequestBody implements SdkJsonModel {
@@ -437,21 +549,31 @@ class CreateMessagesFeedbackRequestBody implements SdkJsonModel {
 
   const CreateMessagesFeedbackRequestBody({this.outcome});
 
-  CreateMessagesFeedbackRequestBody Function({MessageFeedbackEnumOutcome? outcome}) get copyWith => _copyWith;
+  CreateMessagesFeedbackRequestBody Function(
+      {MessageFeedbackEnumOutcome? outcome}) get copyWith => _copyWith;
 
-  CreateMessagesFeedbackRequestBody _copyWith({Object? outcome = sdkOmittedValue}) => CreateMessagesFeedbackRequestBody(
-    outcome: identical(outcome, sdkOmittedValue) ? this.outcome : outcome as MessageFeedbackEnumOutcome?,
-  );
+  CreateMessagesFeedbackRequestBody _copyWith(
+          {Object? outcome = sdkOmittedValue}) =>
+      CreateMessagesFeedbackRequestBody(
+        outcome: identical(outcome, sdkOmittedValue)
+            ? this.outcome
+            : outcome as MessageFeedbackEnumOutcome?,
+      );
 
-  factory CreateMessagesFeedbackRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateMessagesFeedbackRequestBody(
-    outcome: json['Outcome'] != null ? MessageFeedbackEnumOutcome.fromJson(json['Outcome'] as String) : null,
-  ), json);
+  factory CreateMessagesFeedbackRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateMessagesFeedbackRequestBody(
+            outcome: json['Outcome'] != null
+                ? MessageFeedbackEnumOutcome.fromJson(json['Outcome'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (outcome case final value?) 'Outcome': value.toJson(),
-  };
+        if (outcome case final value?) 'Outcome': value.toJson(),
+      };
 }
 
 class CreateSigningKeysRequestBody implements SdkJsonModel {
@@ -460,19 +582,26 @@ class CreateSigningKeysRequestBody implements SdkJsonModel {
 
   const CreateSigningKeysRequestBody({this.friendlyName});
 
-  CreateSigningKeysRequestBody Function({String? friendlyName}) get copyWith => _copyWith;
+  CreateSigningKeysRequestBody Function({String? friendlyName}) get copyWith =>
+      _copyWith;
 
-  CreateSigningKeysRequestBody _copyWith({Object? friendlyName = sdkOmittedValue}) => CreateSigningKeysRequestBody(
-    friendlyName: identical(friendlyName, sdkOmittedValue) ? this.friendlyName : friendlyName as String?,
-  );
+  CreateSigningKeysRequestBody _copyWith(
+          {Object? friendlyName = sdkOmittedValue}) =>
+      CreateSigningKeysRequestBody(
+        friendlyName: identical(friendlyName, sdkOmittedValue)
+            ? this.friendlyName
+            : friendlyName as String?,
+      );
 
   factory CreateSigningKeysRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateSigningKeysRequestBody(
-    friendlyName: json['FriendlyName'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          CreateSigningKeysRequestBody(
+            friendlyName: json['FriendlyName'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (friendlyName case final value?) 'FriendlyName': value,
-  };
+        if (friendlyName case final value?) 'FriendlyName': value,
+      };
 }

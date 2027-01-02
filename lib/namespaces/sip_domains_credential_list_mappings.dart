@@ -5,15 +5,17 @@ part of '../twilio.dart';
 
 class SipDomainsCredentialListMappingsNamespace {
   final ClientConfig _config;
-  SipDomainsCredentialListMappingsNamespace(ClientConfig config) : _config = config;
+  SipDomainsCredentialListMappingsNamespace(ClientConfig config)
+      : _config = config;
+
   /// Create a CredentialListMapping resource for an account.
-  Future<ApiV2010AccountSipSipDomainSipCredentialListMapping>
-      create(
-          {required String accountSid,
-          required String domainSid,
-          required String credentialListSid,
-          RequestOptions? requestOptions}) async {
-    return credential_list_mappings_methods.createSipDomainsCredentialListMappings(
+  Future<ApiV2010AccountSipSipDomainSipCredentialListMapping> create(
+      {required String accountSid,
+      required String domainSid,
+      required String credentialListSid,
+      RequestOptions? requestOptions}) async {
+    return credential_list_mappings_methods
+        .createSipDomainsCredentialListMappings(
       _config,
       accountSid: accountSid,
       domainSid: domainSid,
@@ -27,15 +29,15 @@ class SipDomainsCredentialListMappingsNamespace {
   /// page metadata and a `credential_list_mappings` array.
   ///
   /// Read multiple CredentialListMapping resources from an account.
-  Future<ListSipDomainsCredentialListMappingsResponse>
-      list(
-          {required String accountSid,
-          required String domainSid,
-          int? pageSize,
-          int? page,
-          String? pageToken,
-          RequestOptions? requestOptions}) async {
-    return credential_list_mappings_methods.listSipDomainsCredentialListMappings(
+  Future<ListSipDomainsCredentialListMappingsResponse> list(
+      {required String accountSid,
+      required String domainSid,
+      int? pageSize,
+      int? page,
+      String? pageToken,
+      RequestOptions? requestOptions}) async {
+    return credential_list_mappings_methods
+        .listSipDomainsCredentialListMappings(
       _config,
       accountSid: accountSid,
       domainSid: domainSid,
@@ -59,7 +61,8 @@ class SipDomainsCredentialListMappingsNamespace {
     String? pageToken,
     RequestOptions? requestOptions,
   }) async* {
-    yield* credential_list_mappings_methods.listSipDomainsCredentialListMappingsPaginated(
+    yield* credential_list_mappings_methods
+        .listSipDomainsCredentialListMappingsPaginated(
       _config,
       accountSid: accountSid,
       domainSid: domainSid,
@@ -74,13 +77,13 @@ class SipDomainsCredentialListMappingsNamespace {
   /// identifiers to select the resource; each identifier has a required 34-character format.
   ///
   /// Fetch a single CredentialListMapping resource from an account.
-  Future<ApiV2010AccountSipSipDomainSipCredentialListMapping>
-      fetch(
-          {required String accountSid,
-          required String domainSid,
-          required String sid,
-          RequestOptions? requestOptions}) async {
-    return credential_list_mappings_methods.fetchSipDomainsCredentialListMappings(
+  Future<ApiV2010AccountSipSipDomainSipCredentialListMapping> fetch(
+      {required String accountSid,
+      required String domainSid,
+      required String sid,
+      RequestOptions? requestOptions}) async {
+    return credential_list_mappings_methods
+        .fetchSipDomainsCredentialListMappings(
       _config,
       accountSid: accountSid,
       domainSid: domainSid,
@@ -95,7 +98,8 @@ class SipDomainsCredentialListMappingsNamespace {
       required String domainSid,
       required String sid,
       RequestOptions? requestOptions}) async {
-    return credential_list_mappings_methods.deleteSipDomainsCredentialListMappings(
+    return credential_list_mappings_methods
+        .deleteSipDomainsCredentialListMappings(
       _config,
       accountSid: accountSid,
       domainSid: domainSid,
@@ -103,5 +107,4 @@ class SipDomainsCredentialListMappingsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

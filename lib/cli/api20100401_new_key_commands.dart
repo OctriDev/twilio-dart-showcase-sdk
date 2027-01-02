@@ -11,16 +11,17 @@ const List<DartCliCommand> api20100401NewKeyCommands = [
   DartCliCommand(
     name: 'create-keys',
     summary: 'Creates a new API Key for an account.',
-    flags: [DartCliFlag('--account-sid', required: true), DartCliFlag('--friendly-name')],
+    flags: [
+      DartCliFlag('--account-sid', required: true),
+      DartCliFlag('--friendly-name')
+    ],
     run: _runCreateKeys,
   ),
 ];
 
 Future<void> _runCreateKeys(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.keys.create(
-      accountSid: arguments.requiredText('--account-sid'),
-      friendlyName: arguments.optionalText('--friendly-name'),
-    )
-  );
+  printAnswer(await client.keys.create(
+    accountSid: arguments.requiredText('--account-sid'),
+    friendlyName: arguments.optionalText('--friendly-name'),
+  ));
 }

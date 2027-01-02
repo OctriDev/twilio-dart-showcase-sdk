@@ -13,7 +13,8 @@ class CallsNamespace {
   late final CallsSiprecNamespace siprec;
   late final CallsStreamsNamespace streams;
   late final CallsUserDefinedMessagesNamespace userDefinedMessages;
-  late final CallsUserDefinedMessageSubscriptionsNamespace userDefinedMessageSubscriptions;
+  late final CallsUserDefinedMessageSubscriptionsNamespace
+      userDefinedMessageSubscriptions;
   CallsNamespace(ClientConfig config) : _config = config {
     events = CallsEventsNamespace(config);
     notifications = CallsNotificationsNamespace(config);
@@ -23,8 +24,10 @@ class CallsNamespace {
     siprec = CallsSiprecNamespace(config);
     streams = CallsStreamsNamespace(config);
     userDefinedMessages = CallsUserDefinedMessagesNamespace(config);
-    userDefinedMessageSubscriptions = CallsUserDefinedMessageSubscriptionsNamespace(config);
+    userDefinedMessageSubscriptions =
+        CallsUserDefinedMessageSubscriptionsNamespace(config);
   }
+
   /// Create a new outgoing call to phones, SIP-enabled endpoints or Twilio Client connections
   Future<ApiV2010AccountCall> create(
       {required String accountSid,
@@ -41,7 +44,8 @@ class CallsNamespace {
       bool? record,
       String? recordingChannels,
       String? recordingStatusCallback,
-      CreateCallsRequestBodyRecordingStatusCallbackMethod? recordingStatusCallbackMethod,
+      CreateCallsRequestBodyRecordingStatusCallbackMethod?
+          recordingStatusCallbackMethod,
       String? recordingConfigurationId,
       String? sipAuthUsername,
       String? sipAuthPassword,
@@ -55,7 +59,8 @@ class CallsNamespace {
       int? machineDetectionSilenceTimeout,
       String? asyncAmd,
       String? asyncAmdStatusCallback,
-      CreateCallsRequestBodyAsyncAmdStatusCallbackMethod? asyncAmdStatusCallbackMethod,
+      CreateCallsRequestBodyAsyncAmdStatusCallbackMethod?
+          asyncAmdStatusCallbackMethod,
       String? passports,
       String? byoc,
       String? callReason,
@@ -199,7 +204,8 @@ class CallsNamespace {
       {required String accountSid,
       required String sid,
       RequestOptions? requestOptions}) async {
-    return calls_methods.deleteCalls(_config, accountSid: accountSid, sid: sid, requestOptions: requestOptions);
+    return calls_methods.deleteCalls(_config,
+        accountSid: accountSid, sid: sid, requestOptions: requestOptions);
   }
 
   /// Retrieves a specific call from an account. Provide the account SID and call SID to identify the call whose details
@@ -210,7 +216,8 @@ class CallsNamespace {
       {required String accountSid,
       required String sid,
       RequestOptions? requestOptions}) async {
-    return calls_methods.fetchCalls(_config, accountSid: accountSid, sid: sid, requestOptions: requestOptions);
+    return calls_methods.fetchCalls(_config,
+        accountSid: accountSid, sid: sid, requestOptions: requestOptions);
   }
 
   /// Updates a call by redirecting it to new TwiML instructions or by terminating it. Provide either a `Url` to
@@ -247,5 +254,4 @@ class CallsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

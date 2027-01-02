@@ -11,7 +11,10 @@ const List<DartCliCommand> api20100401OutgoingCallerIdCommands = [
   DartCliCommand(
     name: 'fetch-outgoing-caller-ids',
     summary: 'Retrieves an outgoing caller ID belonging to an account.',
-    flags: [DartCliFlag('--account-sid', required: true), DartCliFlag('--sid', required: true)],
+    flags: [
+      DartCliFlag('--account-sid', required: true),
+      DartCliFlag('--sid', required: true)
+    ],
     run: _runFetchOutgoingCallerIds,
   ),
   DartCliCommand(
@@ -27,7 +30,10 @@ const List<DartCliCommand> api20100401OutgoingCallerIdCommands = [
   DartCliCommand(
     name: 'delete-outgoing-caller-ids',
     summary: 'Deletes an outgoing caller ID resource from an account.',
-    flags: [DartCliFlag('--account-sid', required: true), DartCliFlag('--sid', required: true)],
+    flags: [
+      DartCliFlag('--account-sid', required: true),
+      DartCliFlag('--sid', required: true)
+    ],
     run: _runDeleteOutgoingCallerIds,
   ),
   DartCliCommand(
@@ -45,41 +51,39 @@ const List<DartCliCommand> api20100401OutgoingCallerIdCommands = [
   ),
 ];
 
-Future<void> _runFetchOutgoingCallerIds(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.outgoingCallerIds.fetch(
-      accountSid: arguments.requiredText('--account-sid'),
-      sid: arguments.requiredText('--sid'),
-    )
-  );
+Future<void> _runFetchOutgoingCallerIds(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.outgoingCallerIds.fetch(
+    accountSid: arguments.requiredText('--account-sid'),
+    sid: arguments.requiredText('--sid'),
+  ));
 }
 
-Future<void> _runUpdateOutgoingCallerIds(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.outgoingCallerIds.update(
-      accountSid: arguments.requiredText('--account-sid'),
-      sid: arguments.requiredText('--sid'),
-      friendlyName: arguments.optionalText('--friendly-name'),
-    )
-  );
+Future<void> _runUpdateOutgoingCallerIds(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.outgoingCallerIds.update(
+    accountSid: arguments.requiredText('--account-sid'),
+    sid: arguments.requiredText('--sid'),
+    friendlyName: arguments.optionalText('--friendly-name'),
+  ));
 }
 
-Future<void> _runDeleteOutgoingCallerIds(DartCliArguments arguments, Twilio client) async {
+Future<void> _runDeleteOutgoingCallerIds(
+    DartCliArguments arguments, Twilio client) async {
   await client.outgoingCallerIds.delete(
     accountSid: arguments.requiredText('--account-sid'),
     sid: arguments.requiredText('--sid'),
   );
 }
 
-Future<void> _runListOutgoingCallerIds(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.outgoingCallerIds.list(
-      accountSid: arguments.requiredText('--account-sid'),
-      phoneNumber: arguments.optionalText('--phone-number'),
-      friendlyName: arguments.optionalText('--friendly-name'),
-      pageSize: arguments.optionalInt('--page-size'),
-      page: arguments.optionalInt('--page'),
-      pageToken: arguments.optionalText('--page-token'),
-    )
-  );
+Future<void> _runListOutgoingCallerIds(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.outgoingCallerIds.list(
+    accountSid: arguments.requiredText('--account-sid'),
+    phoneNumber: arguments.optionalText('--phone-number'),
+    friendlyName: arguments.optionalText('--friendly-name'),
+    pageSize: arguments.optionalInt('--page-size'),
+    page: arguments.optionalInt('--page'),
+    pageToken: arguments.optionalText('--page-token'),
+  ));
 }

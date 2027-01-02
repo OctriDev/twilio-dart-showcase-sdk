@@ -6,30 +6,39 @@ part of 'api20100401_event.dart';
 class ApiV2010AccountCallCallEvent implements SdkJsonModel {
   /// Contains a dictionary representing the request of the call.
   final dynamic request;
+
   /// Contains a dictionary representing the call response, including a list of the call events.
   final dynamic response;
 
   const ApiV2010AccountCallCallEvent({this.request, this.response});
 
-  ApiV2010AccountCallCallEvent Function({dynamic request, dynamic response}) get copyWith => _copyWith;
+  ApiV2010AccountCallCallEvent Function({dynamic request, dynamic response})
+      get copyWith => _copyWith;
 
   ApiV2010AccountCallCallEvent _copyWith({
     Object? request = sdkOmittedValue,
     Object? response = sdkOmittedValue,
-  }) => ApiV2010AccountCallCallEvent(
-    request: identical(request, sdkOmittedValue) ? this.request : request as dynamic,
-    response: identical(response, sdkOmittedValue) ? this.response : response as dynamic,
-  );
+  }) =>
+      ApiV2010AccountCallCallEvent(
+        request: identical(request, sdkOmittedValue)
+            ? this.request
+            : request as dynamic,
+        response: identical(response, sdkOmittedValue)
+            ? this.response
+            : response as dynamic,
+      );
 
   factory ApiV2010AccountCallCallEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiV2010AccountCallCallEvent(
-    request: json['request'],
-    response: json['response'],
-  ), json);
+      sdkKeepRawJson(
+          ApiV2010AccountCallCallEvent(
+            request: json['request'],
+            response: json['response'],
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (request case final value?) 'request': value,
-    if (response case final value?) 'response': value,
-  };
+        if (request case final value?) 'request': value,
+        if (response case final value?) 'response': value,
+      };
 }

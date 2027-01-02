@@ -20,12 +20,14 @@ Future<ApiV2010AccountBalance> fetchBalance(ClientConfig config,
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountBalance>('GET',
+  return (await sdkRequest<ApiV2010AccountBalance>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Balance.json',
           config: config,
           operationId: 'fetchBalance',
-          fromJsonRaw: (value) => ApiV2010AccountBalance.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountBalance.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }

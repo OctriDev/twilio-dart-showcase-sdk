@@ -38,7 +38,8 @@ Future<ListAddressesDependentPhoneNumbersResponse>
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListAddressesDependentPhoneNumbersResponse>('GET',
+  return (await sdkRequest<ListAddressesDependentPhoneNumbersResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Addresses'
               '/${SdkUtils.pathSegment('AddressSid', addressSid)}'
@@ -46,7 +47,9 @@ Future<ListAddressesDependentPhoneNumbersResponse>
           config: config,
           query: {'PageSize': pageSize, 'Page': page, 'PageToken': pageToken},
           operationId: 'listAddressesDependentPhoneNumbers',
-          fromJsonRaw: (value) => ListAddressesDependentPhoneNumbersResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListAddressesDependentPhoneNumbersResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -63,55 +66,52 @@ Future<ListAddressesDependentPhoneNumbersResponse>
 ///   50, and the maximum is 1000.
 /// [page] The page index. This value is simply for client state.
 /// [pageToken] The page token. This is provided by the API.
-Stream<ApiV2010AccountAddressDependentPhoneNumber> listAddressesDependentPhoneNumbersPaginated(
-  ClientConfig config,
-  {
-    required String accountSid,
-    required String addressSid,
-    int? pageSize,
-    int? page,
-    String? pageToken,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in listAddressesDependentPhoneNumbersPages(
-      config,
-      accountSid: accountSid,
-      addressSid: addressSid,
-      pageSize: pageSize,
-      page: page,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  ) {
+Stream<ApiV2010AccountAddressDependentPhoneNumber>
+    listAddressesDependentPhoneNumbersPaginated(
+  ClientConfig config, {
+  required String accountSid,
+  required String addressSid,
+  int? pageSize,
+  int? page,
+  String? pageToken,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in listAddressesDependentPhoneNumbersPages(
+    config,
+    accountSid: accountSid,
+    addressSid: addressSid,
+    pageSize: pageSize,
+    page: page,
+    pageToken: pageToken,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listAddressesDependentPhoneNumbersPaginated], each with the answer it came in.
-Stream<SdkPage<ListAddressesDependentPhoneNumbersResponse, ApiV2010AccountAddressDependentPhoneNumber>> listAddressesDependentPhoneNumbersPages(
-  ClientConfig config,
-  {
-    required String accountSid,
-    required String addressSid,
-    int? pageSize,
-    int? page,
-    String? pageToken,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  var sdkResponse = await withRawResponse(
-    () => listAddressesDependentPhoneNumbers(
-      config,
-      accountSid: accountSid,
-      addressSid: addressSid,
-      pageSize: pageSize,
-      page: page,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  );
+Stream<
+        SdkPage<ListAddressesDependentPhoneNumbersResponse,
+            ApiV2010AccountAddressDependentPhoneNumber>>
+    listAddressesDependentPhoneNumbersPages(
+  ClientConfig config, {
+  required String accountSid,
+  required String addressSid,
+  int? pageSize,
+  int? page,
+  String? pageToken,
+  RequestOptions? requestOptions,
+}) async* {
+  var sdkResponse =
+      await withRawResponse(() => listAddressesDependentPhoneNumbers(
+            config,
+            accountSid: accountSid,
+            addressSid: addressSid,
+            pageSize: pageSize,
+            page: page,
+            pageToken: pageToken,
+            requestOptions: requestOptions,
+          ));
   while (true) {
     final sdkPage = sdkResponse.data;
     final sdkItems = sdkPage.dependentPhoneNumbers ?? [];
@@ -124,7 +124,9 @@ Stream<SdkPage<ListAddressesDependentPhoneNumbersResponse, ApiV2010AccountAddres
       sdkNextAddress(sdkResponse.url, sdkNextUrl),
       config: config,
       operationId: "listAddressesDependentPhoneNumbers",
-      fromJsonRaw: (value) => ListAddressesDependentPhoneNumbersResponse.fromJson(value as Map<String, dynamic>),
+      fromJsonRaw: (value) =>
+          ListAddressesDependentPhoneNumbersResponse.fromJson(
+              value as Map<String, dynamic>),
       options: requestOptions,
     );
   }

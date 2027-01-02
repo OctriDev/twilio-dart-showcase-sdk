@@ -10,7 +10,8 @@ import 'output.dart';
 const List<DartCliCommand> api20100401AvailablePhoneNumberCountryCommands = [
   DartCliCommand(
     name: 'list-available-phone-numbers',
-    summary: 'Lists the countries for which phone numbers are available to an account.',
+    summary:
+        'Lists the countries for which phone numbers are available to an account.',
     flags: [
       DartCliFlag('--account-sid', required: true),
       DartCliFlag('--page-size'),
@@ -21,28 +22,30 @@ const List<DartCliCommand> api20100401AvailablePhoneNumberCountryCommands = [
   ),
   DartCliCommand(
     name: 'fetch-available-phone-numbers',
-    summary: 'Retrieves available phone number information for a specific country.',
-    flags: [DartCliFlag('--account-sid', required: true), DartCliFlag('--country-code', required: true)],
+    summary:
+        'Retrieves available phone number information for a specific country.',
+    flags: [
+      DartCliFlag('--account-sid', required: true),
+      DartCliFlag('--country-code', required: true)
+    ],
     run: _runFetchAvailablePhoneNumbers,
   ),
 ];
 
-Future<void> _runListAvailablePhoneNumbers(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.availablePhoneNumbers.list(
-      accountSid: arguments.requiredText('--account-sid'),
-      pageSize: arguments.optionalInt('--page-size'),
-      page: arguments.optionalInt('--page'),
-      pageToken: arguments.optionalText('--page-token'),
-    )
-  );
+Future<void> _runListAvailablePhoneNumbers(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.availablePhoneNumbers.list(
+    accountSid: arguments.requiredText('--account-sid'),
+    pageSize: arguments.optionalInt('--page-size'),
+    page: arguments.optionalInt('--page'),
+    pageToken: arguments.optionalText('--page-token'),
+  ));
 }
 
-Future<void> _runFetchAvailablePhoneNumbers(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.availablePhoneNumbers.fetch(
-      accountSid: arguments.requiredText('--account-sid'),
-      countryCode: arguments.requiredText('--country-code'),
-    )
-  );
+Future<void> _runFetchAvailablePhoneNumbers(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.availablePhoneNumbers.fetch(
+    accountSid: arguments.requiredText('--account-sid'),
+    countryCode: arguments.requiredText('--country-code'),
+  ));
 }

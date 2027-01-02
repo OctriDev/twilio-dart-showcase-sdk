@@ -22,14 +22,13 @@ const List<DartCliCommand> api20100401EventCommands = [
   ),
 ];
 
-Future<void> _runListCallsEvents(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.calls.events.list(
-      accountSid: arguments.requiredText('--account-sid'),
-      callSid: arguments.requiredText('--call-sid'),
-      pageSize: arguments.optionalInt('--page-size'),
-      page: arguments.optionalInt('--page'),
-      pageToken: arguments.optionalText('--page-token'),
-    )
-  );
+Future<void> _runListCallsEvents(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.calls.events.list(
+    accountSid: arguments.requiredText('--account-sid'),
+    callSid: arguments.requiredText('--call-sid'),
+    pageSize: arguments.optionalInt('--page-size'),
+    page: arguments.optionalInt('--page'),
+    pageToken: arguments.optionalText('--page-token'),
+  ));
 }

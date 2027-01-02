@@ -5,7 +5,9 @@ part of '../twilio.dart';
 
 class RecordingsAddOnResultsPayloadsNamespace {
   final ClientConfig _config;
-  RecordingsAddOnResultsPayloadsNamespace(ClientConfig config) : _config = config;
+  RecordingsAddOnResultsPayloadsNamespace(ClientConfig config)
+      : _config = config;
+
   /// Retrieves a payload belonging to an AddOnResult for a recording. Use the account, recording, result, and payload
   /// SIDs to identify the payload and inspect its label, MIME type, and related resource URIs.
   ///
@@ -48,15 +50,14 @@ class RecordingsAddOnResultsPayloadsNamespace {
   /// payloads are returned and to navigate the paginated response.
   ///
   /// Retrieve a list of payloads belonging to the AddOnResult
-  Future<ListRecordingsAddOnResultsPayloadsResponse>
-      list(
-          {required String accountSid,
-          required String referenceSid,
-          required String addOnResultSid,
-          int? pageSize,
-          int? page,
-          String? pageToken,
-          RequestOptions? requestOptions}) async {
+  Future<ListRecordingsAddOnResultsPayloadsResponse> list(
+      {required String accountSid,
+      required String referenceSid,
+      required String addOnResultSid,
+      int? pageSize,
+      int? page,
+      String? pageToken,
+      RequestOptions? requestOptions}) async {
     return payloads_methods.listRecordingsAddOnResultsPayloads(
       _config,
       accountSid: accountSid,
@@ -73,7 +74,8 @@ class RecordingsAddOnResultsPayloadsNamespace {
   /// payloads are returned and to navigate the paginated response.
   ///
   /// Retrieve a list of payloads belonging to the AddOnResult
-  Stream<ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayload> listPaginated({
+  Stream<ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayload>
+      listPaginated({
     required String accountSid,
     required String referenceSid,
     required String addOnResultSid,
@@ -114,5 +116,4 @@ class RecordingsAddOnResultsPayloadsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

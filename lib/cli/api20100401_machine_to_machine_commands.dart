@@ -10,7 +10,8 @@ import 'output.dart';
 const List<DartCliCommand> api20100401MachineToMachineCommands = [
   DartCliCommand(
     name: 'list-available-phone-numbers-machine-to-machine',
-    summary: 'Lists available machine-to-machine phone numbers in a specified country.',
+    summary:
+        'Lists available machine-to-machine phone numbers in a specified country.',
     flags: [
       DartCliFlag('--account-sid', required: true),
       DartCliFlag('--country-code', required: true),
@@ -40,32 +41,34 @@ const List<DartCliCommand> api20100401MachineToMachineCommands = [
   ),
 ];
 
-Future<void> _runListAvailablePhoneNumbersMachineToMachine(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.availablePhoneNumbers.listMachineToMachine(
-      accountSid: arguments.requiredText('--account-sid'),
-      countryCode: arguments.requiredText('--country-code'),
-      areaCode: arguments.optionalInt('--area-code'),
-      contains: arguments.optionalText('--contains'),
-      smsEnabled: arguments.optionalBool('--sms-enabled'),
-      mmsEnabled: arguments.optionalBool('--mms-enabled'),
-      voiceEnabled: arguments.optionalBool('--voice-enabled'),
-      excludeAllAddressRequired: arguments.optionalBool('--exclude-all-address-required'),
-      excludeLocalAddressRequired: arguments.optionalBool('--exclude-local-address-required'),
-      excludeForeignAddressRequired: arguments.optionalBool('--exclude-foreign-address-required'),
-      beta: arguments.optionalBool('--beta'),
-      nearNumber: arguments.optionalText('--near-number'),
-      nearLatLong: arguments.optionalText('--near-lat-long'),
-      distance: arguments.optionalInt('--distance'),
-      inPostalCode: arguments.optionalText('--in-postal-code'),
-      inRegion: arguments.optionalText('--in-region'),
-      inRateCenter: arguments.optionalText('--in-rate-center'),
-      inLata: arguments.optionalText('--in-lata'),
-      inLocality: arguments.optionalText('--in-locality'),
-      faxEnabled: arguments.optionalBool('--fax-enabled'),
-      pageSize: arguments.optionalInt('--page-size'),
-      page: arguments.optionalInt('--page'),
-      pageToken: arguments.optionalText('--page-token'),
-    )
-  );
+Future<void> _runListAvailablePhoneNumbersMachineToMachine(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.availablePhoneNumbers.listMachineToMachine(
+    accountSid: arguments.requiredText('--account-sid'),
+    countryCode: arguments.requiredText('--country-code'),
+    areaCode: arguments.optionalInt('--area-code'),
+    contains: arguments.optionalText('--contains'),
+    smsEnabled: arguments.optionalBool('--sms-enabled'),
+    mmsEnabled: arguments.optionalBool('--mms-enabled'),
+    voiceEnabled: arguments.optionalBool('--voice-enabled'),
+    excludeAllAddressRequired:
+        arguments.optionalBool('--exclude-all-address-required'),
+    excludeLocalAddressRequired:
+        arguments.optionalBool('--exclude-local-address-required'),
+    excludeForeignAddressRequired:
+        arguments.optionalBool('--exclude-foreign-address-required'),
+    beta: arguments.optionalBool('--beta'),
+    nearNumber: arguments.optionalText('--near-number'),
+    nearLatLong: arguments.optionalText('--near-lat-long'),
+    distance: arguments.optionalInt('--distance'),
+    inPostalCode: arguments.optionalText('--in-postal-code'),
+    inRegion: arguments.optionalText('--in-region'),
+    inRateCenter: arguments.optionalText('--in-rate-center'),
+    inLata: arguments.optionalText('--in-lata'),
+    inLocality: arguments.optionalText('--in-locality'),
+    faxEnabled: arguments.optionalBool('--fax-enabled'),
+    pageSize: arguments.optionalInt('--page-size'),
+    page: arguments.optionalInt('--page'),
+    pageToken: arguments.optionalText('--page-token'),
+  ));
 }

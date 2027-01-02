@@ -6,19 +6,25 @@ part of 'shared.dart';
 class ApiV2010AccountMessageMedia implements SdkJsonModel {
   /// The SID of the [Account](https://www.twilio.com/docs/iam/api/account) associated with this Media resource.
   final String? accountSid;
+
   /// The default [MIME type](https://en.wikipedia.org/wiki/Internet_media_type) of the media, for example `image/jpeg`,
   /// `image/png`, or `image/gif`.
   final String? contentType;
+
   /// The date and time in GMT when this Media resource was created, specified in [RFC
   /// 2822](https://www.ietf.org/rfc/rfc2822.txt) format.
   final String? dateCreated;
+
   /// The date and time in GMT when this Media resource was last updated, specified in [RFC
   /// 2822](https://www.ietf.org/rfc/rfc2822.txt) format.
   final String? dateUpdated;
+
   /// The SID of the Message resource that is associated with this Media resource.
   final String? parentSid;
+
   /// The unique string that identifies this Media resource.
   final String? sid;
+
   /// The URI of this Media resource, relative to `https://api.twilio.com`.
   final String? uri;
 
@@ -50,34 +56,48 @@ class ApiV2010AccountMessageMedia implements SdkJsonModel {
     Object? parentSid = sdkOmittedValue,
     Object? sid = sdkOmittedValue,
     Object? uri = sdkOmittedValue,
-  }) => ApiV2010AccountMessageMedia(
-    accountSid: identical(accountSid, sdkOmittedValue) ? this.accountSid : accountSid as String?,
-    contentType: identical(contentType, sdkOmittedValue) ? this.contentType : contentType as String?,
-    dateCreated: identical(dateCreated, sdkOmittedValue) ? this.dateCreated : dateCreated as String?,
-    dateUpdated: identical(dateUpdated, sdkOmittedValue) ? this.dateUpdated : dateUpdated as String?,
-    parentSid: identical(parentSid, sdkOmittedValue) ? this.parentSid : parentSid as String?,
-    sid: identical(sid, sdkOmittedValue) ? this.sid : sid as String?,
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-  );
+  }) =>
+      ApiV2010AccountMessageMedia(
+        accountSid: identical(accountSid, sdkOmittedValue)
+            ? this.accountSid
+            : accountSid as String?,
+        contentType: identical(contentType, sdkOmittedValue)
+            ? this.contentType
+            : contentType as String?,
+        dateCreated: identical(dateCreated, sdkOmittedValue)
+            ? this.dateCreated
+            : dateCreated as String?,
+        dateUpdated: identical(dateUpdated, sdkOmittedValue)
+            ? this.dateUpdated
+            : dateUpdated as String?,
+        parentSid: identical(parentSid, sdkOmittedValue)
+            ? this.parentSid
+            : parentSid as String?,
+        sid: identical(sid, sdkOmittedValue) ? this.sid : sid as String?,
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+      );
 
-  factory ApiV2010AccountMessageMedia.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiV2010AccountMessageMedia(
-    accountSid: json['account_sid'] as String?,
-    contentType: json['content_type'] as String?,
-    dateCreated: json['date_created'] as String?,
-    dateUpdated: json['date_updated'] as String?,
-    parentSid: json['parent_sid'] as String?,
-    sid: json['sid'] as String?,
-    uri: json['uri'] as String?,
-  ), json);
+  factory ApiV2010AccountMessageMedia.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiV2010AccountMessageMedia(
+            accountSid: json['account_sid'] as String?,
+            contentType: json['content_type'] as String?,
+            dateCreated: json['date_created'] as String?,
+            dateUpdated: json['date_updated'] as String?,
+            parentSid: json['parent_sid'] as String?,
+            sid: json['sid'] as String?,
+            uri: json['uri'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (accountSid case final value?) 'account_sid': value,
-    if (contentType case final value?) 'content_type': value,
-    if (dateCreated case final value?) 'date_created': value,
-    if (dateUpdated case final value?) 'date_updated': value,
-    if (parentSid case final value?) 'parent_sid': value,
-    if (sid case final value?) 'sid': value,
-    if (uri case final value?) 'uri': value,
-  };
+        if (accountSid case final value?) 'account_sid': value,
+        if (contentType case final value?) 'content_type': value,
+        if (dateCreated case final value?) 'date_created': value,
+        if (dateUpdated case final value?) 'date_updated': value,
+        if (parentSid case final value?) 'parent_sid': value,
+        if (sid case final value?) 'sid': value,
+        if (uri case final value?) 'uri': value,
+      };
 }

@@ -11,7 +11,10 @@ const List<DartCliCommand> api20100401AuthorizedConnectAppCommands = [
   DartCliCommand(
     name: 'fetch-authorized-connect-apps',
     summary: 'Retrieves an authorized Connect App for an account.',
-    flags: [DartCliFlag('--account-sid', required: true), DartCliFlag('--connect-app-sid', required: true)],
+    flags: [
+      DartCliFlag('--account-sid', required: true),
+      DartCliFlag('--connect-app-sid', required: true)
+    ],
     run: _runFetchAuthorizedConnectApps,
   ),
   DartCliCommand(
@@ -27,22 +30,20 @@ const List<DartCliCommand> api20100401AuthorizedConnectAppCommands = [
   ),
 ];
 
-Future<void> _runFetchAuthorizedConnectApps(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.authorizedConnectApps.fetch(
-      accountSid: arguments.requiredText('--account-sid'),
-      connectAppSid: arguments.requiredText('--connect-app-sid'),
-    )
-  );
+Future<void> _runFetchAuthorizedConnectApps(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.authorizedConnectApps.fetch(
+    accountSid: arguments.requiredText('--account-sid'),
+    connectAppSid: arguments.requiredText('--connect-app-sid'),
+  ));
 }
 
-Future<void> _runListAuthorizedConnectApps(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.authorizedConnectApps.list(
-      accountSid: arguments.requiredText('--account-sid'),
-      pageSize: arguments.optionalInt('--page-size'),
-      page: arguments.optionalInt('--page'),
-      pageToken: arguments.optionalText('--page-token'),
-    )
-  );
+Future<void> _runListAuthorizedConnectApps(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.authorizedConnectApps.list(
+    accountSid: arguments.requiredText('--account-sid'),
+    pageSize: arguments.optionalInt('--page-size'),
+    page: arguments.optionalInt('--page'),
+    pageToken: arguments.optionalText('--page-token'),
+  ));
 }

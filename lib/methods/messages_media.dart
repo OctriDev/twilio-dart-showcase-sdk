@@ -30,7 +30,8 @@ Future<void> deleteMessagesMedia(ClientConfig config,
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^ME[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Messages'
               '/${SdkUtils.pathSegment('MessageSid', messageSid)}/Media'
@@ -66,14 +67,16 @@ Future<ApiV2010AccountMessageMedia> fetchMessagesMedia(ClientConfig config,
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^ME[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountMessageMedia>('GET',
+  return (await sdkRequest<ApiV2010AccountMessageMedia>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Messages'
               '/${SdkUtils.pathSegment('MessageSid', messageSid)}/Media'
               '/${SdkUtils.pathSegment('Sid', sid)}.json',
           config: config,
           operationId: 'fetchMessagesMedia',
-          fromJsonRaw: (value) => ApiV2010AccountMessageMedia.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiV2010AccountMessageMedia.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -140,7 +143,8 @@ Future<ListMessagesMediaResponse> listMessagesMedia(ClientConfig config,
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListMessagesMediaResponse>('GET',
+  return (await sdkRequest<ListMessagesMediaResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Messages'
               '/${SdkUtils.pathSegment('MessageSid', messageSid)}/Media.json',
@@ -154,7 +158,8 @@ Future<ListMessagesMediaResponse> listMessagesMedia(ClientConfig config,
             'PageToken': pageToken
           },
           operationId: 'listMessagesMedia',
-          fromJsonRaw: (value) => ListMessagesMediaResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListMessagesMediaResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -192,66 +197,59 @@ Future<ListMessagesMediaResponse> listMessagesMedia(ClientConfig config,
 /// [page] The page index. This value is simply for client state.
 /// [pageToken] The page token. This is provided by the API.
 Stream<ApiV2010AccountMessageMedia> listMessagesMediaPaginated(
-  ClientConfig config,
-  {
-    required String accountSid,
-    required String messageSid,
-    String? dateCreated,
-    String? dateCreated_,
-    String? dateCreated_2,
-    int? pageSize,
-    int? page,
-    String? pageToken,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in listMessagesMediaPages(
-      config,
-      accountSid: accountSid,
-      messageSid: messageSid,
-      dateCreated: dateCreated,
-      dateCreated_: dateCreated_,
-      dateCreated_2: dateCreated_2,
-      pageSize: pageSize,
-      page: page,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  required String accountSid,
+  required String messageSid,
+  String? dateCreated,
+  String? dateCreated_,
+  String? dateCreated_2,
+  int? pageSize,
+  int? page,
+  String? pageToken,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in listMessagesMediaPages(
+    config,
+    accountSid: accountSid,
+    messageSid: messageSid,
+    dateCreated: dateCreated,
+    dateCreated_: dateCreated_,
+    dateCreated_2: dateCreated_2,
+    pageSize: pageSize,
+    page: page,
+    pageToken: pageToken,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listMessagesMediaPaginated], each with the answer it came in.
-Stream<SdkPage<ListMessagesMediaResponse, ApiV2010AccountMessageMedia>> listMessagesMediaPages(
-  ClientConfig config,
-  {
-    required String accountSid,
-    required String messageSid,
-    String? dateCreated,
-    String? dateCreated_,
-    String? dateCreated_2,
-    int? pageSize,
-    int? page,
-    String? pageToken,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  var sdkResponse = await withRawResponse(
-    () => listMessagesMedia(
-      config,
-      accountSid: accountSid,
-      messageSid: messageSid,
-      dateCreated: dateCreated,
-      dateCreated_: dateCreated_,
-      dateCreated_2: dateCreated_2,
-      pageSize: pageSize,
-      page: page,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  );
+Stream<SdkPage<ListMessagesMediaResponse, ApiV2010AccountMessageMedia>>
+    listMessagesMediaPages(
+  ClientConfig config, {
+  required String accountSid,
+  required String messageSid,
+  String? dateCreated,
+  String? dateCreated_,
+  String? dateCreated_2,
+  int? pageSize,
+  int? page,
+  String? pageToken,
+  RequestOptions? requestOptions,
+}) async* {
+  var sdkResponse = await withRawResponse(() => listMessagesMedia(
+        config,
+        accountSid: accountSid,
+        messageSid: messageSid,
+        dateCreated: dateCreated,
+        dateCreated_: dateCreated_,
+        dateCreated_2: dateCreated_2,
+        pageSize: pageSize,
+        page: page,
+        pageToken: pageToken,
+        requestOptions: requestOptions,
+      ));
   while (true) {
     final sdkPage = sdkResponse.data;
     final sdkItems = sdkPage.mediaList ?? [];
@@ -264,7 +262,8 @@ Stream<SdkPage<ListMessagesMediaResponse, ApiV2010AccountMessageMedia>> listMess
       sdkNextAddress(sdkResponse.url, sdkNextUrl),
       config: config,
       operationId: "listMessagesMedia",
-      fromJsonRaw: (value) => ListMessagesMediaResponse.fromJson(value as Map<String, dynamic>),
+      fromJsonRaw: (value) =>
+          ListMessagesMediaResponse.fromJson(value as Map<String, dynamic>),
       options: requestOptions,
     );
   }

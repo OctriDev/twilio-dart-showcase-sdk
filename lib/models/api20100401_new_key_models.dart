@@ -7,20 +7,29 @@ class ApiV2010AccountNewKey implements SdkJsonModel {
   /// The unique string that that we created to identify the NewKey resource. You will use this as the basic-auth `user`
   /// when authenticating to the API.
   final String? sid;
+
   /// The string that you assigned to describe the resource.
   final String? friendlyName;
+
   /// The date and time in GMT that the API Key was created specified in [RFC
   /// 2822](https://www.ietf.org/rfc/rfc2822.txt) format.
   final String? dateCreated;
+
   /// The date and time in GMT that the new API Key was last updated specified in [RFC
   /// 2822](https://www.ietf.org/rfc/rfc2822.txt) format.
   final String? dateUpdated;
+
   /// The secret your application uses to sign Access Tokens and to authenticate to the REST API (you will use this as
   /// the basic-auth `password`). **Note that for security reasons, this field is ONLY returned when the API Key is
   /// first created.**
   final String? secret;
 
-  const ApiV2010AccountNewKey({this.sid, this.friendlyName, this.dateCreated, this.dateUpdated, this.secret});
+  const ApiV2010AccountNewKey(
+      {this.sid,
+      this.friendlyName,
+      this.dateCreated,
+      this.dateUpdated,
+      this.secret});
 
   ApiV2010AccountNewKey Function({
     String? sid,
@@ -36,28 +45,40 @@ class ApiV2010AccountNewKey implements SdkJsonModel {
     Object? dateCreated = sdkOmittedValue,
     Object? dateUpdated = sdkOmittedValue,
     Object? secret = sdkOmittedValue,
-  }) => ApiV2010AccountNewKey(
-    sid: identical(sid, sdkOmittedValue) ? this.sid : sid as String?,
-    friendlyName: identical(friendlyName, sdkOmittedValue) ? this.friendlyName : friendlyName as String?,
-    dateCreated: identical(dateCreated, sdkOmittedValue) ? this.dateCreated : dateCreated as String?,
-    dateUpdated: identical(dateUpdated, sdkOmittedValue) ? this.dateUpdated : dateUpdated as String?,
-    secret: identical(secret, sdkOmittedValue) ? this.secret : secret as String?,
-  );
+  }) =>
+      ApiV2010AccountNewKey(
+        sid: identical(sid, sdkOmittedValue) ? this.sid : sid as String?,
+        friendlyName: identical(friendlyName, sdkOmittedValue)
+            ? this.friendlyName
+            : friendlyName as String?,
+        dateCreated: identical(dateCreated, sdkOmittedValue)
+            ? this.dateCreated
+            : dateCreated as String?,
+        dateUpdated: identical(dateUpdated, sdkOmittedValue)
+            ? this.dateUpdated
+            : dateUpdated as String?,
+        secret: identical(secret, sdkOmittedValue)
+            ? this.secret
+            : secret as String?,
+      );
 
-  factory ApiV2010AccountNewKey.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiV2010AccountNewKey(
-    sid: json['sid'] as String?,
-    friendlyName: json['friendly_name'] as String?,
-    dateCreated: json['date_created'] as String?,
-    dateUpdated: json['date_updated'] as String?,
-    secret: json['secret'] as String?,
-  ), json);
+  factory ApiV2010AccountNewKey.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiV2010AccountNewKey(
+            sid: json['sid'] as String?,
+            friendlyName: json['friendly_name'] as String?,
+            dateCreated: json['date_created'] as String?,
+            dateUpdated: json['date_updated'] as String?,
+            secret: json['secret'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (sid case final value?) 'sid': value,
-    if (friendlyName case final value?) 'friendly_name': value,
-    if (dateCreated case final value?) 'date_created': value,
-    if (dateUpdated case final value?) 'date_updated': value,
-    if (secret case final value?) 'secret': value,
-  };
+        if (sid case final value?) 'sid': value,
+        if (friendlyName case final value?) 'friendly_name': value,
+        if (dateCreated case final value?) 'date_created': value,
+        if (dateUpdated case final value?) 'date_updated': value,
+        if (secret case final value?) 'secret': value,
+      };
 }

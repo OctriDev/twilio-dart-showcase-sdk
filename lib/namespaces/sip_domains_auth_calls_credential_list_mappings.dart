@@ -5,7 +5,9 @@ part of '../twilio.dart';
 
 class SipDomainsAuthCallsCredentialListMappingsNamespace {
   final ClientConfig _config;
-  SipDomainsAuthCallsCredentialListMappingsNamespace(ClientConfig config) : _config = config;
+  SipDomainsAuthCallsCredentialListMappingsNamespace(ClientConfig config)
+      : _config = config;
+
   /// Creates a credential list mapping for calls on a SIP domain. Supply `CredentialListSid` to identify the credential
   /// list to map; the account and domain SIDs identify where the mapping is created.
   ///
@@ -16,7 +18,8 @@ class SipDomainsAuthCallsCredentialListMappingsNamespace {
           required String domainSid,
           required String credentialListSid,
           RequestOptions? requestOptions}) async {
-    return auth_calls_credential_list_mappings_methods.createSipDomainsAuthCallsCredentialListMappings(
+    return auth_calls_credential_list_mappings_methods
+        .createSipDomainsAuthCallsCredentialListMappings(
       _config,
       accountSid: accountSid,
       domainSid: domainSid,
@@ -29,15 +32,15 @@ class SipDomainsAuthCallsCredentialListMappingsNamespace {
   /// domain, and use the pagination parameters to retrieve mappings across pages.
   ///
   /// Retrieve a list of credential list mappings belonging to the domain used in the request
-  Future<ListSipDomainsAuthCallsCredentialListMappingsResponse>
-      list(
-          {required String accountSid,
-          required String domainSid,
-          int? pageSize,
-          int? page,
-          String? pageToken,
-          RequestOptions? requestOptions}) async {
-    return auth_calls_credential_list_mappings_methods.listSipDomainsAuthCallsCredentialListMappings(
+  Future<ListSipDomainsAuthCallsCredentialListMappingsResponse> list(
+      {required String accountSid,
+      required String domainSid,
+      int? pageSize,
+      int? page,
+      String? pageToken,
+      RequestOptions? requestOptions}) async {
+    return auth_calls_credential_list_mappings_methods
+        .listSipDomainsAuthCallsCredentialListMappings(
       _config,
       accountSid: accountSid,
       domainSid: domainSid,
@@ -52,7 +55,8 @@ class SipDomainsAuthCallsCredentialListMappingsNamespace {
   /// domain, and use the pagination parameters to retrieve mappings across pages.
   ///
   /// Retrieve a list of credential list mappings belonging to the domain used in the request
-  Stream<ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsCredentialListMapping> listPaginated({
+  Stream<ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsCredentialListMapping>
+      listPaginated({
     required String accountSid,
     required String domainSid,
     int? pageSize,
@@ -60,7 +64,8 @@ class SipDomainsAuthCallsCredentialListMappingsNamespace {
     String? pageToken,
     RequestOptions? requestOptions,
   }) async* {
-    yield* auth_calls_credential_list_mappings_methods.listSipDomainsAuthCallsCredentialListMappingsPaginated(
+    yield* auth_calls_credential_list_mappings_methods
+        .listSipDomainsAuthCallsCredentialListMappingsPaginated(
       _config,
       accountSid: accountSid,
       domainSid: domainSid,
@@ -81,7 +86,8 @@ class SipDomainsAuthCallsCredentialListMappingsNamespace {
           required String domainSid,
           required String sid,
           RequestOptions? requestOptions}) async {
-    return auth_calls_credential_list_mappings_methods.fetchSipDomainsAuthCallsCredentialListMappings(
+    return auth_calls_credential_list_mappings_methods
+        .fetchSipDomainsAuthCallsCredentialListMappings(
       _config,
       accountSid: accountSid,
       domainSid: domainSid,
@@ -96,7 +102,8 @@ class SipDomainsAuthCallsCredentialListMappingsNamespace {
       required String domainSid,
       required String sid,
       RequestOptions? requestOptions}) async {
-    return auth_calls_credential_list_mappings_methods.deleteSipDomainsAuthCallsCredentialListMappings(
+    return auth_calls_credential_list_mappings_methods
+        .deleteSipDomainsAuthCallsCredentialListMappings(
       _config,
       accountSid: accountSid,
       domainSid: domainSid,
@@ -104,5 +111,4 @@ class SipDomainsAuthCallsCredentialListMappingsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

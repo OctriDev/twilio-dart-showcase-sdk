@@ -57,8 +57,7 @@ final class DartCliArguments {
         throw DartCliError.unknownArgument(argument);
       }
       final separator = argument.indexOf('=');
-      final name =
-          separator < 0 ? argument : argument.substring(0, separator);
+      final name = separator < 0 ? argument : argument.substring(0, separator);
       final flag = allowed[name];
       if (flag == null) throw DartCliError.unknownArgument(name);
       if (values.containsKey(name) && !flag.repeats) {
@@ -118,7 +117,9 @@ final class DartCliArguments {
       return requiredValue(
           flag, (text) => (jsonDecode(text) as List).map(decode).toList());
     }
-    return [for (final text in given) _parse(flag, text, (_) => _decode(text, decode))];
+    return [
+      for (final text in given) _parse(flag, text, (_) => _decode(text, decode))
+    ];
   }
 
   List<T>? optionalList<T>(String flag, T Function(dynamic) decode) =>
@@ -145,7 +146,6 @@ final class DartCliArguments {
       switch (value.toLowerCase()) {
         'true' || '1' || 'yes' => true,
         'false' || '0' || 'no' => false,
-        _ =>
-          throw DartCliError.invalidValue(flag, 'expected true or false'),
+        _ => throw DartCliError.invalidValue(flag, 'expected true or false'),
       };
 }

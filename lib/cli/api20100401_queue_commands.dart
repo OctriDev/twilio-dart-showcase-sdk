@@ -10,8 +10,12 @@ import 'output.dart';
 const List<DartCliCommand> api20100401QueueCommands = [
   DartCliCommand(
     name: 'fetch-queues',
-    summary: 'Retrieves a queue identified by its SID. Use `AccountSid` and `Sid` to identify the account and queue to retrieve.',
-    flags: [DartCliFlag('--account-sid', required: true), DartCliFlag('--sid', required: true)],
+    summary:
+        'Retrieves a queue identified by its SID. Use `AccountSid` and `Sid` to identify the account and queue to retrieve.',
+    flags: [
+      DartCliFlag('--account-sid', required: true),
+      DartCliFlag('--sid', required: true)
+    ],
     run: _runFetchQueues,
   ),
   DartCliCommand(
@@ -28,7 +32,10 @@ const List<DartCliCommand> api20100401QueueCommands = [
   DartCliCommand(
     name: 'delete-queues',
     summary: 'Deletes an empty queue from an account.',
-    flags: [DartCliFlag('--account-sid', required: true), DartCliFlag('--sid', required: true)],
+    flags: [
+      DartCliFlag('--account-sid', required: true),
+      DartCliFlag('--sid', required: true)
+    ],
     run: _runDeleteQueues,
   ),
   DartCliCommand(
@@ -55,43 +62,39 @@ const List<DartCliCommand> api20100401QueueCommands = [
 ];
 
 Future<void> _runFetchQueues(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.queues.fetch(accountSid: arguments.requiredText('--account-sid'), sid: arguments.requiredText('--sid'))
-  );
+  printAnswer(await client.queues.fetch(
+      accountSid: arguments.requiredText('--account-sid'),
+      sid: arguments.requiredText('--sid')));
 }
 
 Future<void> _runUpdateQueues(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.queues.update(
-      accountSid: arguments.requiredText('--account-sid'),
-      sid: arguments.requiredText('--sid'),
-      friendlyName: arguments.optionalText('--friendly-name'),
-      maxSize: arguments.optionalInt('--max-size'),
-    )
-  );
+  printAnswer(await client.queues.update(
+    accountSid: arguments.requiredText('--account-sid'),
+    sid: arguments.requiredText('--sid'),
+    friendlyName: arguments.optionalText('--friendly-name'),
+    maxSize: arguments.optionalInt('--max-size'),
+  ));
 }
 
 Future<void> _runDeleteQueues(DartCliArguments arguments, Twilio client) async {
-  await client.queues.delete(accountSid: arguments.requiredText('--account-sid'), sid: arguments.requiredText('--sid'));
+  await client.queues.delete(
+      accountSid: arguments.requiredText('--account-sid'),
+      sid: arguments.requiredText('--sid'));
 }
 
 Future<void> _runListQueues(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.queues.list(
-      accountSid: arguments.requiredText('--account-sid'),
-      pageSize: arguments.optionalInt('--page-size'),
-      page: arguments.optionalInt('--page'),
-      pageToken: arguments.optionalText('--page-token'),
-    )
-  );
+  printAnswer(await client.queues.list(
+    accountSid: arguments.requiredText('--account-sid'),
+    pageSize: arguments.optionalInt('--page-size'),
+    page: arguments.optionalInt('--page'),
+    pageToken: arguments.optionalText('--page-token'),
+  ));
 }
 
 Future<void> _runCreateQueues(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.queues.create(
-      accountSid: arguments.requiredText('--account-sid'),
-      friendlyName: arguments.requiredText('--friendly-name'),
-      maxSize: arguments.optionalInt('--max-size'),
-    )
-  );
+  printAnswer(await client.queues.create(
+    accountSid: arguments.requiredText('--account-sid'),
+    friendlyName: arguments.requiredText('--friendly-name'),
+    maxSize: arguments.optionalInt('--max-size'),
+  ));
 }

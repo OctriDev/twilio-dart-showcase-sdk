@@ -13,7 +13,9 @@ class ListRecordingsAddOnResultsPayloadsResponse implements SdkJsonModel {
   final String? previousPageUri;
   final int? start;
   final String? uri;
-  final List<ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayload>? payloads;
+  final List<
+          ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayload>?
+      payloads;
 
   const ListRecordingsAddOnResultsPayloadsResponse({
     this.end,
@@ -36,7 +38,8 @@ class ListRecordingsAddOnResultsPayloadsResponse implements SdkJsonModel {
     String? previousPageUri,
     int? start,
     String? uri,
-    List<ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayload>? payloads,
+    List<ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayload>?
+        payloads,
   }) get copyWith => _copyWith;
 
   ListRecordingsAddOnResultsPayloadsResponse _copyWith({
@@ -49,48 +52,66 @@ class ListRecordingsAddOnResultsPayloadsResponse implements SdkJsonModel {
     Object? start = sdkOmittedValue,
     Object? uri = sdkOmittedValue,
     Object? payloads = sdkOmittedValue,
-  }) => ListRecordingsAddOnResultsPayloadsResponse(
-    end: identical(end, sdkOmittedValue) ? this.end : end as int?,
-    firstPageUri: identical(firstPageUri, sdkOmittedValue) ? this.firstPageUri : firstPageUri as String?,
-    nextPageUri: identical(nextPageUri, sdkOmittedValue) ? this.nextPageUri : nextPageUri as String?,
-    page: identical(page, sdkOmittedValue) ? this.page : page as int?,
-    pageSize: identical(pageSize, sdkOmittedValue) ? this.pageSize : pageSize as int?,
-    previousPageUri: identical(previousPageUri, sdkOmittedValue) ? this.previousPageUri : previousPageUri as String?,
-    start: identical(start, sdkOmittedValue) ? this.start : start as int?,
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-    payloads: identical(
-      payloads,
-      sdkOmittedValue,
-    ) ? this.payloads : payloads as List<ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayload>?,
-  );
+  }) =>
+      ListRecordingsAddOnResultsPayloadsResponse(
+        end: identical(end, sdkOmittedValue) ? this.end : end as int?,
+        firstPageUri: identical(firstPageUri, sdkOmittedValue)
+            ? this.firstPageUri
+            : firstPageUri as String?,
+        nextPageUri: identical(nextPageUri, sdkOmittedValue)
+            ? this.nextPageUri
+            : nextPageUri as String?,
+        page: identical(page, sdkOmittedValue) ? this.page : page as int?,
+        pageSize: identical(pageSize, sdkOmittedValue)
+            ? this.pageSize
+            : pageSize as int?,
+        previousPageUri: identical(previousPageUri, sdkOmittedValue)
+            ? this.previousPageUri
+            : previousPageUri as String?,
+        start: identical(start, sdkOmittedValue) ? this.start : start as int?,
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+        payloads: identical(
+          payloads,
+          sdkOmittedValue,
+        )
+            ? this.payloads
+            : payloads as List<
+                ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayload>?,
+      );
 
-  factory ListRecordingsAddOnResultsPayloadsResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListRecordingsAddOnResultsPayloadsResponse(
-    end: (json['end'] as num?)?.toInt(),
-    firstPageUri: json['first_page_uri'] as String?,
-    nextPageUri: json['next_page_uri'] as String?,
-    page: (json['page'] as num?)?.toInt(),
-    pageSize: (json['page_size'] as num?)?.toInt(),
-    previousPageUri: json['previous_page_uri'] as String?,
-    start: (json['start'] as num?)?.toInt(),
-    uri: json['uri'] as String?,
-    payloads: (json['payloads'] as List?)?.map(
-      (e) => ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayload.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ListRecordingsAddOnResultsPayloadsResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListRecordingsAddOnResultsPayloadsResponse(
+            end: (json['end'] as num?)?.toInt(),
+            firstPageUri: json['first_page_uri'] as String?,
+            nextPageUri: json['next_page_uri'] as String?,
+            page: (json['page'] as num?)?.toInt(),
+            pageSize: (json['page_size'] as num?)?.toInt(),
+            previousPageUri: json['previous_page_uri'] as String?,
+            start: (json['start'] as num?)?.toInt(),
+            uri: json['uri'] as String?,
+            payloads: (json['payloads'] as List?)
+                ?.map((e) =>
+                    ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayload
+                        .fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (end case final value?) 'end': value,
-    if (firstPageUri case final value?) 'first_page_uri': value,
-    if (nextPageUri case final value?) 'next_page_uri': value,
-    if (page case final value?) 'page': value,
-    if (pageSize case final value?) 'page_size': value,
-    if (previousPageUri case final value?) 'previous_page_uri': value,
-    if (start case final value?) 'start': value,
-    if (uri case final value?) 'uri': value,
-    if (payloads case final value?) 'payloads': value.map((item) => item.toJson()).toList(),
-  };
+        if (end case final value?) 'end': value,
+        if (firstPageUri case final value?) 'first_page_uri': value,
+        if (nextPageUri case final value?) 'next_page_uri': value,
+        if (page case final value?) 'page': value,
+        if (pageSize case final value?) 'page_size': value,
+        if (previousPageUri case final value?) 'previous_page_uri': value,
+        if (start case final value?) 'start': value,
+        if (uri case final value?) 'uri': value,
+        if (payloads case final value?)
+          'payloads': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class ListRecordingsTranscriptionsResponse implements SdkJsonModel {
@@ -138,62 +159,85 @@ class ListRecordingsTranscriptionsResponse implements SdkJsonModel {
     Object? start = sdkOmittedValue,
     Object? uri = sdkOmittedValue,
     Object? transcriptions = sdkOmittedValue,
-  }) => ListRecordingsTranscriptionsResponse(
-    end: identical(end, sdkOmittedValue) ? this.end : end as int?,
-    firstPageUri: identical(firstPageUri, sdkOmittedValue) ? this.firstPageUri : firstPageUri as String?,
-    nextPageUri: identical(nextPageUri, sdkOmittedValue) ? this.nextPageUri : nextPageUri as String?,
-    page: identical(page, sdkOmittedValue) ? this.page : page as int?,
-    pageSize: identical(pageSize, sdkOmittedValue) ? this.pageSize : pageSize as int?,
-    previousPageUri: identical(previousPageUri, sdkOmittedValue) ? this.previousPageUri : previousPageUri as String?,
-    start: identical(start, sdkOmittedValue) ? this.start : start as int?,
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-    transcriptions: identical(
-      transcriptions,
-      sdkOmittedValue,
-    ) ? this.transcriptions : transcriptions as List<ApiV2010AccountRecordingRecordingTranscription>?,
-  );
+  }) =>
+      ListRecordingsTranscriptionsResponse(
+        end: identical(end, sdkOmittedValue) ? this.end : end as int?,
+        firstPageUri: identical(firstPageUri, sdkOmittedValue)
+            ? this.firstPageUri
+            : firstPageUri as String?,
+        nextPageUri: identical(nextPageUri, sdkOmittedValue)
+            ? this.nextPageUri
+            : nextPageUri as String?,
+        page: identical(page, sdkOmittedValue) ? this.page : page as int?,
+        pageSize: identical(pageSize, sdkOmittedValue)
+            ? this.pageSize
+            : pageSize as int?,
+        previousPageUri: identical(previousPageUri, sdkOmittedValue)
+            ? this.previousPageUri
+            : previousPageUri as String?,
+        start: identical(start, sdkOmittedValue) ? this.start : start as int?,
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+        transcriptions: identical(
+          transcriptions,
+          sdkOmittedValue,
+        )
+            ? this.transcriptions
+            : transcriptions
+                as List<ApiV2010AccountRecordingRecordingTranscription>?,
+      );
 
-  factory ListRecordingsTranscriptionsResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListRecordingsTranscriptionsResponse(
-    end: (json['end'] as num?)?.toInt(),
-    firstPageUri: json['first_page_uri'] as String?,
-    nextPageUri: json['next_page_uri'] as String?,
-    page: (json['page'] as num?)?.toInt(),
-    pageSize: (json['page_size'] as num?)?.toInt(),
-    previousPageUri: json['previous_page_uri'] as String?,
-    start: (json['start'] as num?)?.toInt(),
-    uri: json['uri'] as String?,
-    transcriptions: (json['transcriptions'] as List?)?.map(
-      (e) => ApiV2010AccountRecordingRecordingTranscription.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ListRecordingsTranscriptionsResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListRecordingsTranscriptionsResponse(
+            end: (json['end'] as num?)?.toInt(),
+            firstPageUri: json['first_page_uri'] as String?,
+            nextPageUri: json['next_page_uri'] as String?,
+            page: (json['page'] as num?)?.toInt(),
+            pageSize: (json['page_size'] as num?)?.toInt(),
+            previousPageUri: json['previous_page_uri'] as String?,
+            start: (json['start'] as num?)?.toInt(),
+            uri: json['uri'] as String?,
+            transcriptions: (json['transcriptions'] as List?)
+                ?.map((e) =>
+                    ApiV2010AccountRecordingRecordingTranscription.fromJson(
+                        e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (end case final value?) 'end': value,
-    if (firstPageUri case final value?) 'first_page_uri': value,
-    if (nextPageUri case final value?) 'next_page_uri': value,
-    if (page case final value?) 'page': value,
-    if (pageSize case final value?) 'page_size': value,
-    if (previousPageUri case final value?) 'previous_page_uri': value,
-    if (start case final value?) 'start': value,
-    if (uri case final value?) 'uri': value,
-    if (transcriptions case final value?) 'transcriptions': value.map((item) => item.toJson()).toList(),
-  };
+        if (end case final value?) 'end': value,
+        if (firstPageUri case final value?) 'first_page_uri': value,
+        if (nextPageUri case final value?) 'next_page_uri': value,
+        if (page case final value?) 'page': value,
+        if (pageSize case final value?) 'page_size': value,
+        if (previousPageUri case final value?) 'previous_page_uri': value,
+        if (start case final value?) 'start': value,
+        if (uri case final value?) 'uri': value,
+        if (transcriptions case final value?)
+          'transcriptions': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class UpdateShortCodesRequestBody implements SdkJsonModel {
   /// A descriptive string that you created to describe this resource. It can be up to 64 characters long. By default,
   /// the `FriendlyName` is the short code.
   final String? friendlyName;
+
   /// The API version to use to start a new TwiML session. Can be: `2010-04-01` or `2008-08-01`.
   final String? apiVersion;
+
   /// The URL we should call when receiving an incoming SMS message to this short code.
   final String? smsUrl;
+
   /// The HTTP method we should use when calling the `sms_url`. Can be: `GET` or `POST`.
   final UpdateShortCodesRequestBodySmsMethod? smsMethod;
+
   /// The URL that we should call if an error occurs while retrieving or executing the TwiML from `sms_url`.
   final String? smsFallbackUrl;
+
   /// The HTTP method that we should use to call the `sms_fallback_url`. Can be: `GET` or `POST`.
   final UpdateShortCodesRequestBodySmsFallbackMethod? smsFallbackMethod;
 
@@ -222,43 +266,63 @@ class UpdateShortCodesRequestBody implements SdkJsonModel {
     Object? smsMethod = sdkOmittedValue,
     Object? smsFallbackUrl = sdkOmittedValue,
     Object? smsFallbackMethod = sdkOmittedValue,
-  }) => UpdateShortCodesRequestBody(
-    friendlyName: identical(friendlyName, sdkOmittedValue) ? this.friendlyName : friendlyName as String?,
-    apiVersion: identical(apiVersion, sdkOmittedValue) ? this.apiVersion : apiVersion as String?,
-    smsUrl: identical(smsUrl, sdkOmittedValue) ? this.smsUrl : smsUrl as String?,
-    smsMethod: identical(
-      smsMethod,
-      sdkOmittedValue,
-    ) ? this.smsMethod : smsMethod as UpdateShortCodesRequestBodySmsMethod?,
-    smsFallbackUrl: identical(smsFallbackUrl, sdkOmittedValue) ? this.smsFallbackUrl : smsFallbackUrl as String?,
-    smsFallbackMethod: identical(
-      smsFallbackMethod,
-      sdkOmittedValue,
-    ) ? this.smsFallbackMethod : smsFallbackMethod as UpdateShortCodesRequestBodySmsFallbackMethod?,
-  );
+  }) =>
+      UpdateShortCodesRequestBody(
+        friendlyName: identical(friendlyName, sdkOmittedValue)
+            ? this.friendlyName
+            : friendlyName as String?,
+        apiVersion: identical(apiVersion, sdkOmittedValue)
+            ? this.apiVersion
+            : apiVersion as String?,
+        smsUrl: identical(smsUrl, sdkOmittedValue)
+            ? this.smsUrl
+            : smsUrl as String?,
+        smsMethod: identical(
+          smsMethod,
+          sdkOmittedValue,
+        )
+            ? this.smsMethod
+            : smsMethod as UpdateShortCodesRequestBodySmsMethod?,
+        smsFallbackUrl: identical(smsFallbackUrl, sdkOmittedValue)
+            ? this.smsFallbackUrl
+            : smsFallbackUrl as String?,
+        smsFallbackMethod: identical(
+          smsFallbackMethod,
+          sdkOmittedValue,
+        )
+            ? this.smsFallbackMethod
+            : smsFallbackMethod
+                as UpdateShortCodesRequestBodySmsFallbackMethod?,
+      );
 
-  factory UpdateShortCodesRequestBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UpdateShortCodesRequestBody(
-    friendlyName: json['FriendlyName'] as String?,
-    apiVersion: json['ApiVersion'] as String?,
-    smsUrl: json['SmsUrl'] as String?,
-    smsMethod: json['SmsMethod'] != null
-      ? UpdateShortCodesRequestBodySmsMethod.fromJson(json['SmsMethod'] as String)
-      : null,
-    smsFallbackUrl: json['SmsFallbackUrl'] as String?,
-    smsFallbackMethod: json['SmsFallbackMethod'] != null
-      ? UpdateShortCodesRequestBodySmsFallbackMethod.fromJson(json['SmsFallbackMethod'] as String)
-      : null,
-  ), json);
+  factory UpdateShortCodesRequestBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UpdateShortCodesRequestBody(
+            friendlyName: json['FriendlyName'] as String?,
+            apiVersion: json['ApiVersion'] as String?,
+            smsUrl: json['SmsUrl'] as String?,
+            smsMethod: json['SmsMethod'] != null
+                ? UpdateShortCodesRequestBodySmsMethod.fromJson(
+                    json['SmsMethod'] as String)
+                : null,
+            smsFallbackUrl: json['SmsFallbackUrl'] as String?,
+            smsFallbackMethod: json['SmsFallbackMethod'] != null
+                ? UpdateShortCodesRequestBodySmsFallbackMethod.fromJson(
+                    json['SmsFallbackMethod'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (friendlyName case final value?) 'FriendlyName': value,
-    if (apiVersion case final value?) 'ApiVersion': value,
-    if (smsUrl case final value?) 'SmsUrl': value,
-    if (smsMethod case final value?) 'SmsMethod': value.toJson(),
-    if (smsFallbackUrl case final value?) 'SmsFallbackUrl': value,
-    if (smsFallbackMethod case final value?) 'SmsFallbackMethod': value.toJson(),
-  };
+        if (friendlyName case final value?) 'FriendlyName': value,
+        if (apiVersion case final value?) 'ApiVersion': value,
+        if (smsUrl case final value?) 'SmsUrl': value,
+        if (smsMethod case final value?) 'SmsMethod': value.toJson(),
+        if (smsFallbackUrl case final value?) 'SmsFallbackUrl': value,
+        if (smsFallbackMethod case final value?)
+          'SmsFallbackMethod': value.toJson(),
+      };
 }
 
 class ListShortCodesResponse implements SdkJsonModel {
@@ -306,80 +370,104 @@ class ListShortCodesResponse implements SdkJsonModel {
     Object? start = sdkOmittedValue,
     Object? uri = sdkOmittedValue,
     Object? shortCodes = sdkOmittedValue,
-  }) => ListShortCodesResponse(
-    end: identical(end, sdkOmittedValue) ? this.end : end as int?,
-    firstPageUri: identical(firstPageUri, sdkOmittedValue) ? this.firstPageUri : firstPageUri as String?,
-    nextPageUri: identical(nextPageUri, sdkOmittedValue) ? this.nextPageUri : nextPageUri as String?,
-    page: identical(page, sdkOmittedValue) ? this.page : page as int?,
-    pageSize: identical(pageSize, sdkOmittedValue) ? this.pageSize : pageSize as int?,
-    previousPageUri: identical(previousPageUri, sdkOmittedValue) ? this.previousPageUri : previousPageUri as String?,
-    start: identical(start, sdkOmittedValue) ? this.start : start as int?,
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-    shortCodes: identical(
-      shortCodes,
-      sdkOmittedValue,
-    ) ? this.shortCodes : shortCodes as List<ApiV2010AccountShortCode>?,
-  );
+  }) =>
+      ListShortCodesResponse(
+        end: identical(end, sdkOmittedValue) ? this.end : end as int?,
+        firstPageUri: identical(firstPageUri, sdkOmittedValue)
+            ? this.firstPageUri
+            : firstPageUri as String?,
+        nextPageUri: identical(nextPageUri, sdkOmittedValue)
+            ? this.nextPageUri
+            : nextPageUri as String?,
+        page: identical(page, sdkOmittedValue) ? this.page : page as int?,
+        pageSize: identical(pageSize, sdkOmittedValue)
+            ? this.pageSize
+            : pageSize as int?,
+        previousPageUri: identical(previousPageUri, sdkOmittedValue)
+            ? this.previousPageUri
+            : previousPageUri as String?,
+        start: identical(start, sdkOmittedValue) ? this.start : start as int?,
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+        shortCodes: identical(
+          shortCodes,
+          sdkOmittedValue,
+        )
+            ? this.shortCodes
+            : shortCodes as List<ApiV2010AccountShortCode>?,
+      );
 
-  factory ListShortCodesResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListShortCodesResponse(
-    end: (json['end'] as num?)?.toInt(),
-    firstPageUri: json['first_page_uri'] as String?,
-    nextPageUri: json['next_page_uri'] as String?,
-    page: (json['page'] as num?)?.toInt(),
-    pageSize: (json['page_size'] as num?)?.toInt(),
-    previousPageUri: json['previous_page_uri'] as String?,
-    start: (json['start'] as num?)?.toInt(),
-    uri: json['uri'] as String?,
-    shortCodes: (json['short_codes'] as List?)?.map(
-      (e) => ApiV2010AccountShortCode.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ListShortCodesResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListShortCodesResponse(
+            end: (json['end'] as num?)?.toInt(),
+            firstPageUri: json['first_page_uri'] as String?,
+            nextPageUri: json['next_page_uri'] as String?,
+            page: (json['page'] as num?)?.toInt(),
+            pageSize: (json['page_size'] as num?)?.toInt(),
+            previousPageUri: json['previous_page_uri'] as String?,
+            start: (json['start'] as num?)?.toInt(),
+            uri: json['uri'] as String?,
+            shortCodes: (json['short_codes'] as List?)
+                ?.map((e) => ApiV2010AccountShortCode.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (end case final value?) 'end': value,
-    if (firstPageUri case final value?) 'first_page_uri': value,
-    if (nextPageUri case final value?) 'next_page_uri': value,
-    if (page case final value?) 'page': value,
-    if (pageSize case final value?) 'page_size': value,
-    if (previousPageUri case final value?) 'previous_page_uri': value,
-    if (start case final value?) 'start': value,
-    if (uri case final value?) 'uri': value,
-    if (shortCodes case final value?) 'short_codes': value.map((item) => item.toJson()).toList(),
-  };
+        if (end case final value?) 'end': value,
+        if (firstPageUri case final value?) 'first_page_uri': value,
+        if (nextPageUri case final value?) 'next_page_uri': value,
+        if (page case final value?) 'page': value,
+        if (pageSize case final value?) 'page_size': value,
+        if (previousPageUri case final value?) 'previous_page_uri': value,
+        if (start case final value?) 'start': value,
+        if (uri case final value?) 'uri': value,
+        if (shortCodes case final value?)
+          'short_codes': value.map((item) => item.toJson()).toList(),
+      };
 }
 
-class CreateSipDomainsAuthCallsCredentialListMappingsRequestBody implements SdkJsonModel {
+class CreateSipDomainsAuthCallsCredentialListMappingsRequestBody
+    implements SdkJsonModel {
   /// The SID of the CredentialList resource to map to the SIP domain.
   final String credentialListSid;
 
-  const CreateSipDomainsAuthCallsCredentialListMappingsRequestBody({required this.credentialListSid});
+  const CreateSipDomainsAuthCallsCredentialListMappingsRequestBody(
+      {required this.credentialListSid});
 
   CreateSipDomainsAuthCallsCredentialListMappingsRequestBody Function(
-    {String credentialListSid}
-  ) get copyWith => _copyWith;
+      {String credentialListSid}) get copyWith => _copyWith;
 
-  CreateSipDomainsAuthCallsCredentialListMappingsRequestBody _copyWith({
-    Object? credentialListSid = sdkOmittedValue
-  }) => CreateSipDomainsAuthCallsCredentialListMappingsRequestBody(
-    credentialListSid: identical(
-      credentialListSid,
-      sdkOmittedValue,
-    ) ? this.credentialListSid : credentialListSid as String,
-  );
+  CreateSipDomainsAuthCallsCredentialListMappingsRequestBody _copyWith(
+          {Object? credentialListSid = sdkOmittedValue}) =>
+      CreateSipDomainsAuthCallsCredentialListMappingsRequestBody(
+        credentialListSid: identical(
+          credentialListSid,
+          sdkOmittedValue,
+        )
+            ? this.credentialListSid
+            : credentialListSid as String,
+      );
 
-  factory CreateSipDomainsAuthCallsCredentialListMappingsRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateSipDomainsAuthCallsCredentialListMappingsRequestBody(
-    credentialListSid: sdkRequired<String>(json['CredentialListSid'] as String?, 'CredentialListSid'),
-  ), json);
+  factory CreateSipDomainsAuthCallsCredentialListMappingsRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateSipDomainsAuthCallsCredentialListMappingsRequestBody(
+            credentialListSid: sdkRequired<String>(
+                json['CredentialListSid'] as String?, 'CredentialListSid'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'CredentialListSid': credentialListSid,
-  };
+        'CredentialListSid': credentialListSid,
+      };
 }
 
-class ListSipDomainsAuthCallsCredentialListMappingsResponse implements SdkJsonModel {
+class ListSipDomainsAuthCallsCredentialListMappingsResponse
+    implements SdkJsonModel {
   final int? end;
   final String? firstPageUri;
   final String? nextPageUri;
@@ -388,7 +476,9 @@ class ListSipDomainsAuthCallsCredentialListMappingsResponse implements SdkJsonMo
   final String? previousPageUri;
   final int? start;
   final String? uri;
-  final List<ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsCredentialListMapping>? contents;
+  final List<
+          ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsCredentialListMapping>?
+      contents;
 
   const ListSipDomainsAuthCallsCredentialListMappingsResponse({
     this.end,
@@ -411,7 +501,8 @@ class ListSipDomainsAuthCallsCredentialListMappingsResponse implements SdkJsonMo
     String? previousPageUri,
     int? start,
     String? uri,
-    List<ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsCredentialListMapping>? contents,
+    List<ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsCredentialListMapping>?
+        contents,
   }) get copyWith => _copyWith;
 
   ListSipDomainsAuthCallsCredentialListMappingsResponse _copyWith({
@@ -424,48 +515,64 @@ class ListSipDomainsAuthCallsCredentialListMappingsResponse implements SdkJsonMo
     Object? start = sdkOmittedValue,
     Object? uri = sdkOmittedValue,
     Object? contents = sdkOmittedValue,
-  }) => ListSipDomainsAuthCallsCredentialListMappingsResponse(
-    end: identical(end, sdkOmittedValue) ? this.end : end as int?,
-    firstPageUri: identical(firstPageUri, sdkOmittedValue) ? this.firstPageUri : firstPageUri as String?,
-    nextPageUri: identical(nextPageUri, sdkOmittedValue) ? this.nextPageUri : nextPageUri as String?,
-    page: identical(page, sdkOmittedValue) ? this.page : page as int?,
-    pageSize: identical(pageSize, sdkOmittedValue) ? this.pageSize : pageSize as int?,
-    previousPageUri: identical(previousPageUri, sdkOmittedValue) ? this.previousPageUri : previousPageUri as String?,
-    start: identical(start, sdkOmittedValue) ? this.start : start as int?,
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-    contents: identical(
-      contents,
-      sdkOmittedValue,
-    )
-      ? this.contents
-      : contents as List<ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsCredentialListMapping>?,
-  );
+  }) =>
+      ListSipDomainsAuthCallsCredentialListMappingsResponse(
+        end: identical(end, sdkOmittedValue) ? this.end : end as int?,
+        firstPageUri: identical(firstPageUri, sdkOmittedValue)
+            ? this.firstPageUri
+            : firstPageUri as String?,
+        nextPageUri: identical(nextPageUri, sdkOmittedValue)
+            ? this.nextPageUri
+            : nextPageUri as String?,
+        page: identical(page, sdkOmittedValue) ? this.page : page as int?,
+        pageSize: identical(pageSize, sdkOmittedValue)
+            ? this.pageSize
+            : pageSize as int?,
+        previousPageUri: identical(previousPageUri, sdkOmittedValue)
+            ? this.previousPageUri
+            : previousPageUri as String?,
+        start: identical(start, sdkOmittedValue) ? this.start : start as int?,
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+        contents: identical(
+          contents,
+          sdkOmittedValue,
+        )
+            ? this.contents
+            : contents as List<
+                ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsCredentialListMapping>?,
+      );
 
-  factory ListSipDomainsAuthCallsCredentialListMappingsResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListSipDomainsAuthCallsCredentialListMappingsResponse(
-    end: (json['end'] as num?)?.toInt(),
-    firstPageUri: json['first_page_uri'] as String?,
-    nextPageUri: json['next_page_uri'] as String?,
-    page: (json['page'] as num?)?.toInt(),
-    pageSize: (json['page_size'] as num?)?.toInt(),
-    previousPageUri: json['previous_page_uri'] as String?,
-    start: (json['start'] as num?)?.toInt(),
-    uri: json['uri'] as String?,
-    contents: (json['contents'] as List?)?.map(
-      (e) => ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsCredentialListMapping.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ListSipDomainsAuthCallsCredentialListMappingsResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListSipDomainsAuthCallsCredentialListMappingsResponse(
+            end: (json['end'] as num?)?.toInt(),
+            firstPageUri: json['first_page_uri'] as String?,
+            nextPageUri: json['next_page_uri'] as String?,
+            page: (json['page'] as num?)?.toInt(),
+            pageSize: (json['page_size'] as num?)?.toInt(),
+            previousPageUri: json['previous_page_uri'] as String?,
+            start: (json['start'] as num?)?.toInt(),
+            uri: json['uri'] as String?,
+            contents: (json['contents'] as List?)
+                ?.map((e) =>
+                    ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsCredentialListMapping
+                        .fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (end case final value?) 'end': value,
-    if (firstPageUri case final value?) 'first_page_uri': value,
-    if (nextPageUri case final value?) 'next_page_uri': value,
-    if (page case final value?) 'page': value,
-    if (pageSize case final value?) 'page_size': value,
-    if (previousPageUri case final value?) 'previous_page_uri': value,
-    if (start case final value?) 'start': value,
-    if (uri case final value?) 'uri': value,
-    if (contents case final value?) 'contents': value.map((item) => item.toJson()).toList(),
-  };
+        if (end case final value?) 'end': value,
+        if (firstPageUri case final value?) 'first_page_uri': value,
+        if (nextPageUri case final value?) 'next_page_uri': value,
+        if (page case final value?) 'page': value,
+        if (pageSize case final value?) 'page_size': value,
+        if (previousPageUri case final value?) 'previous_page_uri': value,
+        if (start case final value?) 'start': value,
+        if (uri case final value?) 'uri': value,
+        if (contents case final value?)
+          'contents': value.map((item) => item.toJson()).toList(),
+      };
 }

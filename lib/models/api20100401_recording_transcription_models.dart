@@ -6,33 +6,45 @@ part of 'api20100401_recording_transcription.dart';
 class ApiV2010AccountRecordingRecordingTranscription implements SdkJsonModel {
   /// The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created the Transcription resource.
   final String? accountSid;
+
   /// The API version used to create the transcription.
   final String? apiVersion;
+
   /// The date and time in GMT that the resource was created specified in [RFC
   /// 2822](https://www.ietf.org/rfc/rfc2822.txt) format.
   final String? dateCreated;
+
   /// The date and time in GMT that the resource was last updated specified in [RFC
   /// 2822](https://www.ietf.org/rfc/rfc2822.txt) format.
   final String? dateUpdated;
+
   /// The duration of the transcribed audio in seconds.
   final String? duration;
+
   /// The charge for the transcript in the currency associated with the account. This value is populated after the
   /// transcript is complete so it may not be available immediately.
   final double? price;
+
   /// The currency in which `price` is measured, in [ISO
   /// 4127](https://www.iso.org/iso/home/standards/currency_codes.htm) format (e.g. `usd`, `eur`, `jpy`).
   final String? priceUnit;
+
   /// The SID of the [Recording](https://www.twilio.com/docs/voice/api/recording) from which the transcription was
   /// created.
   final String? recordingSid;
+
   /// The unique string that that we created to identify the Transcription resource.
   final String? sid;
+
   /// The status of the transcription. Can be: `in-progress`, `completed`, `failed`.
   final RecordingTranscriptionEnumStatus? status;
+
   /// The text content of the transcription.
   final String? transcriptionText;
+
   /// The transcription type.
   final String? type;
+
   /// The URI of the resource, relative to `https://api.twilio.com`.
   final String? uri;
 
@@ -82,68 +94,94 @@ class ApiV2010AccountRecordingRecordingTranscription implements SdkJsonModel {
     Object? transcriptionText = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? uri = sdkOmittedValue,
-  }) => ApiV2010AccountRecordingRecordingTranscription(
-    accountSid: identical(accountSid, sdkOmittedValue) ? this.accountSid : accountSid as String?,
-    apiVersion: identical(apiVersion, sdkOmittedValue) ? this.apiVersion : apiVersion as String?,
-    dateCreated: identical(dateCreated, sdkOmittedValue) ? this.dateCreated : dateCreated as String?,
-    dateUpdated: identical(dateUpdated, sdkOmittedValue) ? this.dateUpdated : dateUpdated as String?,
-    duration: identical(duration, sdkOmittedValue) ? this.duration : duration as String?,
-    price: identical(price, sdkOmittedValue) ? this.price : price as double?,
-    priceUnit: identical(priceUnit, sdkOmittedValue) ? this.priceUnit : priceUnit as String?,
-    recordingSid: identical(recordingSid, sdkOmittedValue) ? this.recordingSid : recordingSid as String?,
-    sid: identical(sid, sdkOmittedValue) ? this.sid : sid as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as RecordingTranscriptionEnumStatus?,
-    transcriptionText: identical(
-      transcriptionText,
-      sdkOmittedValue,
-    ) ? this.transcriptionText : transcriptionText as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-  );
+  }) =>
+      ApiV2010AccountRecordingRecordingTranscription(
+        accountSid: identical(accountSid, sdkOmittedValue)
+            ? this.accountSid
+            : accountSid as String?,
+        apiVersion: identical(apiVersion, sdkOmittedValue)
+            ? this.apiVersion
+            : apiVersion as String?,
+        dateCreated: identical(dateCreated, sdkOmittedValue)
+            ? this.dateCreated
+            : dateCreated as String?,
+        dateUpdated: identical(dateUpdated, sdkOmittedValue)
+            ? this.dateUpdated
+            : dateUpdated as String?,
+        duration: identical(duration, sdkOmittedValue)
+            ? this.duration
+            : duration as String?,
+        price:
+            identical(price, sdkOmittedValue) ? this.price : price as double?,
+        priceUnit: identical(priceUnit, sdkOmittedValue)
+            ? this.priceUnit
+            : priceUnit as String?,
+        recordingSid: identical(recordingSid, sdkOmittedValue)
+            ? this.recordingSid
+            : recordingSid as String?,
+        sid: identical(sid, sdkOmittedValue) ? this.sid : sid as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as RecordingTranscriptionEnumStatus?,
+        transcriptionText: identical(
+          transcriptionText,
+          sdkOmittedValue,
+        )
+            ? this.transcriptionText
+            : transcriptionText as String?,
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+      );
 
-  factory ApiV2010AccountRecordingRecordingTranscription.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiV2010AccountRecordingRecordingTranscription(
-    accountSid: json['account_sid'] as String?,
-    apiVersion: json['api_version'] as String?,
-    dateCreated: json['date_created'] as String?,
-    dateUpdated: json['date_updated'] as String?,
-    duration: json['duration'] as String?,
-    price: (json['price'] as num?)?.toDouble(),
-    priceUnit: json['price_unit'] as String?,
-    recordingSid: json['recording_sid'] as String?,
-    sid: json['sid'] as String?,
-    status: json['status'] != null ? RecordingTranscriptionEnumStatus.fromJson(json['status'] as String) : null,
-    transcriptionText: json['transcription_text'] as String?,
-    type: json['type'] as String?,
-    uri: json['uri'] as String?,
-  ), json);
+  factory ApiV2010AccountRecordingRecordingTranscription.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiV2010AccountRecordingRecordingTranscription(
+            accountSid: json['account_sid'] as String?,
+            apiVersion: json['api_version'] as String?,
+            dateCreated: json['date_created'] as String?,
+            dateUpdated: json['date_updated'] as String?,
+            duration: json['duration'] as String?,
+            price: (json['price'] as num?)?.toDouble(),
+            priceUnit: json['price_unit'] as String?,
+            recordingSid: json['recording_sid'] as String?,
+            sid: json['sid'] as String?,
+            status: json['status'] != null
+                ? RecordingTranscriptionEnumStatus.fromJson(
+                    json['status'] as String)
+                : null,
+            transcriptionText: json['transcription_text'] as String?,
+            type: json['type'] as String?,
+            uri: json['uri'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (accountSid case final value?) 'account_sid': value,
-    if (apiVersion case final value?) 'api_version': value,
-    if (dateCreated case final value?) 'date_created': value,
-    if (dateUpdated case final value?) 'date_updated': value,
-    if (duration case final value?) 'duration': value,
-    if (price case final value?) 'price': value,
-    if (priceUnit case final value?) 'price_unit': value,
-    if (recordingSid case final value?) 'recording_sid': value,
-    if (sid case final value?) 'sid': value,
-    if (status case final value?) 'status': value.toJson(),
-    if (transcriptionText case final value?) 'transcription_text': value,
-    if (type case final value?) 'type': value,
-    if (uri case final value?) 'uri': value,
-  };
+        if (accountSid case final value?) 'account_sid': value,
+        if (apiVersion case final value?) 'api_version': value,
+        if (dateCreated case final value?) 'date_created': value,
+        if (dateUpdated case final value?) 'date_updated': value,
+        if (duration case final value?) 'duration': value,
+        if (price case final value?) 'price': value,
+        if (priceUnit case final value?) 'price_unit': value,
+        if (recordingSid case final value?) 'recording_sid': value,
+        if (sid case final value?) 'sid': value,
+        if (status case final value?) 'status': value.toJson(),
+        if (transcriptionText case final value?) 'transcription_text': value,
+        if (type case final value?) 'type': value,
+        if (uri case final value?) 'uri': value,
+      };
 }
 
 /// The status of the transcription. Can be: `in-progress`, `completed`, `failed`.
 final class RecordingTranscriptionEnumStatus {
-
   final String value;
 
   const RecordingTranscriptionEnumStatus._(this.value);
 
-  factory RecordingTranscriptionEnumStatus.fromJson(String value) => RecordingTranscriptionEnumStatus._(value);
+  factory RecordingTranscriptionEnumStatus.fromJson(String value) =>
+      RecordingTranscriptionEnumStatus._(value);
 
   static const inProgress = RecordingTranscriptionEnumStatus._('in-progress');
   static const completed = RecordingTranscriptionEnumStatus._('completed');
@@ -151,10 +189,13 @@ final class RecordingTranscriptionEnumStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RecordingTranscriptionEnumStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RecordingTranscriptionEnumStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

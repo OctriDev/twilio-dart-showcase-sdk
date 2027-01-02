@@ -21,25 +21,27 @@ import '../types.dart';
 ///   SID or label of the participant to fetch. Non URL safe characters in a label
 ///   must be percent encoded, for example, a space character is represented as
 ///   %20.
-Future<ApiV2010AccountConferenceParticipant>
-    fetchConferencesParticipants(ClientConfig config,
-        {required String accountSid,
-        required String conferenceSid,
-        required String callSid,
-        RequestOptions? requestOptions}) async {
+Future<ApiV2010AccountConferenceParticipant> fetchConferencesParticipants(
+    ClientConfig config,
+    {required String accountSid,
+    required String conferenceSid,
+    required String callSid,
+    RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   validateLength('ConferenceSid', conferenceSid, min: 34, max: 34);
   sdkValidatePattern('ConferenceSid', conferenceSid, '^CF[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountConferenceParticipant>('GET',
+  return (await sdkRequest<ApiV2010AccountConferenceParticipant>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Conferences'
               '/${SdkUtils.pathSegment('ConferenceSid', conferenceSid)}'
               '/Participants/${SdkUtils.pathSegment('CallSid', callSid)}.json',
           config: config,
           operationId: 'fetchConferencesParticipants',
-          fromJsonRaw: (value) => ApiV2010AccountConferenceParticipant.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiV2010AccountConferenceParticipant.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -97,24 +99,24 @@ Future<ApiV2010AccountConferenceParticipant>
 /// [callSidToCoach] The SID of the participant who is being `coached`. The
 ///   participant being coached is the only participant who can hear the
 ///   participant who is `coaching`.
-Future<ApiV2010AccountConferenceParticipant>
-    updateConferencesParticipants(ClientConfig config,
-        {required String accountSid,
-        required String conferenceSid,
-        required String callSid,
-        bool? muted,
-        bool? hold,
-        String? holdUrl,
-        UpdateConferencesParticipantsRequestBodyHoldMethod? holdMethod,
-        String? announceUrl,
-        UpdateConferencesParticipantsRequestBodyAnnounceMethod? announceMethod,
-        String? waitUrl,
-        UpdateConferencesParticipantsRequestBodyWaitMethod? waitMethod,
-        bool? beepOnExit,
-        bool? endConferenceOnExit,
-        bool? coaching,
-        String? callSidToCoach,
-        RequestOptions? requestOptions}) async {
+Future<ApiV2010AccountConferenceParticipant> updateConferencesParticipants(
+    ClientConfig config,
+    {required String accountSid,
+    required String conferenceSid,
+    required String callSid,
+    bool? muted,
+    bool? hold,
+    String? holdUrl,
+    UpdateConferencesParticipantsRequestBodyHoldMethod? holdMethod,
+    String? announceUrl,
+    UpdateConferencesParticipantsRequestBodyAnnounceMethod? announceMethod,
+    String? waitUrl,
+    UpdateConferencesParticipantsRequestBodyWaitMethod? waitMethod,
+    bool? beepOnExit,
+    bool? endConferenceOnExit,
+    bool? coaching,
+    String? callSidToCoach,
+    RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   validateLength('ConferenceSid', conferenceSid, min: 34, max: 34);
@@ -130,10 +132,12 @@ Future<ApiV2010AccountConferenceParticipant>
   }
   if (callSidToCoach != null) {
     validateLength('CallSidToCoach', callSidToCoach, min: 34, max: 34);
-    sdkValidatePattern('CallSidToCoach', callSidToCoach, '^CA[0-9a-fA-F]{32}\$');
+    sdkValidatePattern(
+        'CallSidToCoach', callSidToCoach, '^CA[0-9a-fA-F]{32}\$');
   }
 
-  return (await sdkRequest<ApiV2010AccountConferenceParticipant>('POST',
+  return (await sdkRequest<ApiV2010AccountConferenceParticipant>(
+          'POST',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Conferences'
               '/${SdkUtils.pathSegment('ConferenceSid', conferenceSid)}'
@@ -155,7 +159,8 @@ Future<ApiV2010AccountConferenceParticipant>
           },
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'updateConferencesParticipants',
-          fromJsonRaw: (value) => ApiV2010AccountConferenceParticipant.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiV2010AccountConferenceParticipant.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -184,7 +189,8 @@ Future<void> deleteConferencesParticipants(ClientConfig config,
   validateLength('ConferenceSid', conferenceSid, min: 34, max: 34);
   sdkValidatePattern('ConferenceSid', conferenceSid, '^CF[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Conferences'
               '/${SdkUtils.pathSegment('ConferenceSid', conferenceSid)}'
@@ -414,71 +420,76 @@ Future<void> deleteConferencesParticipants(ClientConfig config,
 /// [emergencyCountry] The emergency caller's country. Currently supported US
 ///   and CA only. Note: If the value exceeds 20 characters, only the first 20
 ///   characters will be used.
-Future<ApiV2010AccountConferenceParticipant>
-    createConferencesParticipants(ClientConfig config,
-        {required String accountSid,
-        required String conferenceSid,
-        required String from,
-        required String to,
-        String? statusCallback,
-        CreateConferencesParticipantsRequestBodyStatusCallbackMethod? statusCallbackMethod,
-        List<String>? statusCallbackEvent,
-        String? label,
-        int? timeout,
-        bool? record,
-        bool? muted,
-        String? beep,
-        bool? startConferenceOnEnter,
-        bool? endConferenceOnExit,
-        String? waitUrl,
-        CreateConferencesParticipantsRequestBodyWaitMethod? waitMethod,
-        bool? earlyMedia,
-        int? maxParticipants,
-        String? conferenceRecord,
-        String? conferenceTrim,
-        String? conferenceStatusCallback,
-        CreateConferencesParticipantsRequestBodyConferenceStatusCallbackMethod? conferenceStatusCallbackMethod,
-        List<String>? conferenceStatusCallbackEvent,
-        String? recordingChannels,
-        String? recordingStatusCallback,
-        CreateConferencesParticipantsRequestBodyRecordingStatusCallbackMethod? recordingStatusCallbackMethod,
-        String? sipAuthUsername,
-        String? sipAuthPassword,
-        String? region,
-        String? conferenceRecordingStatusCallback,
-        CreateConferencesParticipantsRequestBodyConferenceRecordingStatusCallbackMethod? conferenceRecordingStatusCallbackMethod,
-        List<String>? recordingStatusCallbackEvent,
-        List<String>? conferenceRecordingStatusCallbackEvent,
-        bool? coaching,
-        String? callSidToCoach,
-        String? jitterBufferSize,
-        String? byoc,
-        String? callerId,
-        String? callReason,
-        String? recordingTrack,
-        String? recordingConfigurationId,
-        int? timeLimit,
-        String? machineDetection,
-        int? machineDetectionTimeout,
-        int? machineDetectionSpeechThreshold,
-        int? machineDetectionSpeechEndThreshold,
-        int? machineDetectionSilenceTimeout,
-        String? amdStatusCallback,
-        CreateConferencesParticipantsRequestBodyAmdStatusCallbackMethod? amdStatusCallbackMethod,
-        String? trim,
-        String? callToken,
-        String? passports,
-        String? clientNotificationUrl,
-        String? callerDisplayName,
-        String? emergencyCallerPosition,
-        String? emergencyCallerLocation,
-        String? emergencyName,
-        String? emergencyAddress,
-        String? emergencyZipCode,
-        String? emergencyCity,
-        String? emergencyState,
-        String? emergencyCountry,
-        RequestOptions? requestOptions}) async {
+Future<ApiV2010AccountConferenceParticipant> createConferencesParticipants(
+    ClientConfig config,
+    {required String accountSid,
+    required String conferenceSid,
+    required String from,
+    required String to,
+    String? statusCallback,
+    CreateConferencesParticipantsRequestBodyStatusCallbackMethod?
+        statusCallbackMethod,
+    List<String>? statusCallbackEvent,
+    String? label,
+    int? timeout,
+    bool? record,
+    bool? muted,
+    String? beep,
+    bool? startConferenceOnEnter,
+    bool? endConferenceOnExit,
+    String? waitUrl,
+    CreateConferencesParticipantsRequestBodyWaitMethod? waitMethod,
+    bool? earlyMedia,
+    int? maxParticipants,
+    String? conferenceRecord,
+    String? conferenceTrim,
+    String? conferenceStatusCallback,
+    CreateConferencesParticipantsRequestBodyConferenceStatusCallbackMethod?
+        conferenceStatusCallbackMethod,
+    List<String>? conferenceStatusCallbackEvent,
+    String? recordingChannels,
+    String? recordingStatusCallback,
+    CreateConferencesParticipantsRequestBodyRecordingStatusCallbackMethod?
+        recordingStatusCallbackMethod,
+    String? sipAuthUsername,
+    String? sipAuthPassword,
+    String? region,
+    String? conferenceRecordingStatusCallback,
+    CreateConferencesParticipantsRequestBodyConferenceRecordingStatusCallbackMethod?
+        conferenceRecordingStatusCallbackMethod,
+    List<String>? recordingStatusCallbackEvent,
+    List<String>? conferenceRecordingStatusCallbackEvent,
+    bool? coaching,
+    String? callSidToCoach,
+    String? jitterBufferSize,
+    String? byoc,
+    String? callerId,
+    String? callReason,
+    String? recordingTrack,
+    String? recordingConfigurationId,
+    int? timeLimit,
+    String? machineDetection,
+    int? machineDetectionTimeout,
+    int? machineDetectionSpeechThreshold,
+    int? machineDetectionSpeechEndThreshold,
+    int? machineDetectionSilenceTimeout,
+    String? amdStatusCallback,
+    CreateConferencesParticipantsRequestBodyAmdStatusCallbackMethod?
+        amdStatusCallbackMethod,
+    String? trim,
+    String? callToken,
+    String? passports,
+    String? clientNotificationUrl,
+    String? callerDisplayName,
+    String? emergencyCallerPosition,
+    String? emergencyCallerLocation,
+    String? emergencyName,
+    String? emergencyAddress,
+    String? emergencyZipCode,
+    String? emergencyCity,
+    String? emergencyState,
+    String? emergencyCountry,
+    RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   if (statusCallback != null) {
@@ -494,11 +505,13 @@ Future<ApiV2010AccountConferenceParticipant>
     sdkValidateUri('RecordingStatusCallback', recordingStatusCallback);
   }
   if (conferenceRecordingStatusCallback != null) {
-    sdkValidateUri('ConferenceRecordingStatusCallback', conferenceRecordingStatusCallback);
+    sdkValidateUri(
+        'ConferenceRecordingStatusCallback', conferenceRecordingStatusCallback);
   }
   if (callSidToCoach != null) {
     validateLength('CallSidToCoach', callSidToCoach, min: 34, max: 34);
-    sdkValidatePattern('CallSidToCoach', callSidToCoach, '^CA[0-9a-fA-F]{32}\$');
+    sdkValidatePattern(
+        'CallSidToCoach', callSidToCoach, '^CA[0-9a-fA-F]{32}\$');
   }
   if (byoc != null) {
     validateLength('Byoc', byoc, min: 34, max: 34);
@@ -511,7 +524,8 @@ Future<ApiV2010AccountConferenceParticipant>
     sdkValidateUri('ClientNotificationUrl', clientNotificationUrl);
   }
 
-  return (await sdkRequest<ApiV2010AccountConferenceParticipant>('POST',
+  return (await sdkRequest<ApiV2010AccountConferenceParticipant>(
+          'POST',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Conferences'
               '/${SdkUtils.pathSegment('ConferenceSid', conferenceSid)}'
@@ -536,19 +550,28 @@ Future<ApiV2010AccountConferenceParticipant>
             'MaxParticipants': SdkUtils.optional(maxParticipants),
             'ConferenceRecord': SdkUtils.optional(conferenceRecord),
             'ConferenceTrim': SdkUtils.optional(conferenceTrim),
-            'ConferenceStatusCallback': SdkUtils.optional(conferenceStatusCallback),
-            'ConferenceStatusCallbackMethod': SdkUtils.optional(conferenceStatusCallbackMethod),
-            'ConferenceStatusCallbackEvent': SdkUtils.optional(conferenceStatusCallbackEvent),
+            'ConferenceStatusCallback':
+                SdkUtils.optional(conferenceStatusCallback),
+            'ConferenceStatusCallbackMethod':
+                SdkUtils.optional(conferenceStatusCallbackMethod),
+            'ConferenceStatusCallbackEvent':
+                SdkUtils.optional(conferenceStatusCallbackEvent),
             'RecordingChannels': SdkUtils.optional(recordingChannels),
-            'RecordingStatusCallback': SdkUtils.optional(recordingStatusCallback),
-            'RecordingStatusCallbackMethod': SdkUtils.optional(recordingStatusCallbackMethod),
+            'RecordingStatusCallback':
+                SdkUtils.optional(recordingStatusCallback),
+            'RecordingStatusCallbackMethod':
+                SdkUtils.optional(recordingStatusCallbackMethod),
             'SipAuthUsername': SdkUtils.optional(sipAuthUsername),
             'SipAuthPassword': SdkUtils.optional(sipAuthPassword),
             'Region': SdkUtils.optional(region),
-            'ConferenceRecordingStatusCallback': SdkUtils.optional(conferenceRecordingStatusCallback),
-            'ConferenceRecordingStatusCallbackMethod': SdkUtils.optional(conferenceRecordingStatusCallbackMethod),
-            'RecordingStatusCallbackEvent': SdkUtils.optional(recordingStatusCallbackEvent),
-            'ConferenceRecordingStatusCallbackEvent': SdkUtils.optional(conferenceRecordingStatusCallbackEvent),
+            'ConferenceRecordingStatusCallback':
+                SdkUtils.optional(conferenceRecordingStatusCallback),
+            'ConferenceRecordingStatusCallbackMethod':
+                SdkUtils.optional(conferenceRecordingStatusCallbackMethod),
+            'RecordingStatusCallbackEvent':
+                SdkUtils.optional(recordingStatusCallbackEvent),
+            'ConferenceRecordingStatusCallbackEvent':
+                SdkUtils.optional(conferenceRecordingStatusCallbackEvent),
             'Coaching': SdkUtils.optional(coaching),
             'CallSidToCoach': SdkUtils.optional(callSidToCoach),
             'JitterBufferSize': SdkUtils.optional(jitterBufferSize),
@@ -556,22 +579,30 @@ Future<ApiV2010AccountConferenceParticipant>
             'CallerId': SdkUtils.optional(callerId),
             'CallReason': SdkUtils.optional(callReason),
             'RecordingTrack': SdkUtils.optional(recordingTrack),
-            'RecordingConfigurationId': SdkUtils.optional(recordingConfigurationId),
+            'RecordingConfigurationId':
+                SdkUtils.optional(recordingConfigurationId),
             'TimeLimit': SdkUtils.optional(timeLimit),
             'MachineDetection': SdkUtils.optional(machineDetection),
-            'MachineDetectionTimeout': SdkUtils.optional(machineDetectionTimeout),
-            'MachineDetectionSpeechThreshold': SdkUtils.optional(machineDetectionSpeechThreshold),
-            'MachineDetectionSpeechEndThreshold': SdkUtils.optional(machineDetectionSpeechEndThreshold),
-            'MachineDetectionSilenceTimeout': SdkUtils.optional(machineDetectionSilenceTimeout),
+            'MachineDetectionTimeout':
+                SdkUtils.optional(machineDetectionTimeout),
+            'MachineDetectionSpeechThreshold':
+                SdkUtils.optional(machineDetectionSpeechThreshold),
+            'MachineDetectionSpeechEndThreshold':
+                SdkUtils.optional(machineDetectionSpeechEndThreshold),
+            'MachineDetectionSilenceTimeout':
+                SdkUtils.optional(machineDetectionSilenceTimeout),
             'AmdStatusCallback': SdkUtils.optional(amdStatusCallback),
-            'AmdStatusCallbackMethod': SdkUtils.optional(amdStatusCallbackMethod),
+            'AmdStatusCallbackMethod':
+                SdkUtils.optional(amdStatusCallbackMethod),
             'Trim': SdkUtils.optional(trim),
             'CallToken': SdkUtils.optional(callToken),
             'Passports': SdkUtils.optional(passports),
             'ClientNotificationUrl': SdkUtils.optional(clientNotificationUrl),
             'CallerDisplayName': SdkUtils.optional(callerDisplayName),
-            'EmergencyCallerPosition': SdkUtils.optional(emergencyCallerPosition),
-            'EmergencyCallerLocation': SdkUtils.optional(emergencyCallerLocation),
+            'EmergencyCallerPosition':
+                SdkUtils.optional(emergencyCallerPosition),
+            'EmergencyCallerLocation':
+                SdkUtils.optional(emergencyCallerLocation),
             'EmergencyName': SdkUtils.optional(emergencyName),
             'EmergencyAddress': SdkUtils.optional(emergencyAddress),
             'EmergencyZipCode': SdkUtils.optional(emergencyZipCode),
@@ -581,7 +612,8 @@ Future<ApiV2010AccountConferenceParticipant>
           },
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'createConferencesParticipants',
-          fromJsonRaw: (value) => ApiV2010AccountConferenceParticipant.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiV2010AccountConferenceParticipant.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -605,17 +637,17 @@ Future<ApiV2010AccountConferenceParticipant>
 ///   50, and the maximum is 1000.
 /// [page] The page index. This value is simply for client state.
 /// [pageToken] The page token. This is provided by the API.
-Future<ListConferencesParticipantsResponse>
-    listConferencesParticipants(ClientConfig config,
-        {required String accountSid,
-        required String conferenceSid,
-        bool? muted,
-        bool? hold,
-        bool? coaching,
-        int? pageSize,
-        int? page,
-        String? pageToken,
-        RequestOptions? requestOptions}) async {
+Future<ListConferencesParticipantsResponse> listConferencesParticipants(
+    ClientConfig config,
+    {required String accountSid,
+    required String conferenceSid,
+    bool? muted,
+    bool? hold,
+    bool? coaching,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   validateLength('ConferenceSid', conferenceSid, min: 34, max: 34);
@@ -627,7 +659,8 @@ Future<ListConferencesParticipantsResponse>
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListConferencesParticipantsResponse>('GET',
+  return (await sdkRequest<ListConferencesParticipantsResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Conferences'
               '/${SdkUtils.pathSegment('ConferenceSid', conferenceSid)}'
@@ -642,7 +675,8 @@ Future<ListConferencesParticipantsResponse>
             'PageToken': pageToken
           },
           operationId: 'listConferencesParticipants',
-          fromJsonRaw: (value) => ListConferencesParticipantsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListConferencesParticipantsResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -666,67 +700,62 @@ Future<ListConferencesParticipantsResponse>
 ///   50, and the maximum is 1000.
 /// [page] The page index. This value is simply for client state.
 /// [pageToken] The page token. This is provided by the API.
-Stream<ApiV2010AccountConferenceParticipant> listConferencesParticipantsPaginated(
-  ClientConfig config,
-  {
-    required String accountSid,
-    required String conferenceSid,
-    bool? muted,
-    bool? hold,
-    bool? coaching,
-    int? pageSize,
-    int? page,
-    String? pageToken,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in listConferencesParticipantsPages(
-      config,
-      accountSid: accountSid,
-      conferenceSid: conferenceSid,
-      muted: muted,
-      hold: hold,
-      coaching: coaching,
-      pageSize: pageSize,
-      page: page,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  ) {
+Stream<ApiV2010AccountConferenceParticipant>
+    listConferencesParticipantsPaginated(
+  ClientConfig config, {
+  required String accountSid,
+  required String conferenceSid,
+  bool? muted,
+  bool? hold,
+  bool? coaching,
+  int? pageSize,
+  int? page,
+  String? pageToken,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in listConferencesParticipantsPages(
+    config,
+    accountSid: accountSid,
+    conferenceSid: conferenceSid,
+    muted: muted,
+    hold: hold,
+    coaching: coaching,
+    pageSize: pageSize,
+    page: page,
+    pageToken: pageToken,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listConferencesParticipantsPaginated], each with the answer it came in.
-Stream<SdkPage<ListConferencesParticipantsResponse, ApiV2010AccountConferenceParticipant>> listConferencesParticipantsPages(
-  ClientConfig config,
-  {
-    required String accountSid,
-    required String conferenceSid,
-    bool? muted,
-    bool? hold,
-    bool? coaching,
-    int? pageSize,
-    int? page,
-    String? pageToken,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  var sdkResponse = await withRawResponse(
-    () => listConferencesParticipants(
-      config,
-      accountSid: accountSid,
-      conferenceSid: conferenceSid,
-      muted: muted,
-      hold: hold,
-      coaching: coaching,
-      pageSize: pageSize,
-      page: page,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  );
+Stream<
+    SdkPage<ListConferencesParticipantsResponse,
+        ApiV2010AccountConferenceParticipant>> listConferencesParticipantsPages(
+  ClientConfig config, {
+  required String accountSid,
+  required String conferenceSid,
+  bool? muted,
+  bool? hold,
+  bool? coaching,
+  int? pageSize,
+  int? page,
+  String? pageToken,
+  RequestOptions? requestOptions,
+}) async* {
+  var sdkResponse = await withRawResponse(() => listConferencesParticipants(
+        config,
+        accountSid: accountSid,
+        conferenceSid: conferenceSid,
+        muted: muted,
+        hold: hold,
+        coaching: coaching,
+        pageSize: pageSize,
+        page: page,
+        pageToken: pageToken,
+        requestOptions: requestOptions,
+      ));
   while (true) {
     final sdkPage = sdkResponse.data;
     final sdkItems = sdkPage.participants ?? [];
@@ -739,7 +768,8 @@ Stream<SdkPage<ListConferencesParticipantsResponse, ApiV2010AccountConferencePar
       sdkNextAddress(sdkResponse.url, sdkNextUrl),
       config: config,
       operationId: "listConferencesParticipants",
-      fromJsonRaw: (value) => ListConferencesParticipantsResponse.fromJson(value as Map<String, dynamic>),
+      fromJsonRaw: (value) => ListConferencesParticipantsResponse.fromJson(
+          value as Map<String, dynamic>),
       options: requestOptions,
     );
   }

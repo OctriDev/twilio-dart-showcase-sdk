@@ -23,17 +23,16 @@ const List<DartCliCommand> api20100401MediaCommands = [
   ),
 ];
 
-Future<void> _runListMessagesMedia(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.messages.media.list(
-      accountSid: arguments.requiredText('--account-sid'),
-      messageSid: arguments.requiredText('--message-sid'),
-      dateCreated: arguments.optionalText('--date-created'),
-      dateCreated_: arguments.optionalText('--date-created'),
-      dateCreated_2: arguments.optionalText('--date-created'),
-      pageSize: arguments.optionalInt('--page-size'),
-      page: arguments.optionalInt('--page'),
-      pageToken: arguments.optionalText('--page-token'),
-    )
-  );
+Future<void> _runListMessagesMedia(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.messages.media.list(
+    accountSid: arguments.requiredText('--account-sid'),
+    messageSid: arguments.requiredText('--message-sid'),
+    dateCreated: arguments.optionalText('--date-created'),
+    dateCreated_: arguments.optionalText('--date-created'),
+    dateCreated_2: arguments.optionalText('--date-created'),
+    pageSize: arguments.optionalInt('--page-size'),
+    page: arguments.optionalInt('--page'),
+    pageToken: arguments.optionalText('--page-token'),
+  ));
 }

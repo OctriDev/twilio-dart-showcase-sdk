@@ -11,12 +11,16 @@ const List<DartCliCommand> api20100401ShortCodeCommands = [
   DartCliCommand(
     name: 'fetch-short-codes',
     summary: 'Retrieves a specific short code from an account.',
-    flags: [DartCliFlag('--account-sid', required: true), DartCliFlag('--sid', required: true)],
+    flags: [
+      DartCliFlag('--account-sid', required: true),
+      DartCliFlag('--sid', required: true)
+    ],
     run: _runFetchShortCodes,
   ),
   DartCliCommand(
     name: 'update-short-codes',
-    summary: 'Updates a short code\'s configuration for handling incoming SMS messages.',
+    summary:
+        'Updates a short code\'s configuration for handling incoming SMS messages.',
     flags: [
       DartCliFlag('--account-sid', required: true),
       DartCliFlag('--sid', required: true),
@@ -44,45 +48,43 @@ const List<DartCliCommand> api20100401ShortCodeCommands = [
   ),
 ];
 
-Future<void> _runFetchShortCodes(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.shortCodes.fetch(
-      accountSid: arguments.requiredText('--account-sid'),
-      sid: arguments.requiredText('--sid'),
-    )
-  );
+Future<void> _runFetchShortCodes(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.shortCodes.fetch(
+    accountSid: arguments.requiredText('--account-sid'),
+    sid: arguments.requiredText('--sid'),
+  ));
 }
 
-Future<void> _runUpdateShortCodes(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.shortCodes.update(
-      accountSid: arguments.requiredText('--account-sid'),
-      sid: arguments.requiredText('--sid'),
-      friendlyName: arguments.optionalText('--friendly-name'),
-      apiVersion: arguments.optionalText('--api-version'),
-      smsUrl: arguments.optionalText('--sms-url'),
-      smsMethod: arguments.optionalJson(
-        '--sms-method',
-        (json) => UpdateShortCodesRequestBodySmsMethod.fromJson(json as String),
-      ),
-      smsFallbackUrl: arguments.optionalText('--sms-fallback-url'),
-      smsFallbackMethod: arguments.optionalJson(
-        '--sms-fallback-method',
-        (json) => UpdateShortCodesRequestBodySmsFallbackMethod.fromJson(json as String),
-      ),
-    )
-  );
+Future<void> _runUpdateShortCodes(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.shortCodes.update(
+    accountSid: arguments.requiredText('--account-sid'),
+    sid: arguments.requiredText('--sid'),
+    friendlyName: arguments.optionalText('--friendly-name'),
+    apiVersion: arguments.optionalText('--api-version'),
+    smsUrl: arguments.optionalText('--sms-url'),
+    smsMethod: arguments.optionalJson(
+      '--sms-method',
+      (json) => UpdateShortCodesRequestBodySmsMethod.fromJson(json as String),
+    ),
+    smsFallbackUrl: arguments.optionalText('--sms-fallback-url'),
+    smsFallbackMethod: arguments.optionalJson(
+      '--sms-fallback-method',
+      (json) =>
+          UpdateShortCodesRequestBodySmsFallbackMethod.fromJson(json as String),
+    ),
+  ));
 }
 
-Future<void> _runListShortCodes(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.shortCodes.list(
-      accountSid: arguments.requiredText('--account-sid'),
-      friendlyName: arguments.optionalText('--friendly-name'),
-      shortCode: arguments.optionalText('--short-code'),
-      pageSize: arguments.optionalInt('--page-size'),
-      page: arguments.optionalInt('--page'),
-      pageToken: arguments.optionalText('--page-token'),
-    )
-  );
+Future<void> _runListShortCodes(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.shortCodes.list(
+    accountSid: arguments.requiredText('--account-sid'),
+    friendlyName: arguments.optionalText('--friendly-name'),
+    shortCode: arguments.optionalText('--short-code'),
+    pageSize: arguments.optionalInt('--page-size'),
+    page: arguments.optionalInt('--page'),
+    pageToken: arguments.optionalText('--page-token'),
+  ));
 }

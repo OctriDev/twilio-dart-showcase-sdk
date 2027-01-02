@@ -11,6 +11,7 @@ class ConferencesNamespace {
     recordings = ConferencesRecordingsNamespace(config);
     participants = ConferencesParticipantsNamespace(config);
   }
+
   /// Retrieves a specific conference for an account. Use the conference SID to identify it and inspect its status,
   /// region, and reason for ending.
   ///
@@ -119,5 +120,4 @@ class ConferencesNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

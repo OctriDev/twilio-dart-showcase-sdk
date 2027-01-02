@@ -24,14 +24,16 @@ Future<ApiV2010AccountToken> createTokens(ClientConfig config,
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountToken>('POST',
+  return (await sdkRequest<ApiV2010AccountToken>(
+          'POST',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Tokens.json',
           config: config,
           body: {'Ttl': SdkUtils.optional(ttl)},
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'createTokens',
-          fromJsonRaw: (value) => ApiV2010AccountToken.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountToken.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }

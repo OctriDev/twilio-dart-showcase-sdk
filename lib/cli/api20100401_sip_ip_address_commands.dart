@@ -10,7 +10,8 @@ import 'output.dart';
 const List<DartCliCommand> api20100401SipIpAddressCommands = [
   DartCliCommand(
     name: 'list-sip-ip-access-control-lists-ip-addresses',
-    summary: 'Lists the IP addresses associated with an IP access control list.',
+    summary:
+        'Lists the IP addresses associated with an IP access control list.',
     flags: [
       DartCliFlag('--account-sid', required: true),
       DartCliFlag('--ip-access-control-list-sid', required: true),
@@ -34,7 +35,8 @@ const List<DartCliCommand> api20100401SipIpAddressCommands = [
   ),
   DartCliCommand(
     name: 'fetch-sip-ip-access-control-lists-ip-addresses',
-    summary: 'Retrieves a specific IP address resource from an IP access control list.',
+    summary:
+        'Retrieves a specific IP address resource from an IP access control list.',
     flags: [
       DartCliFlag('--account-sid', required: true),
       DartCliFlag('--ip-access-control-list-sid', required: true),
@@ -57,7 +59,8 @@ const List<DartCliCommand> api20100401SipIpAddressCommands = [
   ),
   DartCliCommand(
     name: 'delete-sip-ip-access-control-lists-ip-addresses',
-    summary: 'Deletes an IP address entry from a SIP IP access control list. Identify the account, list, and address resource using their SIDs.',
+    summary:
+        'Deletes an IP address entry from a SIP IP access control list. Identify the account, list, and address resource using their SIDs.',
     flags: [
       DartCliFlag('--account-sid', required: true),
       DartCliFlag('--ip-access-control-list-sid', required: true),
@@ -67,57 +70,59 @@ const List<DartCliCommand> api20100401SipIpAddressCommands = [
   ),
 ];
 
-Future<void> _runListSipIpAccessControlListsIpAddresses(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.sip.ipAccessControlLists.ipAddresses.list(
-      accountSid: arguments.requiredText('--account-sid'),
-      ipAccessControlListSid: arguments.requiredText('--ip-access-control-list-sid'),
-      pageSize: arguments.optionalInt('--page-size'),
-      page: arguments.optionalInt('--page'),
-      pageToken: arguments.optionalText('--page-token'),
-    )
-  );
+Future<void> _runListSipIpAccessControlListsIpAddresses(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.sip.ipAccessControlLists.ipAddresses.list(
+    accountSid: arguments.requiredText('--account-sid'),
+    ipAccessControlListSid:
+        arguments.requiredText('--ip-access-control-list-sid'),
+    pageSize: arguments.optionalInt('--page-size'),
+    page: arguments.optionalInt('--page'),
+    pageToken: arguments.optionalText('--page-token'),
+  ));
 }
 
-Future<void> _runCreateSipIpAccessControlListsIpAddresses(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.sip.ipAccessControlLists.ipAddresses.create(
-      accountSid: arguments.requiredText('--account-sid'),
-      ipAccessControlListSid: arguments.requiredText('--ip-access-control-list-sid'),
-      friendlyName: arguments.requiredText('--friendly-name'),
-      ipAddress: arguments.requiredText('--ip-address'),
-      cidrPrefixLength: arguments.optionalInt('--cidr-prefix-length'),
-    )
-  );
+Future<void> _runCreateSipIpAccessControlListsIpAddresses(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.sip.ipAccessControlLists.ipAddresses.create(
+    accountSid: arguments.requiredText('--account-sid'),
+    ipAccessControlListSid:
+        arguments.requiredText('--ip-access-control-list-sid'),
+    friendlyName: arguments.requiredText('--friendly-name'),
+    ipAddress: arguments.requiredText('--ip-address'),
+    cidrPrefixLength: arguments.optionalInt('--cidr-prefix-length'),
+  ));
 }
 
-Future<void> _runFetchSipIpAccessControlListsIpAddresses(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.sip.ipAccessControlLists.ipAddresses.fetch(
-      accountSid: arguments.requiredText('--account-sid'),
-      ipAccessControlListSid: arguments.requiredText('--ip-access-control-list-sid'),
-      sid: arguments.requiredText('--sid'),
-    )
-  );
+Future<void> _runFetchSipIpAccessControlListsIpAddresses(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.sip.ipAccessControlLists.ipAddresses.fetch(
+    accountSid: arguments.requiredText('--account-sid'),
+    ipAccessControlListSid:
+        arguments.requiredText('--ip-access-control-list-sid'),
+    sid: arguments.requiredText('--sid'),
+  ));
 }
 
-Future<void> _runUpdateSipIpAccessControlListsIpAddresses(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.sip.ipAccessControlLists.ipAddresses.update(
-      accountSid: arguments.requiredText('--account-sid'),
-      ipAccessControlListSid: arguments.requiredText('--ip-access-control-list-sid'),
-      sid: arguments.requiredText('--sid'),
-      ipAddress: arguments.optionalText('--ip-address'),
-      friendlyName: arguments.optionalText('--friendly-name'),
-      cidrPrefixLength: arguments.optionalInt('--cidr-prefix-length'),
-    )
-  );
+Future<void> _runUpdateSipIpAccessControlListsIpAddresses(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.sip.ipAccessControlLists.ipAddresses.update(
+    accountSid: arguments.requiredText('--account-sid'),
+    ipAccessControlListSid:
+        arguments.requiredText('--ip-access-control-list-sid'),
+    sid: arguments.requiredText('--sid'),
+    ipAddress: arguments.optionalText('--ip-address'),
+    friendlyName: arguments.optionalText('--friendly-name'),
+    cidrPrefixLength: arguments.optionalInt('--cidr-prefix-length'),
+  ));
 }
 
-Future<void> _runDeleteSipIpAccessControlListsIpAddresses(DartCliArguments arguments, Twilio client) async {
+Future<void> _runDeleteSipIpAccessControlListsIpAddresses(
+    DartCliArguments arguments, Twilio client) async {
   await client.sip.ipAccessControlLists.ipAddresses.delete(
     accountSid: arguments.requiredText('--account-sid'),
-    ipAccessControlListSid: arguments.requiredText('--ip-access-control-list-sid'),
+    ipAccessControlListSid:
+        arguments.requiredText('--ip-access-control-list-sid'),
     sid: arguments.requiredText('--sid'),
   );
 }

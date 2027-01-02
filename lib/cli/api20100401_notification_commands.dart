@@ -11,7 +11,10 @@ const List<DartCliCommand> api20100401NotificationCommands = [
   DartCliCommand(
     name: 'fetch-notifications',
     summary: 'Retrieves a notification belonging to an account.',
-    flags: [DartCliFlag('--account-sid', required: true), DartCliFlag('--sid', required: true)],
+    flags: [
+      DartCliFlag('--account-sid', required: true),
+      DartCliFlag('--sid', required: true)
+    ],
     run: _runFetchNotifications,
   ),
   DartCliCommand(
@@ -29,26 +32,24 @@ const List<DartCliCommand> api20100401NotificationCommands = [
   ),
 ];
 
-Future<void> _runFetchNotifications(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.notifications.fetch(
-      accountSid: arguments.requiredText('--account-sid'),
-      sid: arguments.requiredText('--sid'),
-    )
-  );
+Future<void> _runFetchNotifications(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.notifications.fetch(
+    accountSid: arguments.requiredText('--account-sid'),
+    sid: arguments.requiredText('--sid'),
+  ));
 }
 
-Future<void> _runListNotifications(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.notifications.list(
-      accountSid: arguments.requiredText('--account-sid'),
-      log: arguments.optionalInt('--log'),
-      messageDate: arguments.optionalText('--message-date'),
-      messageDate_: arguments.optionalText('--message-date'),
-      messageDate_2: arguments.optionalText('--message-date'),
-      pageSize: arguments.optionalInt('--page-size'),
-      page: arguments.optionalInt('--page'),
-      pageToken: arguments.optionalText('--page-token'),
-    )
-  );
+Future<void> _runListNotifications(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.notifications.list(
+    accountSid: arguments.requiredText('--account-sid'),
+    log: arguments.optionalInt('--log'),
+    messageDate: arguments.optionalText('--message-date'),
+    messageDate_: arguments.optionalText('--message-date'),
+    messageDate_2: arguments.optionalText('--message-date'),
+    pageSize: arguments.optionalInt('--page-size'),
+    page: arguments.optionalInt('--page'),
+    pageToken: arguments.optionalText('--page-token'),
+  ));
 }

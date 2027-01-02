@@ -11,16 +11,18 @@ const List<DartCliCommand> api20100401NewSigningKeyCommands = [
   DartCliCommand(
     name: 'create-signing-keys',
     summary: 'Create a new Signing Key for the account making the request.',
-    flags: [DartCliFlag('--account-sid', required: true), DartCliFlag('--friendly-name')],
+    flags: [
+      DartCliFlag('--account-sid', required: true),
+      DartCliFlag('--friendly-name')
+    ],
     run: _runCreateSigningKeys,
   ),
 ];
 
-Future<void> _runCreateSigningKeys(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.signingKeys.create(
-      accountSid: arguments.requiredText('--account-sid'),
-      friendlyName: arguments.optionalText('--friendly-name'),
-    )
-  );
+Future<void> _runCreateSigningKeys(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.signingKeys.create(
+    accountSid: arguments.requiredText('--account-sid'),
+    friendlyName: arguments.optionalText('--friendly-name'),
+  ));
 }

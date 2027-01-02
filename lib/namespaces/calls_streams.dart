@@ -6,6 +6,7 @@ part of '../twilio.dart';
 class CallsStreamsNamespace {
   final ClientConfig _config;
   CallsStreamsNamespace(ClientConfig config) : _config = config;
+
   /// Creates a media Stream associated with a call. Provide the required `Url` for the WebSocket connection and
   /// optionally configure audio tracks, a status callback, and callback parameters.
   ///
@@ -447,5 +448,4 @@ class CallsStreamsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

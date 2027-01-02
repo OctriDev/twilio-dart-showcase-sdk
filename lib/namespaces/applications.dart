@@ -6,6 +6,7 @@ part of '../twilio.dart';
 class ApplicationsNamespace {
   final ClientConfig _config;
   ApplicationsNamespace(ClientConfig config) : _config = config;
+
   /// Creates a new application within an account. Configure voice and messaging URLs and callback methods with fields
   /// such as `VoiceUrl`, `SmsUrl`, and `StatusCallback`; URL fields must use URI format, and callback methods accept
   /// GET or POST. The 201 response returns the created application with its generated SID.
@@ -174,5 +175,4 @@ class ApplicationsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

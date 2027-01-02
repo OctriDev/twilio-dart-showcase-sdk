@@ -48,46 +48,50 @@ const List<DartCliCommand> api20100401CallTranscriptionCommands = [
   ),
 ];
 
-Future<void> _runCreateCallsTranscriptions(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.calls.transcriptions.create(
-      accountSid: arguments.requiredText('--account-sid'),
-      callSid: arguments.requiredText('--call-sid'),
-      name: arguments.optionalText('--name'),
-      track: arguments.optionalJson('--track', (json) => RealtimeTranscriptionEnumTrack.fromJson(json as String)),
-      statusCallbackUrl: arguments.optionalText('--status-callback-url'),
-      statusCallbackMethod: arguments.optionalJson(
-        '--status-callback-method',
-        (json) => CreateCallsTranscriptionsRequestBodyStatusCallbackMethod.fromJson(json as String),
-      ),
-      inboundTrackLabel: arguments.optionalText('--inbound-track-label'),
-      outboundTrackLabel: arguments.optionalText('--outbound-track-label'),
-      partialResults: arguments.optionalBool('--partial-results'),
-      languageCode: arguments.optionalText('--language-code'),
-      transcriptionEngine: arguments.optionalText('--transcription-engine'),
-      profanityFilter: arguments.optionalBool('--profanity-filter'),
-      speechModel: arguments.optionalText('--speech-model'),
-      hints: arguments.optionalText('--hints'),
-      enableAutomaticPunctuation: arguments.optionalBool('--enable-automatic-punctuation'),
-      intelligenceService: arguments.optionalText('--intelligence-service'),
-      conversationConfiguration: arguments.optionalText('--conversation-configuration'),
-      conversationId: arguments.optionalText('--conversation-id'),
-      transcriptionConfigurationId: arguments.optionalText('--transcription-configuration-id'),
-      enableProviderData: arguments.optionalBool('--enable-provider-data'),
-    )
-  );
+Future<void> _runCreateCallsTranscriptions(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.calls.transcriptions.create(
+    accountSid: arguments.requiredText('--account-sid'),
+    callSid: arguments.requiredText('--call-sid'),
+    name: arguments.optionalText('--name'),
+    track: arguments.optionalJson('--track',
+        (json) => RealtimeTranscriptionEnumTrack.fromJson(json as String)),
+    statusCallbackUrl: arguments.optionalText('--status-callback-url'),
+    statusCallbackMethod: arguments.optionalJson(
+      '--status-callback-method',
+      (json) =>
+          CreateCallsTranscriptionsRequestBodyStatusCallbackMethod.fromJson(
+              json as String),
+    ),
+    inboundTrackLabel: arguments.optionalText('--inbound-track-label'),
+    outboundTrackLabel: arguments.optionalText('--outbound-track-label'),
+    partialResults: arguments.optionalBool('--partial-results'),
+    languageCode: arguments.optionalText('--language-code'),
+    transcriptionEngine: arguments.optionalText('--transcription-engine'),
+    profanityFilter: arguments.optionalBool('--profanity-filter'),
+    speechModel: arguments.optionalText('--speech-model'),
+    hints: arguments.optionalText('--hints'),
+    enableAutomaticPunctuation:
+        arguments.optionalBool('--enable-automatic-punctuation'),
+    intelligenceService: arguments.optionalText('--intelligence-service'),
+    conversationConfiguration:
+        arguments.optionalText('--conversation-configuration'),
+    conversationId: arguments.optionalText('--conversation-id'),
+    transcriptionConfigurationId:
+        arguments.optionalText('--transcription-configuration-id'),
+    enableProviderData: arguments.optionalBool('--enable-provider-data'),
+  ));
 }
 
-Future<void> _runUpdateCallsTranscriptions(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.calls.transcriptions.update(
-      accountSid: arguments.requiredText('--account-sid'),
-      callSid: arguments.requiredText('--call-sid'),
-      sid: arguments.requiredText('--sid'),
-      status: arguments.requiredJson(
-        '--status',
-        (json) => RealtimeTranscriptionEnumUpdateStatus.fromJson(json as String),
-      ),
-    )
-  );
+Future<void> _runUpdateCallsTranscriptions(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.calls.transcriptions.update(
+    accountSid: arguments.requiredText('--account-sid'),
+    callSid: arguments.requiredText('--call-sid'),
+    sid: arguments.requiredText('--sid'),
+    status: arguments.requiredJson(
+      '--status',
+      (json) => RealtimeTranscriptionEnumUpdateStatus.fromJson(json as String),
+    ),
+  ));
 }

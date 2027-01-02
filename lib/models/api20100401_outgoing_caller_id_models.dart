@@ -6,19 +6,25 @@ part of 'api20100401_outgoing_caller_id.dart';
 class ApiV2010AccountOutgoingCallerId implements SdkJsonModel {
   /// The unique string that that we created to identify the OutgoingCallerId resource.
   final String? sid;
+
   /// The date and time in GMT that the resource was created specified in [RFC
   /// 2822](https://www.ietf.org/rfc/rfc2822.txt) format.
   final String? dateCreated;
+
   /// The date and time in GMT that the resource was last updated specified in [RFC
   /// 2822](https://www.ietf.org/rfc/rfc2822.txt) format.
   final String? dateUpdated;
+
   /// The string that you assigned to describe the resource.
   final String? friendlyName;
+
   /// The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created the OutgoingCallerId resource.
   final String? accountSid;
+
   /// The phone number in [E.164](https://www.twilio.com/docs/glossary/what-e164) format, which consists of a + followed
   /// by the country code and subscriber number.
   final String? phoneNumber;
+
   /// The URI of the resource, relative to `https://api.twilio.com`.
   final String? uri;
 
@@ -50,35 +56,48 @@ class ApiV2010AccountOutgoingCallerId implements SdkJsonModel {
     Object? accountSid = sdkOmittedValue,
     Object? phoneNumber = sdkOmittedValue,
     Object? uri = sdkOmittedValue,
-  }) => ApiV2010AccountOutgoingCallerId(
-    sid: identical(sid, sdkOmittedValue) ? this.sid : sid as String?,
-    dateCreated: identical(dateCreated, sdkOmittedValue) ? this.dateCreated : dateCreated as String?,
-    dateUpdated: identical(dateUpdated, sdkOmittedValue) ? this.dateUpdated : dateUpdated as String?,
-    friendlyName: identical(friendlyName, sdkOmittedValue) ? this.friendlyName : friendlyName as String?,
-    accountSid: identical(accountSid, sdkOmittedValue) ? this.accountSid : accountSid as String?,
-    phoneNumber: identical(phoneNumber, sdkOmittedValue) ? this.phoneNumber : phoneNumber as String?,
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-  );
+  }) =>
+      ApiV2010AccountOutgoingCallerId(
+        sid: identical(sid, sdkOmittedValue) ? this.sid : sid as String?,
+        dateCreated: identical(dateCreated, sdkOmittedValue)
+            ? this.dateCreated
+            : dateCreated as String?,
+        dateUpdated: identical(dateUpdated, sdkOmittedValue)
+            ? this.dateUpdated
+            : dateUpdated as String?,
+        friendlyName: identical(friendlyName, sdkOmittedValue)
+            ? this.friendlyName
+            : friendlyName as String?,
+        accountSid: identical(accountSid, sdkOmittedValue)
+            ? this.accountSid
+            : accountSid as String?,
+        phoneNumber: identical(phoneNumber, sdkOmittedValue)
+            ? this.phoneNumber
+            : phoneNumber as String?,
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+      );
 
   factory ApiV2010AccountOutgoingCallerId.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiV2010AccountOutgoingCallerId(
-    sid: json['sid'] as String?,
-    dateCreated: json['date_created'] as String?,
-    dateUpdated: json['date_updated'] as String?,
-    friendlyName: json['friendly_name'] as String?,
-    accountSid: json['account_sid'] as String?,
-    phoneNumber: json['phone_number'] as String?,
-    uri: json['uri'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          ApiV2010AccountOutgoingCallerId(
+            sid: json['sid'] as String?,
+            dateCreated: json['date_created'] as String?,
+            dateUpdated: json['date_updated'] as String?,
+            friendlyName: json['friendly_name'] as String?,
+            accountSid: json['account_sid'] as String?,
+            phoneNumber: json['phone_number'] as String?,
+            uri: json['uri'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (sid case final value?) 'sid': value,
-    if (dateCreated case final value?) 'date_created': value,
-    if (dateUpdated case final value?) 'date_updated': value,
-    if (friendlyName case final value?) 'friendly_name': value,
-    if (accountSid case final value?) 'account_sid': value,
-    if (phoneNumber case final value?) 'phone_number': value,
-    if (uri case final value?) 'uri': value,
-  };
+        if (sid case final value?) 'sid': value,
+        if (dateCreated case final value?) 'date_created': value,
+        if (dateUpdated case final value?) 'date_updated': value,
+        if (friendlyName case final value?) 'friendly_name': value,
+        if (accountSid case final value?) 'account_sid': value,
+        if (phoneNumber case final value?) 'phone_number': value,
+        if (uri case final value?) 'uri': value,
+      };
 }

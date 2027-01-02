@@ -6,6 +6,7 @@ part of '../twilio.dart';
 class UsageRecordsNamespace {
   final ClientConfig _config;
   UsageRecordsNamespace(ClientConfig config) : _config = config;
+
   /// Lists usage records for the account identified by `AccountSid`. Use `Category`, `StartDate`, and `EndDate` to
   /// filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is included.
   ///
@@ -91,7 +92,8 @@ class UsageRecordsNamespace {
 
   /// Lists all-time usage records for the account identified by `AccountSid`. Use `Category`, `StartDate`, and
   /// `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is included.
-  Stream<ApiV2010AccountUsageUsageRecordUsageRecordAllTime> listAllTimePaginated({
+  Stream<ApiV2010AccountUsageUsageRecordUsageRecordAllTime>
+      listAllTimePaginated({
     required String accountSid,
     String? category,
     String? startDate,
@@ -199,7 +201,8 @@ class UsageRecordsNamespace {
   /// Lists usage records for the previous month for the account identified by `AccountSid`. Use `Category`,
   /// `StartDate`, and `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from
   /// subaccounts is included.
-  Stream<ApiV2010AccountUsageUsageRecordUsageRecordLastMonth> listLastMonthPaginated({
+  Stream<ApiV2010AccountUsageUsageRecordUsageRecordLastMonth>
+      listLastMonthPaginated({
     required String accountSid,
     String? category,
     String? startDate,
@@ -252,7 +255,8 @@ class UsageRecordsNamespace {
 
   /// Lists monthly usage records for the account identified by `AccountSid`. Use `Category`, `StartDate`, and `EndDate`
   /// to filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is included.
-  Stream<ApiV2010AccountUsageUsageRecordUsageRecordMonthly> listMonthlyPaginated({
+  Stream<ApiV2010AccountUsageUsageRecordUsageRecordMonthly>
+      listMonthlyPaginated({
     required String accountSid,
     String? category,
     String? startDate,
@@ -307,7 +311,8 @@ class UsageRecordsNamespace {
   /// Lists usage records for the current month for the account identified by `AccountSid`. Use `Category`, `StartDate`,
   /// and `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is
   /// included.
-  Stream<ApiV2010AccountUsageUsageRecordUsageRecordThisMonth> listThisMonthPaginated({
+  Stream<ApiV2010AccountUsageUsageRecordUsageRecordThisMonth>
+      listThisMonthPaginated({
     required String accountSid,
     String? category,
     String? startDate,
@@ -470,7 +475,8 @@ class UsageRecordsNamespace {
   /// Lists usage records for the previous day for the account identified by `AccountSid`. Use `Category`, `StartDate`,
   /// and `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is
   /// included.
-  Stream<ApiV2010AccountUsageUsageRecordUsageRecordYesterday> listYesterdayPaginated({
+  Stream<ApiV2010AccountUsageUsageRecordUsageRecordYesterday>
+      listYesterdayPaginated({
     required String accountSid,
     String? category,
     String? startDate,
@@ -494,5 +500,4 @@ class UsageRecordsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

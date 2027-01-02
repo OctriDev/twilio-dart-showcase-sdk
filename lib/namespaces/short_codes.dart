@@ -6,6 +6,7 @@ part of '../twilio.dart';
 class ShortCodesNamespace {
   final ClientConfig _config;
   ShortCodesNamespace(ClientConfig config) : _config = config;
+
   /// Retrieves a specific short code from an account. Use `AccountSid` and `Sid` to identify the account and short
   /// code; both identifiers must match their documented SID formats.
   ///
@@ -99,5 +100,4 @@ class ShortCodesNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

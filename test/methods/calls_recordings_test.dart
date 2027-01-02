@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_twilio/octridev_twilio.dart';
-import 'package:octridev_twilio/methods/calls_recordings.dart' as calls_recordings_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_twilio/methods/calls_recordings.dart'
+    as calls_recordings_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -17,7 +19,9 @@ void main() {
         callSid: 'CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
         recordingStatusCallbackEvent: ['in-progress completed failed'],
         recordingStatusCallback: 'https://example.com',
-        recordingStatusCallbackMethod: CreateCallsRecordingsRequestBodyRecordingStatusCallbackMethod.fromJson('GET'),
+        recordingStatusCallbackMethod:
+            CreateCallsRecordingsRequestBodyRecordingStatusCallbackMethod
+                .fromJson('GET'),
         trim: 'do-not-trim',
         recordingChannels: 'dual',
         recordingTrack: 'both',

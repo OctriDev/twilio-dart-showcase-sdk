@@ -42,13 +42,20 @@ const List<DartCliCommand> api20100401IncomingPhoneNumberCommands = [
   DartCliCommand(
     name: 'fetch-incoming-phone-numbers',
     summary: 'Retrieves an incoming phone number belonging to an account.',
-    flags: [DartCliFlag('--account-sid', required: true), DartCliFlag('--sid', required: true)],
+    flags: [
+      DartCliFlag('--account-sid', required: true),
+      DartCliFlag('--sid', required: true)
+    ],
     run: _runFetchIncomingPhoneNumbers,
   ),
   DartCliCommand(
     name: 'delete-incoming-phone-numbers',
-    summary: 'Delete a phone-numbers belonging to the account used to make the request.',
-    flags: [DartCliFlag('--account-sid', required: true), DartCliFlag('--sid', required: true)],
+    summary:
+        'Delete a phone-numbers belonging to the account used to make the request.',
+    flags: [
+      DartCliFlag('--account-sid', required: true),
+      DartCliFlag('--sid', required: true)
+    ],
     run: _runDeleteIncomingPhoneNumbers,
   ),
   DartCliCommand(
@@ -68,7 +75,8 @@ const List<DartCliCommand> api20100401IncomingPhoneNumberCommands = [
   ),
   DartCliCommand(
     name: 'create-incoming-phone-numbers',
-    summary: 'Creates a new incoming phone number by purchasing it for an account.',
+    summary:
+        'Creates a new incoming phone number by purchasing it for an account.',
     flags: [
       DartCliFlag('--account-sid', required: true),
       DartCliFlag('--api-version'),
@@ -100,139 +108,152 @@ const List<DartCliCommand> api20100401IncomingPhoneNumberCommands = [
   ),
 ];
 
-Future<void> _runUpdateIncomingPhoneNumbers(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.incomingPhoneNumbers.update(
-      accountSid: arguments.requiredText('--account-sid'),
-      sid: arguments.requiredText('--sid'),
-      accountSid_2: arguments.optionalText('--account-sid'),
-      apiVersion: arguments.optionalText('--api-version'),
-      friendlyName: arguments.optionalText('--friendly-name'),
-      smsApplicationSid: arguments.optionalText('--sms-application-sid'),
-      smsFallbackMethod: arguments.optionalJson(
-        '--sms-fallback-method',
-        (json) => UpdateIncomingPhoneNumbersRequestBodySmsFallbackMethod.fromJson(json as String),
-      ),
-      smsFallbackUrl: arguments.optionalText('--sms-fallback-url'),
-      smsMethod: arguments.optionalJson(
-        '--sms-method',
-        (json) => UpdateIncomingPhoneNumbersRequestBodySmsMethod.fromJson(json as String),
-      ),
-      smsUrl: arguments.optionalText('--sms-url'),
-      statusCallback: arguments.optionalText('--status-callback'),
-      statusCallbackMethod: arguments.optionalJson(
-        '--status-callback-method',
-        (json) => UpdateIncomingPhoneNumbersRequestBodyStatusCallbackMethod.fromJson(json as String),
-      ),
-      voiceApplicationSid: arguments.optionalText('--voice-application-sid'),
-      voiceCallerIdLookup: arguments.optionalBool('--voice-caller-id-lookup'),
-      voiceFallbackMethod: arguments.optionalJson(
-        '--voice-fallback-method',
-        (json) => UpdateIncomingPhoneNumbersRequestBodyVoiceFallbackMethod.fromJson(json as String),
-      ),
-      voiceFallbackUrl: arguments.optionalText('--voice-fallback-url'),
-      voiceMethod: arguments.optionalJson(
-        '--voice-method',
-        (json) => UpdateIncomingPhoneNumbersRequestBodyVoiceMethod.fromJson(json as String),
-      ),
-      voiceUrl: arguments.optionalText('--voice-url'),
-      emergencyStatus: arguments.optionalJson(
-        '--emergency-status',
-        (json) => IncomingPhoneNumberEnumEmergencyStatus.fromJson(json as String),
-      ),
-      emergencyAddressSid: arguments.optionalText('--emergency-address-sid'),
-      trunkSid: arguments.optionalText('--trunk-sid'),
-      voiceReceiveMode: arguments.optionalJson(
-        '--voice-receive-mode',
-        (json) => IncomingPhoneNumberEnumVoiceReceiveMode.fromJson(json as String),
-      ),
-      identitySid: arguments.optionalText('--identity-sid'),
-      addressSid: arguments.optionalText('--address-sid'),
-      bundleSid: arguments.optionalText('--bundle-sid'),
-    )
-  );
+Future<void> _runUpdateIncomingPhoneNumbers(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.incomingPhoneNumbers.update(
+    accountSid: arguments.requiredText('--account-sid'),
+    sid: arguments.requiredText('--sid'),
+    accountSid_2: arguments.optionalText('--account-sid'),
+    apiVersion: arguments.optionalText('--api-version'),
+    friendlyName: arguments.optionalText('--friendly-name'),
+    smsApplicationSid: arguments.optionalText('--sms-application-sid'),
+    smsFallbackMethod: arguments.optionalJson(
+      '--sms-fallback-method',
+      (json) => UpdateIncomingPhoneNumbersRequestBodySmsFallbackMethod.fromJson(
+          json as String),
+    ),
+    smsFallbackUrl: arguments.optionalText('--sms-fallback-url'),
+    smsMethod: arguments.optionalJson(
+      '--sms-method',
+      (json) => UpdateIncomingPhoneNumbersRequestBodySmsMethod.fromJson(
+          json as String),
+    ),
+    smsUrl: arguments.optionalText('--sms-url'),
+    statusCallback: arguments.optionalText('--status-callback'),
+    statusCallbackMethod: arguments.optionalJson(
+      '--status-callback-method',
+      (json) =>
+          UpdateIncomingPhoneNumbersRequestBodyStatusCallbackMethod.fromJson(
+              json as String),
+    ),
+    voiceApplicationSid: arguments.optionalText('--voice-application-sid'),
+    voiceCallerIdLookup: arguments.optionalBool('--voice-caller-id-lookup'),
+    voiceFallbackMethod: arguments.optionalJson(
+      '--voice-fallback-method',
+      (json) =>
+          UpdateIncomingPhoneNumbersRequestBodyVoiceFallbackMethod.fromJson(
+              json as String),
+    ),
+    voiceFallbackUrl: arguments.optionalText('--voice-fallback-url'),
+    voiceMethod: arguments.optionalJson(
+      '--voice-method',
+      (json) => UpdateIncomingPhoneNumbersRequestBodyVoiceMethod.fromJson(
+          json as String),
+    ),
+    voiceUrl: arguments.optionalText('--voice-url'),
+    emergencyStatus: arguments.optionalJson(
+      '--emergency-status',
+      (json) => IncomingPhoneNumberEnumEmergencyStatus.fromJson(json as String),
+    ),
+    emergencyAddressSid: arguments.optionalText('--emergency-address-sid'),
+    trunkSid: arguments.optionalText('--trunk-sid'),
+    voiceReceiveMode: arguments.optionalJson(
+      '--voice-receive-mode',
+      (json) =>
+          IncomingPhoneNumberEnumVoiceReceiveMode.fromJson(json as String),
+    ),
+    identitySid: arguments.optionalText('--identity-sid'),
+    addressSid: arguments.optionalText('--address-sid'),
+    bundleSid: arguments.optionalText('--bundle-sid'),
+  ));
 }
 
-Future<void> _runFetchIncomingPhoneNumbers(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.incomingPhoneNumbers.fetch(
-      accountSid: arguments.requiredText('--account-sid'),
-      sid: arguments.requiredText('--sid'),
-    )
-  );
+Future<void> _runFetchIncomingPhoneNumbers(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.incomingPhoneNumbers.fetch(
+    accountSid: arguments.requiredText('--account-sid'),
+    sid: arguments.requiredText('--sid'),
+  ));
 }
 
-Future<void> _runDeleteIncomingPhoneNumbers(DartCliArguments arguments, Twilio client) async {
+Future<void> _runDeleteIncomingPhoneNumbers(
+    DartCliArguments arguments, Twilio client) async {
   await client.incomingPhoneNumbers.delete(
     accountSid: arguments.requiredText('--account-sid'),
     sid: arguments.requiredText('--sid'),
   );
 }
 
-Future<void> _runListIncomingPhoneNumbers(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.incomingPhoneNumbers.list(
-      accountSid: arguments.requiredText('--account-sid'),
-      beta: arguments.optionalBool('--beta'),
-      friendlyName: arguments.optionalText('--friendly-name'),
-      phoneNumber: arguments.optionalText('--phone-number'),
-      origin: arguments.optionalText('--origin'),
-      pageSize: arguments.optionalInt('--page-size'),
-      page: arguments.optionalInt('--page'),
-      pageToken: arguments.optionalText('--page-token'),
-    )
-  );
+Future<void> _runListIncomingPhoneNumbers(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.incomingPhoneNumbers.list(
+    accountSid: arguments.requiredText('--account-sid'),
+    beta: arguments.optionalBool('--beta'),
+    friendlyName: arguments.optionalText('--friendly-name'),
+    phoneNumber: arguments.optionalText('--phone-number'),
+    origin: arguments.optionalText('--origin'),
+    pageSize: arguments.optionalInt('--page-size'),
+    page: arguments.optionalInt('--page'),
+    pageToken: arguments.optionalText('--page-token'),
+  ));
 }
 
-Future<void> _runCreateIncomingPhoneNumbers(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.incomingPhoneNumbers.create(
-      accountSid: arguments.requiredText('--account-sid'),
-      apiVersion: arguments.optionalText('--api-version'),
-      friendlyName: arguments.optionalText('--friendly-name'),
-      smsApplicationSid: arguments.optionalText('--sms-application-sid'),
-      smsFallbackMethod: arguments.optionalJson(
-        '--sms-fallback-method',
-        (json) => CreateIncomingPhoneNumbersRequestBodySmsFallbackMethod.fromJson(json as String),
-      ),
-      smsFallbackUrl: arguments.optionalText('--sms-fallback-url'),
-      smsMethod: arguments.optionalJson(
-        '--sms-method',
-        (json) => CreateIncomingPhoneNumbersRequestBodySmsMethod.fromJson(json as String),
-      ),
-      smsUrl: arguments.optionalText('--sms-url'),
-      statusCallback: arguments.optionalText('--status-callback'),
-      statusCallbackMethod: arguments.optionalJson(
-        '--status-callback-method',
-        (json) => CreateIncomingPhoneNumbersRequestBodyStatusCallbackMethod.fromJson(json as String),
-      ),
-      voiceApplicationSid: arguments.optionalText('--voice-application-sid'),
-      voiceCallerIdLookup: arguments.optionalBool('--voice-caller-id-lookup'),
-      voiceFallbackMethod: arguments.optionalJson(
-        '--voice-fallback-method',
-        (json) => CreateIncomingPhoneNumbersRequestBodyVoiceFallbackMethod.fromJson(json as String),
-      ),
-      voiceFallbackUrl: arguments.optionalText('--voice-fallback-url'),
-      voiceMethod: arguments.optionalJson(
-        '--voice-method',
-        (json) => CreateIncomingPhoneNumbersRequestBodyVoiceMethod.fromJson(json as String),
-      ),
-      voiceUrl: arguments.optionalText('--voice-url'),
-      emergencyStatus: arguments.optionalJson(
-        '--emergency-status',
-        (json) => IncomingPhoneNumberEnumEmergencyStatus.fromJson(json as String),
-      ),
-      emergencyAddressSid: arguments.optionalText('--emergency-address-sid'),
-      trunkSid: arguments.optionalText('--trunk-sid'),
-      identitySid: arguments.optionalText('--identity-sid'),
-      addressSid: arguments.optionalText('--address-sid'),
-      voiceReceiveMode: arguments.optionalJson(
-        '--voice-receive-mode',
-        (json) => IncomingPhoneNumberEnumVoiceReceiveMode.fromJson(json as String),
-      ),
-      bundleSid: arguments.optionalText('--bundle-sid'),
-      phoneNumber: arguments.optionalText('--phone-number'),
-      areaCode: arguments.optionalText('--area-code'),
-    )
-  );
+Future<void> _runCreateIncomingPhoneNumbers(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.incomingPhoneNumbers.create(
+    accountSid: arguments.requiredText('--account-sid'),
+    apiVersion: arguments.optionalText('--api-version'),
+    friendlyName: arguments.optionalText('--friendly-name'),
+    smsApplicationSid: arguments.optionalText('--sms-application-sid'),
+    smsFallbackMethod: arguments.optionalJson(
+      '--sms-fallback-method',
+      (json) => CreateIncomingPhoneNumbersRequestBodySmsFallbackMethod.fromJson(
+          json as String),
+    ),
+    smsFallbackUrl: arguments.optionalText('--sms-fallback-url'),
+    smsMethod: arguments.optionalJson(
+      '--sms-method',
+      (json) => CreateIncomingPhoneNumbersRequestBodySmsMethod.fromJson(
+          json as String),
+    ),
+    smsUrl: arguments.optionalText('--sms-url'),
+    statusCallback: arguments.optionalText('--status-callback'),
+    statusCallbackMethod: arguments.optionalJson(
+      '--status-callback-method',
+      (json) =>
+          CreateIncomingPhoneNumbersRequestBodyStatusCallbackMethod.fromJson(
+              json as String),
+    ),
+    voiceApplicationSid: arguments.optionalText('--voice-application-sid'),
+    voiceCallerIdLookup: arguments.optionalBool('--voice-caller-id-lookup'),
+    voiceFallbackMethod: arguments.optionalJson(
+      '--voice-fallback-method',
+      (json) =>
+          CreateIncomingPhoneNumbersRequestBodyVoiceFallbackMethod.fromJson(
+              json as String),
+    ),
+    voiceFallbackUrl: arguments.optionalText('--voice-fallback-url'),
+    voiceMethod: arguments.optionalJson(
+      '--voice-method',
+      (json) => CreateIncomingPhoneNumbersRequestBodyVoiceMethod.fromJson(
+          json as String),
+    ),
+    voiceUrl: arguments.optionalText('--voice-url'),
+    emergencyStatus: arguments.optionalJson(
+      '--emergency-status',
+      (json) => IncomingPhoneNumberEnumEmergencyStatus.fromJson(json as String),
+    ),
+    emergencyAddressSid: arguments.optionalText('--emergency-address-sid'),
+    trunkSid: arguments.optionalText('--trunk-sid'),
+    identitySid: arguments.optionalText('--identity-sid'),
+    addressSid: arguments.optionalText('--address-sid'),
+    voiceReceiveMode: arguments.optionalJson(
+      '--voice-receive-mode',
+      (json) =>
+          IncomingPhoneNumberEnumVoiceReceiveMode.fromJson(json as String),
+    ),
+    bundleSid: arguments.optionalText('--bundle-sid'),
+    phoneNumber: arguments.optionalText('--phone-number'),
+    areaCode: arguments.optionalText('--area-code'),
+  ));
 }

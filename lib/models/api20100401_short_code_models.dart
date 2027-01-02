@@ -6,28 +6,39 @@ part of 'api20100401_short_code.dart';
 class ApiV2010AccountShortCode implements SdkJsonModel {
   /// The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created this ShortCode resource.
   final String? accountSid;
+
   /// The API version used to start a new TwiML session when an SMS message is sent to this short code.
   final String? apiVersion;
+
   /// The date and time in GMT that this resource was created specified in [RFC
   /// 2822](https://www.ietf.org/rfc/rfc2822.txt) format.
   final String? dateCreated;
+
   /// The date and time in GMT that this resource was last updated, specified in [RFC
   /// 2822](https://www.ietf.org/rfc/rfc2822.txt) format.
   final String? dateUpdated;
+
   /// A string that you assigned to describe this resource. By default, the `FriendlyName` is the short code.
   final String? friendlyName;
+
   /// The short code. e.g., 894546.
   final String? shortCode;
+
   /// The unique string that that we created to identify this ShortCode resource.
   final String? sid;
+
   /// The HTTP method we use to call the `sms_fallback_url`. Can be: `GET` or `POST`.
   final ApiV2010AccountShortCodeSmsFallbackMethod? smsFallbackMethod;
+
   /// The URL that we call if an error occurs while retrieving or executing the TwiML from `sms_url`.
   final String? smsFallbackUrl;
+
   /// The HTTP method we use to call the `sms_url`. Can be: `GET` or `POST`.
   final ApiV2010AccountShortCodeSmsMethod? smsMethod;
+
   /// The URL we call when receiving an incoming SMS message to this short code.
   final String? smsUrl;
+
   /// The URI of this resource, relative to `https://api.twilio.com`.
   final String? uri;
 
@@ -74,56 +85,83 @@ class ApiV2010AccountShortCode implements SdkJsonModel {
     Object? smsMethod = sdkOmittedValue,
     Object? smsUrl = sdkOmittedValue,
     Object? uri = sdkOmittedValue,
-  }) => ApiV2010AccountShortCode(
-    accountSid: identical(accountSid, sdkOmittedValue) ? this.accountSid : accountSid as String?,
-    apiVersion: identical(apiVersion, sdkOmittedValue) ? this.apiVersion : apiVersion as String?,
-    dateCreated: identical(dateCreated, sdkOmittedValue) ? this.dateCreated : dateCreated as String?,
-    dateUpdated: identical(dateUpdated, sdkOmittedValue) ? this.dateUpdated : dateUpdated as String?,
-    friendlyName: identical(friendlyName, sdkOmittedValue) ? this.friendlyName : friendlyName as String?,
-    shortCode: identical(shortCode, sdkOmittedValue) ? this.shortCode : shortCode as String?,
-    sid: identical(sid, sdkOmittedValue) ? this.sid : sid as String?,
-    smsFallbackMethod: identical(
-      smsFallbackMethod,
-      sdkOmittedValue,
-    ) ? this.smsFallbackMethod : smsFallbackMethod as ApiV2010AccountShortCodeSmsFallbackMethod?,
-    smsFallbackUrl: identical(smsFallbackUrl, sdkOmittedValue) ? this.smsFallbackUrl : smsFallbackUrl as String?,
-    smsMethod: identical(smsMethod, sdkOmittedValue) ? this.smsMethod : smsMethod as ApiV2010AccountShortCodeSmsMethod?,
-    smsUrl: identical(smsUrl, sdkOmittedValue) ? this.smsUrl : smsUrl as String?,
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-  );
+  }) =>
+      ApiV2010AccountShortCode(
+        accountSid: identical(accountSid, sdkOmittedValue)
+            ? this.accountSid
+            : accountSid as String?,
+        apiVersion: identical(apiVersion, sdkOmittedValue)
+            ? this.apiVersion
+            : apiVersion as String?,
+        dateCreated: identical(dateCreated, sdkOmittedValue)
+            ? this.dateCreated
+            : dateCreated as String?,
+        dateUpdated: identical(dateUpdated, sdkOmittedValue)
+            ? this.dateUpdated
+            : dateUpdated as String?,
+        friendlyName: identical(friendlyName, sdkOmittedValue)
+            ? this.friendlyName
+            : friendlyName as String?,
+        shortCode: identical(shortCode, sdkOmittedValue)
+            ? this.shortCode
+            : shortCode as String?,
+        sid: identical(sid, sdkOmittedValue) ? this.sid : sid as String?,
+        smsFallbackMethod: identical(
+          smsFallbackMethod,
+          sdkOmittedValue,
+        )
+            ? this.smsFallbackMethod
+            : smsFallbackMethod as ApiV2010AccountShortCodeSmsFallbackMethod?,
+        smsFallbackUrl: identical(smsFallbackUrl, sdkOmittedValue)
+            ? this.smsFallbackUrl
+            : smsFallbackUrl as String?,
+        smsMethod: identical(smsMethod, sdkOmittedValue)
+            ? this.smsMethod
+            : smsMethod as ApiV2010AccountShortCodeSmsMethod?,
+        smsUrl: identical(smsUrl, sdkOmittedValue)
+            ? this.smsUrl
+            : smsUrl as String?,
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+      );
 
-  factory ApiV2010AccountShortCode.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiV2010AccountShortCode(
-    accountSid: json['account_sid'] as String?,
-    apiVersion: json['api_version'] as String?,
-    dateCreated: json['date_created'] as String?,
-    dateUpdated: json['date_updated'] as String?,
-    friendlyName: json['friendly_name'] as String?,
-    shortCode: json['short_code'] as String?,
-    sid: json['sid'] as String?,
-    smsFallbackMethod: json['sms_fallback_method'] != null
-      ? ApiV2010AccountShortCodeSmsFallbackMethod.fromJson(json['sms_fallback_method'] as String)
-      : null,
-    smsFallbackUrl: json['sms_fallback_url'] as String?,
-    smsMethod: json['sms_method'] != null
-      ? ApiV2010AccountShortCodeSmsMethod.fromJson(json['sms_method'] as String)
-      : null,
-    smsUrl: json['sms_url'] as String?,
-    uri: json['uri'] as String?,
-  ), json);
+  factory ApiV2010AccountShortCode.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiV2010AccountShortCode(
+            accountSid: json['account_sid'] as String?,
+            apiVersion: json['api_version'] as String?,
+            dateCreated: json['date_created'] as String?,
+            dateUpdated: json['date_updated'] as String?,
+            friendlyName: json['friendly_name'] as String?,
+            shortCode: json['short_code'] as String?,
+            sid: json['sid'] as String?,
+            smsFallbackMethod: json['sms_fallback_method'] != null
+                ? ApiV2010AccountShortCodeSmsFallbackMethod.fromJson(
+                    json['sms_fallback_method'] as String)
+                : null,
+            smsFallbackUrl: json['sms_fallback_url'] as String?,
+            smsMethod: json['sms_method'] != null
+                ? ApiV2010AccountShortCodeSmsMethod.fromJson(
+                    json['sms_method'] as String)
+                : null,
+            smsUrl: json['sms_url'] as String?,
+            uri: json['uri'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (accountSid case final value?) 'account_sid': value,
-    if (apiVersion case final value?) 'api_version': value,
-    if (dateCreated case final value?) 'date_created': value,
-    if (dateUpdated case final value?) 'date_updated': value,
-    if (friendlyName case final value?) 'friendly_name': value,
-    if (shortCode case final value?) 'short_code': value,
-    if (sid case final value?) 'sid': value,
-    if (smsFallbackMethod case final value?) 'sms_fallback_method': value.toJson(),
-    if (smsFallbackUrl case final value?) 'sms_fallback_url': value,
-    if (smsMethod case final value?) 'sms_method': value.toJson(),
-    if (smsUrl case final value?) 'sms_url': value,
-    if (uri case final value?) 'uri': value,
-  };
+        if (accountSid case final value?) 'account_sid': value,
+        if (apiVersion case final value?) 'api_version': value,
+        if (dateCreated case final value?) 'date_created': value,
+        if (dateUpdated case final value?) 'date_updated': value,
+        if (friendlyName case final value?) 'friendly_name': value,
+        if (shortCode case final value?) 'short_code': value,
+        if (sid case final value?) 'sid': value,
+        if (smsFallbackMethod case final value?)
+          'sms_fallback_method': value.toJson(),
+        if (smsFallbackUrl case final value?) 'sms_fallback_url': value,
+        if (smsMethod case final value?) 'sms_method': value.toJson(),
+        if (smsUrl case final value?) 'sms_url': value,
+        if (uri case final value?) 'uri': value,
+      };
 }

@@ -10,7 +10,8 @@ import 'output.dart';
 const List<DartCliCommand> api20100401AssignedAddOnCommands = [
   DartCliCommand(
     name: 'fetch-incoming-phone-numbers-assigned-add-ons',
-    summary: 'Retrieves an add-on installation assigned to an incoming phone number.',
+    summary:
+        'Retrieves an add-on installation assigned to an incoming phone number.',
     flags: [
       DartCliFlag('--account-sid', required: true),
       DartCliFlag('--resource-sid', required: true),
@@ -20,7 +21,8 @@ const List<DartCliCommand> api20100401AssignedAddOnCommands = [
   ),
   DartCliCommand(
     name: 'delete-incoming-phone-numbers-assigned-add-ons',
-    summary: 'Remove the assignment of an Add-on installation from the Number specified.',
+    summary:
+        'Remove the assignment of an Add-on installation from the Number specified.',
     flags: [
       DartCliFlag('--account-sid', required: true),
       DartCliFlag('--resource-sid', required: true),
@@ -52,17 +54,17 @@ const List<DartCliCommand> api20100401AssignedAddOnCommands = [
   ),
 ];
 
-Future<void> _runFetchIncomingPhoneNumbersAssignedAddOns(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.incomingPhoneNumbers.assignedAddOns.fetch(
-      accountSid: arguments.requiredText('--account-sid'),
-      resourceSid: arguments.requiredText('--resource-sid'),
-      sid: arguments.requiredText('--sid'),
-    )
-  );
+Future<void> _runFetchIncomingPhoneNumbersAssignedAddOns(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.incomingPhoneNumbers.assignedAddOns.fetch(
+    accountSid: arguments.requiredText('--account-sid'),
+    resourceSid: arguments.requiredText('--resource-sid'),
+    sid: arguments.requiredText('--sid'),
+  ));
 }
 
-Future<void> _runDeleteIncomingPhoneNumbersAssignedAddOns(DartCliArguments arguments, Twilio client) async {
+Future<void> _runDeleteIncomingPhoneNumbersAssignedAddOns(
+    DartCliArguments arguments, Twilio client) async {
   await client.incomingPhoneNumbers.assignedAddOns.delete(
     accountSid: arguments.requiredText('--account-sid'),
     resourceSid: arguments.requiredText('--resource-sid'),
@@ -70,24 +72,22 @@ Future<void> _runDeleteIncomingPhoneNumbersAssignedAddOns(DartCliArguments argum
   );
 }
 
-Future<void> _runListIncomingPhoneNumbersAssignedAddOns(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.incomingPhoneNumbers.assignedAddOns.list(
-      accountSid: arguments.requiredText('--account-sid'),
-      resourceSid: arguments.requiredText('--resource-sid'),
-      pageSize: arguments.optionalInt('--page-size'),
-      page: arguments.optionalInt('--page'),
-      pageToken: arguments.optionalText('--page-token'),
-    )
-  );
+Future<void> _runListIncomingPhoneNumbersAssignedAddOns(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.incomingPhoneNumbers.assignedAddOns.list(
+    accountSid: arguments.requiredText('--account-sid'),
+    resourceSid: arguments.requiredText('--resource-sid'),
+    pageSize: arguments.optionalInt('--page-size'),
+    page: arguments.optionalInt('--page'),
+    pageToken: arguments.optionalText('--page-token'),
+  ));
 }
 
-Future<void> _runCreateIncomingPhoneNumbersAssignedAddOns(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.incomingPhoneNumbers.assignedAddOns.create(
-      accountSid: arguments.requiredText('--account-sid'),
-      resourceSid: arguments.requiredText('--resource-sid'),
-      installedAddOnSid: arguments.requiredText('--installed-add-on-sid'),
-    )
-  );
+Future<void> _runCreateIncomingPhoneNumbersAssignedAddOns(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.incomingPhoneNumbers.assignedAddOns.create(
+    accountSid: arguments.requiredText('--account-sid'),
+    resourceSid: arguments.requiredText('--resource-sid'),
+    installedAddOnSid: arguments.requiredText('--installed-add-on-sid'),
+  ));
 }

@@ -31,7 +31,9 @@ Future<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn>
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^XE[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn>('GET',
+  return (await sdkRequest<
+              ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}'
               '/IncomingPhoneNumbers'
@@ -39,7 +41,9 @@ Future<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn>
               '/${SdkUtils.pathSegment('Sid', sid)}.json',
           config: config,
           operationId: 'fetchIncomingPhoneNumbersAssignedAddOns',
-          fromJsonRaw: (value) => ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn
+                  .fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -64,7 +68,8 @@ Future<void> deleteIncomingPhoneNumbersAssignedAddOns(ClientConfig config,
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^XE[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}'
               '/IncomingPhoneNumbers'
@@ -109,7 +114,8 @@ Future<ListIncomingPhoneNumbersAssignedAddOnsResponse>
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListIncomingPhoneNumbersAssignedAddOnsResponse>('GET',
+  return (await sdkRequest<ListIncomingPhoneNumbersAssignedAddOnsResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}'
               '/IncomingPhoneNumbers'
@@ -118,7 +124,9 @@ Future<ListIncomingPhoneNumbersAssignedAddOnsResponse>
           config: config,
           query: {'PageSize': pageSize, 'Page': page, 'PageToken': pageToken},
           operationId: 'listIncomingPhoneNumbersAssignedAddOns',
-          fromJsonRaw: (value) => ListIncomingPhoneNumbersAssignedAddOnsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListIncomingPhoneNumbersAssignedAddOnsResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -136,55 +144,52 @@ Future<ListIncomingPhoneNumbersAssignedAddOnsResponse>
 ///   50, and the maximum is 1000.
 /// [page] The page index. This value is simply for client state.
 /// [pageToken] The page token. This is provided by the API.
-Stream<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn> listIncomingPhoneNumbersAssignedAddOnsPaginated(
-  ClientConfig config,
-  {
-    required String accountSid,
-    required String resourceSid,
-    int? pageSize,
-    int? page,
-    String? pageToken,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in listIncomingPhoneNumbersAssignedAddOnsPages(
-      config,
-      accountSid: accountSid,
-      resourceSid: resourceSid,
-      pageSize: pageSize,
-      page: page,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  ) {
+Stream<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn>
+    listIncomingPhoneNumbersAssignedAddOnsPaginated(
+  ClientConfig config, {
+  required String accountSid,
+  required String resourceSid,
+  int? pageSize,
+  int? page,
+  String? pageToken,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in listIncomingPhoneNumbersAssignedAddOnsPages(
+    config,
+    accountSid: accountSid,
+    resourceSid: resourceSid,
+    pageSize: pageSize,
+    page: page,
+    pageToken: pageToken,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listIncomingPhoneNumbersAssignedAddOnsPaginated], each with the answer it came in.
-Stream<SdkPage<ListIncomingPhoneNumbersAssignedAddOnsResponse, ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn>> listIncomingPhoneNumbersAssignedAddOnsPages(
-  ClientConfig config,
-  {
-    required String accountSid,
-    required String resourceSid,
-    int? pageSize,
-    int? page,
-    String? pageToken,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  var sdkResponse = await withRawResponse(
-    () => listIncomingPhoneNumbersAssignedAddOns(
-      config,
-      accountSid: accountSid,
-      resourceSid: resourceSid,
-      pageSize: pageSize,
-      page: page,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  );
+Stream<
+        SdkPage<ListIncomingPhoneNumbersAssignedAddOnsResponse,
+            ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn>>
+    listIncomingPhoneNumbersAssignedAddOnsPages(
+  ClientConfig config, {
+  required String accountSid,
+  required String resourceSid,
+  int? pageSize,
+  int? page,
+  String? pageToken,
+  RequestOptions? requestOptions,
+}) async* {
+  var sdkResponse =
+      await withRawResponse(() => listIncomingPhoneNumbersAssignedAddOns(
+            config,
+            accountSid: accountSid,
+            resourceSid: resourceSid,
+            pageSize: pageSize,
+            page: page,
+            pageToken: pageToken,
+            requestOptions: requestOptions,
+          ));
   while (true) {
     final sdkPage = sdkResponse.data;
     final sdkItems = sdkPage.assignedAddOns ?? [];
@@ -192,12 +197,15 @@ Stream<SdkPage<ListIncomingPhoneNumbersAssignedAddOnsResponse, ApiV2010AccountIn
     final sdkHasMore = sdkNextUrl != null && sdkNextUrl.isNotEmpty;
     yield SdkPage(data: sdkPage, items: sdkItems, hasMore: sdkHasMore);
     if (!sdkHasMore) return;
-    sdkResponse = await sdkRequest<ListIncomingPhoneNumbersAssignedAddOnsResponse>(
+    sdkResponse =
+        await sdkRequest<ListIncomingPhoneNumbersAssignedAddOnsResponse>(
       'GET',
       sdkNextAddress(sdkResponse.url, sdkNextUrl),
       config: config,
       operationId: "listIncomingPhoneNumbersAssignedAddOns",
-      fromJsonRaw: (value) => ListIncomingPhoneNumbersAssignedAddOnsResponse.fromJson(value as Map<String, dynamic>),
+      fromJsonRaw: (value) =>
+          ListIncomingPhoneNumbersAssignedAddOnsResponse.fromJson(
+              value as Map<String, dynamic>),
       options: requestOptions,
     );
   }
@@ -221,9 +229,12 @@ Future<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn>
   validateLength('ResourceSid', resourceSid, min: 34, max: 34);
   sdkValidatePattern('ResourceSid', resourceSid, '^PN[0-9a-fA-F]{32}\$');
   validateLength('InstalledAddOnSid', installedAddOnSid, min: 34, max: 34);
-  sdkValidatePattern('InstalledAddOnSid', installedAddOnSid, '^XE[0-9a-fA-F]{32}\$');
+  sdkValidatePattern(
+      'InstalledAddOnSid', installedAddOnSid, '^XE[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn>('POST',
+  return (await sdkRequest<
+              ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn>(
+          'POST',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}'
               '/IncomingPhoneNumbers'
@@ -233,7 +244,9 @@ Future<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn>
           body: {'InstalledAddOnSid': installedAddOnSid},
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'createIncomingPhoneNumbersAssignedAddOns',
-          fromJsonRaw: (value) => ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn
+                  .fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }

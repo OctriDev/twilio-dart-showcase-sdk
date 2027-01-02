@@ -9,7 +9,8 @@ import 'command.dart';
 const List<DartCliCommand> api20100401DataCommands = [
   DartCliCommand(
     name: 'fetch-recordings-add-on-results-payloads-data',
-    summary: 'Retrieves the stored data for a payload belonging to an AddOnResult for a recording.',
+    summary:
+        'Retrieves the stored data for a payload belonging to an AddOnResult for a recording.',
     flags: [
       DartCliFlag('--account-sid', required: true),
       DartCliFlag('--reference-sid', required: true),
@@ -20,7 +21,8 @@ const List<DartCliCommand> api20100401DataCommands = [
   ),
 ];
 
-Future<void> _runFetchRecordingsAddOnResultsPayloadsData(DartCliArguments arguments, Twilio client) async {
+Future<void> _runFetchRecordingsAddOnResultsPayloadsData(
+    DartCliArguments arguments, Twilio client) async {
   await client.recordings.addOnResults.payloads.fetchData(
     accountSid: arguments.requiredText('--account-sid'),
     referenceSid: arguments.requiredText('--reference-sid'),

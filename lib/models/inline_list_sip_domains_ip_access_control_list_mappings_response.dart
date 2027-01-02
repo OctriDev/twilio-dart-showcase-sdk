@@ -4,7 +4,8 @@
 part of 'inline.dart';
 
 // Inline operation models
-class ListSipDomainsIpAccessControlListMappingsResponse implements SdkJsonModel {
+class ListSipDomainsIpAccessControlListMappingsResponse
+    implements SdkJsonModel {
   final int? end;
   final String? firstPageUri;
   final String? nextPageUri;
@@ -13,7 +14,8 @@ class ListSipDomainsIpAccessControlListMappingsResponse implements SdkJsonModel 
   final String? previousPageUri;
   final int? start;
   final String? uri;
-  final List<ApiV2010AccountSipSipDomainSipIpAccessControlListMapping>? ipAccessControlListMappings;
+  final List<ApiV2010AccountSipSipDomainSipIpAccessControlListMapping>?
+      ipAccessControlListMappings;
 
   const ListSipDomainsIpAccessControlListMappingsResponse({
     this.end,
@@ -36,7 +38,8 @@ class ListSipDomainsIpAccessControlListMappingsResponse implements SdkJsonModel 
     String? previousPageUri,
     int? start,
     String? uri,
-    List<ApiV2010AccountSipSipDomainSipIpAccessControlListMapping>? ipAccessControlListMappings,
+    List<ApiV2010AccountSipSipDomainSipIpAccessControlListMapping>?
+        ipAccessControlListMappings,
   }) get copyWith => _copyWith;
 
   ListSipDomainsIpAccessControlListMappingsResponse _copyWith({
@@ -49,52 +52,68 @@ class ListSipDomainsIpAccessControlListMappingsResponse implements SdkJsonModel 
     Object? start = sdkOmittedValue,
     Object? uri = sdkOmittedValue,
     Object? ipAccessControlListMappings = sdkOmittedValue,
-  }) => ListSipDomainsIpAccessControlListMappingsResponse(
-    end: identical(end, sdkOmittedValue) ? this.end : end as int?,
-    firstPageUri: identical(firstPageUri, sdkOmittedValue) ? this.firstPageUri : firstPageUri as String?,
-    nextPageUri: identical(nextPageUri, sdkOmittedValue) ? this.nextPageUri : nextPageUri as String?,
-    page: identical(page, sdkOmittedValue) ? this.page : page as int?,
-    pageSize: identical(pageSize, sdkOmittedValue) ? this.pageSize : pageSize as int?,
-    previousPageUri: identical(previousPageUri, sdkOmittedValue) ? this.previousPageUri : previousPageUri as String?,
-    start: identical(start, sdkOmittedValue) ? this.start : start as int?,
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-    ipAccessControlListMappings: identical(
-      ipAccessControlListMappings,
-      sdkOmittedValue,
-    )
-      ? this.ipAccessControlListMappings
-      : ipAccessControlListMappings as List<ApiV2010AccountSipSipDomainSipIpAccessControlListMapping>?,
-  );
+  }) =>
+      ListSipDomainsIpAccessControlListMappingsResponse(
+        end: identical(end, sdkOmittedValue) ? this.end : end as int?,
+        firstPageUri: identical(firstPageUri, sdkOmittedValue)
+            ? this.firstPageUri
+            : firstPageUri as String?,
+        nextPageUri: identical(nextPageUri, sdkOmittedValue)
+            ? this.nextPageUri
+            : nextPageUri as String?,
+        page: identical(page, sdkOmittedValue) ? this.page : page as int?,
+        pageSize: identical(pageSize, sdkOmittedValue)
+            ? this.pageSize
+            : pageSize as int?,
+        previousPageUri: identical(previousPageUri, sdkOmittedValue)
+            ? this.previousPageUri
+            : previousPageUri as String?,
+        start: identical(start, sdkOmittedValue) ? this.start : start as int?,
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+        ipAccessControlListMappings: identical(
+          ipAccessControlListMappings,
+          sdkOmittedValue,
+        )
+            ? this.ipAccessControlListMappings
+            : ipAccessControlListMappings as List<
+                ApiV2010AccountSipSipDomainSipIpAccessControlListMapping>?,
+      );
 
-  factory ListSipDomainsIpAccessControlListMappingsResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListSipDomainsIpAccessControlListMappingsResponse(
-    end: (json['end'] as num?)?.toInt(),
-    firstPageUri: json['first_page_uri'] as String?,
-    nextPageUri: json['next_page_uri'] as String?,
-    page: (json['page'] as num?)?.toInt(),
-    pageSize: (json['page_size'] as num?)?.toInt(),
-    previousPageUri: json['previous_page_uri'] as String?,
-    start: (json['start'] as num?)?.toInt(),
-    uri: json['uri'] as String?,
-    ipAccessControlListMappings: (json['ip_access_control_list_mappings'] as List?)?.map(
-      (e) => ApiV2010AccountSipSipDomainSipIpAccessControlListMapping.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ListSipDomainsIpAccessControlListMappingsResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListSipDomainsIpAccessControlListMappingsResponse(
+            end: (json['end'] as num?)?.toInt(),
+            firstPageUri: json['first_page_uri'] as String?,
+            nextPageUri: json['next_page_uri'] as String?,
+            page: (json['page'] as num?)?.toInt(),
+            pageSize: (json['page_size'] as num?)?.toInt(),
+            previousPageUri: json['previous_page_uri'] as String?,
+            start: (json['start'] as num?)?.toInt(),
+            uri: json['uri'] as String?,
+            ipAccessControlListMappings:
+                (json['ip_access_control_list_mappings'] as List?)
+                    ?.map((e) =>
+                        ApiV2010AccountSipSipDomainSipIpAccessControlListMapping
+                            .fromJson(e as Map<String, dynamic>))
+                    .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (end case final value?) 'end': value,
-    if (firstPageUri case final value?) 'first_page_uri': value,
-    if (nextPageUri case final value?) 'next_page_uri': value,
-    if (page case final value?) 'page': value,
-    if (pageSize case final value?) 'page_size': value,
-    if (previousPageUri case final value?) 'previous_page_uri': value,
-    if (start case final value?) 'start': value,
-    if (uri case final value?) 'uri': value,
-    if (
-      ipAccessControlListMappings case final value?
-    ) 'ip_access_control_list_mappings': value.map((item) => item.toJson()).toList(),
-  };
+        if (end case final value?) 'end': value,
+        if (firstPageUri case final value?) 'first_page_uri': value,
+        if (nextPageUri case final value?) 'next_page_uri': value,
+        if (page case final value?) 'page': value,
+        if (pageSize case final value?) 'page_size': value,
+        if (previousPageUri case final value?) 'previous_page_uri': value,
+        if (start case final value?) 'start': value,
+        if (uri case final value?) 'uri': value,
+        if (ipAccessControlListMappings case final value?)
+          'ip_access_control_list_mappings':
+              value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class ListSipIpAccessControlListsIpAddressesResponse implements SdkJsonModel {
@@ -142,56 +161,77 @@ class ListSipIpAccessControlListsIpAddressesResponse implements SdkJsonModel {
     Object? start = sdkOmittedValue,
     Object? uri = sdkOmittedValue,
     Object? ipAddresses = sdkOmittedValue,
-  }) => ListSipIpAccessControlListsIpAddressesResponse(
-    end: identical(end, sdkOmittedValue) ? this.end : end as int?,
-    firstPageUri: identical(firstPageUri, sdkOmittedValue) ? this.firstPageUri : firstPageUri as String?,
-    nextPageUri: identical(nextPageUri, sdkOmittedValue) ? this.nextPageUri : nextPageUri as String?,
-    page: identical(page, sdkOmittedValue) ? this.page : page as int?,
-    pageSize: identical(pageSize, sdkOmittedValue) ? this.pageSize : pageSize as int?,
-    previousPageUri: identical(previousPageUri, sdkOmittedValue) ? this.previousPageUri : previousPageUri as String?,
-    start: identical(start, sdkOmittedValue) ? this.start : start as int?,
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-    ipAddresses: identical(
-      ipAddresses,
-      sdkOmittedValue,
-    ) ? this.ipAddresses : ipAddresses as List<ApiV2010AccountSipSipIpAccessControlListSipIpAddress>?,
-  );
+  }) =>
+      ListSipIpAccessControlListsIpAddressesResponse(
+        end: identical(end, sdkOmittedValue) ? this.end : end as int?,
+        firstPageUri: identical(firstPageUri, sdkOmittedValue)
+            ? this.firstPageUri
+            : firstPageUri as String?,
+        nextPageUri: identical(nextPageUri, sdkOmittedValue)
+            ? this.nextPageUri
+            : nextPageUri as String?,
+        page: identical(page, sdkOmittedValue) ? this.page : page as int?,
+        pageSize: identical(pageSize, sdkOmittedValue)
+            ? this.pageSize
+            : pageSize as int?,
+        previousPageUri: identical(previousPageUri, sdkOmittedValue)
+            ? this.previousPageUri
+            : previousPageUri as String?,
+        start: identical(start, sdkOmittedValue) ? this.start : start as int?,
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+        ipAddresses: identical(
+          ipAddresses,
+          sdkOmittedValue,
+        )
+            ? this.ipAddresses
+            : ipAddresses
+                as List<ApiV2010AccountSipSipIpAccessControlListSipIpAddress>?,
+      );
 
-  factory ListSipIpAccessControlListsIpAddressesResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListSipIpAccessControlListsIpAddressesResponse(
-    end: (json['end'] as num?)?.toInt(),
-    firstPageUri: json['first_page_uri'] as String?,
-    nextPageUri: json['next_page_uri'] as String?,
-    page: (json['page'] as num?)?.toInt(),
-    pageSize: (json['page_size'] as num?)?.toInt(),
-    previousPageUri: json['previous_page_uri'] as String?,
-    start: (json['start'] as num?)?.toInt(),
-    uri: json['uri'] as String?,
-    ipAddresses: (json['ip_addresses'] as List?)?.map(
-      (e) => ApiV2010AccountSipSipIpAccessControlListSipIpAddress.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ListSipIpAccessControlListsIpAddressesResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListSipIpAccessControlListsIpAddressesResponse(
+            end: (json['end'] as num?)?.toInt(),
+            firstPageUri: json['first_page_uri'] as String?,
+            nextPageUri: json['next_page_uri'] as String?,
+            page: (json['page'] as num?)?.toInt(),
+            pageSize: (json['page_size'] as num?)?.toInt(),
+            previousPageUri: json['previous_page_uri'] as String?,
+            start: (json['start'] as num?)?.toInt(),
+            uri: json['uri'] as String?,
+            ipAddresses: (json['ip_addresses'] as List?)
+                ?.map((e) =>
+                    ApiV2010AccountSipSipIpAccessControlListSipIpAddress
+                        .fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (end case final value?) 'end': value,
-    if (firstPageUri case final value?) 'first_page_uri': value,
-    if (nextPageUri case final value?) 'next_page_uri': value,
-    if (page case final value?) 'page': value,
-    if (pageSize case final value?) 'page_size': value,
-    if (previousPageUri case final value?) 'previous_page_uri': value,
-    if (start case final value?) 'start': value,
-    if (uri case final value?) 'uri': value,
-    if (ipAddresses case final value?) 'ip_addresses': value.map((item) => item.toJson()).toList(),
-  };
+        if (end case final value?) 'end': value,
+        if (firstPageUri case final value?) 'first_page_uri': value,
+        if (nextPageUri case final value?) 'next_page_uri': value,
+        if (page case final value?) 'page': value,
+        if (pageSize case final value?) 'page_size': value,
+        if (previousPageUri case final value?) 'previous_page_uri': value,
+        if (start case final value?) 'start': value,
+        if (uri case final value?) 'uri': value,
+        if (ipAddresses case final value?)
+          'ip_addresses': value.map((item) => item.toJson()).toList(),
+      };
 }
 
-class CreateSipIpAccessControlListsIpAddressesRequestBody implements SdkJsonModel {
+class CreateSipIpAccessControlListsIpAddressesRequestBody
+    implements SdkJsonModel {
   /// A human readable descriptive text for this resource, up to 255 characters long.
   final String friendlyName;
+
   /// An IP address in dotted decimal notation from which you want to accept traffic. Any SIP requests from this IP
   /// address will be allowed by Twilio. IPv4 only supported today.
   final String ipAddress;
+
   /// An integer representing the length of the CIDR prefix to use with this IP address when accepting traffic. By
   /// default the entire IP address is used.
   final int? cidrPrefixLength;
@@ -212,38 +252,54 @@ class CreateSipIpAccessControlListsIpAddressesRequestBody implements SdkJsonMode
     Object? friendlyName = sdkOmittedValue,
     Object? ipAddress = sdkOmittedValue,
     Object? cidrPrefixLength = sdkOmittedValue,
-  }) => CreateSipIpAccessControlListsIpAddressesRequestBody(
-    friendlyName: identical(friendlyName, sdkOmittedValue) ? this.friendlyName : friendlyName as String,
-    ipAddress: identical(ipAddress, sdkOmittedValue) ? this.ipAddress : ipAddress as String,
-    cidrPrefixLength: identical(cidrPrefixLength, sdkOmittedValue) ? this.cidrPrefixLength : cidrPrefixLength as int?,
-  );
+  }) =>
+      CreateSipIpAccessControlListsIpAddressesRequestBody(
+        friendlyName: identical(friendlyName, sdkOmittedValue)
+            ? this.friendlyName
+            : friendlyName as String,
+        ipAddress: identical(ipAddress, sdkOmittedValue)
+            ? this.ipAddress
+            : ipAddress as String,
+        cidrPrefixLength: identical(cidrPrefixLength, sdkOmittedValue)
+            ? this.cidrPrefixLength
+            : cidrPrefixLength as int?,
+      );
 
-  factory CreateSipIpAccessControlListsIpAddressesRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateSipIpAccessControlListsIpAddressesRequestBody(
-    friendlyName: sdkRequired<String>(json['FriendlyName'] as String?, 'FriendlyName'),
-    ipAddress: sdkRequired<String>(json['IpAddress'] as String?, 'IpAddress'),
-    cidrPrefixLength: (json['CidrPrefixLength'] as num?)?.toInt(),
-  ), json);
+  factory CreateSipIpAccessControlListsIpAddressesRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateSipIpAccessControlListsIpAddressesRequestBody(
+            friendlyName: sdkRequired<String>(
+                json['FriendlyName'] as String?, 'FriendlyName'),
+            ipAddress:
+                sdkRequired<String>(json['IpAddress'] as String?, 'IpAddress'),
+            cidrPrefixLength: (json['CidrPrefixLength'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'FriendlyName': friendlyName,
-    'IpAddress': ipAddress,
-    if (cidrPrefixLength case final value?) 'CidrPrefixLength': value,
-  };
+        'FriendlyName': friendlyName,
+        'IpAddress': ipAddress,
+        if (cidrPrefixLength case final value?) 'CidrPrefixLength': value,
+      };
 }
 
-class UpdateSipIpAccessControlListsIpAddressesRequestBody implements SdkJsonModel {
+class UpdateSipIpAccessControlListsIpAddressesRequestBody
+    implements SdkJsonModel {
   /// An IP address in dotted decimal notation from which you want to accept traffic. Any SIP requests from this IP
   /// address will be allowed by Twilio. IPv4 only supported today.
   final String? ipAddress;
+
   /// A human readable descriptive text for this resource, up to 255 characters long.
   final String? friendlyName;
+
   /// An integer representing the length of the CIDR prefix to use with this IP address when accepting traffic. By
   /// default the entire IP address is used.
   final int? cidrPrefixLength;
 
-  const UpdateSipIpAccessControlListsIpAddressesRequestBody({this.ipAddress, this.friendlyName, this.cidrPrefixLength});
+  const UpdateSipIpAccessControlListsIpAddressesRequestBody(
+      {this.ipAddress, this.friendlyName, this.cidrPrefixLength});
 
   UpdateSipIpAccessControlListsIpAddressesRequestBody Function({
     String? ipAddress,
@@ -255,23 +311,33 @@ class UpdateSipIpAccessControlListsIpAddressesRequestBody implements SdkJsonMode
     Object? ipAddress = sdkOmittedValue,
     Object? friendlyName = sdkOmittedValue,
     Object? cidrPrefixLength = sdkOmittedValue,
-  }) => UpdateSipIpAccessControlListsIpAddressesRequestBody(
-    ipAddress: identical(ipAddress, sdkOmittedValue) ? this.ipAddress : ipAddress as String?,
-    friendlyName: identical(friendlyName, sdkOmittedValue) ? this.friendlyName : friendlyName as String?,
-    cidrPrefixLength: identical(cidrPrefixLength, sdkOmittedValue) ? this.cidrPrefixLength : cidrPrefixLength as int?,
-  );
+  }) =>
+      UpdateSipIpAccessControlListsIpAddressesRequestBody(
+        ipAddress: identical(ipAddress, sdkOmittedValue)
+            ? this.ipAddress
+            : ipAddress as String?,
+        friendlyName: identical(friendlyName, sdkOmittedValue)
+            ? this.friendlyName
+            : friendlyName as String?,
+        cidrPrefixLength: identical(cidrPrefixLength, sdkOmittedValue)
+            ? this.cidrPrefixLength
+            : cidrPrefixLength as int?,
+      );
 
-  factory UpdateSipIpAccessControlListsIpAddressesRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UpdateSipIpAccessControlListsIpAddressesRequestBody(
-    ipAddress: json['IpAddress'] as String?,
-    friendlyName: json['FriendlyName'] as String?,
-    cidrPrefixLength: (json['CidrPrefixLength'] as num?)?.toInt(),
-  ), json);
+  factory UpdateSipIpAccessControlListsIpAddressesRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UpdateSipIpAccessControlListsIpAddressesRequestBody(
+            ipAddress: json['IpAddress'] as String?,
+            friendlyName: json['FriendlyName'] as String?,
+            cidrPrefixLength: (json['CidrPrefixLength'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (ipAddress case final value?) 'IpAddress': value,
-    if (friendlyName case final value?) 'FriendlyName': value,
-    if (cidrPrefixLength case final value?) 'CidrPrefixLength': value,
-  };
+        if (ipAddress case final value?) 'IpAddress': value,
+        if (friendlyName case final value?) 'FriendlyName': value,
+        if (cidrPrefixLength case final value?) 'CidrPrefixLength': value,
+      };
 }

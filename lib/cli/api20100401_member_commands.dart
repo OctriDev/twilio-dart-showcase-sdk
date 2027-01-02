@@ -10,7 +10,8 @@ import 'output.dart';
 const List<DartCliCommand> api20100401MemberCommands = [
   DartCliCommand(
     name: 'fetch-queues-members',
-    summary: 'Retrieves a specific member of a queue. Supply the account SID, queue SID, and call SID to identify the queue member.',
+    summary:
+        'Retrieves a specific member of a queue. Supply the account SID, queue SID, and call SID to identify the queue member.',
     flags: [
       DartCliFlag('--account-sid', required: true),
       DartCliFlag('--queue-sid', required: true),
@@ -20,7 +21,8 @@ const List<DartCliCommand> api20100401MemberCommands = [
   ),
   DartCliCommand(
     name: 'update-queues-members',
-    summary: 'Dequeues a specific member and starts the call\'s execution at the supplied URL.',
+    summary:
+        'Dequeues a specific member and starts the call\'s execution at the supplied URL.',
     flags: [
       DartCliFlag('--account-sid', required: true),
       DartCliFlag('--queue-sid', required: true),
@@ -44,39 +46,36 @@ const List<DartCliCommand> api20100401MemberCommands = [
   ),
 ];
 
-Future<void> _runFetchQueuesMembers(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.queues.members.fetch(
-      accountSid: arguments.requiredText('--account-sid'),
-      queueSid: arguments.requiredText('--queue-sid'),
-      callSid: arguments.requiredText('--call-sid'),
-    )
-  );
+Future<void> _runFetchQueuesMembers(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.queues.members.fetch(
+    accountSid: arguments.requiredText('--account-sid'),
+    queueSid: arguments.requiredText('--queue-sid'),
+    callSid: arguments.requiredText('--call-sid'),
+  ));
 }
 
-Future<void> _runUpdateQueuesMembers(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.queues.members.update(
-      accountSid: arguments.requiredText('--account-sid'),
-      queueSid: arguments.requiredText('--queue-sid'),
-      callSid: arguments.requiredText('--call-sid'),
-      url: arguments.requiredText('--url'),
-      method: arguments.optionalJson(
-        '--method',
-        (json) => UpdateQueuesMembersRequestBodyMethod.fromJson(json as String),
-      ),
-    )
-  );
+Future<void> _runUpdateQueuesMembers(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.queues.members.update(
+    accountSid: arguments.requiredText('--account-sid'),
+    queueSid: arguments.requiredText('--queue-sid'),
+    callSid: arguments.requiredText('--call-sid'),
+    url: arguments.requiredText('--url'),
+    method: arguments.optionalJson(
+      '--method',
+      (json) => UpdateQueuesMembersRequestBodyMethod.fromJson(json as String),
+    ),
+  ));
 }
 
-Future<void> _runListQueuesMembers(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.queues.members.list(
-      accountSid: arguments.requiredText('--account-sid'),
-      queueSid: arguments.requiredText('--queue-sid'),
-      pageSize: arguments.optionalInt('--page-size'),
-      page: arguments.optionalInt('--page'),
-      pageToken: arguments.optionalText('--page-token'),
-    )
-  );
+Future<void> _runListQueuesMembers(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.queues.members.list(
+    accountSid: arguments.requiredText('--account-sid'),
+    queueSid: arguments.requiredText('--queue-sid'),
+    pageSize: arguments.optionalInt('--page-size'),
+    page: arguments.optionalInt('--page'),
+    pageToken: arguments.optionalText('--page-token'),
+  ));
 }

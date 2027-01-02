@@ -19,13 +19,13 @@ import '../types.dart';
 ///   50, and the maximum is 1000.
 /// [page] The page index. This value is simply for client state.
 /// [pageToken] The page token. This is provided by the API.
-Future<ListSipCredentialListsResponse>
-    listSipCredentialLists(ClientConfig config,
-        {required String accountSid,
-        int? pageSize,
-        int? page,
-        String? pageToken,
-        RequestOptions? requestOptions}) async {
+Future<ListSipCredentialListsResponse> listSipCredentialLists(
+    ClientConfig config,
+    {required String accountSid,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   if (pageSize != null) {
@@ -35,14 +35,16 @@ Future<ListSipCredentialListsResponse>
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListSipCredentialListsResponse>('GET',
+  return (await sdkRequest<ListSipCredentialListsResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/SIP'
               '/CredentialLists.json',
           config: config,
           query: {'PageSize': pageSize, 'Page': page, 'PageToken': pageToken},
           operationId: 'listSipCredentialLists',
-          fromJsonRaw: (value) => ListSipCredentialListsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListSipCredentialListsResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -60,38 +62,42 @@ Future<ListSipCredentialListsResponse>
 /// [page] The page index. This value is simply for client state.
 /// [pageToken] The page token. This is provided by the API.
 Stream<ApiV2010AccountSipSipCredentialList> listSipCredentialListsPaginated(
-  ClientConfig config,
-  {required String accountSid, int? pageSize, int? page, String? pageToken, RequestOptions? requestOptions}
-) async* {
-  await for (
-    final sdkPage in listSipCredentialListsPages(
-      config,
-      accountSid: accountSid,
-      pageSize: pageSize,
-      page: page,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  ) {
+    ClientConfig config,
+    {required String accountSid,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in listSipCredentialListsPages(
+    config,
+    accountSid: accountSid,
+    pageSize: pageSize,
+    page: page,
+    pageToken: pageToken,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listSipCredentialListsPaginated], each with the answer it came in.
-Stream<SdkPage<ListSipCredentialListsResponse, ApiV2010AccountSipSipCredentialList>> listSipCredentialListsPages(
-  ClientConfig config,
-  {required String accountSid, int? pageSize, int? page, String? pageToken, RequestOptions? requestOptions}
-) async* {
-  var sdkResponse = await withRawResponse(
-    () => listSipCredentialLists(
-      config,
-      accountSid: accountSid,
-      pageSize: pageSize,
-      page: page,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  );
+Stream<
+    SdkPage<ListSipCredentialListsResponse,
+        ApiV2010AccountSipSipCredentialList>> listSipCredentialListsPages(
+    ClientConfig config,
+    {required String accountSid,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions}) async* {
+  var sdkResponse = await withRawResponse(() => listSipCredentialLists(
+        config,
+        accountSid: accountSid,
+        pageSize: pageSize,
+        page: page,
+        pageToken: pageToken,
+        requestOptions: requestOptions,
+      ));
   while (true) {
     final sdkPage = sdkResponse.data;
     final sdkItems = sdkPage.credentialLists ?? [];
@@ -104,7 +110,8 @@ Stream<SdkPage<ListSipCredentialListsResponse, ApiV2010AccountSipSipCredentialLi
       sdkNextAddress(sdkResponse.url, sdkNextUrl),
       config: config,
       operationId: "listSipCredentialLists",
-      fromJsonRaw: (value) => ListSipCredentialListsResponse.fromJson(value as Map<String, dynamic>),
+      fromJsonRaw: (value) => ListSipCredentialListsResponse.fromJson(
+          value as Map<String, dynamic>),
       options: requestOptions,
     );
   }
@@ -120,15 +127,16 @@ Stream<SdkPage<ListSipCredentialListsResponse, ApiV2010AccountSipSipCredentialLi
 ///   resource.
 /// [friendlyName] A human readable descriptive text that describes the
 ///   CredentialList, up to 64 characters long.
-Future<ApiV2010AccountSipSipCredentialList>
-    createSipCredentialLists(ClientConfig config,
-        {required String accountSid,
-        required String friendlyName,
-        RequestOptions? requestOptions}) async {
+Future<ApiV2010AccountSipSipCredentialList> createSipCredentialLists(
+    ClientConfig config,
+    {required String accountSid,
+    required String friendlyName,
+    RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountSipSipCredentialList>('POST',
+  return (await sdkRequest<ApiV2010AccountSipSipCredentialList>(
+          'POST',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/SIP'
               '/CredentialLists.json',
@@ -136,7 +144,8 @@ Future<ApiV2010AccountSipSipCredentialList>
           body: {'FriendlyName': friendlyName},
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'createSipCredentialLists',
-          fromJsonRaw: (value) => ApiV2010AccountSipSipCredentialList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiV2010AccountSipSipCredentialList.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -150,23 +159,25 @@ Future<ApiV2010AccountSipSipCredentialList>
 /// [accountSid] The unique id of the Account that is responsible for this
 ///   resource.
 /// [sid] The credential list Sid that uniquely identifies this resource
-Future<ApiV2010AccountSipSipCredentialList>
-    fetchSipCredentialLists(ClientConfig config,
-        {required String accountSid,
-        required String sid,
-        RequestOptions? requestOptions}) async {
+Future<ApiV2010AccountSipSipCredentialList> fetchSipCredentialLists(
+    ClientConfig config,
+    {required String accountSid,
+    required String sid,
+    RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^CL[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountSipSipCredentialList>('GET',
+  return (await sdkRequest<ApiV2010AccountSipSipCredentialList>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/SIP'
               '/CredentialLists/${SdkUtils.pathSegment('Sid', sid)}.json',
           config: config,
           operationId: 'fetchSipCredentialLists',
-          fromJsonRaw: (value) => ApiV2010AccountSipSipCredentialList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiV2010AccountSipSipCredentialList.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -182,18 +193,19 @@ Future<ApiV2010AccountSipSipCredentialList>
 /// [sid] The credential list Sid that uniquely identifies this resource
 /// [friendlyName] A human readable descriptive text for a CredentialList, up to
 ///   64 characters long.
-Future<ApiV2010AccountSipSipCredentialList>
-    updateSipCredentialLists(ClientConfig config,
-        {required String accountSid,
-        required String sid,
-        required String friendlyName,
-        RequestOptions? requestOptions}) async {
+Future<ApiV2010AccountSipSipCredentialList> updateSipCredentialLists(
+    ClientConfig config,
+    {required String accountSid,
+    required String sid,
+    required String friendlyName,
+    RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^CL[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountSipSipCredentialList>('POST',
+  return (await sdkRequest<ApiV2010AccountSipSipCredentialList>(
+          'POST',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/SIP'
               '/CredentialLists/${SdkUtils.pathSegment('Sid', sid)}.json',
@@ -201,7 +213,8 @@ Future<ApiV2010AccountSipSipCredentialList>
           body: {'FriendlyName': friendlyName},
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'updateSipCredentialLists',
-          fromJsonRaw: (value) => ApiV2010AccountSipSipCredentialList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiV2010AccountSipSipCredentialList.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -223,7 +236,8 @@ Future<void> deleteSipCredentialLists(ClientConfig config,
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^CL[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/SIP'
               '/CredentialLists/${SdkUtils.pathSegment('Sid', sid)}.json',

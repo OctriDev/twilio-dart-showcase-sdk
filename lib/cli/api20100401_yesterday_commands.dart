@@ -10,7 +10,8 @@ import 'output.dart';
 const List<DartCliCommand> api20100401YesterdayCommands = [
   DartCliCommand(
     name: 'list-usage-records-yesterday',
-    summary: 'Lists usage records for the previous day for the account identified by `AccountSid`.',
+    summary:
+        'Lists usage records for the previous day for the account identified by `AccountSid`.',
     flags: [
       DartCliFlag('--account-sid', required: true),
       DartCliFlag('--category'),
@@ -25,17 +26,16 @@ const List<DartCliCommand> api20100401YesterdayCommands = [
   ),
 ];
 
-Future<void> _runListUsageRecordsYesterday(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.usageRecords.listYesterday(
-      accountSid: arguments.requiredText('--account-sid'),
-      category: arguments.optionalText('--category'),
-      startDate: arguments.optionalText('--start-date'),
-      endDate: arguments.optionalText('--end-date'),
-      includeSubaccounts: arguments.optionalBool('--include-subaccounts'),
-      pageSize: arguments.optionalInt('--page-size'),
-      page: arguments.optionalInt('--page'),
-      pageToken: arguments.optionalText('--page-token'),
-    )
-  );
+Future<void> _runListUsageRecordsYesterday(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.usageRecords.listYesterday(
+    accountSid: arguments.requiredText('--account-sid'),
+    category: arguments.optionalText('--category'),
+    startDate: arguments.optionalText('--start-date'),
+    endDate: arguments.optionalText('--end-date'),
+    includeSubaccounts: arguments.optionalBool('--include-subaccounts'),
+    pageSize: arguments.optionalInt('--page-size'),
+    page: arguments.optionalInt('--page'),
+    pageToken: arguments.optionalText('--page-token'),
+  ));
 }

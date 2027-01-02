@@ -34,28 +34,26 @@ const List<DartCliCommand> api20100401CallNotificationCommands = [
   ),
 ];
 
-Future<void> _runFetchCallsNotifications(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.calls.notifications.fetch(
-      accountSid: arguments.requiredText('--account-sid'),
-      callSid: arguments.requiredText('--call-sid'),
-      sid: arguments.requiredText('--sid'),
-    )
-  );
+Future<void> _runFetchCallsNotifications(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.calls.notifications.fetch(
+    accountSid: arguments.requiredText('--account-sid'),
+    callSid: arguments.requiredText('--call-sid'),
+    sid: arguments.requiredText('--sid'),
+  ));
 }
 
-Future<void> _runListCallsNotifications(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.calls.notifications.list(
-      accountSid: arguments.requiredText('--account-sid'),
-      callSid: arguments.requiredText('--call-sid'),
-      log: arguments.optionalInt('--log'),
-      messageDate: arguments.optionalText('--message-date'),
-      messageDate_: arguments.optionalText('--message-date'),
-      messageDate_2: arguments.optionalText('--message-date'),
-      pageSize: arguments.optionalInt('--page-size'),
-      page: arguments.optionalInt('--page'),
-      pageToken: arguments.optionalText('--page-token'),
-    )
-  );
+Future<void> _runListCallsNotifications(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.calls.notifications.list(
+    accountSid: arguments.requiredText('--account-sid'),
+    callSid: arguments.requiredText('--call-sid'),
+    log: arguments.optionalInt('--log'),
+    messageDate: arguments.optionalText('--message-date'),
+    messageDate_: arguments.optionalText('--message-date'),
+    messageDate_2: arguments.optionalText('--message-date'),
+    pageSize: arguments.optionalInt('--page-size'),
+    page: arguments.optionalInt('--page'),
+    pageToken: arguments.optionalText('--page-token'),
+  ));
 }

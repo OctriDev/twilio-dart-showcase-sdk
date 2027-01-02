@@ -44,13 +44,20 @@ const List<DartCliCommand> api20100401AddressCommands = [
   DartCliCommand(
     name: 'delete-addresses',
     summary: 'Deletes a specific address resource associated with an account.',
-    flags: [DartCliFlag('--account-sid', required: true), DartCliFlag('--sid', required: true)],
+    flags: [
+      DartCliFlag('--account-sid', required: true),
+      DartCliFlag('--sid', required: true)
+    ],
     run: _runDeleteAddresses,
   ),
   DartCliCommand(
     name: 'fetch-addresses',
-    summary: 'Retrieves a specific address resource associated with an account. Supply the account SID and address SID to identify the resource.',
-    flags: [DartCliFlag('--account-sid', required: true), DartCliFlag('--sid', required: true)],
+    summary:
+        'Retrieves a specific address resource associated with an account. Supply the account SID and address SID to identify the resource.',
+    flags: [
+      DartCliFlag('--account-sid', required: true),
+      DartCliFlag('--sid', required: true)
+    ],
     run: _runFetchAddresses,
   ),
   DartCliCommand(
@@ -73,69 +80,66 @@ const List<DartCliCommand> api20100401AddressCommands = [
   ),
 ];
 
-Future<void> _runCreateAddresses(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.addresses.create(
-      accountSid: arguments.requiredText('--account-sid'),
-      customerName: arguments.requiredText('--customer-name'),
-      street: arguments.requiredText('--street'),
-      city: arguments.requiredText('--city'),
-      region: arguments.requiredText('--region'),
-      postalCode: arguments.requiredText('--postal-code'),
-      isoCountry: arguments.requiredText('--iso-country'),
-      friendlyName: arguments.optionalText('--friendly-name'),
-      emergencyEnabled: arguments.optionalBool('--emergency-enabled'),
-      autoCorrectAddress: arguments.optionalBool('--auto-correct-address'),
-      streetSecondary: arguments.optionalText('--street-secondary'),
-    )
-  );
+Future<void> _runCreateAddresses(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.addresses.create(
+    accountSid: arguments.requiredText('--account-sid'),
+    customerName: arguments.requiredText('--customer-name'),
+    street: arguments.requiredText('--street'),
+    city: arguments.requiredText('--city'),
+    region: arguments.requiredText('--region'),
+    postalCode: arguments.requiredText('--postal-code'),
+    isoCountry: arguments.requiredText('--iso-country'),
+    friendlyName: arguments.optionalText('--friendly-name'),
+    emergencyEnabled: arguments.optionalBool('--emergency-enabled'),
+    autoCorrectAddress: arguments.optionalBool('--auto-correct-address'),
+    streetSecondary: arguments.optionalText('--street-secondary'),
+  ));
 }
 
-Future<void> _runListAddresses(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.addresses.list(
-      accountSid: arguments.requiredText('--account-sid'),
-      customerName: arguments.optionalText('--customer-name'),
-      friendlyName: arguments.optionalText('--friendly-name'),
-      emergencyEnabled: arguments.optionalBool('--emergency-enabled'),
-      isoCountry: arguments.optionalText('--iso-country'),
-      pageSize: arguments.optionalInt('--page-size'),
-      page: arguments.optionalInt('--page'),
-      pageToken: arguments.optionalText('--page-token'),
-    )
-  );
+Future<void> _runListAddresses(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.addresses.list(
+    accountSid: arguments.requiredText('--account-sid'),
+    customerName: arguments.optionalText('--customer-name'),
+    friendlyName: arguments.optionalText('--friendly-name'),
+    emergencyEnabled: arguments.optionalBool('--emergency-enabled'),
+    isoCountry: arguments.optionalText('--iso-country'),
+    pageSize: arguments.optionalInt('--page-size'),
+    page: arguments.optionalInt('--page'),
+    pageToken: arguments.optionalText('--page-token'),
+  ));
 }
 
-Future<void> _runDeleteAddresses(DartCliArguments arguments, Twilio client) async {
+Future<void> _runDeleteAddresses(
+    DartCliArguments arguments, Twilio client) async {
   await client.addresses.delete(
     accountSid: arguments.requiredText('--account-sid'),
     sid: arguments.requiredText('--sid'),
   );
 }
 
-Future<void> _runFetchAddresses(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.addresses.fetch(
-      accountSid: arguments.requiredText('--account-sid'),
-      sid: arguments.requiredText('--sid'),
-    )
-  );
+Future<void> _runFetchAddresses(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.addresses.fetch(
+    accountSid: arguments.requiredText('--account-sid'),
+    sid: arguments.requiredText('--sid'),
+  ));
 }
 
-Future<void> _runUpdateAddresses(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.addresses.update(
-      accountSid: arguments.requiredText('--account-sid'),
-      sid: arguments.requiredText('--sid'),
-      friendlyName: arguments.optionalText('--friendly-name'),
-      customerName: arguments.optionalText('--customer-name'),
-      street: arguments.optionalText('--street'),
-      city: arguments.optionalText('--city'),
-      region: arguments.optionalText('--region'),
-      postalCode: arguments.optionalText('--postal-code'),
-      emergencyEnabled: arguments.optionalBool('--emergency-enabled'),
-      autoCorrectAddress: arguments.optionalBool('--auto-correct-address'),
-      streetSecondary: arguments.optionalText('--street-secondary'),
-    )
-  );
+Future<void> _runUpdateAddresses(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.addresses.update(
+    accountSid: arguments.requiredText('--account-sid'),
+    sid: arguments.requiredText('--sid'),
+    friendlyName: arguments.optionalText('--friendly-name'),
+    customerName: arguments.optionalText('--customer-name'),
+    street: arguments.optionalText('--street'),
+    city: arguments.optionalText('--city'),
+    region: arguments.optionalText('--region'),
+    postalCode: arguments.optionalText('--postal-code'),
+    emergencyEnabled: arguments.optionalBool('--emergency-enabled'),
+    autoCorrectAddress: arguments.optionalBool('--auto-correct-address'),
+    streetSecondary: arguments.optionalText('--street-secondary'),
+  ));
 }

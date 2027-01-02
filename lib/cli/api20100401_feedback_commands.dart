@@ -10,7 +10,8 @@ import 'output.dart';
 const List<DartCliCommand> api20100401FeedbackCommands = [
   DartCliCommand(
     name: 'create-messages-feedback',
-    summary: 'Creates Message Feedback to record whether the recipient performed a tracked action associated with a message.',
+    summary:
+        'Creates Message Feedback to record whether the recipient performed a tracked action associated with a message.',
     flags: [
       DartCliFlag('--account-sid', required: true),
       DartCliFlag('--message-sid', required: true),
@@ -20,12 +21,12 @@ const List<DartCliCommand> api20100401FeedbackCommands = [
   ),
 ];
 
-Future<void> _runCreateMessagesFeedback(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.messages.feedback.create(
-      accountSid: arguments.requiredText('--account-sid'),
-      messageSid: arguments.requiredText('--message-sid'),
-      outcome: arguments.optionalJson('--outcome', (json) => MessageFeedbackEnumOutcome.fromJson(json as String)),
-    )
-  );
+Future<void> _runCreateMessagesFeedback(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.messages.feedback.create(
+    accountSid: arguments.requiredText('--account-sid'),
+    messageSid: arguments.requiredText('--message-sid'),
+    outcome: arguments.optionalJson('--outcome',
+        (json) => MessageFeedbackEnumOutcome.fromJson(json as String)),
+  ));
 }

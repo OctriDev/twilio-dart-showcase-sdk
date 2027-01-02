@@ -6,6 +6,7 @@ part of '../twilio.dart';
 class BalanceNamespace {
   final ClientConfig _config;
   BalanceNamespace(ClientConfig config) : _config = config;
+
   /// Retrieves the balance for a specified account. Use the account SID to identify the account whose balance and
   /// currency you need. Balance changes may not appear immediately, and child accounts do not include balance
   /// information.
@@ -14,7 +15,7 @@ class BalanceNamespace {
   /// accounts do not contain balance information
   Future<ApiV2010AccountBalance> fetch(
       {required String accountSid, RequestOptions? requestOptions}) async {
-    return balance_methods.fetchBalance(_config, accountSid: accountSid, requestOptions: requestOptions);
+    return balance_methods.fetchBalance(_config,
+        accountSid: accountSid, requestOptions: requestOptions);
   }
-
 }

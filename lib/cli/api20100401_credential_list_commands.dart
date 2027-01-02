@@ -22,18 +22,25 @@ const List<DartCliCommand> api20100401CredentialListCommands = [
   DartCliCommand(
     name: 'create-sip-credential-lists',
     summary: 'Creates a SIP credential list for the specified account.',
-    flags: [DartCliFlag('--account-sid', required: true), DartCliFlag('--friendly-name', required: true)],
+    flags: [
+      DartCliFlag('--account-sid', required: true),
+      DartCliFlag('--friendly-name', required: true)
+    ],
     run: _runCreateSipCredentialLists,
   ),
   DartCliCommand(
     name: 'fetch-sip-credential-lists',
     summary: 'Retrieves a SIP credential list for the specified account.',
-    flags: [DartCliFlag('--account-sid', required: true), DartCliFlag('--sid', required: true)],
+    flags: [
+      DartCliFlag('--account-sid', required: true),
+      DartCliFlag('--sid', required: true)
+    ],
     run: _runFetchSipCredentialLists,
   ),
   DartCliCommand(
     name: 'update-sip-credential-lists',
-    summary: 'Updates the friendly name of a SIP credential list for the specified account.',
+    summary:
+        'Updates the friendly name of a SIP credential list for the specified account.',
     flags: [
       DartCliFlag('--account-sid', required: true),
       DartCliFlag('--sid', required: true),
@@ -44,51 +51,51 @@ const List<DartCliCommand> api20100401CredentialListCommands = [
   DartCliCommand(
     name: 'delete-sip-credential-lists',
     summary: 'Deletes a SIP credential list for the specified account.',
-    flags: [DartCliFlag('--account-sid', required: true), DartCliFlag('--sid', required: true)],
+    flags: [
+      DartCliFlag('--account-sid', required: true),
+      DartCliFlag('--sid', required: true)
+    ],
     run: _runDeleteSipCredentialLists,
   ),
 ];
 
-Future<void> _runListSipCredentialLists(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.sip.credentialLists.list(
-      accountSid: arguments.requiredText('--account-sid'),
-      pageSize: arguments.optionalInt('--page-size'),
-      page: arguments.optionalInt('--page'),
-      pageToken: arguments.optionalText('--page-token'),
-    )
-  );
+Future<void> _runListSipCredentialLists(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.sip.credentialLists.list(
+    accountSid: arguments.requiredText('--account-sid'),
+    pageSize: arguments.optionalInt('--page-size'),
+    page: arguments.optionalInt('--page'),
+    pageToken: arguments.optionalText('--page-token'),
+  ));
 }
 
-Future<void> _runCreateSipCredentialLists(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.sip.credentialLists.create(
-      accountSid: arguments.requiredText('--account-sid'),
-      friendlyName: arguments.requiredText('--friendly-name'),
-    )
-  );
+Future<void> _runCreateSipCredentialLists(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.sip.credentialLists.create(
+    accountSid: arguments.requiredText('--account-sid'),
+    friendlyName: arguments.requiredText('--friendly-name'),
+  ));
 }
 
-Future<void> _runFetchSipCredentialLists(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.sip.credentialLists.fetch(
-      accountSid: arguments.requiredText('--account-sid'),
-      sid: arguments.requiredText('--sid'),
-    )
-  );
+Future<void> _runFetchSipCredentialLists(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.sip.credentialLists.fetch(
+    accountSid: arguments.requiredText('--account-sid'),
+    sid: arguments.requiredText('--sid'),
+  ));
 }
 
-Future<void> _runUpdateSipCredentialLists(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.sip.credentialLists.update(
-      accountSid: arguments.requiredText('--account-sid'),
-      sid: arguments.requiredText('--sid'),
-      friendlyName: arguments.requiredText('--friendly-name'),
-    )
-  );
+Future<void> _runUpdateSipCredentialLists(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.sip.credentialLists.update(
+    accountSid: arguments.requiredText('--account-sid'),
+    sid: arguments.requiredText('--sid'),
+    friendlyName: arguments.requiredText('--friendly-name'),
+  ));
 }
 
-Future<void> _runDeleteSipCredentialLists(DartCliArguments arguments, Twilio client) async {
+Future<void> _runDeleteSipCredentialLists(
+    DartCliArguments arguments, Twilio client) async {
   await client.sip.credentialLists.delete(
     accountSid: arguments.requiredText('--account-sid'),
     sid: arguments.requiredText('--sid'),

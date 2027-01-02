@@ -6,6 +6,7 @@ part of '../twilio.dart';
 class ConnectAppsNamespace {
   final ClientConfig _config;
   ConnectAppsNamespace(ClientConfig config) : _config = config;
+
   /// Retrieves a specific Connect App belonging to an account. Supply the account and Connect App identifiers to read
   /// its configuration and requested permissions.
   ///
@@ -31,7 +32,8 @@ class ConnectAppsNamespace {
       required String sid,
       String? authorizeRedirectUrl,
       String? companyName,
-      UpdateConnectAppsRequestBodyDeauthorizeCallbackMethod? deauthorizeCallbackMethod,
+      UpdateConnectAppsRequestBodyDeauthorizeCallbackMethod?
+          deauthorizeCallbackMethod,
       String? deauthorizeCallbackUrl,
       String? description,
       String? friendlyName,
@@ -110,5 +112,4 @@ class ConnectAppsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

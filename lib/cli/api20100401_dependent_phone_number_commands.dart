@@ -10,7 +10,8 @@ import 'output.dart';
 const List<DartCliCommand> api20100401DependentPhoneNumberCommands = [
   DartCliCommand(
     name: 'list-addresses-dependent-phone-numbers',
-    summary: 'Lists phone numbers that depend on a specified address in an account.',
+    summary:
+        'Lists phone numbers that depend on a specified address in an account.',
     flags: [
       DartCliFlag('--account-sid', required: true),
       DartCliFlag('--address-sid', required: true),
@@ -22,14 +23,13 @@ const List<DartCliCommand> api20100401DependentPhoneNumberCommands = [
   ),
 ];
 
-Future<void> _runListAddressesDependentPhoneNumbers(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.addresses.dependentPhoneNumbers.list(
-      accountSid: arguments.requiredText('--account-sid'),
-      addressSid: arguments.requiredText('--address-sid'),
-      pageSize: arguments.optionalInt('--page-size'),
-      page: arguments.optionalInt('--page'),
-      pageToken: arguments.optionalText('--page-token'),
-    )
-  );
+Future<void> _runListAddressesDependentPhoneNumbers(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.addresses.dependentPhoneNumbers.list(
+    accountSid: arguments.requiredText('--account-sid'),
+    addressSid: arguments.requiredText('--address-sid'),
+    pageSize: arguments.optionalInt('--page-size'),
+    page: arguments.optionalInt('--page'),
+    pageToken: arguments.optionalText('--page-token'),
+  ));
 }

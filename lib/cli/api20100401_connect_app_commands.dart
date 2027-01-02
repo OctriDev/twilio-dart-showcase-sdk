@@ -11,12 +11,16 @@ const List<DartCliCommand> api20100401ConnectAppCommands = [
   DartCliCommand(
     name: 'fetch-connect-apps',
     summary: 'Retrieves a specific Connect App belonging to an account.',
-    flags: [DartCliFlag('--account-sid', required: true), DartCliFlag('--sid', required: true)],
+    flags: [
+      DartCliFlag('--account-sid', required: true),
+      DartCliFlag('--sid', required: true)
+    ],
     run: _runFetchConnectApps,
   ),
   DartCliCommand(
     name: 'update-connect-apps',
-    summary: 'Updates the configuration of a Connect App belonging to an account.',
+    summary:
+        'Updates the configuration of a Connect App belonging to an account.',
     flags: [
       DartCliFlag('--account-sid', required: true),
       DartCliFlag('--sid', required: true),
@@ -33,13 +37,18 @@ const List<DartCliCommand> api20100401ConnectAppCommands = [
   ),
   DartCliCommand(
     name: 'delete-connect-apps',
-    summary: 'Deletes a Connect App belonging to an account. Provide the account and Connect App identifiers to specify the resource to remove.',
-    flags: [DartCliFlag('--account-sid', required: true), DartCliFlag('--sid', required: true)],
+    summary:
+        'Deletes a Connect App belonging to an account. Provide the account and Connect App identifiers to specify the resource to remove.',
+    flags: [
+      DartCliFlag('--account-sid', required: true),
+      DartCliFlag('--sid', required: true)
+    ],
     run: _runDeleteConnectApps,
   ),
   DartCliCommand(
     name: 'list-connect-apps',
-    summary: 'Lists Connect Apps belonging to the specified account. Use the page parameters to navigate through the account\'s Connect Apps.',
+    summary:
+        'Lists Connect Apps belonging to the specified account. Use the page parameters to navigate through the account\'s Connect Apps.',
     flags: [
       DartCliFlag('--account-sid', required: true),
       DartCliFlag('--page-size'),
@@ -50,49 +59,50 @@ const List<DartCliCommand> api20100401ConnectAppCommands = [
   ),
 ];
 
-Future<void> _runFetchConnectApps(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.connectApps.fetch(
-      accountSid: arguments.requiredText('--account-sid'),
-      sid: arguments.requiredText('--sid'),
-    )
-  );
+Future<void> _runFetchConnectApps(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.connectApps.fetch(
+    accountSid: arguments.requiredText('--account-sid'),
+    sid: arguments.requiredText('--sid'),
+  ));
 }
 
-Future<void> _runUpdateConnectApps(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.connectApps.update(
-      accountSid: arguments.requiredText('--account-sid'),
-      sid: arguments.requiredText('--sid'),
-      authorizeRedirectUrl: arguments.optionalText('--authorize-redirect-url'),
-      companyName: arguments.optionalText('--company-name'),
-      deauthorizeCallbackMethod: arguments.optionalJson(
-        '--deauthorize-callback-method',
-        (json) => UpdateConnectAppsRequestBodyDeauthorizeCallbackMethod.fromJson(json as String),
-      ),
-      deauthorizeCallbackUrl: arguments.optionalText('--deauthorize-callback-url'),
-      description: arguments.optionalText('--description'),
-      friendlyName: arguments.optionalText('--friendly-name'),
-      homepageUrl: arguments.optionalText('--homepage-url'),
-      permissions: arguments.optionalList('--permissions', (json) => ConnectAppEnumPermission.fromJson(json as String)),
-    )
-  );
+Future<void> _runUpdateConnectApps(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.connectApps.update(
+    accountSid: arguments.requiredText('--account-sid'),
+    sid: arguments.requiredText('--sid'),
+    authorizeRedirectUrl: arguments.optionalText('--authorize-redirect-url'),
+    companyName: arguments.optionalText('--company-name'),
+    deauthorizeCallbackMethod: arguments.optionalJson(
+      '--deauthorize-callback-method',
+      (json) => UpdateConnectAppsRequestBodyDeauthorizeCallbackMethod.fromJson(
+          json as String),
+    ),
+    deauthorizeCallbackUrl:
+        arguments.optionalText('--deauthorize-callback-url'),
+    description: arguments.optionalText('--description'),
+    friendlyName: arguments.optionalText('--friendly-name'),
+    homepageUrl: arguments.optionalText('--homepage-url'),
+    permissions: arguments.optionalList('--permissions',
+        (json) => ConnectAppEnumPermission.fromJson(json as String)),
+  ));
 }
 
-Future<void> _runDeleteConnectApps(DartCliArguments arguments, Twilio client) async {
+Future<void> _runDeleteConnectApps(
+    DartCliArguments arguments, Twilio client) async {
   await client.connectApps.delete(
     accountSid: arguments.requiredText('--account-sid'),
     sid: arguments.requiredText('--sid'),
   );
 }
 
-Future<void> _runListConnectApps(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.connectApps.list(
-      accountSid: arguments.requiredText('--account-sid'),
-      pageSize: arguments.optionalInt('--page-size'),
-      page: arguments.optionalInt('--page'),
-      pageToken: arguments.optionalText('--page-token'),
-    )
-  );
+Future<void> _runListConnectApps(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.connectApps.list(
+    accountSid: arguments.requiredText('--account-sid'),
+    pageSize: arguments.optionalInt('--page-size'),
+    page: arguments.optionalInt('--page'),
+    pageToken: arguments.optionalText('--page-token'),
+  ));
 }

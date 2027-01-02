@@ -444,7 +444,8 @@ Future<ApiV2010AccountCallStream> createCallsStreams(ClientConfig config,
     sdkValidateUri('StatusCallback', statusCallback);
   }
 
-  return (await sdkRequest<ApiV2010AccountCallStream>('POST',
+  return (await sdkRequest<ApiV2010AccountCallStream>(
+          'POST',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Calls'
               '/${SdkUtils.pathSegment('CallSid', callSid)}/Streams.json',
@@ -656,7 +657,8 @@ Future<ApiV2010AccountCallStream> createCallsStreams(ClientConfig config,
           },
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'createCallsStreams',
-          fromJsonRaw: (value) => ApiV2010AccountCallStream.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountCallStream.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -684,7 +686,8 @@ Future<ApiV2010AccountCallStream> updateCallsStreams(ClientConfig config,
   validateLength('CallSid', callSid, min: 34, max: 34);
   sdkValidatePattern('CallSid', callSid, '^CA[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountCallStream>('POST',
+  return (await sdkRequest<ApiV2010AccountCallStream>(
+          'POST',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Calls'
               '/${SdkUtils.pathSegment('CallSid', callSid)}/Streams'
@@ -693,7 +696,8 @@ Future<ApiV2010AccountCallStream> updateCallsStreams(ClientConfig config,
           body: {'Status': status},
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'updateCallsStreams',
-          fromJsonRaw: (value) => ApiV2010AccountCallStream.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountCallStream.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }

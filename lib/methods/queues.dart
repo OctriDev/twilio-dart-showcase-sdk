@@ -25,13 +25,15 @@ Future<ApiV2010AccountQueue> fetchQueues(ClientConfig config,
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^QU[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountQueue>('GET',
+  return (await sdkRequest<ApiV2010AccountQueue>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Queues'
               '/${SdkUtils.pathSegment('Sid', sid)}.json',
           config: config,
           operationId: 'fetchQueues',
-          fromJsonRaw: (value) => ApiV2010AccountQueue.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountQueue.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -61,7 +63,8 @@ Future<ApiV2010AccountQueue> updateQueues(ClientConfig config,
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^QU[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountQueue>('POST',
+  return (await sdkRequest<ApiV2010AccountQueue>(
+          'POST',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Queues'
               '/${SdkUtils.pathSegment('Sid', sid)}.json',
@@ -72,7 +75,8 @@ Future<ApiV2010AccountQueue> updateQueues(ClientConfig config,
           },
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'updateQueues',
-          fromJsonRaw: (value) => ApiV2010AccountQueue.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountQueue.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -96,7 +100,8 @@ Future<void> deleteQueues(ClientConfig config,
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^QU[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Queues'
               '/${SdkUtils.pathSegment('Sid', sid)}.json',
@@ -134,13 +139,15 @@ Future<ListQueuesResponse> listQueues(ClientConfig config,
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListQueuesResponse>('GET',
+  return (await sdkRequest<ListQueuesResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Queues.json',
           config: config,
           query: {'PageSize': pageSize, 'Page': page, 'PageToken': pageToken},
           operationId: 'listQueues',
-          fromJsonRaw: (value) => ListQueuesResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListQueuesResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -157,39 +164,40 @@ Future<ListQueuesResponse> listQueues(ClientConfig config,
 ///   50, and the maximum is 1000.
 /// [page] The page index. This value is simply for client state.
 /// [pageToken] The page token. This is provided by the API.
-Stream<ApiV2010AccountQueue> listQueuesPaginated(
-  ClientConfig config,
-  {required String accountSid, int? pageSize, int? page, String? pageToken, RequestOptions? requestOptions}
-) async* {
-  await for (
-    final sdkPage in listQueuesPages(
-      config,
-      accountSid: accountSid,
-      pageSize: pageSize,
-      page: page,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  ) {
+Stream<ApiV2010AccountQueue> listQueuesPaginated(ClientConfig config,
+    {required String accountSid,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in listQueuesPages(
+    config,
+    accountSid: accountSid,
+    pageSize: pageSize,
+    page: page,
+    pageToken: pageToken,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listQueuesPaginated], each with the answer it came in.
 Stream<SdkPage<ListQueuesResponse, ApiV2010AccountQueue>> listQueuesPages(
-  ClientConfig config,
-  {required String accountSid, int? pageSize, int? page, String? pageToken, RequestOptions? requestOptions}
-) async* {
-  var sdkResponse = await withRawResponse(
-    () => listQueues(
-      config,
-      accountSid: accountSid,
-      pageSize: pageSize,
-      page: page,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  );
+    ClientConfig config,
+    {required String accountSid,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions}) async* {
+  var sdkResponse = await withRawResponse(() => listQueues(
+        config,
+        accountSid: accountSid,
+        pageSize: pageSize,
+        page: page,
+        pageToken: pageToken,
+        requestOptions: requestOptions,
+      ));
   while (true) {
     final sdkPage = sdkResponse.data;
     final sdkItems = sdkPage.queues ?? [];
@@ -202,7 +210,8 @@ Stream<SdkPage<ListQueuesResponse, ApiV2010AccountQueue>> listQueuesPages(
       sdkNextAddress(sdkResponse.url, sdkNextUrl),
       config: config,
       operationId: "listQueues",
-      fromJsonRaw: (value) => ListQueuesResponse.fromJson(value as Map<String, dynamic>),
+      fromJsonRaw: (value) =>
+          ListQueuesResponse.fromJson(value as Map<String, dynamic>),
       options: requestOptions,
     );
   }
@@ -228,7 +237,8 @@ Future<ApiV2010AccountQueue> createQueues(ClientConfig config,
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountQueue>('POST',
+  return (await sdkRequest<ApiV2010AccountQueue>(
+          'POST',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Queues.json',
           config: config,
@@ -238,7 +248,8 @@ Future<ApiV2010AccountQueue> createQueues(ClientConfig config,
           },
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'createQueues',
-          fromJsonRaw: (value) => ApiV2010AccountQueue.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountQueue.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }

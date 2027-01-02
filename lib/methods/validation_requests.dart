@@ -29,23 +29,25 @@ import '../types.dart';
 ///   application.
 /// [statusCallbackMethod] The HTTP method we should use to call
 ///   `status_callback`. Can be: `GET` or `POST`, and the default is `POST`.
-Future<ApiV2010AccountValidationRequest>
-    createValidationRequests(ClientConfig config,
-        {required String accountSid,
-        required String phoneNumber,
-        String? friendlyName,
-        int? callDelay,
-        String? extension_,
-        String? statusCallback,
-        CreateValidationRequestsRequestBodyStatusCallbackMethod? statusCallbackMethod,
-        RequestOptions? requestOptions}) async {
+Future<ApiV2010AccountValidationRequest> createValidationRequests(
+    ClientConfig config,
+    {required String accountSid,
+    required String phoneNumber,
+    String? friendlyName,
+    int? callDelay,
+    String? extension_,
+    String? statusCallback,
+    CreateValidationRequestsRequestBodyStatusCallbackMethod?
+        statusCallbackMethod,
+    RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   if (statusCallback != null) {
     sdkValidateUri('StatusCallback', statusCallback);
   }
 
-  return (await sdkRequest<ApiV2010AccountValidationRequest>('POST',
+  return (await sdkRequest<ApiV2010AccountValidationRequest>(
+          'POST',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}'
               '/OutgoingCallerIds.json',
@@ -60,7 +62,8 @@ Future<ApiV2010AccountValidationRequest>
           },
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'createValidationRequests',
-          fromJsonRaw: (value) => ApiV2010AccountValidationRequest.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiV2010AccountValidationRequest.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }

@@ -21,13 +21,12 @@ const List<DartCliCommand> api20100401UserDefinedMessageCommands = [
   ),
 ];
 
-Future<void> _runCreateCallsUserDefinedMessages(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.calls.userDefinedMessages.create(
-      accountSid: arguments.requiredText('--account-sid'),
-      callSid: arguments.requiredText('--call-sid'),
-      content: arguments.requiredText('--content'),
-      idempotencyKey: arguments.optionalText('--idempotency-key'),
-    )
-  );
+Future<void> _runCreateCallsUserDefinedMessages(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.calls.userDefinedMessages.create(
+    accountSid: arguments.requiredText('--account-sid'),
+    callSid: arguments.requiredText('--call-sid'),
+    content: arguments.requiredText('--content'),
+    idempotencyKey: arguments.optionalText('--idempotency-key'),
+  ));
 }

@@ -52,29 +52,30 @@ import '../types.dart';
 /// [transcriptionConfigurationId] The ID of the RealTimeTranscription
 ///   Configuration for configuring all the non-default behaviors in one go.
 /// [enableProviderData] Whether the callback includes raw provider data.
-Future<ApiV2010AccountCallRealtimeTranscription>
-    createCallsTranscriptions(ClientConfig config,
-        {required String accountSid,
-        required String callSid,
-        String? name,
-        RealtimeTranscriptionEnumTrack? track,
-        String? statusCallbackUrl,
-        CreateCallsTranscriptionsRequestBodyStatusCallbackMethod? statusCallbackMethod,
-        String? inboundTrackLabel,
-        String? outboundTrackLabel,
-        bool? partialResults,
-        String? languageCode,
-        String? transcriptionEngine,
-        bool? profanityFilter,
-        String? speechModel,
-        String? hints,
-        bool? enableAutomaticPunctuation,
-        String? intelligenceService,
-        String? conversationConfiguration,
-        String? conversationId,
-        String? transcriptionConfigurationId,
-        bool? enableProviderData,
-        RequestOptions? requestOptions}) async {
+Future<ApiV2010AccountCallRealtimeTranscription> createCallsTranscriptions(
+    ClientConfig config,
+    {required String accountSid,
+    required String callSid,
+    String? name,
+    RealtimeTranscriptionEnumTrack? track,
+    String? statusCallbackUrl,
+    CreateCallsTranscriptionsRequestBodyStatusCallbackMethod?
+        statusCallbackMethod,
+    String? inboundTrackLabel,
+    String? outboundTrackLabel,
+    bool? partialResults,
+    String? languageCode,
+    String? transcriptionEngine,
+    bool? profanityFilter,
+    String? speechModel,
+    String? hints,
+    bool? enableAutomaticPunctuation,
+    String? intelligenceService,
+    String? conversationConfiguration,
+    String? conversationId,
+    String? transcriptionConfigurationId,
+    bool? enableProviderData,
+    RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   validateLength('CallSid', callSid, min: 34, max: 34);
@@ -83,7 +84,8 @@ Future<ApiV2010AccountCallRealtimeTranscription>
     sdkValidateUri('StatusCallbackUrl', statusCallbackUrl);
   }
 
-  return (await sdkRequest<ApiV2010AccountCallRealtimeTranscription>('POST',
+  return (await sdkRequest<ApiV2010AccountCallRealtimeTranscription>(
+          'POST',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Calls'
               '/${SdkUtils.pathSegment('CallSid', callSid)}/Transcriptions.json',
@@ -101,16 +103,21 @@ Future<ApiV2010AccountCallRealtimeTranscription>
             'ProfanityFilter': SdkUtils.optional(profanityFilter),
             'SpeechModel': SdkUtils.optional(speechModel),
             'Hints': SdkUtils.optional(hints),
-            'EnableAutomaticPunctuation': SdkUtils.optional(enableAutomaticPunctuation),
+            'EnableAutomaticPunctuation':
+                SdkUtils.optional(enableAutomaticPunctuation),
             'IntelligenceService': SdkUtils.optional(intelligenceService),
-            'ConversationConfiguration': SdkUtils.optional(conversationConfiguration),
+            'ConversationConfiguration':
+                SdkUtils.optional(conversationConfiguration),
             'ConversationId': SdkUtils.optional(conversationId),
-            'TranscriptionConfigurationId': SdkUtils.optional(transcriptionConfigurationId),
+            'TranscriptionConfigurationId':
+                SdkUtils.optional(transcriptionConfigurationId),
             'EnableProviderData': SdkUtils.optional(enableProviderData)
           },
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'createCallsTranscriptions',
-          fromJsonRaw: (value) => ApiV2010AccountCallRealtimeTranscription.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountCallRealtimeTranscription.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -130,19 +137,20 @@ Future<ApiV2010AccountCallRealtimeTranscription>
 ///   Transcription resource is associated with.
 /// [sid] The SID of the Transcription resource, or the `name` used when
 ///   creating the resource
-Future<ApiV2010AccountCallRealtimeTranscription>
-    updateCallsTranscriptions(ClientConfig config,
-        {required String accountSid,
-        required String callSid,
-        required String sid,
-        required RealtimeTranscriptionEnumUpdateStatus status,
-        RequestOptions? requestOptions}) async {
+Future<ApiV2010AccountCallRealtimeTranscription> updateCallsTranscriptions(
+    ClientConfig config,
+    {required String accountSid,
+    required String callSid,
+    required String sid,
+    required RealtimeTranscriptionEnumUpdateStatus status,
+    RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   validateLength('CallSid', callSid, min: 34, max: 34);
   sdkValidatePattern('CallSid', callSid, '^CA[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountCallRealtimeTranscription>('POST',
+  return (await sdkRequest<ApiV2010AccountCallRealtimeTranscription>(
+          'POST',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Calls'
               '/${SdkUtils.pathSegment('CallSid', callSid)}/Transcriptions'
@@ -151,7 +159,9 @@ Future<ApiV2010AccountCallRealtimeTranscription>
           body: {'Status': status},
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'updateCallsTranscriptions',
-          fromJsonRaw: (value) => ApiV2010AccountCallRealtimeTranscription.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountCallRealtimeTranscription.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }

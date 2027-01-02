@@ -30,7 +30,8 @@ const List<DartCliCommand> api20100401MediaInstanceCommands = [
   ),
 ];
 
-Future<void> _runDeleteMessagesMedia(DartCliArguments arguments, Twilio client) async {
+Future<void> _runDeleteMessagesMedia(
+    DartCliArguments arguments, Twilio client) async {
   await client.messages.media.delete(
     accountSid: arguments.requiredText('--account-sid'),
     messageSid: arguments.requiredText('--message-sid'),
@@ -38,12 +39,11 @@ Future<void> _runDeleteMessagesMedia(DartCliArguments arguments, Twilio client) 
   );
 }
 
-Future<void> _runFetchMessagesMedia(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.messages.media.fetch(
-      accountSid: arguments.requiredText('--account-sid'),
-      messageSid: arguments.requiredText('--message-sid'),
-      sid: arguments.requiredText('--sid'),
-    )
-  );
+Future<void> _runFetchMessagesMedia(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.messages.media.fetch(
+    accountSid: arguments.requiredText('--account-sid'),
+    messageSid: arguments.requiredText('--message-sid'),
+    sid: arguments.requiredText('--sid'),
+  ));
 }

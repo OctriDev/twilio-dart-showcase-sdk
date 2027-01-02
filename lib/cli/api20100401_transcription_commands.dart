@@ -11,13 +11,19 @@ const List<DartCliCommand> api20100401TranscriptionCommands = [
   DartCliCommand(
     name: 'fetch-transcriptions',
     summary: 'Retrieves a transcription resource belonging to an account.',
-    flags: [DartCliFlag('--account-sid', required: true), DartCliFlag('--sid', required: true)],
+    flags: [
+      DartCliFlag('--account-sid', required: true),
+      DartCliFlag('--sid', required: true)
+    ],
     run: _runFetchTranscriptions,
   ),
   DartCliCommand(
     name: 'delete-transcriptions',
     summary: 'Delete a transcription from the account used to make the request',
-    flags: [DartCliFlag('--account-sid', required: true), DartCliFlag('--sid', required: true)],
+    flags: [
+      DartCliFlag('--account-sid', required: true),
+      DartCliFlag('--sid', required: true)
+    ],
     run: _runDeleteTranscriptions,
   ),
   DartCliCommand(
@@ -33,29 +39,28 @@ const List<DartCliCommand> api20100401TranscriptionCommands = [
   ),
 ];
 
-Future<void> _runFetchTranscriptions(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.transcriptions.fetch(
-      accountSid: arguments.requiredText('--account-sid'),
-      sid: arguments.requiredText('--sid'),
-    )
-  );
+Future<void> _runFetchTranscriptions(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.transcriptions.fetch(
+    accountSid: arguments.requiredText('--account-sid'),
+    sid: arguments.requiredText('--sid'),
+  ));
 }
 
-Future<void> _runDeleteTranscriptions(DartCliArguments arguments, Twilio client) async {
+Future<void> _runDeleteTranscriptions(
+    DartCliArguments arguments, Twilio client) async {
   await client.transcriptions.delete(
     accountSid: arguments.requiredText('--account-sid'),
     sid: arguments.requiredText('--sid'),
   );
 }
 
-Future<void> _runListTranscriptions(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.transcriptions.list(
-      accountSid: arguments.requiredText('--account-sid'),
-      pageSize: arguments.optionalInt('--page-size'),
-      page: arguments.optionalInt('--page'),
-      pageToken: arguments.optionalText('--page-token'),
-    )
-  );
+Future<void> _runListTranscriptions(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.transcriptions.list(
+    accountSid: arguments.requiredText('--account-sid'),
+    pageSize: arguments.optionalInt('--page-size'),
+    page: arguments.optionalInt('--page'),
+    pageToken: arguments.optionalText('--page-token'),
+  ));
 }

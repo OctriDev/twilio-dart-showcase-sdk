@@ -7,7 +7,8 @@ import 'arguments.dart';
 import 'command.dart';
 import 'output.dart';
 
-const List<DartCliCommand> api20100401AuthRegistrationsCredentialListMappingCommands = [
+const List<DartCliCommand>
+    api20100401AuthRegistrationsCredentialListMappingCommands = [
   DartCliCommand(
     name: 'create-sip-domains-auth-registrations-credential-list-mappings',
     summary: 'Creates a credential list mapping for a SIP domain.',
@@ -57,12 +58,11 @@ Future<void> _runCreateSipDomainsAuthRegistrationsCredentialListMappings(
   Twilio client,
 ) async {
   printAnswer(
-    await client.sip.domains.authRegistrationsCredentialListMappings.create(
-      accountSid: arguments.requiredText('--account-sid'),
-      domainSid: arguments.requiredText('--domain-sid'),
-      credentialListSid: arguments.requiredText('--credential-list-sid'),
-    )
-  );
+      await client.sip.domains.authRegistrationsCredentialListMappings.create(
+    accountSid: arguments.requiredText('--account-sid'),
+    domainSid: arguments.requiredText('--domain-sid'),
+    credentialListSid: arguments.requiredText('--credential-list-sid'),
+  ));
 }
 
 Future<void> _runListSipDomainsAuthRegistrationsCredentialListMappings(
@@ -70,14 +70,13 @@ Future<void> _runListSipDomainsAuthRegistrationsCredentialListMappings(
   Twilio client,
 ) async {
   printAnswer(
-    await client.sip.domains.authRegistrationsCredentialListMappings.list(
-      accountSid: arguments.requiredText('--account-sid'),
-      domainSid: arguments.requiredText('--domain-sid'),
-      pageSize: arguments.optionalInt('--page-size'),
-      page: arguments.optionalInt('--page'),
-      pageToken: arguments.optionalText('--page-token'),
-    )
-  );
+      await client.sip.domains.authRegistrationsCredentialListMappings.list(
+    accountSid: arguments.requiredText('--account-sid'),
+    domainSid: arguments.requiredText('--domain-sid'),
+    pageSize: arguments.optionalInt('--page-size'),
+    page: arguments.optionalInt('--page'),
+    pageToken: arguments.optionalText('--page-token'),
+  ));
 }
 
 Future<void> _runFetchSipDomainsAuthRegistrationsCredentialListMappings(
@@ -85,12 +84,11 @@ Future<void> _runFetchSipDomainsAuthRegistrationsCredentialListMappings(
   Twilio client,
 ) async {
   printAnswer(
-    await client.sip.domains.authRegistrationsCredentialListMappings.fetch(
-      accountSid: arguments.requiredText('--account-sid'),
-      domainSid: arguments.requiredText('--domain-sid'),
-      sid: arguments.requiredText('--sid'),
-    )
-  );
+      await client.sip.domains.authRegistrationsCredentialListMappings.fetch(
+    accountSid: arguments.requiredText('--account-sid'),
+    domainSid: arguments.requiredText('--domain-sid'),
+    sid: arguments.requiredText('--sid'),
+  ));
 }
 
 Future<void> _runDeleteSipDomainsAuthRegistrationsCredentialListMappings(

@@ -17,23 +17,25 @@ import '../types.dart';
 ///   OutgoingCallerId resource to fetch.
 /// [sid] The Twilio-provided string that uniquely identifies the
 ///   OutgoingCallerId resource to fetch.
-Future<ApiV2010AccountOutgoingCallerId>
-    fetchOutgoingCallerIds(ClientConfig config,
-        {required String accountSid,
-        required String sid,
-        RequestOptions? requestOptions}) async {
+Future<ApiV2010AccountOutgoingCallerId> fetchOutgoingCallerIds(
+    ClientConfig config,
+    {required String accountSid,
+    required String sid,
+    RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^PN[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountOutgoingCallerId>('GET',
+  return (await sdkRequest<ApiV2010AccountOutgoingCallerId>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/OutgoingCallerIds'
               '/${SdkUtils.pathSegment('Sid', sid)}.json',
           config: config,
           operationId: 'fetchOutgoingCallerIds',
-          fromJsonRaw: (value) => ApiV2010AccountOutgoingCallerId.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiV2010AccountOutgoingCallerId.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -50,18 +52,19 @@ Future<ApiV2010AccountOutgoingCallerId>
 ///   OutgoingCallerId resource to update.
 /// [friendlyName] A descriptive string that you create to describe the
 ///   resource. It can be up to 64 characters long.
-Future<ApiV2010AccountOutgoingCallerId>
-    updateOutgoingCallerIds(ClientConfig config,
-        {required String accountSid,
-        required String sid,
-        String? friendlyName,
-        RequestOptions? requestOptions}) async {
+Future<ApiV2010AccountOutgoingCallerId> updateOutgoingCallerIds(
+    ClientConfig config,
+    {required String accountSid,
+    required String sid,
+    String? friendlyName,
+    RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^PN[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountOutgoingCallerId>('POST',
+  return (await sdkRequest<ApiV2010AccountOutgoingCallerId>(
+          'POST',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/OutgoingCallerIds'
               '/${SdkUtils.pathSegment('Sid', sid)}.json',
@@ -69,7 +72,8 @@ Future<ApiV2010AccountOutgoingCallerId>
           body: {'FriendlyName': SdkUtils.optional(friendlyName)},
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'updateOutgoingCallerIds',
-          fromJsonRaw: (value) => ApiV2010AccountOutgoingCallerId.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiV2010AccountOutgoingCallerId.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -93,7 +97,8 @@ Future<void> deleteOutgoingCallerIds(ClientConfig config,
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^PN[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/OutgoingCallerIds'
               '/${SdkUtils.pathSegment('Sid', sid)}.json',
@@ -136,7 +141,8 @@ Future<ListOutgoingCallerIdsResponse> listOutgoingCallerIds(ClientConfig config,
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListOutgoingCallerIdsResponse>('GET',
+  return (await sdkRequest<ListOutgoingCallerIdsResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}'
               '/OutgoingCallerIds.json',
@@ -149,7 +155,8 @@ Future<ListOutgoingCallerIdsResponse> listOutgoingCallerIds(ClientConfig config,
             'PageToken': pageToken
           },
           operationId: 'listOutgoingCallerIds',
-          fromJsonRaw: (value) => ListOutgoingCallerIdsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListOutgoingCallerIdsResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -170,58 +177,51 @@ Future<ListOutgoingCallerIdsResponse> listOutgoingCallerIds(ClientConfig config,
 /// [page] The page index. This value is simply for client state.
 /// [pageToken] The page token. This is provided by the API.
 Stream<ApiV2010AccountOutgoingCallerId> listOutgoingCallerIdsPaginated(
-  ClientConfig config,
-  {
-    required String accountSid,
-    String? phoneNumber,
-    String? friendlyName,
-    int? pageSize,
-    int? page,
-    String? pageToken,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in listOutgoingCallerIdsPages(
-      config,
-      accountSid: accountSid,
-      phoneNumber: phoneNumber,
-      friendlyName: friendlyName,
-      pageSize: pageSize,
-      page: page,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  required String accountSid,
+  String? phoneNumber,
+  String? friendlyName,
+  int? pageSize,
+  int? page,
+  String? pageToken,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in listOutgoingCallerIdsPages(
+    config,
+    accountSid: accountSid,
+    phoneNumber: phoneNumber,
+    friendlyName: friendlyName,
+    pageSize: pageSize,
+    page: page,
+    pageToken: pageToken,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listOutgoingCallerIdsPaginated], each with the answer it came in.
-Stream<SdkPage<ListOutgoingCallerIdsResponse, ApiV2010AccountOutgoingCallerId>> listOutgoingCallerIdsPages(
-  ClientConfig config,
-  {
-    required String accountSid,
-    String? phoneNumber,
-    String? friendlyName,
-    int? pageSize,
-    int? page,
-    String? pageToken,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  var sdkResponse = await withRawResponse(
-    () => listOutgoingCallerIds(
-      config,
-      accountSid: accountSid,
-      phoneNumber: phoneNumber,
-      friendlyName: friendlyName,
-      pageSize: pageSize,
-      page: page,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  );
+Stream<SdkPage<ListOutgoingCallerIdsResponse, ApiV2010AccountOutgoingCallerId>>
+    listOutgoingCallerIdsPages(
+  ClientConfig config, {
+  required String accountSid,
+  String? phoneNumber,
+  String? friendlyName,
+  int? pageSize,
+  int? page,
+  String? pageToken,
+  RequestOptions? requestOptions,
+}) async* {
+  var sdkResponse = await withRawResponse(() => listOutgoingCallerIds(
+        config,
+        accountSid: accountSid,
+        phoneNumber: phoneNumber,
+        friendlyName: friendlyName,
+        pageSize: pageSize,
+        page: page,
+        pageToken: pageToken,
+        requestOptions: requestOptions,
+      ));
   while (true) {
     final sdkPage = sdkResponse.data;
     final sdkItems = sdkPage.outgoingCallerIds ?? [];
@@ -234,7 +234,8 @@ Stream<SdkPage<ListOutgoingCallerIdsResponse, ApiV2010AccountOutgoingCallerId>> 
       sdkNextAddress(sdkResponse.url, sdkNextUrl),
       config: config,
       operationId: "listOutgoingCallerIds",
-      fromJsonRaw: (value) => ListOutgoingCallerIdsResponse.fromJson(value as Map<String, dynamic>),
+      fromJsonRaw: (value) =>
+          ListOutgoingCallerIdsResponse.fromJson(value as Map<String, dynamic>),
       options: requestOptions,
     );
   }

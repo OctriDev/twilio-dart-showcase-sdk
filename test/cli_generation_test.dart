@@ -40,7 +40,8 @@ void main() {
         stdoutEncoding: null,
       );
 
-  String printed(ProcessResult result) => utf8.decode(result.stdout as List<int>);
+  String printed(ProcessResult result) =>
+      utf8.decode(result.stdout as List<int>);
 
   test('help lists each command once', () async {
     final result = await run(['--help']);
@@ -68,9 +69,14 @@ void main() {
   });
 
   test('prints one page of a list', () async {
-    const body = '{"countries":[{"country_code":"country_code","country":"country","uri":"https://example.com","beta":false,"subresource_uris":{}}],"uri":"https://example.com"}';
+    const body =
+        '{"countries":[{"country_code":"country_code","country":"country","uri":"https://example.com","beta":false,"subresource_uris":{}}],"uri":"https://example.com"}';
     answer(200, utf8.encode(body), 'application/json');
-    final result = await run(['list-available-phone-numbers', '--account-sid', 'ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa']);
+    final result = await run([
+      'list-available-phone-numbers',
+      '--account-sid',
+      'ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
+    ]);
 
     expect(result.exitCode, 0, reason: result.stderr as String);
     expect(requests, 1);

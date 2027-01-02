@@ -7,7 +7,8 @@ import 'arguments.dart';
 import 'command.dart';
 import 'output.dart';
 
-const List<DartCliCommand> api20100401AuthCallsIpAccessControlListMappingCommands = [
+const List<DartCliCommand>
+    api20100401AuthCallsIpAccessControlListMappingCommands = [
   DartCliCommand(
     name: 'create-sip-domains-auth-calls-ip-access-control-list-mappings',
     summary: 'Creates an IP Access Control List mapping for a SIP domain.',
@@ -20,7 +21,8 @@ const List<DartCliCommand> api20100401AuthCallsIpAccessControlListMappingCommand
   ),
   DartCliCommand(
     name: 'list-sip-domains-auth-calls-ip-access-control-list-mappings',
-    summary: 'Lists IP Access Control List mappings associated with a SIP domain.',
+    summary:
+        'Lists IP Access Control List mappings associated with a SIP domain.',
     flags: [
       DartCliFlag('--account-sid', required: true),
       DartCliFlag('--domain-sid', required: true),
@@ -32,7 +34,8 @@ const List<DartCliCommand> api20100401AuthCallsIpAccessControlListMappingCommand
   ),
   DartCliCommand(
     name: 'fetch-sip-domains-auth-calls-ip-access-control-list-mappings',
-    summary: 'Retrieves a specific IP Access Control List mapping from a SIP domain.',
+    summary:
+        'Retrieves a specific IP Access Control List mapping from a SIP domain.',
     flags: [
       DartCliFlag('--account-sid', required: true),
       DartCliFlag('--domain-sid', required: true),
@@ -42,7 +45,8 @@ const List<DartCliCommand> api20100401AuthCallsIpAccessControlListMappingCommand
   ),
   DartCliCommand(
     name: 'delete-sip-domains-auth-calls-ip-access-control-list-mappings',
-    summary: 'Delete an IP Access Control List mapping from the requested domain',
+    summary:
+        'Delete an IP Access Control List mapping from the requested domain',
     flags: [
       DartCliFlag('--account-sid', required: true),
       DartCliFlag('--domain-sid', required: true),
@@ -52,39 +56,41 @@ const List<DartCliCommand> api20100401AuthCallsIpAccessControlListMappingCommand
   ),
 ];
 
-Future<void> _runCreateSipDomainsAuthCallsIpAccessControlListMappings(DartCliArguments arguments, Twilio client) async {
+Future<void> _runCreateSipDomainsAuthCallsIpAccessControlListMappings(
+    DartCliArguments arguments, Twilio client) async {
   printAnswer(
-    await client.sip.domains.authCallsIpAccessControlListMappings.create(
-      accountSid: arguments.requiredText('--account-sid'),
-      domainSid: arguments.requiredText('--domain-sid'),
-      ipAccessControlListSid: arguments.requiredText('--ip-access-control-list-sid'),
-    )
-  );
+      await client.sip.domains.authCallsIpAccessControlListMappings.create(
+    accountSid: arguments.requiredText('--account-sid'),
+    domainSid: arguments.requiredText('--domain-sid'),
+    ipAccessControlListSid:
+        arguments.requiredText('--ip-access-control-list-sid'),
+  ));
 }
 
-Future<void> _runListSipDomainsAuthCallsIpAccessControlListMappings(DartCliArguments arguments, Twilio client) async {
+Future<void> _runListSipDomainsAuthCallsIpAccessControlListMappings(
+    DartCliArguments arguments, Twilio client) async {
   printAnswer(
-    await client.sip.domains.authCallsIpAccessControlListMappings.list(
-      accountSid: arguments.requiredText('--account-sid'),
-      domainSid: arguments.requiredText('--domain-sid'),
-      pageSize: arguments.optionalInt('--page-size'),
-      page: arguments.optionalInt('--page'),
-      pageToken: arguments.optionalText('--page-token'),
-    )
-  );
+      await client.sip.domains.authCallsIpAccessControlListMappings.list(
+    accountSid: arguments.requiredText('--account-sid'),
+    domainSid: arguments.requiredText('--domain-sid'),
+    pageSize: arguments.optionalInt('--page-size'),
+    page: arguments.optionalInt('--page'),
+    pageToken: arguments.optionalText('--page-token'),
+  ));
 }
 
-Future<void> _runFetchSipDomainsAuthCallsIpAccessControlListMappings(DartCliArguments arguments, Twilio client) async {
+Future<void> _runFetchSipDomainsAuthCallsIpAccessControlListMappings(
+    DartCliArguments arguments, Twilio client) async {
   printAnswer(
-    await client.sip.domains.authCallsIpAccessControlListMappings.fetch(
-      accountSid: arguments.requiredText('--account-sid'),
-      domainSid: arguments.requiredText('--domain-sid'),
-      sid: arguments.requiredText('--sid'),
-    )
-  );
+      await client.sip.domains.authCallsIpAccessControlListMappings.fetch(
+    accountSid: arguments.requiredText('--account-sid'),
+    domainSid: arguments.requiredText('--domain-sid'),
+    sid: arguments.requiredText('--sid'),
+  ));
 }
 
-Future<void> _runDeleteSipDomainsAuthCallsIpAccessControlListMappings(DartCliArguments arguments, Twilio client) async {
+Future<void> _runDeleteSipDomainsAuthCallsIpAccessControlListMappings(
+    DartCliArguments arguments, Twilio client) async {
   await client.sip.domains.authCallsIpAccessControlListMappings.delete(
     accountSid: arguments.requiredText('--account-sid'),
     domainSid: arguments.requiredText('--domain-sid'),

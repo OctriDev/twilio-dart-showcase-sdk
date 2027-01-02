@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_twilio/octridev_twilio.dart';
-import 'package:octridev_twilio/methods/applications.dart' as applications_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_twilio/methods/applications.dart'
+    as applications_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -18,14 +20,17 @@ void main() {
         voiceUrl: 'https://example.com',
         voiceMethod: CreateApplicationsRequestBodyVoiceMethod.fromJson('GET'),
         voiceFallbackUrl: 'https://example.com',
-        voiceFallbackMethod: CreateApplicationsRequestBodyVoiceFallbackMethod.fromJson('GET'),
+        voiceFallbackMethod:
+            CreateApplicationsRequestBodyVoiceFallbackMethod.fromJson('GET'),
         statusCallback: 'https://example.com',
-        statusCallbackMethod: CreateApplicationsRequestBodyStatusCallbackMethod.fromJson('GET'),
+        statusCallbackMethod:
+            CreateApplicationsRequestBodyStatusCallbackMethod.fromJson('GET'),
         voiceCallerIdLookup: true,
         smsUrl: 'https://example.com',
         smsMethod: CreateApplicationsRequestBodySmsMethod.fromJson('GET'),
         smsFallbackUrl: 'https://example.com',
-        smsFallbackMethod: CreateApplicationsRequestBodySmsFallbackMethod.fromJson('GET'),
+        smsFallbackMethod:
+            CreateApplicationsRequestBodySmsFallbackMethod.fromJson('GET'),
         smsStatusCallback: 'https://example.com',
         messageStatusCallback: 'https://example.com',
         friendlyName: 'friendly_name',
@@ -76,14 +81,17 @@ void main() {
         voiceUrl: 'https://example.com',
         voiceMethod: UpdateApplicationsRequestBodyVoiceMethod.fromJson('GET'),
         voiceFallbackUrl: 'https://example.com',
-        voiceFallbackMethod: UpdateApplicationsRequestBodyVoiceFallbackMethod.fromJson('GET'),
+        voiceFallbackMethod:
+            UpdateApplicationsRequestBodyVoiceFallbackMethod.fromJson('GET'),
         statusCallback: 'https://example.com',
-        statusCallbackMethod: UpdateApplicationsRequestBodyStatusCallbackMethod.fromJson('GET'),
+        statusCallbackMethod:
+            UpdateApplicationsRequestBodyStatusCallbackMethod.fromJson('GET'),
         voiceCallerIdLookup: true,
         smsUrl: 'https://example.com',
         smsMethod: UpdateApplicationsRequestBodySmsMethod.fromJson('GET'),
         smsFallbackUrl: 'https://example.com',
-        smsFallbackMethod: UpdateApplicationsRequestBodySmsFallbackMethod.fromJson('GET'),
+        smsFallbackMethod:
+            UpdateApplicationsRequestBodySmsFallbackMethod.fromJson('GET'),
         smsStatusCallback: 'https://example.com',
         messageStatusCallback: 'https://example.com',
         publicApplicationConnectEnabled: true,

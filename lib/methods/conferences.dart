@@ -26,13 +26,15 @@ Future<ApiV2010AccountConference> fetchConferences(ClientConfig config,
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^CF[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountConference>('GET',
+  return (await sdkRequest<ApiV2010AccountConference>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Conferences'
               '/${SdkUtils.pathSegment('Sid', sid)}.json',
           config: config,
           operationId: 'fetchConferences',
-          fromJsonRaw: (value) => ApiV2010AccountConference.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountConference.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -64,7 +66,8 @@ Future<ApiV2010AccountConference> updateConferences(ClientConfig config,
     sdkValidateUri('AnnounceUrl', announceUrl);
   }
 
-  return (await sdkRequest<ApiV2010AccountConference>('POST',
+  return (await sdkRequest<ApiV2010AccountConference>(
+          'POST',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Conferences'
               '/${SdkUtils.pathSegment('Sid', sid)}.json',
@@ -76,7 +79,8 @@ Future<ApiV2010AccountConference> updateConferences(ClientConfig config,
           },
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'updateConferences',
-          fromJsonRaw: (value) => ApiV2010AccountConference.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountConference.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -180,7 +184,8 @@ Future<ListConferencesResponse> listConferences(ClientConfig config,
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListConferencesResponse>('GET',
+  return (await sdkRequest<ListConferencesResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Conferences.json',
           config: config,
@@ -198,7 +203,8 @@ Future<ListConferencesResponse> listConferences(ClientConfig config,
             'PageToken': pageToken
           },
           operationId: 'listConferences',
-          fromJsonRaw: (value) => ListConferencesResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListConferencesResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -262,82 +268,75 @@ Future<ListConferencesResponse> listConferences(ClientConfig config,
 /// [page] The page index. This value is simply for client state.
 /// [pageToken] The page token. This is provided by the API.
 Stream<ApiV2010AccountConference> listConferencesPaginated(
-  ClientConfig config,
-  {
-    required String accountSid,
-    String? dateCreated,
-    String? dateCreated_,
-    String? dateCreated_2,
-    String? dateUpdated,
-    String? dateUpdated_,
-    String? dateUpdated_2,
-    String? friendlyName,
-    ConferenceEnumStatus? status,
-    int? pageSize,
-    int? page,
-    String? pageToken,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in listConferencesPages(
-      config,
-      accountSid: accountSid,
-      dateCreated: dateCreated,
-      dateCreated_: dateCreated_,
-      dateCreated_2: dateCreated_2,
-      dateUpdated: dateUpdated,
-      dateUpdated_: dateUpdated_,
-      dateUpdated_2: dateUpdated_2,
-      friendlyName: friendlyName,
-      status: status,
-      pageSize: pageSize,
-      page: page,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  required String accountSid,
+  String? dateCreated,
+  String? dateCreated_,
+  String? dateCreated_2,
+  String? dateUpdated,
+  String? dateUpdated_,
+  String? dateUpdated_2,
+  String? friendlyName,
+  ConferenceEnumStatus? status,
+  int? pageSize,
+  int? page,
+  String? pageToken,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in listConferencesPages(
+    config,
+    accountSid: accountSid,
+    dateCreated: dateCreated,
+    dateCreated_: dateCreated_,
+    dateCreated_2: dateCreated_2,
+    dateUpdated: dateUpdated,
+    dateUpdated_: dateUpdated_,
+    dateUpdated_2: dateUpdated_2,
+    friendlyName: friendlyName,
+    status: status,
+    pageSize: pageSize,
+    page: page,
+    pageToken: pageToken,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listConferencesPaginated], each with the answer it came in.
-Stream<SdkPage<ListConferencesResponse, ApiV2010AccountConference>> listConferencesPages(
-  ClientConfig config,
-  {
-    required String accountSid,
-    String? dateCreated,
-    String? dateCreated_,
-    String? dateCreated_2,
-    String? dateUpdated,
-    String? dateUpdated_,
-    String? dateUpdated_2,
-    String? friendlyName,
-    ConferenceEnumStatus? status,
-    int? pageSize,
-    int? page,
-    String? pageToken,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  var sdkResponse = await withRawResponse(
-    () => listConferences(
-      config,
-      accountSid: accountSid,
-      dateCreated: dateCreated,
-      dateCreated_: dateCreated_,
-      dateCreated_2: dateCreated_2,
-      dateUpdated: dateUpdated,
-      dateUpdated_: dateUpdated_,
-      dateUpdated_2: dateUpdated_2,
-      friendlyName: friendlyName,
-      status: status,
-      pageSize: pageSize,
-      page: page,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  );
+Stream<SdkPage<ListConferencesResponse, ApiV2010AccountConference>>
+    listConferencesPages(
+  ClientConfig config, {
+  required String accountSid,
+  String? dateCreated,
+  String? dateCreated_,
+  String? dateCreated_2,
+  String? dateUpdated,
+  String? dateUpdated_,
+  String? dateUpdated_2,
+  String? friendlyName,
+  ConferenceEnumStatus? status,
+  int? pageSize,
+  int? page,
+  String? pageToken,
+  RequestOptions? requestOptions,
+}) async* {
+  var sdkResponse = await withRawResponse(() => listConferences(
+        config,
+        accountSid: accountSid,
+        dateCreated: dateCreated,
+        dateCreated_: dateCreated_,
+        dateCreated_2: dateCreated_2,
+        dateUpdated: dateUpdated,
+        dateUpdated_: dateUpdated_,
+        dateUpdated_2: dateUpdated_2,
+        friendlyName: friendlyName,
+        status: status,
+        pageSize: pageSize,
+        page: page,
+        pageToken: pageToken,
+        requestOptions: requestOptions,
+      ));
   while (true) {
     final sdkPage = sdkResponse.data;
     final sdkItems = sdkPage.conferences ?? [];
@@ -350,7 +349,8 @@ Stream<SdkPage<ListConferencesResponse, ApiV2010AccountConference>> listConferen
       sdkNextAddress(sdkResponse.url, sdkNextUrl),
       config: config,
       operationId: "listConferences",
-      fromJsonRaw: (value) => ListConferencesResponse.fromJson(value as Map<String, dynamic>),
+      fromJsonRaw: (value) =>
+          ListConferencesResponse.fromJson(value as Map<String, dynamic>),
       options: requestOptions,
     );
   }

@@ -10,13 +10,15 @@ import 'output.dart';
 const List<DartCliCommand> api20100401AccountCommands = [
   DartCliCommand(
     name: 'create-accounts',
-    summary: 'Create a new Twilio Subaccount from the account making the request',
+    summary:
+        'Create a new Twilio Subaccount from the account making the request',
     flags: [DartCliFlag('--friendly-name')],
     run: _runCreateAccounts,
   ),
   DartCliCommand(
     name: 'list-accounts',
-    summary: 'Lists account resources associated with the account used to make the request.',
+    summary:
+        'Lists account resources associated with the account used to make the request.',
     flags: [
       DartCliFlag('--friendly-name'),
       DartCliFlag('--status'),
@@ -35,37 +37,44 @@ const List<DartCliCommand> api20100401AccountCommands = [
   DartCliCommand(
     name: 'update-accounts',
     summary: 'Updates properties of a specific account.',
-    flags: [DartCliFlag('--sid', required: true), DartCliFlag('--friendly-name'), DartCliFlag('--status')],
+    flags: [
+      DartCliFlag('--sid', required: true),
+      DartCliFlag('--friendly-name'),
+      DartCliFlag('--status')
+    ],
     run: _runUpdateAccounts,
   ),
 ];
 
-Future<void> _runCreateAccounts(DartCliArguments arguments, Twilio client) async {
-  printAnswer(await client.accounts.create(friendlyName: arguments.optionalText('--friendly-name')));
+Future<void> _runCreateAccounts(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.accounts
+      .create(friendlyName: arguments.optionalText('--friendly-name')));
 }
 
 Future<void> _runListAccounts(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.accounts.list(
-      friendlyName: arguments.optionalText('--friendly-name'),
-      status: arguments.optionalJson('--status', (json) => AccountEnumStatus.fromJson(json as String)),
-      pageSize: arguments.optionalInt('--page-size'),
-      page: arguments.optionalInt('--page'),
-      pageToken: arguments.optionalText('--page-token'),
-    )
-  );
+  printAnswer(await client.accounts.list(
+    friendlyName: arguments.optionalText('--friendly-name'),
+    status: arguments.optionalJson(
+        '--status', (json) => AccountEnumStatus.fromJson(json as String)),
+    pageSize: arguments.optionalInt('--page-size'),
+    page: arguments.optionalInt('--page'),
+    pageToken: arguments.optionalText('--page-token'),
+  ));
 }
 
-Future<void> _runFetchAccounts(DartCliArguments arguments, Twilio client) async {
-  printAnswer(await client.accounts.fetch(sid: arguments.requiredText('--sid')));
+Future<void> _runFetchAccounts(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(
+      await client.accounts.fetch(sid: arguments.requiredText('--sid')));
 }
 
-Future<void> _runUpdateAccounts(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.accounts.update(
-      sid: arguments.requiredText('--sid'),
-      friendlyName: arguments.optionalText('--friendly-name'),
-      status: arguments.optionalJson('--status', (json) => AccountEnumStatus.fromJson(json as String)),
-    )
-  );
+Future<void> _runUpdateAccounts(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.accounts.update(
+    sid: arguments.requiredText('--sid'),
+    friendlyName: arguments.optionalText('--friendly-name'),
+    status: arguments.optionalJson(
+        '--status', (json) => AccountEnumStatus.fromJson(json as String)),
+  ));
 }

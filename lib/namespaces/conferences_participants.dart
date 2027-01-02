@@ -6,6 +6,7 @@ part of '../twilio.dart';
 class ConferencesParticipantsNamespace {
   final ClientConfig _config;
   ConferencesParticipantsNamespace(ClientConfig config) : _config = config;
+
   /// Retrieves a participant in a specific conference. Use `AccountSid`, `ConferenceSid`, and `CallSid` to identify the
   /// account, conference, and participant. You can identify the participant by call SID or label; percent-encode
   /// characters in a label that are not URL-safe.
@@ -96,7 +97,8 @@ class ConferencesParticipantsNamespace {
       required String from,
       required String to,
       String? statusCallback,
-      CreateConferencesParticipantsRequestBodyStatusCallbackMethod? statusCallbackMethod,
+      CreateConferencesParticipantsRequestBodyStatusCallbackMethod?
+          statusCallbackMethod,
       List<String>? statusCallbackEvent,
       String? label,
       int? timeout,
@@ -112,16 +114,19 @@ class ConferencesParticipantsNamespace {
       String? conferenceRecord,
       String? conferenceTrim,
       String? conferenceStatusCallback,
-      CreateConferencesParticipantsRequestBodyConferenceStatusCallbackMethod? conferenceStatusCallbackMethod,
+      CreateConferencesParticipantsRequestBodyConferenceStatusCallbackMethod?
+          conferenceStatusCallbackMethod,
       List<String>? conferenceStatusCallbackEvent,
       String? recordingChannels,
       String? recordingStatusCallback,
-      CreateConferencesParticipantsRequestBodyRecordingStatusCallbackMethod? recordingStatusCallbackMethod,
+      CreateConferencesParticipantsRequestBodyRecordingStatusCallbackMethod?
+          recordingStatusCallbackMethod,
       String? sipAuthUsername,
       String? sipAuthPassword,
       String? region,
       String? conferenceRecordingStatusCallback,
-      CreateConferencesParticipantsRequestBodyConferenceRecordingStatusCallbackMethod? conferenceRecordingStatusCallbackMethod,
+      CreateConferencesParticipantsRequestBodyConferenceRecordingStatusCallbackMethod?
+          conferenceRecordingStatusCallbackMethod,
       List<String>? recordingStatusCallbackEvent,
       List<String>? conferenceRecordingStatusCallbackEvent,
       bool? coaching,
@@ -139,7 +144,8 @@ class ConferencesParticipantsNamespace {
       int? machineDetectionSpeechEndThreshold,
       int? machineDetectionSilenceTimeout,
       String? amdStatusCallback,
-      CreateConferencesParticipantsRequestBodyAmdStatusCallbackMethod? amdStatusCallbackMethod,
+      CreateConferencesParticipantsRequestBodyAmdStatusCallbackMethod?
+          amdStatusCallbackMethod,
       String? trim,
       String? callToken,
       String? passports,
@@ -186,9 +192,11 @@ class ConferencesParticipantsNamespace {
       sipAuthPassword: sipAuthPassword,
       region: region,
       conferenceRecordingStatusCallback: conferenceRecordingStatusCallback,
-      conferenceRecordingStatusCallbackMethod: conferenceRecordingStatusCallbackMethod,
+      conferenceRecordingStatusCallbackMethod:
+          conferenceRecordingStatusCallbackMethod,
       recordingStatusCallbackEvent: recordingStatusCallbackEvent,
-      conferenceRecordingStatusCallbackEvent: conferenceRecordingStatusCallbackEvent,
+      conferenceRecordingStatusCallbackEvent:
+          conferenceRecordingStatusCallbackEvent,
       coaching: coaching,
       callSidToCoach: callSidToCoach,
       jitterBufferSize: jitterBufferSize,
@@ -278,5 +286,4 @@ class ConferencesParticipantsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

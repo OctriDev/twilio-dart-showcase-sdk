@@ -2,7 +2,8 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_twilio/methods/messages.dart' as messages_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -37,7 +38,9 @@ void main() {
         fallbackFrom: null,
         messagingServiceSid: null,
         body: 'Hello! 👍',
-        mediaUrl: ['https://c1.staticflickr.com/3/2899/14341091933_1e92e62d12_b.jpg'],
+        mediaUrl: [
+          'https://c1.staticflickr.com/3/2899/14341091933_1e92e62d12_b.jpg'
+        ],
         contentSid: null,
       );
       example.expectAnswer(actual);

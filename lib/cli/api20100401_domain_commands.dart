@@ -43,7 +43,10 @@ const List<DartCliCommand> api20100401DomainCommands = [
   DartCliCommand(
     name: 'fetch-sip-domains',
     summary: 'Retrieves a SIP domain from an account.',
-    flags: [DartCliFlag('--account-sid', required: true), DartCliFlag('--sid', required: true)],
+    flags: [
+      DartCliFlag('--account-sid', required: true),
+      DartCliFlag('--sid', required: true)
+    ],
     run: _runFetchSipDomains,
   ),
   DartCliCommand(
@@ -70,94 +73,103 @@ const List<DartCliCommand> api20100401DomainCommands = [
   ),
   DartCliCommand(
     name: 'delete-sip-domains',
-    summary: 'Deletes a SIP domain from an account. Specify the account and domain identifiers for the resource to remove.',
-    flags: [DartCliFlag('--account-sid', required: true), DartCliFlag('--sid', required: true)],
+    summary:
+        'Deletes a SIP domain from an account. Specify the account and domain identifiers for the resource to remove.',
+    flags: [
+      DartCliFlag('--account-sid', required: true),
+      DartCliFlag('--sid', required: true)
+    ],
     run: _runDeleteSipDomains,
   ),
 ];
 
-Future<void> _runListSipDomains(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.sip.domains.list(
-      accountSid: arguments.requiredText('--account-sid'),
-      pageSize: arguments.optionalInt('--page-size'),
-      page: arguments.optionalInt('--page'),
-      pageToken: arguments.optionalText('--page-token'),
-    )
-  );
+Future<void> _runListSipDomains(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.sip.domains.list(
+    accountSid: arguments.requiredText('--account-sid'),
+    pageSize: arguments.optionalInt('--page-size'),
+    page: arguments.optionalInt('--page'),
+    pageToken: arguments.optionalText('--page-token'),
+  ));
 }
 
-Future<void> _runCreateSipDomains(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.sip.domains.create(
-      accountSid: arguments.requiredText('--account-sid'),
-      domainName: arguments.requiredText('--domain-name'),
-      friendlyName: arguments.optionalText('--friendly-name'),
-      voiceUrl: arguments.optionalText('--voice-url'),
-      voiceMethod: arguments.optionalJson(
-        '--voice-method',
-        (json) => CreateSipDomainsRequestBodyVoiceMethod.fromJson(json as String),
-      ),
-      voiceFallbackUrl: arguments.optionalText('--voice-fallback-url'),
-      voiceFallbackMethod: arguments.optionalJson(
-        '--voice-fallback-method',
-        (json) => CreateSipDomainsRequestBodyVoiceFallbackMethod.fromJson(json as String),
-      ),
-      voiceStatusCallbackUrl: arguments.optionalText('--voice-status-callback-url'),
-      voiceStatusCallbackMethod: arguments.optionalJson(
-        '--voice-status-callback-method',
-        (json) => CreateSipDomainsRequestBodyVoiceStatusCallbackMethod.fromJson(json as String),
-      ),
-      sipRegistration: arguments.optionalBool('--sip-registration'),
-      emergencyCallingEnabled: arguments.optionalBool('--emergency-calling-enabled'),
-      secure: arguments.optionalBool('--secure'),
-      byocTrunkSid: arguments.optionalText('--byoc-trunk-sid'),
-      emergencyCallerSid: arguments.optionalText('--emergency-caller-sid'),
-    )
-  );
+Future<void> _runCreateSipDomains(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.sip.domains.create(
+    accountSid: arguments.requiredText('--account-sid'),
+    domainName: arguments.requiredText('--domain-name'),
+    friendlyName: arguments.optionalText('--friendly-name'),
+    voiceUrl: arguments.optionalText('--voice-url'),
+    voiceMethod: arguments.optionalJson(
+      '--voice-method',
+      (json) => CreateSipDomainsRequestBodyVoiceMethod.fromJson(json as String),
+    ),
+    voiceFallbackUrl: arguments.optionalText('--voice-fallback-url'),
+    voiceFallbackMethod: arguments.optionalJson(
+      '--voice-fallback-method',
+      (json) => CreateSipDomainsRequestBodyVoiceFallbackMethod.fromJson(
+          json as String),
+    ),
+    voiceStatusCallbackUrl:
+        arguments.optionalText('--voice-status-callback-url'),
+    voiceStatusCallbackMethod: arguments.optionalJson(
+      '--voice-status-callback-method',
+      (json) => CreateSipDomainsRequestBodyVoiceStatusCallbackMethod.fromJson(
+          json as String),
+    ),
+    sipRegistration: arguments.optionalBool('--sip-registration'),
+    emergencyCallingEnabled:
+        arguments.optionalBool('--emergency-calling-enabled'),
+    secure: arguments.optionalBool('--secure'),
+    byocTrunkSid: arguments.optionalText('--byoc-trunk-sid'),
+    emergencyCallerSid: arguments.optionalText('--emergency-caller-sid'),
+  ));
 }
 
-Future<void> _runFetchSipDomains(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.sip.domains.fetch(
-      accountSid: arguments.requiredText('--account-sid'),
-      sid: arguments.requiredText('--sid'),
-    )
-  );
+Future<void> _runFetchSipDomains(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.sip.domains.fetch(
+    accountSid: arguments.requiredText('--account-sid'),
+    sid: arguments.requiredText('--sid'),
+  ));
 }
 
-Future<void> _runUpdateSipDomains(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.sip.domains.update(
-      accountSid: arguments.requiredText('--account-sid'),
-      sid: arguments.requiredText('--sid'),
-      friendlyName: arguments.optionalText('--friendly-name'),
-      voiceFallbackMethod: arguments.optionalJson(
-        '--voice-fallback-method',
-        (json) => UpdateSipDomainsRequestBodyVoiceFallbackMethod.fromJson(json as String),
-      ),
-      voiceFallbackUrl: arguments.optionalText('--voice-fallback-url'),
-      voiceMethod: arguments.optionalJson(
-        '--voice-method',
-        (json) => UpdateSipDomainsRequestBodyVoiceMethod.fromJson(json as String),
-      ),
-      voiceStatusCallbackMethod: arguments.optionalJson(
-        '--voice-status-callback-method',
-        (json) => UpdateSipDomainsRequestBodyVoiceStatusCallbackMethod.fromJson(json as String),
-      ),
-      voiceStatusCallbackUrl: arguments.optionalText('--voice-status-callback-url'),
-      voiceUrl: arguments.optionalText('--voice-url'),
-      sipRegistration: arguments.optionalBool('--sip-registration'),
-      domainName: arguments.optionalText('--domain-name'),
-      emergencyCallingEnabled: arguments.optionalBool('--emergency-calling-enabled'),
-      secure: arguments.optionalBool('--secure'),
-      byocTrunkSid: arguments.optionalText('--byoc-trunk-sid'),
-      emergencyCallerSid: arguments.optionalText('--emergency-caller-sid'),
-    )
-  );
+Future<void> _runUpdateSipDomains(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.sip.domains.update(
+    accountSid: arguments.requiredText('--account-sid'),
+    sid: arguments.requiredText('--sid'),
+    friendlyName: arguments.optionalText('--friendly-name'),
+    voiceFallbackMethod: arguments.optionalJson(
+      '--voice-fallback-method',
+      (json) => UpdateSipDomainsRequestBodyVoiceFallbackMethod.fromJson(
+          json as String),
+    ),
+    voiceFallbackUrl: arguments.optionalText('--voice-fallback-url'),
+    voiceMethod: arguments.optionalJson(
+      '--voice-method',
+      (json) => UpdateSipDomainsRequestBodyVoiceMethod.fromJson(json as String),
+    ),
+    voiceStatusCallbackMethod: arguments.optionalJson(
+      '--voice-status-callback-method',
+      (json) => UpdateSipDomainsRequestBodyVoiceStatusCallbackMethod.fromJson(
+          json as String),
+    ),
+    voiceStatusCallbackUrl:
+        arguments.optionalText('--voice-status-callback-url'),
+    voiceUrl: arguments.optionalText('--voice-url'),
+    sipRegistration: arguments.optionalBool('--sip-registration'),
+    domainName: arguments.optionalText('--domain-name'),
+    emergencyCallingEnabled:
+        arguments.optionalBool('--emergency-calling-enabled'),
+    secure: arguments.optionalBool('--secure'),
+    byocTrunkSid: arguments.optionalText('--byoc-trunk-sid'),
+    emergencyCallerSid: arguments.optionalText('--emergency-caller-sid'),
+  ));
 }
 
-Future<void> _runDeleteSipDomains(DartCliArguments arguments, Twilio client) async {
+Future<void> _runDeleteSipDomains(
+    DartCliArguments arguments, Twilio client) async {
   await client.sip.domains.delete(
     accountSid: arguments.requiredText('--account-sid'),
     sid: arguments.requiredText('--sid'),

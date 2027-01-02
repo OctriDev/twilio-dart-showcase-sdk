@@ -60,7 +60,8 @@ Future<ListUsageRecordsResponse> listUsageRecords(ClientConfig config,
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListUsageRecordsResponse>('GET',
+  return (await sdkRequest<ListUsageRecordsResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Usage'
               '/Records.json',
@@ -75,7 +76,8 @@ Future<ListUsageRecordsResponse> listUsageRecords(ClientConfig config,
             'PageToken': pageToken
           },
           operationId: 'listUsageRecords',
-          fromJsonRaw: (value) => ListUsageRecordsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListUsageRecordsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -109,66 +111,59 @@ Future<ListUsageRecordsResponse> listUsageRecords(ClientConfig config,
 /// [page] The page index. This value is simply for client state.
 /// [pageToken] The page token. This is provided by the API.
 Stream<ApiV2010AccountUsageUsageRecord> listUsageRecordsPaginated(
-  ClientConfig config,
-  {
-    required String accountSid,
-    String? category,
-    String? startDate,
-    String? endDate,
-    bool? includeSubaccounts,
-    int? pageSize,
-    int? page,
-    String? pageToken,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in listUsageRecordsPages(
-      config,
-      accountSid: accountSid,
-      category: category,
-      startDate: startDate,
-      endDate: endDate,
-      includeSubaccounts: includeSubaccounts,
-      pageSize: pageSize,
-      page: page,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  required String accountSid,
+  String? category,
+  String? startDate,
+  String? endDate,
+  bool? includeSubaccounts,
+  int? pageSize,
+  int? page,
+  String? pageToken,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in listUsageRecordsPages(
+    config,
+    accountSid: accountSid,
+    category: category,
+    startDate: startDate,
+    endDate: endDate,
+    includeSubaccounts: includeSubaccounts,
+    pageSize: pageSize,
+    page: page,
+    pageToken: pageToken,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listUsageRecordsPaginated], each with the answer it came in.
-Stream<SdkPage<ListUsageRecordsResponse, ApiV2010AccountUsageUsageRecord>> listUsageRecordsPages(
-  ClientConfig config,
-  {
-    required String accountSid,
-    String? category,
-    String? startDate,
-    String? endDate,
-    bool? includeSubaccounts,
-    int? pageSize,
-    int? page,
-    String? pageToken,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  var sdkResponse = await withRawResponse(
-    () => listUsageRecords(
-      config,
-      accountSid: accountSid,
-      category: category,
-      startDate: startDate,
-      endDate: endDate,
-      includeSubaccounts: includeSubaccounts,
-      pageSize: pageSize,
-      page: page,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  );
+Stream<SdkPage<ListUsageRecordsResponse, ApiV2010AccountUsageUsageRecord>>
+    listUsageRecordsPages(
+  ClientConfig config, {
+  required String accountSid,
+  String? category,
+  String? startDate,
+  String? endDate,
+  bool? includeSubaccounts,
+  int? pageSize,
+  int? page,
+  String? pageToken,
+  RequestOptions? requestOptions,
+}) async* {
+  var sdkResponse = await withRawResponse(() => listUsageRecords(
+        config,
+        accountSid: accountSid,
+        category: category,
+        startDate: startDate,
+        endDate: endDate,
+        includeSubaccounts: includeSubaccounts,
+        pageSize: pageSize,
+        page: page,
+        pageToken: pageToken,
+        requestOptions: requestOptions,
+      ));
   while (true) {
     final sdkPage = sdkResponse.data;
     final sdkItems = sdkPage.usageRecords ?? [];
@@ -181,7 +176,8 @@ Stream<SdkPage<ListUsageRecordsResponse, ApiV2010AccountUsageUsageRecord>> listU
       sdkNextAddress(sdkResponse.url, sdkNextUrl),
       config: config,
       operationId: "listUsageRecords",
-      fromJsonRaw: (value) => ListUsageRecordsResponse.fromJson(value as Map<String, dynamic>),
+      fromJsonRaw: (value) =>
+          ListUsageRecordsResponse.fromJson(value as Map<String, dynamic>),
       options: requestOptions,
     );
   }
@@ -213,17 +209,17 @@ Stream<SdkPage<ListUsageRecordsResponse, ApiV2010AccountUsageUsageRecord>> listU
 ///   50, and the maximum is 1000.
 /// [page] The page index. This value is simply for client state.
 /// [pageToken] The page token. This is provided by the API.
-Future<ListUsageRecordsAllTimeResponse>
-    listUsageRecordsAllTime(ClientConfig config,
-        {required String accountSid,
-        String? category,
-        String? startDate,
-        String? endDate,
-        bool? includeSubaccounts,
-        int? pageSize,
-        int? page,
-        String? pageToken,
-        RequestOptions? requestOptions}) async {
+Future<ListUsageRecordsAllTimeResponse> listUsageRecordsAllTime(
+    ClientConfig config,
+    {required String accountSid,
+    String? category,
+    String? startDate,
+    String? endDate,
+    bool? includeSubaccounts,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   if (startDate != null) {
@@ -239,7 +235,8 @@ Future<ListUsageRecordsAllTimeResponse>
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListUsageRecordsAllTimeResponse>('GET',
+  return (await sdkRequest<ListUsageRecordsAllTimeResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Usage/Records'
               '/AllTime.json',
@@ -254,7 +251,8 @@ Future<ListUsageRecordsAllTimeResponse>
             'PageToken': pageToken
           },
           operationId: 'listUsageRecordsAllTime',
-          fromJsonRaw: (value) => ListUsageRecordsAllTimeResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListUsageRecordsAllTimeResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -285,67 +283,63 @@ Future<ListUsageRecordsAllTimeResponse>
 ///   50, and the maximum is 1000.
 /// [page] The page index. This value is simply for client state.
 /// [pageToken] The page token. This is provided by the API.
-Stream<ApiV2010AccountUsageUsageRecordUsageRecordAllTime> listUsageRecordsAllTimePaginated(
-  ClientConfig config,
-  {
-    required String accountSid,
-    String? category,
-    String? startDate,
-    String? endDate,
-    bool? includeSubaccounts,
-    int? pageSize,
-    int? page,
-    String? pageToken,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in listUsageRecordsAllTimePages(
-      config,
-      accountSid: accountSid,
-      category: category,
-      startDate: startDate,
-      endDate: endDate,
-      includeSubaccounts: includeSubaccounts,
-      pageSize: pageSize,
-      page: page,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  ) {
+Stream<ApiV2010AccountUsageUsageRecordUsageRecordAllTime>
+    listUsageRecordsAllTimePaginated(
+  ClientConfig config, {
+  required String accountSid,
+  String? category,
+  String? startDate,
+  String? endDate,
+  bool? includeSubaccounts,
+  int? pageSize,
+  int? page,
+  String? pageToken,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in listUsageRecordsAllTimePages(
+    config,
+    accountSid: accountSid,
+    category: category,
+    startDate: startDate,
+    endDate: endDate,
+    includeSubaccounts: includeSubaccounts,
+    pageSize: pageSize,
+    page: page,
+    pageToken: pageToken,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listUsageRecordsAllTimePaginated], each with the answer it came in.
-Stream<SdkPage<ListUsageRecordsAllTimeResponse, ApiV2010AccountUsageUsageRecordUsageRecordAllTime>> listUsageRecordsAllTimePages(
-  ClientConfig config,
-  {
-    required String accountSid,
-    String? category,
-    String? startDate,
-    String? endDate,
-    bool? includeSubaccounts,
-    int? pageSize,
-    int? page,
-    String? pageToken,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  var sdkResponse = await withRawResponse(
-    () => listUsageRecordsAllTime(
-      config,
-      accountSid: accountSid,
-      category: category,
-      startDate: startDate,
-      endDate: endDate,
-      includeSubaccounts: includeSubaccounts,
-      pageSize: pageSize,
-      page: page,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  );
+Stream<
+        SdkPage<ListUsageRecordsAllTimeResponse,
+            ApiV2010AccountUsageUsageRecordUsageRecordAllTime>>
+    listUsageRecordsAllTimePages(
+  ClientConfig config, {
+  required String accountSid,
+  String? category,
+  String? startDate,
+  String? endDate,
+  bool? includeSubaccounts,
+  int? pageSize,
+  int? page,
+  String? pageToken,
+  RequestOptions? requestOptions,
+}) async* {
+  var sdkResponse = await withRawResponse(() => listUsageRecordsAllTime(
+        config,
+        accountSid: accountSid,
+        category: category,
+        startDate: startDate,
+        endDate: endDate,
+        includeSubaccounts: includeSubaccounts,
+        pageSize: pageSize,
+        page: page,
+        pageToken: pageToken,
+        requestOptions: requestOptions,
+      ));
   while (true) {
     final sdkPage = sdkResponse.data;
     final sdkItems = sdkPage.usageRecords ?? [];
@@ -358,7 +352,8 @@ Stream<SdkPage<ListUsageRecordsAllTimeResponse, ApiV2010AccountUsageUsageRecordU
       sdkNextAddress(sdkResponse.url, sdkNextUrl),
       config: config,
       operationId: "listUsageRecordsAllTime",
-      fromJsonRaw: (value) => ListUsageRecordsAllTimeResponse.fromJson(value as Map<String, dynamic>),
+      fromJsonRaw: (value) => ListUsageRecordsAllTimeResponse.fromJson(
+          value as Map<String, dynamic>),
       options: requestOptions,
     );
   }
@@ -415,7 +410,8 @@ Future<ListUsageRecordsDailyResponse> listUsageRecordsDaily(ClientConfig config,
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListUsageRecordsDailyResponse>('GET',
+  return (await sdkRequest<ListUsageRecordsDailyResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Usage/Records'
               '/Daily.json',
@@ -430,7 +426,8 @@ Future<ListUsageRecordsDailyResponse> listUsageRecordsDaily(ClientConfig config,
             'PageToken': pageToken
           },
           operationId: 'listUsageRecordsDaily',
-          fromJsonRaw: (value) => ListUsageRecordsDailyResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListUsageRecordsDailyResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -461,67 +458,63 @@ Future<ListUsageRecordsDailyResponse> listUsageRecordsDaily(ClientConfig config,
 ///   50, and the maximum is 1000.
 /// [page] The page index. This value is simply for client state.
 /// [pageToken] The page token. This is provided by the API.
-Stream<ApiV2010AccountUsageUsageRecordUsageRecordDaily> listUsageRecordsDailyPaginated(
-  ClientConfig config,
-  {
-    required String accountSid,
-    String? category,
-    String? startDate,
-    String? endDate,
-    bool? includeSubaccounts,
-    int? pageSize,
-    int? page,
-    String? pageToken,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in listUsageRecordsDailyPages(
-      config,
-      accountSid: accountSid,
-      category: category,
-      startDate: startDate,
-      endDate: endDate,
-      includeSubaccounts: includeSubaccounts,
-      pageSize: pageSize,
-      page: page,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  ) {
+Stream<ApiV2010AccountUsageUsageRecordUsageRecordDaily>
+    listUsageRecordsDailyPaginated(
+  ClientConfig config, {
+  required String accountSid,
+  String? category,
+  String? startDate,
+  String? endDate,
+  bool? includeSubaccounts,
+  int? pageSize,
+  int? page,
+  String? pageToken,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in listUsageRecordsDailyPages(
+    config,
+    accountSid: accountSid,
+    category: category,
+    startDate: startDate,
+    endDate: endDate,
+    includeSubaccounts: includeSubaccounts,
+    pageSize: pageSize,
+    page: page,
+    pageToken: pageToken,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listUsageRecordsDailyPaginated], each with the answer it came in.
-Stream<SdkPage<ListUsageRecordsDailyResponse, ApiV2010AccountUsageUsageRecordUsageRecordDaily>> listUsageRecordsDailyPages(
-  ClientConfig config,
-  {
-    required String accountSid,
-    String? category,
-    String? startDate,
-    String? endDate,
-    bool? includeSubaccounts,
-    int? pageSize,
-    int? page,
-    String? pageToken,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  var sdkResponse = await withRawResponse(
-    () => listUsageRecordsDaily(
-      config,
-      accountSid: accountSid,
-      category: category,
-      startDate: startDate,
-      endDate: endDate,
-      includeSubaccounts: includeSubaccounts,
-      pageSize: pageSize,
-      page: page,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  );
+Stream<
+        SdkPage<ListUsageRecordsDailyResponse,
+            ApiV2010AccountUsageUsageRecordUsageRecordDaily>>
+    listUsageRecordsDailyPages(
+  ClientConfig config, {
+  required String accountSid,
+  String? category,
+  String? startDate,
+  String? endDate,
+  bool? includeSubaccounts,
+  int? pageSize,
+  int? page,
+  String? pageToken,
+  RequestOptions? requestOptions,
+}) async* {
+  var sdkResponse = await withRawResponse(() => listUsageRecordsDaily(
+        config,
+        accountSid: accountSid,
+        category: category,
+        startDate: startDate,
+        endDate: endDate,
+        includeSubaccounts: includeSubaccounts,
+        pageSize: pageSize,
+        page: page,
+        pageToken: pageToken,
+        requestOptions: requestOptions,
+      ));
   while (true) {
     final sdkPage = sdkResponse.data;
     final sdkItems = sdkPage.usageRecords ?? [];
@@ -534,7 +527,8 @@ Stream<SdkPage<ListUsageRecordsDailyResponse, ApiV2010AccountUsageUsageRecordUsa
       sdkNextAddress(sdkResponse.url, sdkNextUrl),
       config: config,
       operationId: "listUsageRecordsDaily",
-      fromJsonRaw: (value) => ListUsageRecordsDailyResponse.fromJson(value as Map<String, dynamic>),
+      fromJsonRaw: (value) =>
+          ListUsageRecordsDailyResponse.fromJson(value as Map<String, dynamic>),
       options: requestOptions,
     );
   }
@@ -566,17 +560,17 @@ Stream<SdkPage<ListUsageRecordsDailyResponse, ApiV2010AccountUsageUsageRecordUsa
 ///   50, and the maximum is 1000.
 /// [page] The page index. This value is simply for client state.
 /// [pageToken] The page token. This is provided by the API.
-Future<ListUsageRecordsLastMonthResponse>
-    listUsageRecordsLastMonth(ClientConfig config,
-        {required String accountSid,
-        String? category,
-        String? startDate,
-        String? endDate,
-        bool? includeSubaccounts,
-        int? pageSize,
-        int? page,
-        String? pageToken,
-        RequestOptions? requestOptions}) async {
+Future<ListUsageRecordsLastMonthResponse> listUsageRecordsLastMonth(
+    ClientConfig config,
+    {required String accountSid,
+    String? category,
+    String? startDate,
+    String? endDate,
+    bool? includeSubaccounts,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   if (startDate != null) {
@@ -592,7 +586,8 @@ Future<ListUsageRecordsLastMonthResponse>
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListUsageRecordsLastMonthResponse>('GET',
+  return (await sdkRequest<ListUsageRecordsLastMonthResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Usage/Records'
               '/LastMonth.json',
@@ -607,7 +602,8 @@ Future<ListUsageRecordsLastMonthResponse>
             'PageToken': pageToken
           },
           operationId: 'listUsageRecordsLastMonth',
-          fromJsonRaw: (value) => ListUsageRecordsLastMonthResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListUsageRecordsLastMonthResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -638,67 +634,63 @@ Future<ListUsageRecordsLastMonthResponse>
 ///   50, and the maximum is 1000.
 /// [page] The page index. This value is simply for client state.
 /// [pageToken] The page token. This is provided by the API.
-Stream<ApiV2010AccountUsageUsageRecordUsageRecordLastMonth> listUsageRecordsLastMonthPaginated(
-  ClientConfig config,
-  {
-    required String accountSid,
-    String? category,
-    String? startDate,
-    String? endDate,
-    bool? includeSubaccounts,
-    int? pageSize,
-    int? page,
-    String? pageToken,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in listUsageRecordsLastMonthPages(
-      config,
-      accountSid: accountSid,
-      category: category,
-      startDate: startDate,
-      endDate: endDate,
-      includeSubaccounts: includeSubaccounts,
-      pageSize: pageSize,
-      page: page,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  ) {
+Stream<ApiV2010AccountUsageUsageRecordUsageRecordLastMonth>
+    listUsageRecordsLastMonthPaginated(
+  ClientConfig config, {
+  required String accountSid,
+  String? category,
+  String? startDate,
+  String? endDate,
+  bool? includeSubaccounts,
+  int? pageSize,
+  int? page,
+  String? pageToken,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in listUsageRecordsLastMonthPages(
+    config,
+    accountSid: accountSid,
+    category: category,
+    startDate: startDate,
+    endDate: endDate,
+    includeSubaccounts: includeSubaccounts,
+    pageSize: pageSize,
+    page: page,
+    pageToken: pageToken,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listUsageRecordsLastMonthPaginated], each with the answer it came in.
-Stream<SdkPage<ListUsageRecordsLastMonthResponse, ApiV2010AccountUsageUsageRecordUsageRecordLastMonth>> listUsageRecordsLastMonthPages(
-  ClientConfig config,
-  {
-    required String accountSid,
-    String? category,
-    String? startDate,
-    String? endDate,
-    bool? includeSubaccounts,
-    int? pageSize,
-    int? page,
-    String? pageToken,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  var sdkResponse = await withRawResponse(
-    () => listUsageRecordsLastMonth(
-      config,
-      accountSid: accountSid,
-      category: category,
-      startDate: startDate,
-      endDate: endDate,
-      includeSubaccounts: includeSubaccounts,
-      pageSize: pageSize,
-      page: page,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  );
+Stream<
+        SdkPage<ListUsageRecordsLastMonthResponse,
+            ApiV2010AccountUsageUsageRecordUsageRecordLastMonth>>
+    listUsageRecordsLastMonthPages(
+  ClientConfig config, {
+  required String accountSid,
+  String? category,
+  String? startDate,
+  String? endDate,
+  bool? includeSubaccounts,
+  int? pageSize,
+  int? page,
+  String? pageToken,
+  RequestOptions? requestOptions,
+}) async* {
+  var sdkResponse = await withRawResponse(() => listUsageRecordsLastMonth(
+        config,
+        accountSid: accountSid,
+        category: category,
+        startDate: startDate,
+        endDate: endDate,
+        includeSubaccounts: includeSubaccounts,
+        pageSize: pageSize,
+        page: page,
+        pageToken: pageToken,
+        requestOptions: requestOptions,
+      ));
   while (true) {
     final sdkPage = sdkResponse.data;
     final sdkItems = sdkPage.usageRecords ?? [];
@@ -711,7 +703,8 @@ Stream<SdkPage<ListUsageRecordsLastMonthResponse, ApiV2010AccountUsageUsageRecor
       sdkNextAddress(sdkResponse.url, sdkNextUrl),
       config: config,
       operationId: "listUsageRecordsLastMonth",
-      fromJsonRaw: (value) => ListUsageRecordsLastMonthResponse.fromJson(value as Map<String, dynamic>),
+      fromJsonRaw: (value) => ListUsageRecordsLastMonthResponse.fromJson(
+          value as Map<String, dynamic>),
       options: requestOptions,
     );
   }
@@ -743,17 +736,17 @@ Stream<SdkPage<ListUsageRecordsLastMonthResponse, ApiV2010AccountUsageUsageRecor
 ///   50, and the maximum is 1000.
 /// [page] The page index. This value is simply for client state.
 /// [pageToken] The page token. This is provided by the API.
-Future<ListUsageRecordsMonthlyResponse>
-    listUsageRecordsMonthly(ClientConfig config,
-        {required String accountSid,
-        String? category,
-        String? startDate,
-        String? endDate,
-        bool? includeSubaccounts,
-        int? pageSize,
-        int? page,
-        String? pageToken,
-        RequestOptions? requestOptions}) async {
+Future<ListUsageRecordsMonthlyResponse> listUsageRecordsMonthly(
+    ClientConfig config,
+    {required String accountSid,
+    String? category,
+    String? startDate,
+    String? endDate,
+    bool? includeSubaccounts,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   if (startDate != null) {
@@ -769,7 +762,8 @@ Future<ListUsageRecordsMonthlyResponse>
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListUsageRecordsMonthlyResponse>('GET',
+  return (await sdkRequest<ListUsageRecordsMonthlyResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Usage/Records'
               '/Monthly.json',
@@ -784,7 +778,8 @@ Future<ListUsageRecordsMonthlyResponse>
             'PageToken': pageToken
           },
           operationId: 'listUsageRecordsMonthly',
-          fromJsonRaw: (value) => ListUsageRecordsMonthlyResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListUsageRecordsMonthlyResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -815,67 +810,63 @@ Future<ListUsageRecordsMonthlyResponse>
 ///   50, and the maximum is 1000.
 /// [page] The page index. This value is simply for client state.
 /// [pageToken] The page token. This is provided by the API.
-Stream<ApiV2010AccountUsageUsageRecordUsageRecordMonthly> listUsageRecordsMonthlyPaginated(
-  ClientConfig config,
-  {
-    required String accountSid,
-    String? category,
-    String? startDate,
-    String? endDate,
-    bool? includeSubaccounts,
-    int? pageSize,
-    int? page,
-    String? pageToken,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in listUsageRecordsMonthlyPages(
-      config,
-      accountSid: accountSid,
-      category: category,
-      startDate: startDate,
-      endDate: endDate,
-      includeSubaccounts: includeSubaccounts,
-      pageSize: pageSize,
-      page: page,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  ) {
+Stream<ApiV2010AccountUsageUsageRecordUsageRecordMonthly>
+    listUsageRecordsMonthlyPaginated(
+  ClientConfig config, {
+  required String accountSid,
+  String? category,
+  String? startDate,
+  String? endDate,
+  bool? includeSubaccounts,
+  int? pageSize,
+  int? page,
+  String? pageToken,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in listUsageRecordsMonthlyPages(
+    config,
+    accountSid: accountSid,
+    category: category,
+    startDate: startDate,
+    endDate: endDate,
+    includeSubaccounts: includeSubaccounts,
+    pageSize: pageSize,
+    page: page,
+    pageToken: pageToken,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listUsageRecordsMonthlyPaginated], each with the answer it came in.
-Stream<SdkPage<ListUsageRecordsMonthlyResponse, ApiV2010AccountUsageUsageRecordUsageRecordMonthly>> listUsageRecordsMonthlyPages(
-  ClientConfig config,
-  {
-    required String accountSid,
-    String? category,
-    String? startDate,
-    String? endDate,
-    bool? includeSubaccounts,
-    int? pageSize,
-    int? page,
-    String? pageToken,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  var sdkResponse = await withRawResponse(
-    () => listUsageRecordsMonthly(
-      config,
-      accountSid: accountSid,
-      category: category,
-      startDate: startDate,
-      endDate: endDate,
-      includeSubaccounts: includeSubaccounts,
-      pageSize: pageSize,
-      page: page,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  );
+Stream<
+        SdkPage<ListUsageRecordsMonthlyResponse,
+            ApiV2010AccountUsageUsageRecordUsageRecordMonthly>>
+    listUsageRecordsMonthlyPages(
+  ClientConfig config, {
+  required String accountSid,
+  String? category,
+  String? startDate,
+  String? endDate,
+  bool? includeSubaccounts,
+  int? pageSize,
+  int? page,
+  String? pageToken,
+  RequestOptions? requestOptions,
+}) async* {
+  var sdkResponse = await withRawResponse(() => listUsageRecordsMonthly(
+        config,
+        accountSid: accountSid,
+        category: category,
+        startDate: startDate,
+        endDate: endDate,
+        includeSubaccounts: includeSubaccounts,
+        pageSize: pageSize,
+        page: page,
+        pageToken: pageToken,
+        requestOptions: requestOptions,
+      ));
   while (true) {
     final sdkPage = sdkResponse.data;
     final sdkItems = sdkPage.usageRecords ?? [];
@@ -888,7 +879,8 @@ Stream<SdkPage<ListUsageRecordsMonthlyResponse, ApiV2010AccountUsageUsageRecordU
       sdkNextAddress(sdkResponse.url, sdkNextUrl),
       config: config,
       operationId: "listUsageRecordsMonthly",
-      fromJsonRaw: (value) => ListUsageRecordsMonthlyResponse.fromJson(value as Map<String, dynamic>),
+      fromJsonRaw: (value) => ListUsageRecordsMonthlyResponse.fromJson(
+          value as Map<String, dynamic>),
       options: requestOptions,
     );
   }
@@ -920,17 +912,17 @@ Stream<SdkPage<ListUsageRecordsMonthlyResponse, ApiV2010AccountUsageUsageRecordU
 ///   50, and the maximum is 1000.
 /// [page] The page index. This value is simply for client state.
 /// [pageToken] The page token. This is provided by the API.
-Future<ListUsageRecordsThisMonthResponse>
-    listUsageRecordsThisMonth(ClientConfig config,
-        {required String accountSid,
-        String? category,
-        String? startDate,
-        String? endDate,
-        bool? includeSubaccounts,
-        int? pageSize,
-        int? page,
-        String? pageToken,
-        RequestOptions? requestOptions}) async {
+Future<ListUsageRecordsThisMonthResponse> listUsageRecordsThisMonth(
+    ClientConfig config,
+    {required String accountSid,
+    String? category,
+    String? startDate,
+    String? endDate,
+    bool? includeSubaccounts,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   if (startDate != null) {
@@ -946,7 +938,8 @@ Future<ListUsageRecordsThisMonthResponse>
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListUsageRecordsThisMonthResponse>('GET',
+  return (await sdkRequest<ListUsageRecordsThisMonthResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Usage/Records'
               '/ThisMonth.json',
@@ -961,7 +954,8 @@ Future<ListUsageRecordsThisMonthResponse>
             'PageToken': pageToken
           },
           operationId: 'listUsageRecordsThisMonth',
-          fromJsonRaw: (value) => ListUsageRecordsThisMonthResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListUsageRecordsThisMonthResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -992,67 +986,63 @@ Future<ListUsageRecordsThisMonthResponse>
 ///   50, and the maximum is 1000.
 /// [page] The page index. This value is simply for client state.
 /// [pageToken] The page token. This is provided by the API.
-Stream<ApiV2010AccountUsageUsageRecordUsageRecordThisMonth> listUsageRecordsThisMonthPaginated(
-  ClientConfig config,
-  {
-    required String accountSid,
-    String? category,
-    String? startDate,
-    String? endDate,
-    bool? includeSubaccounts,
-    int? pageSize,
-    int? page,
-    String? pageToken,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in listUsageRecordsThisMonthPages(
-      config,
-      accountSid: accountSid,
-      category: category,
-      startDate: startDate,
-      endDate: endDate,
-      includeSubaccounts: includeSubaccounts,
-      pageSize: pageSize,
-      page: page,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  ) {
+Stream<ApiV2010AccountUsageUsageRecordUsageRecordThisMonth>
+    listUsageRecordsThisMonthPaginated(
+  ClientConfig config, {
+  required String accountSid,
+  String? category,
+  String? startDate,
+  String? endDate,
+  bool? includeSubaccounts,
+  int? pageSize,
+  int? page,
+  String? pageToken,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in listUsageRecordsThisMonthPages(
+    config,
+    accountSid: accountSid,
+    category: category,
+    startDate: startDate,
+    endDate: endDate,
+    includeSubaccounts: includeSubaccounts,
+    pageSize: pageSize,
+    page: page,
+    pageToken: pageToken,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listUsageRecordsThisMonthPaginated], each with the answer it came in.
-Stream<SdkPage<ListUsageRecordsThisMonthResponse, ApiV2010AccountUsageUsageRecordUsageRecordThisMonth>> listUsageRecordsThisMonthPages(
-  ClientConfig config,
-  {
-    required String accountSid,
-    String? category,
-    String? startDate,
-    String? endDate,
-    bool? includeSubaccounts,
-    int? pageSize,
-    int? page,
-    String? pageToken,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  var sdkResponse = await withRawResponse(
-    () => listUsageRecordsThisMonth(
-      config,
-      accountSid: accountSid,
-      category: category,
-      startDate: startDate,
-      endDate: endDate,
-      includeSubaccounts: includeSubaccounts,
-      pageSize: pageSize,
-      page: page,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  );
+Stream<
+        SdkPage<ListUsageRecordsThisMonthResponse,
+            ApiV2010AccountUsageUsageRecordUsageRecordThisMonth>>
+    listUsageRecordsThisMonthPages(
+  ClientConfig config, {
+  required String accountSid,
+  String? category,
+  String? startDate,
+  String? endDate,
+  bool? includeSubaccounts,
+  int? pageSize,
+  int? page,
+  String? pageToken,
+  RequestOptions? requestOptions,
+}) async* {
+  var sdkResponse = await withRawResponse(() => listUsageRecordsThisMonth(
+        config,
+        accountSid: accountSid,
+        category: category,
+        startDate: startDate,
+        endDate: endDate,
+        includeSubaccounts: includeSubaccounts,
+        pageSize: pageSize,
+        page: page,
+        pageToken: pageToken,
+        requestOptions: requestOptions,
+      ));
   while (true) {
     final sdkPage = sdkResponse.data;
     final sdkItems = sdkPage.usageRecords ?? [];
@@ -1065,7 +1055,8 @@ Stream<SdkPage<ListUsageRecordsThisMonthResponse, ApiV2010AccountUsageUsageRecor
       sdkNextAddress(sdkResponse.url, sdkNextUrl),
       config: config,
       operationId: "listUsageRecordsThisMonth",
-      fromJsonRaw: (value) => ListUsageRecordsThisMonthResponse.fromJson(value as Map<String, dynamic>),
+      fromJsonRaw: (value) => ListUsageRecordsThisMonthResponse.fromJson(
+          value as Map<String, dynamic>),
       options: requestOptions,
     );
   }
@@ -1122,7 +1113,8 @@ Future<ListUsageRecordsTodayResponse> listUsageRecordsToday(ClientConfig config,
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListUsageRecordsTodayResponse>('GET',
+  return (await sdkRequest<ListUsageRecordsTodayResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Usage/Records'
               '/Today.json',
@@ -1137,7 +1129,8 @@ Future<ListUsageRecordsTodayResponse> listUsageRecordsToday(ClientConfig config,
             'PageToken': pageToken
           },
           operationId: 'listUsageRecordsToday',
-          fromJsonRaw: (value) => ListUsageRecordsTodayResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListUsageRecordsTodayResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -1168,67 +1161,63 @@ Future<ListUsageRecordsTodayResponse> listUsageRecordsToday(ClientConfig config,
 ///   50, and the maximum is 1000.
 /// [page] The page index. This value is simply for client state.
 /// [pageToken] The page token. This is provided by the API.
-Stream<ApiV2010AccountUsageUsageRecordUsageRecordToday> listUsageRecordsTodayPaginated(
-  ClientConfig config,
-  {
-    required String accountSid,
-    String? category,
-    String? startDate,
-    String? endDate,
-    bool? includeSubaccounts,
-    int? pageSize,
-    int? page,
-    String? pageToken,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in listUsageRecordsTodayPages(
-      config,
-      accountSid: accountSid,
-      category: category,
-      startDate: startDate,
-      endDate: endDate,
-      includeSubaccounts: includeSubaccounts,
-      pageSize: pageSize,
-      page: page,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  ) {
+Stream<ApiV2010AccountUsageUsageRecordUsageRecordToday>
+    listUsageRecordsTodayPaginated(
+  ClientConfig config, {
+  required String accountSid,
+  String? category,
+  String? startDate,
+  String? endDate,
+  bool? includeSubaccounts,
+  int? pageSize,
+  int? page,
+  String? pageToken,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in listUsageRecordsTodayPages(
+    config,
+    accountSid: accountSid,
+    category: category,
+    startDate: startDate,
+    endDate: endDate,
+    includeSubaccounts: includeSubaccounts,
+    pageSize: pageSize,
+    page: page,
+    pageToken: pageToken,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listUsageRecordsTodayPaginated], each with the answer it came in.
-Stream<SdkPage<ListUsageRecordsTodayResponse, ApiV2010AccountUsageUsageRecordUsageRecordToday>> listUsageRecordsTodayPages(
-  ClientConfig config,
-  {
-    required String accountSid,
-    String? category,
-    String? startDate,
-    String? endDate,
-    bool? includeSubaccounts,
-    int? pageSize,
-    int? page,
-    String? pageToken,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  var sdkResponse = await withRawResponse(
-    () => listUsageRecordsToday(
-      config,
-      accountSid: accountSid,
-      category: category,
-      startDate: startDate,
-      endDate: endDate,
-      includeSubaccounts: includeSubaccounts,
-      pageSize: pageSize,
-      page: page,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  );
+Stream<
+        SdkPage<ListUsageRecordsTodayResponse,
+            ApiV2010AccountUsageUsageRecordUsageRecordToday>>
+    listUsageRecordsTodayPages(
+  ClientConfig config, {
+  required String accountSid,
+  String? category,
+  String? startDate,
+  String? endDate,
+  bool? includeSubaccounts,
+  int? pageSize,
+  int? page,
+  String? pageToken,
+  RequestOptions? requestOptions,
+}) async* {
+  var sdkResponse = await withRawResponse(() => listUsageRecordsToday(
+        config,
+        accountSid: accountSid,
+        category: category,
+        startDate: startDate,
+        endDate: endDate,
+        includeSubaccounts: includeSubaccounts,
+        pageSize: pageSize,
+        page: page,
+        pageToken: pageToken,
+        requestOptions: requestOptions,
+      ));
   while (true) {
     final sdkPage = sdkResponse.data;
     final sdkItems = sdkPage.usageRecords ?? [];
@@ -1241,7 +1230,8 @@ Stream<SdkPage<ListUsageRecordsTodayResponse, ApiV2010AccountUsageUsageRecordUsa
       sdkNextAddress(sdkResponse.url, sdkNextUrl),
       config: config,
       operationId: "listUsageRecordsToday",
-      fromJsonRaw: (value) => ListUsageRecordsTodayResponse.fromJson(value as Map<String, dynamic>),
+      fromJsonRaw: (value) =>
+          ListUsageRecordsTodayResponse.fromJson(value as Map<String, dynamic>),
       options: requestOptions,
     );
   }
@@ -1273,17 +1263,17 @@ Stream<SdkPage<ListUsageRecordsTodayResponse, ApiV2010AccountUsageUsageRecordUsa
 ///   50, and the maximum is 1000.
 /// [page] The page index. This value is simply for client state.
 /// [pageToken] The page token. This is provided by the API.
-Future<ListUsageRecordsYearlyResponse>
-    listUsageRecordsYearly(ClientConfig config,
-        {required String accountSid,
-        String? category,
-        String? startDate,
-        String? endDate,
-        bool? includeSubaccounts,
-        int? pageSize,
-        int? page,
-        String? pageToken,
-        RequestOptions? requestOptions}) async {
+Future<ListUsageRecordsYearlyResponse> listUsageRecordsYearly(
+    ClientConfig config,
+    {required String accountSid,
+    String? category,
+    String? startDate,
+    String? endDate,
+    bool? includeSubaccounts,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   if (startDate != null) {
@@ -1299,7 +1289,8 @@ Future<ListUsageRecordsYearlyResponse>
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListUsageRecordsYearlyResponse>('GET',
+  return (await sdkRequest<ListUsageRecordsYearlyResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Usage/Records'
               '/Yearly.json',
@@ -1314,7 +1305,8 @@ Future<ListUsageRecordsYearlyResponse>
             'PageToken': pageToken
           },
           operationId: 'listUsageRecordsYearly',
-          fromJsonRaw: (value) => ListUsageRecordsYearlyResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListUsageRecordsYearlyResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -1345,67 +1337,63 @@ Future<ListUsageRecordsYearlyResponse>
 ///   50, and the maximum is 1000.
 /// [page] The page index. This value is simply for client state.
 /// [pageToken] The page token. This is provided by the API.
-Stream<ApiV2010AccountUsageUsageRecordUsageRecordYearly> listUsageRecordsYearlyPaginated(
-  ClientConfig config,
-  {
-    required String accountSid,
-    String? category,
-    String? startDate,
-    String? endDate,
-    bool? includeSubaccounts,
-    int? pageSize,
-    int? page,
-    String? pageToken,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in listUsageRecordsYearlyPages(
-      config,
-      accountSid: accountSid,
-      category: category,
-      startDate: startDate,
-      endDate: endDate,
-      includeSubaccounts: includeSubaccounts,
-      pageSize: pageSize,
-      page: page,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  ) {
+Stream<ApiV2010AccountUsageUsageRecordUsageRecordYearly>
+    listUsageRecordsYearlyPaginated(
+  ClientConfig config, {
+  required String accountSid,
+  String? category,
+  String? startDate,
+  String? endDate,
+  bool? includeSubaccounts,
+  int? pageSize,
+  int? page,
+  String? pageToken,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in listUsageRecordsYearlyPages(
+    config,
+    accountSid: accountSid,
+    category: category,
+    startDate: startDate,
+    endDate: endDate,
+    includeSubaccounts: includeSubaccounts,
+    pageSize: pageSize,
+    page: page,
+    pageToken: pageToken,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listUsageRecordsYearlyPaginated], each with the answer it came in.
-Stream<SdkPage<ListUsageRecordsYearlyResponse, ApiV2010AccountUsageUsageRecordUsageRecordYearly>> listUsageRecordsYearlyPages(
-  ClientConfig config,
-  {
-    required String accountSid,
-    String? category,
-    String? startDate,
-    String? endDate,
-    bool? includeSubaccounts,
-    int? pageSize,
-    int? page,
-    String? pageToken,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  var sdkResponse = await withRawResponse(
-    () => listUsageRecordsYearly(
-      config,
-      accountSid: accountSid,
-      category: category,
-      startDate: startDate,
-      endDate: endDate,
-      includeSubaccounts: includeSubaccounts,
-      pageSize: pageSize,
-      page: page,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  );
+Stream<
+        SdkPage<ListUsageRecordsYearlyResponse,
+            ApiV2010AccountUsageUsageRecordUsageRecordYearly>>
+    listUsageRecordsYearlyPages(
+  ClientConfig config, {
+  required String accountSid,
+  String? category,
+  String? startDate,
+  String? endDate,
+  bool? includeSubaccounts,
+  int? pageSize,
+  int? page,
+  String? pageToken,
+  RequestOptions? requestOptions,
+}) async* {
+  var sdkResponse = await withRawResponse(() => listUsageRecordsYearly(
+        config,
+        accountSid: accountSid,
+        category: category,
+        startDate: startDate,
+        endDate: endDate,
+        includeSubaccounts: includeSubaccounts,
+        pageSize: pageSize,
+        page: page,
+        pageToken: pageToken,
+        requestOptions: requestOptions,
+      ));
   while (true) {
     final sdkPage = sdkResponse.data;
     final sdkItems = sdkPage.usageRecords ?? [];
@@ -1418,7 +1406,8 @@ Stream<SdkPage<ListUsageRecordsYearlyResponse, ApiV2010AccountUsageUsageRecordUs
       sdkNextAddress(sdkResponse.url, sdkNextUrl),
       config: config,
       operationId: "listUsageRecordsYearly",
-      fromJsonRaw: (value) => ListUsageRecordsYearlyResponse.fromJson(value as Map<String, dynamic>),
+      fromJsonRaw: (value) => ListUsageRecordsYearlyResponse.fromJson(
+          value as Map<String, dynamic>),
       options: requestOptions,
     );
   }
@@ -1450,17 +1439,17 @@ Stream<SdkPage<ListUsageRecordsYearlyResponse, ApiV2010AccountUsageUsageRecordUs
 ///   50, and the maximum is 1000.
 /// [page] The page index. This value is simply for client state.
 /// [pageToken] The page token. This is provided by the API.
-Future<ListUsageRecordsYesterdayResponse>
-    listUsageRecordsYesterday(ClientConfig config,
-        {required String accountSid,
-        String? category,
-        String? startDate,
-        String? endDate,
-        bool? includeSubaccounts,
-        int? pageSize,
-        int? page,
-        String? pageToken,
-        RequestOptions? requestOptions}) async {
+Future<ListUsageRecordsYesterdayResponse> listUsageRecordsYesterday(
+    ClientConfig config,
+    {required String accountSid,
+    String? category,
+    String? startDate,
+    String? endDate,
+    bool? includeSubaccounts,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions}) async {
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   if (startDate != null) {
@@ -1476,7 +1465,8 @@ Future<ListUsageRecordsYesterdayResponse>
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListUsageRecordsYesterdayResponse>('GET',
+  return (await sdkRequest<ListUsageRecordsYesterdayResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Usage/Records'
               '/Yesterday.json',
@@ -1491,7 +1481,8 @@ Future<ListUsageRecordsYesterdayResponse>
             'PageToken': pageToken
           },
           operationId: 'listUsageRecordsYesterday',
-          fromJsonRaw: (value) => ListUsageRecordsYesterdayResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListUsageRecordsYesterdayResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -1522,67 +1513,63 @@ Future<ListUsageRecordsYesterdayResponse>
 ///   50, and the maximum is 1000.
 /// [page] The page index. This value is simply for client state.
 /// [pageToken] The page token. This is provided by the API.
-Stream<ApiV2010AccountUsageUsageRecordUsageRecordYesterday> listUsageRecordsYesterdayPaginated(
-  ClientConfig config,
-  {
-    required String accountSid,
-    String? category,
-    String? startDate,
-    String? endDate,
-    bool? includeSubaccounts,
-    int? pageSize,
-    int? page,
-    String? pageToken,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in listUsageRecordsYesterdayPages(
-      config,
-      accountSid: accountSid,
-      category: category,
-      startDate: startDate,
-      endDate: endDate,
-      includeSubaccounts: includeSubaccounts,
-      pageSize: pageSize,
-      page: page,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  ) {
+Stream<ApiV2010AccountUsageUsageRecordUsageRecordYesterday>
+    listUsageRecordsYesterdayPaginated(
+  ClientConfig config, {
+  required String accountSid,
+  String? category,
+  String? startDate,
+  String? endDate,
+  bool? includeSubaccounts,
+  int? pageSize,
+  int? page,
+  String? pageToken,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in listUsageRecordsYesterdayPages(
+    config,
+    accountSid: accountSid,
+    category: category,
+    startDate: startDate,
+    endDate: endDate,
+    includeSubaccounts: includeSubaccounts,
+    pageSize: pageSize,
+    page: page,
+    pageToken: pageToken,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listUsageRecordsYesterdayPaginated], each with the answer it came in.
-Stream<SdkPage<ListUsageRecordsYesterdayResponse, ApiV2010AccountUsageUsageRecordUsageRecordYesterday>> listUsageRecordsYesterdayPages(
-  ClientConfig config,
-  {
-    required String accountSid,
-    String? category,
-    String? startDate,
-    String? endDate,
-    bool? includeSubaccounts,
-    int? pageSize,
-    int? page,
-    String? pageToken,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  var sdkResponse = await withRawResponse(
-    () => listUsageRecordsYesterday(
-      config,
-      accountSid: accountSid,
-      category: category,
-      startDate: startDate,
-      endDate: endDate,
-      includeSubaccounts: includeSubaccounts,
-      pageSize: pageSize,
-      page: page,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  );
+Stream<
+        SdkPage<ListUsageRecordsYesterdayResponse,
+            ApiV2010AccountUsageUsageRecordUsageRecordYesterday>>
+    listUsageRecordsYesterdayPages(
+  ClientConfig config, {
+  required String accountSid,
+  String? category,
+  String? startDate,
+  String? endDate,
+  bool? includeSubaccounts,
+  int? pageSize,
+  int? page,
+  String? pageToken,
+  RequestOptions? requestOptions,
+}) async* {
+  var sdkResponse = await withRawResponse(() => listUsageRecordsYesterday(
+        config,
+        accountSid: accountSid,
+        category: category,
+        startDate: startDate,
+        endDate: endDate,
+        includeSubaccounts: includeSubaccounts,
+        pageSize: pageSize,
+        page: page,
+        pageToken: pageToken,
+        requestOptions: requestOptions,
+      ));
   while (true) {
     final sdkPage = sdkResponse.data;
     final sdkItems = sdkPage.usageRecords ?? [];
@@ -1595,7 +1582,8 @@ Stream<SdkPage<ListUsageRecordsYesterdayResponse, ApiV2010AccountUsageUsageRecor
       sdkNextAddress(sdkResponse.url, sdkNextUrl),
       config: config,
       operationId: "listUsageRecordsYesterday",
-      fromJsonRaw: (value) => ListUsageRecordsYesterdayResponse.fromJson(value as Map<String, dynamic>),
+      fromJsonRaw: (value) => ListUsageRecordsYesterdayResponse.fromJson(
+          value as Map<String, dynamic>),
       options: requestOptions,
     );
   }

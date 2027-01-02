@@ -10,7 +10,8 @@ import 'output.dart';
 const List<DartCliCommand> api20100401ValidationRequestCommands = [
   DartCliCommand(
     name: 'create-validation-requests',
-    summary: 'Creates a caller ID validation request for an account by initiating a verification call to a phone number.',
+    summary:
+        'Creates a caller ID validation request for an account by initiating a verification call to a phone number.',
     flags: [
       DartCliFlag('--account-sid', required: true),
       DartCliFlag('--phone-number', required: true),
@@ -24,19 +25,20 @@ const List<DartCliCommand> api20100401ValidationRequestCommands = [
   ),
 ];
 
-Future<void> _runCreateValidationRequests(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.validationRequests.create(
-      accountSid: arguments.requiredText('--account-sid'),
-      phoneNumber: arguments.requiredText('--phone-number'),
-      friendlyName: arguments.optionalText('--friendly-name'),
-      callDelay: arguments.optionalInt('--call-delay'),
-      extension_: arguments.optionalText('--extension'),
-      statusCallback: arguments.optionalText('--status-callback'),
-      statusCallbackMethod: arguments.optionalJson(
-        '--status-callback-method',
-        (json) => CreateValidationRequestsRequestBodyStatusCallbackMethod.fromJson(json as String),
-      ),
-    )
-  );
+Future<void> _runCreateValidationRequests(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.validationRequests.create(
+    accountSid: arguments.requiredText('--account-sid'),
+    phoneNumber: arguments.requiredText('--phone-number'),
+    friendlyName: arguments.optionalText('--friendly-name'),
+    callDelay: arguments.optionalInt('--call-delay'),
+    extension_: arguments.optionalText('--extension'),
+    statusCallback: arguments.optionalText('--status-callback'),
+    statusCallbackMethod: arguments.optionalJson(
+      '--status-callback-method',
+      (json) =>
+          CreateValidationRequestsRequestBodyStatusCallbackMethod.fromJson(
+              json as String),
+    ),
+  ));
 }

@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_twilio/octridev_twilio.dart';
-import 'package:octridev_twilio/methods/validation_requests.dart' as validation_requests_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_twilio/methods/validation_requests.dart'
+    as validation_requests_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -19,7 +21,9 @@ void main() {
         callDelay: 100,
         extension_: 'extension',
         statusCallback: 'http://www.example.com',
-        statusCallbackMethod: CreateValidationRequestsRequestBodyStatusCallbackMethod.fromJson('GET'),
+        statusCallbackMethod:
+            CreateValidationRequestsRequestBodyStatusCallbackMethod.fromJson(
+                'GET'),
       );
       example.expectAnswer(actual);
     });

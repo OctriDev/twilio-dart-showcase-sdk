@@ -10,14 +10,15 @@ import 'output.dart';
 const List<DartCliCommand> api20100401TokenCommands = [
   DartCliCommand(
     name: 'create-tokens',
-    summary: 'Creates a token containing temporary credentials and ICE server details for an account.',
+    summary:
+        'Creates a token containing temporary credentials and ICE server details for an account.',
     flags: [DartCliFlag('--account-sid', required: true), DartCliFlag('--ttl')],
     run: _runCreateTokens,
   ),
 ];
 
 Future<void> _runCreateTokens(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.tokens.create(accountSid: arguments.requiredText('--account-sid'), ttl: arguments.optionalInt('--ttl'))
-  );
+  printAnswer(await client.tokens.create(
+      accountSid: arguments.requiredText('--account-sid'),
+      ttl: arguments.optionalInt('--ttl')));
 }

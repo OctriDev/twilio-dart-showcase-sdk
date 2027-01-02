@@ -10,8 +10,12 @@ import 'output.dart';
 const List<DartCliCommand> api20100401TriggerCommands = [
   DartCliCommand(
     name: 'fetch-usage-triggers',
-    summary: 'Retrieves a specific usage trigger for the account identified by `AccountSid`.',
-    flags: [DartCliFlag('--account-sid', required: true), DartCliFlag('--sid', required: true)],
+    summary:
+        'Retrieves a specific usage trigger for the account identified by `AccountSid`.',
+    flags: [
+      DartCliFlag('--account-sid', required: true),
+      DartCliFlag('--sid', required: true)
+    ],
     run: _runFetchUsageTriggers,
   ),
   DartCliCommand(
@@ -29,12 +33,16 @@ const List<DartCliCommand> api20100401TriggerCommands = [
   DartCliCommand(
     name: 'delete-usage-triggers',
     summary: 'Deletes a specific usage trigger from an account.',
-    flags: [DartCliFlag('--account-sid', required: true), DartCliFlag('--sid', required: true)],
+    flags: [
+      DartCliFlag('--account-sid', required: true),
+      DartCliFlag('--sid', required: true)
+    ],
     run: _runDeleteUsageTriggers,
   ),
   DartCliCommand(
     name: 'create-usage-triggers',
-    summary: 'Creates a usage trigger for an account to monitor a usage category and value.',
+    summary:
+        'Creates a usage trigger for an account to monitor a usage category and value.',
     flags: [
       DartCliFlag('--account-sid', required: true),
       DartCliFlag('--callback-url', required: true),
@@ -63,71 +71,72 @@ const List<DartCliCommand> api20100401TriggerCommands = [
   ),
 ];
 
-Future<void> _runFetchUsageTriggers(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.usageTriggers.fetch(
-      accountSid: arguments.requiredText('--account-sid'),
-      sid: arguments.requiredText('--sid'),
-    )
-  );
+Future<void> _runFetchUsageTriggers(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.usageTriggers.fetch(
+    accountSid: arguments.requiredText('--account-sid'),
+    sid: arguments.requiredText('--sid'),
+  ));
 }
 
-Future<void> _runUpdateUsageTriggers(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.usageTriggers.update(
-      accountSid: arguments.requiredText('--account-sid'),
-      sid: arguments.requiredText('--sid'),
-      callbackMethod: arguments.optionalJson(
-        '--callback-method',
-        (json) => UpdateUsageTriggersRequestBodyCallbackMethod.fromJson(json as String),
-      ),
-      callbackUrl: arguments.optionalText('--callback-url'),
-      friendlyName: arguments.optionalText('--friendly-name'),
-    )
-  );
+Future<void> _runUpdateUsageTriggers(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.usageTriggers.update(
+    accountSid: arguments.requiredText('--account-sid'),
+    sid: arguments.requiredText('--sid'),
+    callbackMethod: arguments.optionalJson(
+      '--callback-method',
+      (json) =>
+          UpdateUsageTriggersRequestBodyCallbackMethod.fromJson(json as String),
+    ),
+    callbackUrl: arguments.optionalText('--callback-url'),
+    friendlyName: arguments.optionalText('--friendly-name'),
+  ));
 }
 
-Future<void> _runDeleteUsageTriggers(DartCliArguments arguments, Twilio client) async {
+Future<void> _runDeleteUsageTriggers(
+    DartCliArguments arguments, Twilio client) async {
   await client.usageTriggers.delete(
     accountSid: arguments.requiredText('--account-sid'),
     sid: arguments.requiredText('--sid'),
   );
 }
 
-Future<void> _runCreateUsageTriggers(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.usageTriggers.create(
-      accountSid: arguments.requiredText('--account-sid'),
-      callbackUrl: arguments.requiredText('--callback-url'),
-      triggerValue: arguments.requiredText('--trigger-value'),
-      usageCategory: arguments.requiredText('--usage-category'),
-      callbackMethod: arguments.optionalJson(
-        '--callback-method',
-        (json) => CreateUsageTriggersRequestBodyCallbackMethod.fromJson(json as String),
-      ),
-      friendlyName: arguments.optionalText('--friendly-name'),
-      recurring: arguments.optionalJson('--recurring', (json) => UsageTriggerEnumRecurring.fromJson(json as String)),
-      triggerBy: arguments.optionalJson(
-        '--trigger-by',
-        (json) => UsageTriggerEnumTriggerField.fromJson(json as String),
-      ),
-    )
-  );
+Future<void> _runCreateUsageTriggers(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.usageTriggers.create(
+    accountSid: arguments.requiredText('--account-sid'),
+    callbackUrl: arguments.requiredText('--callback-url'),
+    triggerValue: arguments.requiredText('--trigger-value'),
+    usageCategory: arguments.requiredText('--usage-category'),
+    callbackMethod: arguments.optionalJson(
+      '--callback-method',
+      (json) =>
+          CreateUsageTriggersRequestBodyCallbackMethod.fromJson(json as String),
+    ),
+    friendlyName: arguments.optionalText('--friendly-name'),
+    recurring: arguments.optionalJson('--recurring',
+        (json) => UsageTriggerEnumRecurring.fromJson(json as String)),
+    triggerBy: arguments.optionalJson(
+      '--trigger-by',
+      (json) => UsageTriggerEnumTriggerField.fromJson(json as String),
+    ),
+  ));
 }
 
-Future<void> _runListUsageTriggers(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.usageTriggers.list(
-      accountSid: arguments.requiredText('--account-sid'),
-      recurring: arguments.optionalJson('--recurring', (json) => UsageTriggerEnumRecurring.fromJson(json as String)),
-      triggerBy: arguments.optionalJson(
-        '--trigger-by',
-        (json) => UsageTriggerEnumTriggerField.fromJson(json as String),
-      ),
-      usageCategory: arguments.optionalText('--usage-category'),
-      pageSize: arguments.optionalInt('--page-size'),
-      page: arguments.optionalInt('--page'),
-      pageToken: arguments.optionalText('--page-token'),
-    )
-  );
+Future<void> _runListUsageTriggers(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.usageTriggers.list(
+    accountSid: arguments.requiredText('--account-sid'),
+    recurring: arguments.optionalJson('--recurring',
+        (json) => UsageTriggerEnumRecurring.fromJson(json as String)),
+    triggerBy: arguments.optionalJson(
+      '--trigger-by',
+      (json) => UsageTriggerEnumTriggerField.fromJson(json as String),
+    ),
+    usageCategory: arguments.optionalText('--usage-category'),
+    pageSize: arguments.optionalInt('--page-size'),
+    page: arguments.optionalInt('--page'),
+    pageToken: arguments.optionalText('--page-token'),
+  ));
 }

@@ -9,6 +9,7 @@ class SipIpAccessControlListsNamespace {
   SipIpAccessControlListsNamespace(ClientConfig config) : _config = config {
     ipAddresses = SipIpAccessControlListsIpAddressesNamespace(config);
   }
+
   /// Lists IP access control lists belonging to an account. Use the page parameters to control which results you
   /// retrieve and how many lists appear in each page.
   ///
@@ -54,11 +55,10 @@ class SipIpAccessControlListsNamespace {
   /// includes its generated SID and resource URI.
   ///
   /// Create a new IpAccessControlList resource
-  Future<ApiV2010AccountSipSipIpAccessControlList>
-      create(
-          {required String accountSid,
-          required String friendlyName,
-          RequestOptions? requestOptions}) async {
+  Future<ApiV2010AccountSipSipIpAccessControlList> create(
+      {required String accountSid,
+      required String friendlyName,
+      RequestOptions? requestOptions}) async {
     return ip_access_control_lists_methods.createSipIpAccessControlLists(
       _config,
       accountSid: accountSid,
@@ -88,12 +88,11 @@ class SipIpAccessControlListsNamespace {
   /// resource to update.
   ///
   /// Rename an IpAccessControlList
-  Future<ApiV2010AccountSipSipIpAccessControlList>
-      update(
-          {required String accountSid,
-          required String sid,
-          required String friendlyName,
-          RequestOptions? requestOptions}) async {
+  Future<ApiV2010AccountSipSipIpAccessControlList> update(
+      {required String accountSid,
+      required String sid,
+      required String friendlyName,
+      RequestOptions? requestOptions}) async {
     return ip_access_control_lists_methods.updateSipIpAccessControlLists(
       _config,
       accountSid: accountSid,
@@ -115,5 +114,4 @@ class SipIpAccessControlListsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

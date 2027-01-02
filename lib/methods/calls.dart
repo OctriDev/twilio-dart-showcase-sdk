@@ -165,7 +165,8 @@ Future<ApiV2010AccountCall> createCalls(ClientConfig config,
     bool? record,
     String? recordingChannels,
     String? recordingStatusCallback,
-    CreateCallsRequestBodyRecordingStatusCallbackMethod? recordingStatusCallbackMethod,
+    CreateCallsRequestBodyRecordingStatusCallbackMethod?
+        recordingStatusCallbackMethod,
     String? recordingConfigurationId,
     String? sipAuthUsername,
     String? sipAuthPassword,
@@ -179,7 +180,8 @@ Future<ApiV2010AccountCall> createCalls(ClientConfig config,
     int? machineDetectionSilenceTimeout,
     String? asyncAmd,
     String? asyncAmdStatusCallback,
-    CreateCallsRequestBodyAsyncAmdStatusCallbackMethod? asyncAmdStatusCallbackMethod,
+    CreateCallsRequestBodyAsyncAmdStatusCallbackMethod?
+        asyncAmdStatusCallbackMethod,
     String? passports,
     String? byoc,
     String? callReason,
@@ -214,10 +216,12 @@ Future<ApiV2010AccountCall> createCalls(ClientConfig config,
   }
   if (applicationSid != null) {
     validateLength('ApplicationSid', applicationSid, min: 34, max: 34);
-    sdkValidatePattern('ApplicationSid', applicationSid, '^AP[0-9a-fA-F]{32}\$');
+    sdkValidatePattern(
+        'ApplicationSid', applicationSid, '^AP[0-9a-fA-F]{32}\$');
   }
 
-  return (await sdkRequest<ApiV2010AccountCall>('POST',
+  return (await sdkRequest<ApiV2010AccountCall>(
+          'POST',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Calls.json',
           config: config,
@@ -234,22 +238,31 @@ Future<ApiV2010AccountCall> createCalls(ClientConfig config,
             'Timeout': SdkUtils.optional(timeout),
             'Record': SdkUtils.optional(record),
             'RecordingChannels': SdkUtils.optional(recordingChannels),
-            'RecordingStatusCallback': SdkUtils.optional(recordingStatusCallback),
-            'RecordingStatusCallbackMethod': SdkUtils.optional(recordingStatusCallbackMethod),
-            'RecordingConfigurationId': SdkUtils.optional(recordingConfigurationId),
+            'RecordingStatusCallback':
+                SdkUtils.optional(recordingStatusCallback),
+            'RecordingStatusCallbackMethod':
+                SdkUtils.optional(recordingStatusCallbackMethod),
+            'RecordingConfigurationId':
+                SdkUtils.optional(recordingConfigurationId),
             'SipAuthUsername': SdkUtils.optional(sipAuthUsername),
             'SipAuthPassword': SdkUtils.optional(sipAuthPassword),
             'MachineDetection': SdkUtils.optional(machineDetection),
-            'MachineDetectionTimeout': SdkUtils.optional(machineDetectionTimeout),
-            'RecordingStatusCallbackEvent': SdkUtils.optional(recordingStatusCallbackEvent),
+            'MachineDetectionTimeout':
+                SdkUtils.optional(machineDetectionTimeout),
+            'RecordingStatusCallbackEvent':
+                SdkUtils.optional(recordingStatusCallbackEvent),
             'Trim': SdkUtils.optional(trim),
             'CallerId': SdkUtils.optional(callerId),
-            'MachineDetectionSpeechThreshold': SdkUtils.optional(machineDetectionSpeechThreshold),
-            'MachineDetectionSpeechEndThreshold': SdkUtils.optional(machineDetectionSpeechEndThreshold),
-            'MachineDetectionSilenceTimeout': SdkUtils.optional(machineDetectionSilenceTimeout),
+            'MachineDetectionSpeechThreshold':
+                SdkUtils.optional(machineDetectionSpeechThreshold),
+            'MachineDetectionSpeechEndThreshold':
+                SdkUtils.optional(machineDetectionSpeechEndThreshold),
+            'MachineDetectionSilenceTimeout':
+                SdkUtils.optional(machineDetectionSilenceTimeout),
             'AsyncAmd': SdkUtils.optional(asyncAmd),
             'AsyncAmdStatusCallback': SdkUtils.optional(asyncAmdStatusCallback),
-            'AsyncAmdStatusCallbackMethod': SdkUtils.optional(asyncAmdStatusCallbackMethod),
+            'AsyncAmdStatusCallbackMethod':
+                SdkUtils.optional(asyncAmdStatusCallbackMethod),
             'Passports': SdkUtils.optional(passports),
             'Byoc': SdkUtils.optional(byoc),
             'CallReason': SdkUtils.optional(callReason),
@@ -263,7 +276,8 @@ Future<ApiV2010AccountCall> createCalls(ClientConfig config,
           },
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'createCalls',
-          fromJsonRaw: (value) => ApiV2010AccountCall.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountCall.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -352,7 +366,8 @@ Future<ListCallsResponse> listCalls(ClientConfig config,
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListCallsResponse>('GET',
+  return (await sdkRequest<ListCallsResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Calls.json',
           config: config,
@@ -372,7 +387,8 @@ Future<ListCallsResponse> listCalls(ClientConfig config,
             'PageToken': pageToken
           },
           operationId: 'listCalls',
-          fromJsonRaw: (value) => ListCallsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListCallsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -415,90 +431,82 @@ Future<ListCallsResponse> listCalls(ClientConfig config,
 /// [page] The page index. This value is simply for client state.
 /// [pageToken] The page token. This is provided by the API.
 Stream<ApiV2010AccountCall> listCallsPaginated(
-  ClientConfig config,
-  {
-    required String accountSid,
-    String? to,
-    String? from,
-    String? parentCallSid,
-    CallEnumStatus? status,
-    String? startTime,
-    String? startTime_,
-    String? startTime_2,
-    String? endTime,
-    String? endTime_,
-    String? endTime_2,
-    int? pageSize,
-    int? page,
-    String? pageToken,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in listCallsPages(
-      config,
-      accountSid: accountSid,
-      to: to,
-      from: from,
-      parentCallSid: parentCallSid,
-      status: status,
-      startTime: startTime,
-      startTime_: startTime_,
-      startTime_2: startTime_2,
-      endTime: endTime,
-      endTime_: endTime_,
-      endTime_2: endTime_2,
-      pageSize: pageSize,
-      page: page,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  required String accountSid,
+  String? to,
+  String? from,
+  String? parentCallSid,
+  CallEnumStatus? status,
+  String? startTime,
+  String? startTime_,
+  String? startTime_2,
+  String? endTime,
+  String? endTime_,
+  String? endTime_2,
+  int? pageSize,
+  int? page,
+  String? pageToken,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in listCallsPages(
+    config,
+    accountSid: accountSid,
+    to: to,
+    from: from,
+    parentCallSid: parentCallSid,
+    status: status,
+    startTime: startTime,
+    startTime_: startTime_,
+    startTime_2: startTime_2,
+    endTime: endTime,
+    endTime_: endTime_,
+    endTime_2: endTime_2,
+    pageSize: pageSize,
+    page: page,
+    pageToken: pageToken,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listCallsPaginated], each with the answer it came in.
 Stream<SdkPage<ListCallsResponse, ApiV2010AccountCall>> listCallsPages(
-  ClientConfig config,
-  {
-    required String accountSid,
-    String? to,
-    String? from,
-    String? parentCallSid,
-    CallEnumStatus? status,
-    String? startTime,
-    String? startTime_,
-    String? startTime_2,
-    String? endTime,
-    String? endTime_,
-    String? endTime_2,
-    int? pageSize,
-    int? page,
-    String? pageToken,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  var sdkResponse = await withRawResponse(
-    () => listCalls(
-      config,
-      accountSid: accountSid,
-      to: to,
-      from: from,
-      parentCallSid: parentCallSid,
-      status: status,
-      startTime: startTime,
-      startTime_: startTime_,
-      startTime_2: startTime_2,
-      endTime: endTime,
-      endTime_: endTime_,
-      endTime_2: endTime_2,
-      pageSize: pageSize,
-      page: page,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  );
+  ClientConfig config, {
+  required String accountSid,
+  String? to,
+  String? from,
+  String? parentCallSid,
+  CallEnumStatus? status,
+  String? startTime,
+  String? startTime_,
+  String? startTime_2,
+  String? endTime,
+  String? endTime_,
+  String? endTime_2,
+  int? pageSize,
+  int? page,
+  String? pageToken,
+  RequestOptions? requestOptions,
+}) async* {
+  var sdkResponse = await withRawResponse(() => listCalls(
+        config,
+        accountSid: accountSid,
+        to: to,
+        from: from,
+        parentCallSid: parentCallSid,
+        status: status,
+        startTime: startTime,
+        startTime_: startTime_,
+        startTime_2: startTime_2,
+        endTime: endTime,
+        endTime_: endTime_,
+        endTime_2: endTime_2,
+        pageSize: pageSize,
+        page: page,
+        pageToken: pageToken,
+        requestOptions: requestOptions,
+      ));
   while (true) {
     final sdkPage = sdkResponse.data;
     final sdkItems = sdkPage.calls ?? [];
@@ -511,7 +519,8 @@ Stream<SdkPage<ListCallsResponse, ApiV2010AccountCall>> listCallsPages(
       sdkNextAddress(sdkResponse.url, sdkNextUrl),
       config: config,
       operationId: "listCalls",
-      fromJsonRaw: (value) => ListCallsResponse.fromJson(value as Map<String, dynamic>),
+      fromJsonRaw: (value) =>
+          ListCallsResponse.fromJson(value as Map<String, dynamic>),
       options: requestOptions,
     );
   }
@@ -534,7 +543,8 @@ Future<void> deleteCalls(ClientConfig config,
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^CA[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Calls'
               '/${SdkUtils.pathSegment('Sid', sid)}.json',
@@ -563,13 +573,15 @@ Future<ApiV2010AccountCall> fetchCalls(ClientConfig config,
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^CA[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountCall>('GET',
+  return (await sdkRequest<ApiV2010AccountCall>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Calls'
               '/${SdkUtils.pathSegment('Sid', sid)}.json',
           config: config,
           operationId: 'fetchCalls',
-          fromJsonRaw: (value) => ApiV2010AccountCall.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountCall.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -638,7 +650,8 @@ Future<ApiV2010AccountCall> updateCalls(ClientConfig config,
     sdkValidateUri('StatusCallback', statusCallback);
   }
 
-  return (await sdkRequest<ApiV2010AccountCall>('POST',
+  return (await sdkRequest<ApiV2010AccountCall>(
+          'POST',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Calls'
               '/${SdkUtils.pathSegment('Sid', sid)}.json',
@@ -656,7 +669,8 @@ Future<ApiV2010AccountCall> updateCalls(ClientConfig config,
           },
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'updateCalls',
-          fromJsonRaw: (value) => ApiV2010AccountCall.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountCall.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }

@@ -29,7 +29,9 @@ Future<ApiV2010AccountSipSipDomainSipIpAccessControlListMapping>
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^AL[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountSipSipDomainSipIpAccessControlListMapping>('GET',
+  return (await sdkRequest<
+              ApiV2010AccountSipSipDomainSipIpAccessControlListMapping>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/SIP/Domains'
               '/${SdkUtils.pathSegment('DomainSid', domainSid)}'
@@ -37,7 +39,9 @@ Future<ApiV2010AccountSipSipDomainSipIpAccessControlListMapping>
               '/${SdkUtils.pathSegment('Sid', sid)}.json',
           config: config,
           operationId: 'fetchSipDomainsIpAccessControlListMappings',
-          fromJsonRaw: (value) => ApiV2010AccountSipSipDomainSipIpAccessControlListMapping.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountSipSipDomainSipIpAccessControlListMapping.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -63,7 +67,8 @@ Future<void> deleteSipDomainsIpAccessControlListMappings(ClientConfig config,
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^AL[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/SIP/Domains'
               '/${SdkUtils.pathSegment('DomainSid', domainSid)}'
@@ -96,10 +101,14 @@ Future<ApiV2010AccountSipSipDomainSipIpAccessControlListMapping>
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
   validateLength('DomainSid', domainSid, min: 34, max: 34);
   sdkValidatePattern('DomainSid', domainSid, '^SD[0-9a-fA-F]{32}\$');
-  validateLength('IpAccessControlListSid', ipAccessControlListSid, min: 34, max: 34);
-  sdkValidatePattern('IpAccessControlListSid', ipAccessControlListSid, '^AL[0-9a-fA-F]{32}\$');
+  validateLength('IpAccessControlListSid', ipAccessControlListSid,
+      min: 34, max: 34);
+  sdkValidatePattern(
+      'IpAccessControlListSid', ipAccessControlListSid, '^AL[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountSipSipDomainSipIpAccessControlListMapping>('POST',
+  return (await sdkRequest<
+              ApiV2010AccountSipSipDomainSipIpAccessControlListMapping>(
+          'POST',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/SIP/Domains'
               '/${SdkUtils.pathSegment('DomainSid', domainSid)}'
@@ -108,7 +117,9 @@ Future<ApiV2010AccountSipSipDomainSipIpAccessControlListMapping>
           body: {'IpAccessControlListSid': ipAccessControlListSid},
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'createSipDomainsIpAccessControlListMappings',
-          fromJsonRaw: (value) => ApiV2010AccountSipSipDomainSipIpAccessControlListMapping.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountSipSipDomainSipIpAccessControlListMapping.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -144,7 +155,8 @@ Future<ListSipDomainsIpAccessControlListMappingsResponse>
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListSipDomainsIpAccessControlListMappingsResponse>('GET',
+  return (await sdkRequest<ListSipDomainsIpAccessControlListMappingsResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/SIP/Domains'
               '/${SdkUtils.pathSegment('DomainSid', domainSid)}'
@@ -152,7 +164,9 @@ Future<ListSipDomainsIpAccessControlListMappingsResponse>
           config: config,
           query: {'PageSize': pageSize, 'Page': page, 'PageToken': pageToken},
           operationId: 'listSipDomainsIpAccessControlListMappings',
-          fromJsonRaw: (value) => ListSipDomainsIpAccessControlListMappingsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListSipDomainsIpAccessControlListMappingsResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -169,55 +183,52 @@ Future<ListSipDomainsIpAccessControlListMappingsResponse>
 ///   50, and the maximum is 1000.
 /// [page] The page index. This value is simply for client state.
 /// [pageToken] The page token. This is provided by the API.
-Stream<ApiV2010AccountSipSipDomainSipIpAccessControlListMapping> listSipDomainsIpAccessControlListMappingsPaginated(
-  ClientConfig config,
-  {
-    required String accountSid,
-    required String domainSid,
-    int? pageSize,
-    int? page,
-    String? pageToken,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in listSipDomainsIpAccessControlListMappingsPages(
-      config,
-      accountSid: accountSid,
-      domainSid: domainSid,
-      pageSize: pageSize,
-      page: page,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  ) {
+Stream<ApiV2010AccountSipSipDomainSipIpAccessControlListMapping>
+    listSipDomainsIpAccessControlListMappingsPaginated(
+  ClientConfig config, {
+  required String accountSid,
+  required String domainSid,
+  int? pageSize,
+  int? page,
+  String? pageToken,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in listSipDomainsIpAccessControlListMappingsPages(
+    config,
+    accountSid: accountSid,
+    domainSid: domainSid,
+    pageSize: pageSize,
+    page: page,
+    pageToken: pageToken,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listSipDomainsIpAccessControlListMappingsPaginated], each with the answer it came in.
-Stream<SdkPage<ListSipDomainsIpAccessControlListMappingsResponse, ApiV2010AccountSipSipDomainSipIpAccessControlListMapping>> listSipDomainsIpAccessControlListMappingsPages(
-  ClientConfig config,
-  {
-    required String accountSid,
-    required String domainSid,
-    int? pageSize,
-    int? page,
-    String? pageToken,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  var sdkResponse = await withRawResponse(
-    () => listSipDomainsIpAccessControlListMappings(
-      config,
-      accountSid: accountSid,
-      domainSid: domainSid,
-      pageSize: pageSize,
-      page: page,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  );
+Stream<
+        SdkPage<ListSipDomainsIpAccessControlListMappingsResponse,
+            ApiV2010AccountSipSipDomainSipIpAccessControlListMapping>>
+    listSipDomainsIpAccessControlListMappingsPages(
+  ClientConfig config, {
+  required String accountSid,
+  required String domainSid,
+  int? pageSize,
+  int? page,
+  String? pageToken,
+  RequestOptions? requestOptions,
+}) async* {
+  var sdkResponse =
+      await withRawResponse(() => listSipDomainsIpAccessControlListMappings(
+            config,
+            accountSid: accountSid,
+            domainSid: domainSid,
+            pageSize: pageSize,
+            page: page,
+            pageToken: pageToken,
+            requestOptions: requestOptions,
+          ));
   while (true) {
     final sdkPage = sdkResponse.data;
     final sdkItems = sdkPage.ipAccessControlListMappings ?? [];
@@ -225,12 +236,15 @@ Stream<SdkPage<ListSipDomainsIpAccessControlListMappingsResponse, ApiV2010Accoun
     final sdkHasMore = sdkNextUrl != null && sdkNextUrl.isNotEmpty;
     yield SdkPage(data: sdkPage, items: sdkItems, hasMore: sdkHasMore);
     if (!sdkHasMore) return;
-    sdkResponse = await sdkRequest<ListSipDomainsIpAccessControlListMappingsResponse>(
+    sdkResponse =
+        await sdkRequest<ListSipDomainsIpAccessControlListMappingsResponse>(
       'GET',
       sdkNextAddress(sdkResponse.url, sdkNextUrl),
       config: config,
       operationId: "listSipDomainsIpAccessControlListMappings",
-      fromJsonRaw: (value) => ListSipDomainsIpAccessControlListMappingsResponse.fromJson(value as Map<String, dynamic>),
+      fromJsonRaw: (value) =>
+          ListSipDomainsIpAccessControlListMappingsResponse.fromJson(
+              value as Map<String, dynamic>),
       options: requestOptions,
     );
   }

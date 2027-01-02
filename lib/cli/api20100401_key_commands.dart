@@ -11,7 +11,10 @@ const List<DartCliCommand> api20100401KeyCommands = [
   DartCliCommand(
     name: 'fetch-keys',
     summary: 'Retrieves a Key resource from an account.',
-    flags: [DartCliFlag('--account-sid', required: true), DartCliFlag('--sid', required: true)],
+    flags: [
+      DartCliFlag('--account-sid', required: true),
+      DartCliFlag('--sid', required: true)
+    ],
     run: _runFetchKeys,
   ),
   DartCliCommand(
@@ -26,8 +29,12 @@ const List<DartCliCommand> api20100401KeyCommands = [
   ),
   DartCliCommand(
     name: 'delete-keys',
-    summary: 'Deletes a specific API Key from an account. Supply the account SID and the SID of the key you want to remove.',
-    flags: [DartCliFlag('--account-sid', required: true), DartCliFlag('--sid', required: true)],
+    summary:
+        'Deletes a specific API Key from an account. Supply the account SID and the SID of the key you want to remove.',
+    flags: [
+      DartCliFlag('--account-sid', required: true),
+      DartCliFlag('--sid', required: true)
+    ],
     run: _runDeleteKeys,
   ),
   DartCliCommand(
@@ -44,32 +51,30 @@ const List<DartCliCommand> api20100401KeyCommands = [
 ];
 
 Future<void> _runFetchKeys(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.keys.fetch(accountSid: arguments.requiredText('--account-sid'), sid: arguments.requiredText('--sid'))
-  );
+  printAnswer(await client.keys.fetch(
+      accountSid: arguments.requiredText('--account-sid'),
+      sid: arguments.requiredText('--sid')));
 }
 
 Future<void> _runUpdateKeys(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.keys.update(
-      accountSid: arguments.requiredText('--account-sid'),
-      sid: arguments.requiredText('--sid'),
-      friendlyName: arguments.optionalText('--friendly-name'),
-    )
-  );
+  printAnswer(await client.keys.update(
+    accountSid: arguments.requiredText('--account-sid'),
+    sid: arguments.requiredText('--sid'),
+    friendlyName: arguments.optionalText('--friendly-name'),
+  ));
 }
 
 Future<void> _runDeleteKeys(DartCliArguments arguments, Twilio client) async {
-  await client.keys.delete(accountSid: arguments.requiredText('--account-sid'), sid: arguments.requiredText('--sid'));
+  await client.keys.delete(
+      accountSid: arguments.requiredText('--account-sid'),
+      sid: arguments.requiredText('--sid'));
 }
 
 Future<void> _runListKeys(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.keys.list(
-      accountSid: arguments.requiredText('--account-sid'),
-      pageSize: arguments.optionalInt('--page-size'),
-      page: arguments.optionalInt('--page'),
-      pageToken: arguments.optionalText('--page-token'),
-    )
-  );
+  printAnswer(await client.keys.list(
+    accountSid: arguments.requiredText('--account-sid'),
+    pageSize: arguments.optionalInt('--page-size'),
+    page: arguments.optionalInt('--page'),
+    pageToken: arguments.optionalText('--page-token'),
+  ));
 }

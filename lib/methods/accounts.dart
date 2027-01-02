@@ -18,7 +18,8 @@ Future<ApiV2010Account> createAccounts(ClientConfig config,
           body: {'FriendlyName': SdkUtils.optional(friendlyName)},
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'createAccounts',
-          fromJsonRaw: (value) => ApiV2010Account.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010Account.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -61,7 +62,8 @@ Future<ListAccountsResponse> listAccounts(ClientConfig config,
             'PageToken': pageToken
           },
           operationId: 'listAccounts',
-          fromJsonRaw: (value) => ListAccountsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListAccountsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -80,54 +82,46 @@ Future<ListAccountsResponse> listAccounts(ClientConfig config,
 /// [page] The page index. This value is simply for client state.
 /// [pageToken] The page token. This is provided by the API.
 Stream<ApiV2010Account> listAccountsPaginated(
-  ClientConfig config,
-  {
-    String? friendlyName,
-    AccountEnumStatus? status,
-    int? pageSize,
-    int? page,
-    String? pageToken,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in listAccountsPages(
-      config,
-      friendlyName: friendlyName,
-      status: status,
-      pageSize: pageSize,
-      page: page,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  String? friendlyName,
+  AccountEnumStatus? status,
+  int? pageSize,
+  int? page,
+  String? pageToken,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in listAccountsPages(
+    config,
+    friendlyName: friendlyName,
+    status: status,
+    pageSize: pageSize,
+    page: page,
+    pageToken: pageToken,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listAccountsPaginated], each with the answer it came in.
 Stream<SdkPage<ListAccountsResponse, ApiV2010Account>> listAccountsPages(
-  ClientConfig config,
-  {
-    String? friendlyName,
-    AccountEnumStatus? status,
-    int? pageSize,
-    int? page,
-    String? pageToken,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  var sdkResponse = await withRawResponse(
-    () => listAccounts(
-      config,
-      friendlyName: friendlyName,
-      status: status,
-      pageSize: pageSize,
-      page: page,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  );
+  ClientConfig config, {
+  String? friendlyName,
+  AccountEnumStatus? status,
+  int? pageSize,
+  int? page,
+  String? pageToken,
+  RequestOptions? requestOptions,
+}) async* {
+  var sdkResponse = await withRawResponse(() => listAccounts(
+        config,
+        friendlyName: friendlyName,
+        status: status,
+        pageSize: pageSize,
+        page: page,
+        pageToken: pageToken,
+        requestOptions: requestOptions,
+      ));
   while (true) {
     final sdkPage = sdkResponse.data;
     final sdkItems = sdkPage.accounts ?? [];
@@ -140,7 +134,8 @@ Stream<SdkPage<ListAccountsResponse, ApiV2010Account>> listAccountsPages(
       sdkNextAddress(sdkResponse.url, sdkNextUrl),
       config: config,
       operationId: "listAccounts",
-      fromJsonRaw: (value) => ListAccountsResponse.fromJson(value as Map<String, dynamic>),
+      fromJsonRaw: (value) =>
+          ListAccountsResponse.fromJson(value as Map<String, dynamic>),
       options: requestOptions,
     );
   }
@@ -161,7 +156,8 @@ Future<ApiV2010Account> fetchAccounts(ClientConfig config,
           '/2010-04-01/Accounts/${SdkUtils.pathSegment('Sid', sid)}.json',
           config: config,
           operationId: 'fetchAccounts',
-          fromJsonRaw: (value) => ApiV2010Account.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010Account.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -192,8 +188,12 @@ Future<ApiV2010Account> updateAccounts(ClientConfig config,
           },
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'updateAccounts',
-          fromJsonRaw: (value) => ApiV2010Account.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010Account.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'409': (value) => UpdateAccountsConflictError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '409': (value) => UpdateAccountsConflictError.fromJson(
+                value as Map<String, dynamic>)
+          }))
       .data;
 }

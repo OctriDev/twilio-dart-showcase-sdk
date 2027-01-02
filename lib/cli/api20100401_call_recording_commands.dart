@@ -39,7 +39,8 @@ const List<DartCliCommand> api20100401CallRecordingCommands = [
   ),
   DartCliCommand(
     name: 'update-calls-recordings',
-    summary: 'Updates the status or pause behavior of a recording associated with a call.',
+    summary:
+        'Updates the status or pause behavior of a recording associated with a call.',
     flags: [
       DartCliFlag('--account-sid', required: true),
       DartCliFlag('--call-sid', required: true),
@@ -61,7 +62,8 @@ const List<DartCliCommand> api20100401CallRecordingCommands = [
   ),
   DartCliCommand(
     name: 'delete-calls-recordings',
-    summary: 'Deletes a recording associated with a specific call from the account.',
+    summary:
+        'Deletes a recording associated with a specific call from the account.',
     flags: [
       DartCliFlag('--account-sid', required: true),
       DartCliFlag('--call-sid', required: true),
@@ -71,66 +73,67 @@ const List<DartCliCommand> api20100401CallRecordingCommands = [
   ),
 ];
 
-Future<void> _runCreateCallsRecordings(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.calls.recordings.create(
-      accountSid: arguments.requiredText('--account-sid'),
-      callSid: arguments.requiredText('--call-sid'),
-      recordingStatusCallbackEvent: arguments.optionalList(
-        '--recording-status-callback-event',
-        (json) => json as String,
-      ),
-      recordingStatusCallback: arguments.optionalText('--recording-status-callback'),
-      recordingStatusCallbackMethod: arguments.optionalJson(
-        '--recording-status-callback-method',
-        (json) => CreateCallsRecordingsRequestBodyRecordingStatusCallbackMethod.fromJson(json as String),
-      ),
-      trim: arguments.optionalText('--trim'),
-      recordingChannels: arguments.optionalText('--recording-channels'),
-      recordingTrack: arguments.optionalText('--recording-track'),
-      recordingConfigurationId: arguments.optionalText('--recording-configuration-id'),
-    )
-  );
+Future<void> _runCreateCallsRecordings(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.calls.recordings.create(
+    accountSid: arguments.requiredText('--account-sid'),
+    callSid: arguments.requiredText('--call-sid'),
+    recordingStatusCallbackEvent: arguments.optionalList(
+      '--recording-status-callback-event',
+      (json) => json as String,
+    ),
+    recordingStatusCallback:
+        arguments.optionalText('--recording-status-callback'),
+    recordingStatusCallbackMethod: arguments.optionalJson(
+      '--recording-status-callback-method',
+      (json) => CreateCallsRecordingsRequestBodyRecordingStatusCallbackMethod
+          .fromJson(json as String),
+    ),
+    trim: arguments.optionalText('--trim'),
+    recordingChannels: arguments.optionalText('--recording-channels'),
+    recordingTrack: arguments.optionalText('--recording-track'),
+    recordingConfigurationId:
+        arguments.optionalText('--recording-configuration-id'),
+  ));
 }
 
-Future<void> _runListCallsRecordings(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.calls.recordings.list(
-      accountSid: arguments.requiredText('--account-sid'),
-      callSid: arguments.requiredText('--call-sid'),
-      dateCreated: arguments.optionalText('--date-created'),
-      dateCreated_: arguments.optionalText('--date-created'),
-      dateCreated_2: arguments.optionalText('--date-created'),
-      pageSize: arguments.optionalInt('--page-size'),
-      page: arguments.optionalInt('--page'),
-      pageToken: arguments.optionalText('--page-token'),
-    )
-  );
+Future<void> _runListCallsRecordings(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.calls.recordings.list(
+    accountSid: arguments.requiredText('--account-sid'),
+    callSid: arguments.requiredText('--call-sid'),
+    dateCreated: arguments.optionalText('--date-created'),
+    dateCreated_: arguments.optionalText('--date-created'),
+    dateCreated_2: arguments.optionalText('--date-created'),
+    pageSize: arguments.optionalInt('--page-size'),
+    page: arguments.optionalInt('--page'),
+    pageToken: arguments.optionalText('--page-token'),
+  ));
 }
 
-Future<void> _runUpdateCallsRecordings(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.calls.recordings.update(
-      accountSid: arguments.requiredText('--account-sid'),
-      callSid: arguments.requiredText('--call-sid'),
-      sid: arguments.requiredText('--sid'),
-      status: arguments.requiredJson('--status', (json) => CallRecordingEnumStatus.fromJson(json as String)),
-      pauseBehavior: arguments.optionalText('--pause-behavior'),
-    )
-  );
+Future<void> _runUpdateCallsRecordings(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.calls.recordings.update(
+    accountSid: arguments.requiredText('--account-sid'),
+    callSid: arguments.requiredText('--call-sid'),
+    sid: arguments.requiredText('--sid'),
+    status: arguments.requiredJson(
+        '--status', (json) => CallRecordingEnumStatus.fromJson(json as String)),
+    pauseBehavior: arguments.optionalText('--pause-behavior'),
+  ));
 }
 
-Future<void> _runFetchCallsRecordings(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.calls.recordings.fetch(
-      accountSid: arguments.requiredText('--account-sid'),
-      callSid: arguments.requiredText('--call-sid'),
-      sid: arguments.requiredText('--sid'),
-    )
-  );
+Future<void> _runFetchCallsRecordings(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.calls.recordings.fetch(
+    accountSid: arguments.requiredText('--account-sid'),
+    callSid: arguments.requiredText('--call-sid'),
+    sid: arguments.requiredText('--sid'),
+  ));
 }
 
-Future<void> _runDeleteCallsRecordings(DartCliArguments arguments, Twilio client) async {
+Future<void> _runDeleteCallsRecordings(
+    DartCliArguments arguments, Twilio client) async {
   await client.calls.recordings.delete(
     accountSid: arguments.requiredText('--account-sid'),
     callSid: arguments.requiredText('--call-sid'),

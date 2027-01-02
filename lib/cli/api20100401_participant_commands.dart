@@ -20,7 +20,8 @@ const List<DartCliCommand> api20100401ParticipantCommands = [
   ),
   DartCliCommand(
     name: 'update-conferences-participants',
-    summary: 'Updates configurable properties of a participant in a conference.',
+    summary:
+        'Updates configurable properties of a participant in a conference.',
     flags: [
       DartCliFlag('--account-sid', required: true),
       DartCliFlag('--conference-sid', required: true),
@@ -52,7 +53,8 @@ const List<DartCliCommand> api20100401ParticipantCommands = [
   ),
   DartCliCommand(
     name: 'create-conferences-participants',
-    summary: 'Creates a participant in a conference by placing a call from `From` to `To`.',
+    summary:
+        'Creates a participant in a conference by placing a call from `From` to `To`.',
     flags: [
       DartCliFlag('--account-sid', required: true),
       DartCliFlag('--conference-sid', required: true),
@@ -86,7 +88,8 @@ const List<DartCliCommand> api20100401ParticipantCommands = [
       DartCliFlag('--conference-recording-status-callback'),
       DartCliFlag('--conference-recording-status-callback-method'),
       DartCliFlag('--recording-status-callback-event', repeats: true),
-      DartCliFlag('--conference-recording-status-callback-event', repeats: true),
+      DartCliFlag('--conference-recording-status-callback-event',
+          repeats: true),
       DartCliFlag('--coaching'),
       DartCliFlag('--call-sid-to-coach'),
       DartCliFlag('--jitter-buffer-size'),
@@ -136,48 +139,50 @@ const List<DartCliCommand> api20100401ParticipantCommands = [
   ),
 ];
 
-Future<void> _runFetchConferencesParticipants(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.conferences.participants.fetch(
-      accountSid: arguments.requiredText('--account-sid'),
-      conferenceSid: arguments.requiredText('--conference-sid'),
-      callSid: arguments.requiredText('--call-sid'),
-    )
-  );
+Future<void> _runFetchConferencesParticipants(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.conferences.participants.fetch(
+    accountSid: arguments.requiredText('--account-sid'),
+    conferenceSid: arguments.requiredText('--conference-sid'),
+    callSid: arguments.requiredText('--call-sid'),
+  ));
 }
 
-Future<void> _runUpdateConferencesParticipants(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.conferences.participants.update(
-      accountSid: arguments.requiredText('--account-sid'),
-      conferenceSid: arguments.requiredText('--conference-sid'),
-      callSid: arguments.requiredText('--call-sid'),
-      muted: arguments.optionalBool('--muted'),
-      hold: arguments.optionalBool('--hold'),
-      holdUrl: arguments.optionalText('--hold-url'),
-      holdMethod: arguments.optionalJson(
-        '--hold-method',
-        (json) => UpdateConferencesParticipantsRequestBodyHoldMethod.fromJson(json as String),
-      ),
-      announceUrl: arguments.optionalText('--announce-url'),
-      announceMethod: arguments.optionalJson(
-        '--announce-method',
-        (json) => UpdateConferencesParticipantsRequestBodyAnnounceMethod.fromJson(json as String),
-      ),
-      waitUrl: arguments.optionalText('--wait-url'),
-      waitMethod: arguments.optionalJson(
-        '--wait-method',
-        (json) => UpdateConferencesParticipantsRequestBodyWaitMethod.fromJson(json as String),
-      ),
-      beepOnExit: arguments.optionalBool('--beep-on-exit'),
-      endConferenceOnExit: arguments.optionalBool('--end-conference-on-exit'),
-      coaching: arguments.optionalBool('--coaching'),
-      callSidToCoach: arguments.optionalText('--call-sid-to-coach'),
-    )
-  );
+Future<void> _runUpdateConferencesParticipants(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.conferences.participants.update(
+    accountSid: arguments.requiredText('--account-sid'),
+    conferenceSid: arguments.requiredText('--conference-sid'),
+    callSid: arguments.requiredText('--call-sid'),
+    muted: arguments.optionalBool('--muted'),
+    hold: arguments.optionalBool('--hold'),
+    holdUrl: arguments.optionalText('--hold-url'),
+    holdMethod: arguments.optionalJson(
+      '--hold-method',
+      (json) => UpdateConferencesParticipantsRequestBodyHoldMethod.fromJson(
+          json as String),
+    ),
+    announceUrl: arguments.optionalText('--announce-url'),
+    announceMethod: arguments.optionalJson(
+      '--announce-method',
+      (json) => UpdateConferencesParticipantsRequestBodyAnnounceMethod.fromJson(
+          json as String),
+    ),
+    waitUrl: arguments.optionalText('--wait-url'),
+    waitMethod: arguments.optionalJson(
+      '--wait-method',
+      (json) => UpdateConferencesParticipantsRequestBodyWaitMethod.fromJson(
+          json as String),
+    ),
+    beepOnExit: arguments.optionalBool('--beep-on-exit'),
+    endConferenceOnExit: arguments.optionalBool('--end-conference-on-exit'),
+    coaching: arguments.optionalBool('--coaching'),
+    callSidToCoach: arguments.optionalText('--call-sid-to-coach'),
+  ));
 }
 
-Future<void> _runDeleteConferencesParticipants(DartCliArguments arguments, Twilio client) async {
+Future<void> _runDeleteConferencesParticipants(
+    DartCliArguments arguments, Twilio client) async {
   await client.conferences.participants.delete(
     accountSid: arguments.requiredText('--account-sid'),
     conferenceSid: arguments.requiredText('--conference-sid'),
@@ -185,113 +190,133 @@ Future<void> _runDeleteConferencesParticipants(DartCliArguments arguments, Twili
   );
 }
 
-Future<void> _runCreateConferencesParticipants(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.conferences.participants.create(
-      accountSid: arguments.requiredText('--account-sid'),
-      conferenceSid: arguments.requiredText('--conference-sid'),
-      from: arguments.requiredText('--from'),
-      to: arguments.requiredText('--to'),
-      statusCallback: arguments.optionalText('--status-callback'),
-      statusCallbackMethod: arguments.optionalJson(
-        '--status-callback-method',
-        (json) => CreateConferencesParticipantsRequestBodyStatusCallbackMethod.fromJson(json as String),
-      ),
-      statusCallbackEvent: arguments.optionalList('--status-callback-event', (json) => json as String),
-      label: arguments.optionalText('--label'),
-      timeout: arguments.optionalInt('--timeout'),
-      record: arguments.optionalBool('--record'),
-      muted: arguments.optionalBool('--muted'),
-      beep: arguments.optionalText('--beep'),
-      startConferenceOnEnter: arguments.optionalBool('--start-conference-on-enter'),
-      endConferenceOnExit: arguments.optionalBool('--end-conference-on-exit'),
-      waitUrl: arguments.optionalText('--wait-url'),
-      waitMethod: arguments.optionalJson(
-        '--wait-method',
-        (json) => CreateConferencesParticipantsRequestBodyWaitMethod.fromJson(json as String),
-      ),
-      earlyMedia: arguments.optionalBool('--early-media'),
-      maxParticipants: arguments.optionalInt('--max-participants'),
-      conferenceRecord: arguments.optionalText('--conference-record'),
-      conferenceTrim: arguments.optionalText('--conference-trim'),
-      conferenceStatusCallback: arguments.optionalText('--conference-status-callback'),
-      conferenceStatusCallbackMethod: arguments.optionalJson(
-        '--conference-status-callback-method',
-        (json) => CreateConferencesParticipantsRequestBodyConferenceStatusCallbackMethod.fromJson(json as String),
-      ),
-      conferenceStatusCallbackEvent: arguments.optionalList(
-        '--conference-status-callback-event',
-        (json) => json as String,
-      ),
-      recordingChannels: arguments.optionalText('--recording-channels'),
-      recordingStatusCallback: arguments.optionalText('--recording-status-callback'),
-      recordingStatusCallbackMethod: arguments.optionalJson(
-        '--recording-status-callback-method',
-        (json) => CreateConferencesParticipantsRequestBodyRecordingStatusCallbackMethod.fromJson(json as String),
-      ),
-      sipAuthUsername: arguments.optionalText('--sip-auth-username'),
-      sipAuthPassword: arguments.optionalText('--sip-auth-password'),
-      region: arguments.optionalText('--region'),
-      conferenceRecordingStatusCallback: arguments.optionalText('--conference-recording-status-callback'),
-      conferenceRecordingStatusCallbackMethod: arguments.optionalJson(
-        '--conference-recording-status-callback-method',
-        (json) => CreateConferencesParticipantsRequestBodyConferenceRecordingStatusCallbackMethod.fromJson(json as String),
-      ),
-      recordingStatusCallbackEvent: arguments.optionalList(
-        '--recording-status-callback-event',
-        (json) => json as String,
-      ),
-      conferenceRecordingStatusCallbackEvent: arguments.optionalList(
-        '--conference-recording-status-callback-event',
-        (json) => json as String,
-      ),
-      coaching: arguments.optionalBool('--coaching'),
-      callSidToCoach: arguments.optionalText('--call-sid-to-coach'),
-      jitterBufferSize: arguments.optionalText('--jitter-buffer-size'),
-      byoc: arguments.optionalText('--byoc'),
-      callerId: arguments.optionalText('--caller-id'),
-      callReason: arguments.optionalText('--call-reason'),
-      recordingTrack: arguments.optionalText('--recording-track'),
-      recordingConfigurationId: arguments.optionalText('--recording-configuration-id'),
-      timeLimit: arguments.optionalInt('--time-limit'),
-      machineDetection: arguments.optionalText('--machine-detection'),
-      machineDetectionTimeout: arguments.optionalInt('--machine-detection-timeout'),
-      machineDetectionSpeechThreshold: arguments.optionalInt('--machine-detection-speech-threshold'),
-      machineDetectionSpeechEndThreshold: arguments.optionalInt('--machine-detection-speech-end-threshold'),
-      machineDetectionSilenceTimeout: arguments.optionalInt('--machine-detection-silence-timeout'),
-      amdStatusCallback: arguments.optionalText('--amd-status-callback'),
-      amdStatusCallbackMethod: arguments.optionalJson(
-        '--amd-status-callback-method',
-        (json) => CreateConferencesParticipantsRequestBodyAmdStatusCallbackMethod.fromJson(json as String),
-      ),
-      trim: arguments.optionalText('--trim'),
-      callToken: arguments.optionalText('--call-token'),
-      passports: arguments.optionalText('--passports'),
-      clientNotificationUrl: arguments.optionalText('--client-notification-url'),
-      callerDisplayName: arguments.optionalText('--caller-display-name'),
-      emergencyCallerPosition: arguments.optionalText('--emergency-caller-position'),
-      emergencyCallerLocation: arguments.optionalText('--emergency-caller-location'),
-      emergencyName: arguments.optionalText('--emergency-name'),
-      emergencyAddress: arguments.optionalText('--emergency-address'),
-      emergencyZipCode: arguments.optionalText('--emergency-zip-code'),
-      emergencyCity: arguments.optionalText('--emergency-city'),
-      emergencyState: arguments.optionalText('--emergency-state'),
-      emergencyCountry: arguments.optionalText('--emergency-country'),
-    )
-  );
+Future<void> _runCreateConferencesParticipants(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.conferences.participants.create(
+    accountSid: arguments.requiredText('--account-sid'),
+    conferenceSid: arguments.requiredText('--conference-sid'),
+    from: arguments.requiredText('--from'),
+    to: arguments.requiredText('--to'),
+    statusCallback: arguments.optionalText('--status-callback'),
+    statusCallbackMethod: arguments.optionalJson(
+      '--status-callback-method',
+      (json) =>
+          CreateConferencesParticipantsRequestBodyStatusCallbackMethod.fromJson(
+              json as String),
+    ),
+    statusCallbackEvent: arguments.optionalList(
+        '--status-callback-event', (json) => json as String),
+    label: arguments.optionalText('--label'),
+    timeout: arguments.optionalInt('--timeout'),
+    record: arguments.optionalBool('--record'),
+    muted: arguments.optionalBool('--muted'),
+    beep: arguments.optionalText('--beep'),
+    startConferenceOnEnter:
+        arguments.optionalBool('--start-conference-on-enter'),
+    endConferenceOnExit: arguments.optionalBool('--end-conference-on-exit'),
+    waitUrl: arguments.optionalText('--wait-url'),
+    waitMethod: arguments.optionalJson(
+      '--wait-method',
+      (json) => CreateConferencesParticipantsRequestBodyWaitMethod.fromJson(
+          json as String),
+    ),
+    earlyMedia: arguments.optionalBool('--early-media'),
+    maxParticipants: arguments.optionalInt('--max-participants'),
+    conferenceRecord: arguments.optionalText('--conference-record'),
+    conferenceTrim: arguments.optionalText('--conference-trim'),
+    conferenceStatusCallback:
+        arguments.optionalText('--conference-status-callback'),
+    conferenceStatusCallbackMethod: arguments.optionalJson(
+      '--conference-status-callback-method',
+      (json) =>
+          CreateConferencesParticipantsRequestBodyConferenceStatusCallbackMethod
+              .fromJson(json as String),
+    ),
+    conferenceStatusCallbackEvent: arguments.optionalList(
+      '--conference-status-callback-event',
+      (json) => json as String,
+    ),
+    recordingChannels: arguments.optionalText('--recording-channels'),
+    recordingStatusCallback:
+        arguments.optionalText('--recording-status-callback'),
+    recordingStatusCallbackMethod: arguments.optionalJson(
+      '--recording-status-callback-method',
+      (json) =>
+          CreateConferencesParticipantsRequestBodyRecordingStatusCallbackMethod
+              .fromJson(json as String),
+    ),
+    sipAuthUsername: arguments.optionalText('--sip-auth-username'),
+    sipAuthPassword: arguments.optionalText('--sip-auth-password'),
+    region: arguments.optionalText('--region'),
+    conferenceRecordingStatusCallback:
+        arguments.optionalText('--conference-recording-status-callback'),
+    conferenceRecordingStatusCallbackMethod: arguments.optionalJson(
+      '--conference-recording-status-callback-method',
+      (json) =>
+          CreateConferencesParticipantsRequestBodyConferenceRecordingStatusCallbackMethod
+              .fromJson(json as String),
+    ),
+    recordingStatusCallbackEvent: arguments.optionalList(
+      '--recording-status-callback-event',
+      (json) => json as String,
+    ),
+    conferenceRecordingStatusCallbackEvent: arguments.optionalList(
+      '--conference-recording-status-callback-event',
+      (json) => json as String,
+    ),
+    coaching: arguments.optionalBool('--coaching'),
+    callSidToCoach: arguments.optionalText('--call-sid-to-coach'),
+    jitterBufferSize: arguments.optionalText('--jitter-buffer-size'),
+    byoc: arguments.optionalText('--byoc'),
+    callerId: arguments.optionalText('--caller-id'),
+    callReason: arguments.optionalText('--call-reason'),
+    recordingTrack: arguments.optionalText('--recording-track'),
+    recordingConfigurationId:
+        arguments.optionalText('--recording-configuration-id'),
+    timeLimit: arguments.optionalInt('--time-limit'),
+    machineDetection: arguments.optionalText('--machine-detection'),
+    machineDetectionTimeout:
+        arguments.optionalInt('--machine-detection-timeout'),
+    machineDetectionSpeechThreshold:
+        arguments.optionalInt('--machine-detection-speech-threshold'),
+    machineDetectionSpeechEndThreshold:
+        arguments.optionalInt('--machine-detection-speech-end-threshold'),
+    machineDetectionSilenceTimeout:
+        arguments.optionalInt('--machine-detection-silence-timeout'),
+    amdStatusCallback: arguments.optionalText('--amd-status-callback'),
+    amdStatusCallbackMethod: arguments.optionalJson(
+      '--amd-status-callback-method',
+      (json) => CreateConferencesParticipantsRequestBodyAmdStatusCallbackMethod
+          .fromJson(json as String),
+    ),
+    trim: arguments.optionalText('--trim'),
+    callToken: arguments.optionalText('--call-token'),
+    passports: arguments.optionalText('--passports'),
+    clientNotificationUrl: arguments.optionalText('--client-notification-url'),
+    callerDisplayName: arguments.optionalText('--caller-display-name'),
+    emergencyCallerPosition:
+        arguments.optionalText('--emergency-caller-position'),
+    emergencyCallerLocation:
+        arguments.optionalText('--emergency-caller-location'),
+    emergencyName: arguments.optionalText('--emergency-name'),
+    emergencyAddress: arguments.optionalText('--emergency-address'),
+    emergencyZipCode: arguments.optionalText('--emergency-zip-code'),
+    emergencyCity: arguments.optionalText('--emergency-city'),
+    emergencyState: arguments.optionalText('--emergency-state'),
+    emergencyCountry: arguments.optionalText('--emergency-country'),
+  ));
 }
 
-Future<void> _runListConferencesParticipants(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.conferences.participants.list(
-      accountSid: arguments.requiredText('--account-sid'),
-      conferenceSid: arguments.requiredText('--conference-sid'),
-      muted: arguments.optionalBool('--muted'),
-      hold: arguments.optionalBool('--hold'),
-      coaching: arguments.optionalBool('--coaching'),
-      pageSize: arguments.optionalInt('--page-size'),
-      page: arguments.optionalInt('--page'),
-      pageToken: arguments.optionalText('--page-token'),
-    )
-  );
+Future<void> _runListConferencesParticipants(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.conferences.participants.list(
+    accountSid: arguments.requiredText('--account-sid'),
+    conferenceSid: arguments.requiredText('--conference-sid'),
+    muted: arguments.optionalBool('--muted'),
+    hold: arguments.optionalBool('--hold'),
+    coaching: arguments.optionalBool('--coaching'),
+    pageSize: arguments.optionalInt('--page-size'),
+    page: arguments.optionalInt('--page'),
+    pageToken: arguments.optionalText('--page-token'),
+  ));
 }

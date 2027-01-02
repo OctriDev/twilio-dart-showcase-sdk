@@ -5,20 +5,21 @@ part of '../twilio.dart';
 
 class SipIpAccessControlListsIpAddressesNamespace {
   final ClientConfig _config;
-  SipIpAccessControlListsIpAddressesNamespace(ClientConfig config) : _config = config;
+  SipIpAccessControlListsIpAddressesNamespace(ClientConfig config)
+      : _config = config;
+
   /// Lists the IP addresses associated with an IP access control list. Use the account and list identifiers to select
   /// the list, and the pagination parameters to navigate its associated addresses. The response includes address
   /// resources and pagination metadata.
   ///
   /// Read multiple IpAddress resources.
-  Future<ListSipIpAccessControlListsIpAddressesResponse>
-      list(
-          {required String accountSid,
-          required String ipAccessControlListSid,
-          int? pageSize,
-          int? page,
-          String? pageToken,
-          RequestOptions? requestOptions}) async {
+  Future<ListSipIpAccessControlListsIpAddressesResponse> list(
+      {required String accountSid,
+      required String ipAccessControlListSid,
+      int? pageSize,
+      int? page,
+      String? pageToken,
+      RequestOptions? requestOptions}) async {
     return ip_addresses_methods.listSipIpAccessControlListsIpAddresses(
       _config,
       accountSid: accountSid,
@@ -59,14 +60,13 @@ class SipIpAccessControlListsIpAddressesNamespace {
   /// address when omitted.
   ///
   /// Create a new IpAddress resource.
-  Future<ApiV2010AccountSipSipIpAccessControlListSipIpAddress>
-      create(
-          {required String accountSid,
-          required String ipAccessControlListSid,
-          required String friendlyName,
-          required String ipAddress,
-          int? cidrPrefixLength,
-          RequestOptions? requestOptions}) async {
+  Future<ApiV2010AccountSipSipIpAccessControlListSipIpAddress> create(
+      {required String accountSid,
+      required String ipAccessControlListSid,
+      required String friendlyName,
+      required String ipAddress,
+      int? cidrPrefixLength,
+      RequestOptions? requestOptions}) async {
     return ip_addresses_methods.createSipIpAccessControlListsIpAddresses(
       _config,
       accountSid: accountSid,
@@ -83,12 +83,11 @@ class SipIpAccessControlListsIpAddressesNamespace {
   /// resource-specific 34-character format.
   ///
   /// Read one IpAddress resource.
-  Future<ApiV2010AccountSipSipIpAccessControlListSipIpAddress>
-      fetch(
-          {required String accountSid,
-          required String ipAccessControlListSid,
-          required String sid,
-          RequestOptions? requestOptions}) async {
+  Future<ApiV2010AccountSipSipIpAccessControlListSipIpAddress> fetch(
+      {required String accountSid,
+      required String ipAccessControlListSid,
+      required String sid,
+      RequestOptions? requestOptions}) async {
     return ip_addresses_methods.fetchSipIpAccessControlListsIpAddresses(
       _config,
       accountSid: accountSid,
@@ -102,15 +101,14 @@ class SipIpAccessControlListsIpAddressesNamespace {
   /// descriptive name, or its CIDR prefix length.
   ///
   /// Update an IpAddress resource.
-  Future<ApiV2010AccountSipSipIpAccessControlListSipIpAddress>
-      update(
-          {required String accountSid,
-          required String ipAccessControlListSid,
-          required String sid,
-          String? ipAddress,
-          String? friendlyName,
-          int? cidrPrefixLength,
-          RequestOptions? requestOptions}) async {
+  Future<ApiV2010AccountSipSipIpAccessControlListSipIpAddress> update(
+      {required String accountSid,
+      required String ipAccessControlListSid,
+      required String sid,
+      String? ipAddress,
+      String? friendlyName,
+      int? cidrPrefixLength,
+      RequestOptions? requestOptions}) async {
     return ip_addresses_methods.updateSipIpAccessControlListsIpAddresses(
       _config,
       accountSid: accountSid,
@@ -140,5 +138,4 @@ class SipIpAccessControlListsIpAddressesNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

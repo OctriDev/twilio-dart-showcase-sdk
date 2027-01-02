@@ -7,21 +7,29 @@ class ApiV2010AccountQueue implements SdkJsonModel {
   /// The date and time in GMT that this resource was last updated, specified in [RFC
   /// 2822](https://www.ietf.org/rfc/rfc2822.txt) format.
   final String? dateUpdated;
+
   /// The number of calls currently in the queue.
   final int? currentSize;
+
   /// A string that you assigned to describe this resource.
   final String? friendlyName;
+
   /// The URI of this resource, relative to `https://api.twilio.com`.
   final String? uri;
+
   /// The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created this Queue resource.
   final String? accountSid;
+
   ///  The average wait time in seconds of the members in this queue. This is calculated at the time of the request.
   final int? averageWaitTime;
+
   /// The unique string that that we created to identify this Queue resource.
   final String? sid;
+
   /// The date and time in GMT that this resource was created specified in [RFC
   /// 2822](https://www.ietf.org/rfc/rfc2822.txt) format.
   final String? dateCreated;
+
   ///  The maximum number of calls that can be in the queue. The default is 1000 and the maximum is 5000.
   final int? maxSize;
 
@@ -59,40 +67,58 @@ class ApiV2010AccountQueue implements SdkJsonModel {
     Object? sid = sdkOmittedValue,
     Object? dateCreated = sdkOmittedValue,
     Object? maxSize = sdkOmittedValue,
-  }) => ApiV2010AccountQueue(
-    dateUpdated: identical(dateUpdated, sdkOmittedValue) ? this.dateUpdated : dateUpdated as String?,
-    currentSize: identical(currentSize, sdkOmittedValue) ? this.currentSize : currentSize as int?,
-    friendlyName: identical(friendlyName, sdkOmittedValue) ? this.friendlyName : friendlyName as String?,
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-    accountSid: identical(accountSid, sdkOmittedValue) ? this.accountSid : accountSid as String?,
-    averageWaitTime: identical(averageWaitTime, sdkOmittedValue) ? this.averageWaitTime : averageWaitTime as int?,
-    sid: identical(sid, sdkOmittedValue) ? this.sid : sid as String?,
-    dateCreated: identical(dateCreated, sdkOmittedValue) ? this.dateCreated : dateCreated as String?,
-    maxSize: identical(maxSize, sdkOmittedValue) ? this.maxSize : maxSize as int?,
-  );
+  }) =>
+      ApiV2010AccountQueue(
+        dateUpdated: identical(dateUpdated, sdkOmittedValue)
+            ? this.dateUpdated
+            : dateUpdated as String?,
+        currentSize: identical(currentSize, sdkOmittedValue)
+            ? this.currentSize
+            : currentSize as int?,
+        friendlyName: identical(friendlyName, sdkOmittedValue)
+            ? this.friendlyName
+            : friendlyName as String?,
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+        accountSid: identical(accountSid, sdkOmittedValue)
+            ? this.accountSid
+            : accountSid as String?,
+        averageWaitTime: identical(averageWaitTime, sdkOmittedValue)
+            ? this.averageWaitTime
+            : averageWaitTime as int?,
+        sid: identical(sid, sdkOmittedValue) ? this.sid : sid as String?,
+        dateCreated: identical(dateCreated, sdkOmittedValue)
+            ? this.dateCreated
+            : dateCreated as String?,
+        maxSize: identical(maxSize, sdkOmittedValue)
+            ? this.maxSize
+            : maxSize as int?,
+      );
 
-  factory ApiV2010AccountQueue.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiV2010AccountQueue(
-    dateUpdated: json['date_updated'] as String?,
-    currentSize: (json['current_size'] as num?)?.toInt(),
-    friendlyName: json['friendly_name'] as String?,
-    uri: json['uri'] as String?,
-    accountSid: json['account_sid'] as String?,
-    averageWaitTime: (json['average_wait_time'] as num?)?.toInt(),
-    sid: json['sid'] as String?,
-    dateCreated: json['date_created'] as String?,
-    maxSize: (json['max_size'] as num?)?.toInt(),
-  ), json);
+  factory ApiV2010AccountQueue.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiV2010AccountQueue(
+            dateUpdated: json['date_updated'] as String?,
+            currentSize: (json['current_size'] as num?)?.toInt(),
+            friendlyName: json['friendly_name'] as String?,
+            uri: json['uri'] as String?,
+            accountSid: json['account_sid'] as String?,
+            averageWaitTime: (json['average_wait_time'] as num?)?.toInt(),
+            sid: json['sid'] as String?,
+            dateCreated: json['date_created'] as String?,
+            maxSize: (json['max_size'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (dateUpdated case final value?) 'date_updated': value,
-    if (currentSize case final value?) 'current_size': value,
-    if (friendlyName case final value?) 'friendly_name': value,
-    if (uri case final value?) 'uri': value,
-    if (accountSid case final value?) 'account_sid': value,
-    if (averageWaitTime case final value?) 'average_wait_time': value,
-    if (sid case final value?) 'sid': value,
-    if (dateCreated case final value?) 'date_created': value,
-    if (maxSize case final value?) 'max_size': value,
-  };
+        if (dateUpdated case final value?) 'date_updated': value,
+        if (currentSize case final value?) 'current_size': value,
+        if (friendlyName case final value?) 'friendly_name': value,
+        if (uri case final value?) 'uri': value,
+        if (accountSid case final value?) 'account_sid': value,
+        if (averageWaitTime case final value?) 'average_wait_time': value,
+        if (sid case final value?) 'sid': value,
+        if (dateCreated case final value?) 'date_created': value,
+        if (maxSize case final value?) 'max_size': value,
+      };
 }

@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_twilio/octridev_twilio.dart';
-import 'package:octridev_twilio/methods/calls_user_defined_message_subscriptions.dart' as calls_user_defined_message_subscriptions_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_twilio/methods/calls_user_defined_message_subscriptions.dart'
+    as calls_user_defined_message_subscriptions_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,19 +13,23 @@ void main() {
   groupMethodTests('calls_user_defined_message_subscriptions', (config) {
     test('createCallUserDefinedMessageSubscription', () async {
       final example = MethodExample('createCallUserDefinedMessageSubscription');
-      final actual = await calls_user_defined_message_subscriptions_methods.createCallUserDefinedMessageSubscription(
+      final actual = await calls_user_defined_message_subscriptions_methods
+          .createCallUserDefinedMessageSubscription(
         config,
         accountSid: 'ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
         callSid: 'CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
         callback: 'http://www.example.com',
         idempotencyKey: '1',
-        method: CreateCallUserDefinedMessageSubscriptionRequestBodyMethod.fromJson('POST'),
+        method:
+            CreateCallUserDefinedMessageSubscriptionRequestBodyMethod.fromJson(
+                'POST'),
       );
       example.expectAnswer(actual);
     });
 
     test('deleteCallsUserDefinedMessageSubscriptions', () async {
-      await calls_user_defined_message_subscriptions_methods.deleteCallsUserDefinedMessageSubscriptions(
+      await calls_user_defined_message_subscriptions_methods
+          .deleteCallsUserDefinedMessageSubscriptions(
         config,
         accountSid: 'ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
         callSid: 'CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',

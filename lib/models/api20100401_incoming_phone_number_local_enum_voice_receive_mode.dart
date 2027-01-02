@@ -4,24 +4,26 @@
 part of 'api20100401_incoming_phone_number_local.dart';
 
 final class IncomingPhoneNumberLocalEnumVoiceReceiveMode {
-
   final String value;
 
   const IncomingPhoneNumberLocalEnumVoiceReceiveMode._(this.value);
 
   factory IncomingPhoneNumberLocalEnumVoiceReceiveMode.fromJson(String value) =>
-    IncomingPhoneNumberLocalEnumVoiceReceiveMode._(value);
+      IncomingPhoneNumberLocalEnumVoiceReceiveMode._(value);
 
   static const voice = IncomingPhoneNumberLocalEnumVoiceReceiveMode._('voice');
   static const fax = IncomingPhoneNumberLocalEnumVoiceReceiveMode._('fax');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is IncomingPhoneNumberLocalEnumVoiceReceiveMode && other.value == value;
+  bool operator ==(Object other) =>
+      other is IncomingPhoneNumberLocalEnumVoiceReceiveMode &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

@@ -3,7 +3,8 @@
 
 import 'package:octridev_twilio/octridev_twilio.dart';
 import 'package:octridev_twilio/methods/calls.dart' as calls_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -21,7 +22,8 @@ void main() {
         fallbackMethod: CreateCallsRequestBodyFallbackMethod.fromJson('GET'),
         statusCallback: 'https://example.com',
         statusCallbackEvent: null,
-        statusCallbackMethod: CreateCallsRequestBodyStatusCallbackMethod.fromJson('GET'),
+        statusCallbackMethod:
+            CreateCallsRequestBodyStatusCallbackMethod.fromJson('GET'),
         sendDigits: 'send_digits',
         timeout: 1,
         record: false,
@@ -41,7 +43,8 @@ void main() {
         machineDetectionSilenceTimeout: 3000,
         asyncAmd: 'true',
         asyncAmdStatusCallback: 'http://statuscallback.com',
-        asyncAmdStatusCallbackMethod: CreateCallsRequestBodyAsyncAmdStatusCallbackMethod.fromJson('POST'),
+        asyncAmdStatusCallbackMethod:
+            CreateCallsRequestBodyAsyncAmdStatusCallbackMethod.fromJson('POST'),
         passports: null,
         byoc: 'BYaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
         callReason: 'Reason for the call (Beta)',
@@ -108,7 +111,8 @@ void main() {
         fallbackUrl: 'https://example.com',
         fallbackMethod: UpdateCallsRequestBodyFallbackMethod.fromJson('GET'),
         statusCallback: 'https://example.com',
-        statusCallbackMethod: UpdateCallsRequestBodyStatusCallbackMethod.fromJson('GET'),
+        statusCallbackMethod:
+            UpdateCallsRequestBodyStatusCallbackMethod.fromJson('GET'),
         twiml: null,
         timeLimit: null,
       );

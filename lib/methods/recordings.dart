@@ -30,14 +30,16 @@ Future<ApiV2010AccountRecording> fetchRecordings(ClientConfig config,
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^RE[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountRecording>('GET',
+  return (await sdkRequest<ApiV2010AccountRecording>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Recordings'
               '/${SdkUtils.pathSegment('Sid', sid)}.json',
           config: config,
           query: {'IncludeSoftDeleted': includeSoftDeleted},
           operationId: 'fetchRecordings',
-          fromJsonRaw: (value) => ApiV2010AccountRecording.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountRecording.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -60,7 +62,8 @@ Future<void> deleteRecordings(ClientConfig config,
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^RE[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Recordings'
               '/${SdkUtils.pathSegment('Sid', sid)}.json',
@@ -149,7 +152,8 @@ Future<ListRecordingsResponse> listRecordings(ClientConfig config,
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListRecordingsResponse>('GET',
+  return (await sdkRequest<ListRecordingsResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Recordings.json',
           config: config,
@@ -165,7 +169,8 @@ Future<ListRecordingsResponse> listRecordings(ClientConfig config,
             'PageToken': pageToken
           },
           operationId: 'listRecordings',
-          fromJsonRaw: (value) => ListRecordingsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListRecordingsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -211,74 +216,67 @@ Future<ListRecordingsResponse> listRecordings(ClientConfig config,
 /// [page] The page index. This value is simply for client state.
 /// [pageToken] The page token. This is provided by the API.
 Stream<ApiV2010AccountRecording> listRecordingsPaginated(
-  ClientConfig config,
-  {
-    required String accountSid,
-    String? dateCreated,
-    String? dateCreated_,
-    String? dateCreated_2,
-    String? callSid,
-    String? conferenceSid,
-    bool? includeSoftDeleted,
-    int? pageSize,
-    int? page,
-    String? pageToken,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in listRecordingsPages(
-      config,
-      accountSid: accountSid,
-      dateCreated: dateCreated,
-      dateCreated_: dateCreated_,
-      dateCreated_2: dateCreated_2,
-      callSid: callSid,
-      conferenceSid: conferenceSid,
-      includeSoftDeleted: includeSoftDeleted,
-      pageSize: pageSize,
-      page: page,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  required String accountSid,
+  String? dateCreated,
+  String? dateCreated_,
+  String? dateCreated_2,
+  String? callSid,
+  String? conferenceSid,
+  bool? includeSoftDeleted,
+  int? pageSize,
+  int? page,
+  String? pageToken,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in listRecordingsPages(
+    config,
+    accountSid: accountSid,
+    dateCreated: dateCreated,
+    dateCreated_: dateCreated_,
+    dateCreated_2: dateCreated_2,
+    callSid: callSid,
+    conferenceSid: conferenceSid,
+    includeSoftDeleted: includeSoftDeleted,
+    pageSize: pageSize,
+    page: page,
+    pageToken: pageToken,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listRecordingsPaginated], each with the answer it came in.
-Stream<SdkPage<ListRecordingsResponse, ApiV2010AccountRecording>> listRecordingsPages(
-  ClientConfig config,
-  {
-    required String accountSid,
-    String? dateCreated,
-    String? dateCreated_,
-    String? dateCreated_2,
-    String? callSid,
-    String? conferenceSid,
-    bool? includeSoftDeleted,
-    int? pageSize,
-    int? page,
-    String? pageToken,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  var sdkResponse = await withRawResponse(
-    () => listRecordings(
-      config,
-      accountSid: accountSid,
-      dateCreated: dateCreated,
-      dateCreated_: dateCreated_,
-      dateCreated_2: dateCreated_2,
-      callSid: callSid,
-      conferenceSid: conferenceSid,
-      includeSoftDeleted: includeSoftDeleted,
-      pageSize: pageSize,
-      page: page,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  );
+Stream<SdkPage<ListRecordingsResponse, ApiV2010AccountRecording>>
+    listRecordingsPages(
+  ClientConfig config, {
+  required String accountSid,
+  String? dateCreated,
+  String? dateCreated_,
+  String? dateCreated_2,
+  String? callSid,
+  String? conferenceSid,
+  bool? includeSoftDeleted,
+  int? pageSize,
+  int? page,
+  String? pageToken,
+  RequestOptions? requestOptions,
+}) async* {
+  var sdkResponse = await withRawResponse(() => listRecordings(
+        config,
+        accountSid: accountSid,
+        dateCreated: dateCreated,
+        dateCreated_: dateCreated_,
+        dateCreated_2: dateCreated_2,
+        callSid: callSid,
+        conferenceSid: conferenceSid,
+        includeSoftDeleted: includeSoftDeleted,
+        pageSize: pageSize,
+        page: page,
+        pageToken: pageToken,
+        requestOptions: requestOptions,
+      ));
   while (true) {
     final sdkPage = sdkResponse.data;
     final sdkItems = sdkPage.recordings ?? [];
@@ -291,7 +289,8 @@ Stream<SdkPage<ListRecordingsResponse, ApiV2010AccountRecording>> listRecordings
       sdkNextAddress(sdkResponse.url, sdkNextUrl),
       config: config,
       operationId: "listRecordings",
-      fromJsonRaw: (value) => ListRecordingsResponse.fromJson(value as Map<String, dynamic>),
+      fromJsonRaw: (value) =>
+          ListRecordingsResponse.fromJson(value as Map<String, dynamic>),
       options: requestOptions,
     );
   }

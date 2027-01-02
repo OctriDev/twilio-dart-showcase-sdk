@@ -21,14 +21,16 @@ Future<ApiV2010AccountNewSigningKey> createSigningKeys(ClientConfig config,
   validateLength('AccountSid', accountSid, min: 34, max: 34);
   sdkValidatePattern('AccountSid', accountSid, '^AC[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountNewSigningKey>('POST',
+  return (await sdkRequest<ApiV2010AccountNewSigningKey>(
+          'POST',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/SigningKeys.json',
           config: config,
           body: {'FriendlyName': SdkUtils.optional(friendlyName)},
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'createSigningKeys',
-          fromJsonRaw: (value) => ApiV2010AccountNewSigningKey.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiV2010AccountNewSigningKey.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -55,13 +57,15 @@ Future<ListSigningKeysResponse> listSigningKeys(ClientConfig config,
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListSigningKeysResponse>('GET',
+  return (await sdkRequest<ListSigningKeysResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/SigningKeys.json',
           config: config,
           query: {'PageSize': pageSize, 'Page': page, 'PageToken': pageToken},
           operationId: 'listSigningKeys',
-          fromJsonRaw: (value) => ListSigningKeysResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListSigningKeysResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -73,39 +77,40 @@ Future<ListSigningKeysResponse> listSigningKeys(ClientConfig config,
 ///   50, and the maximum is 1000.
 /// [page] The page index. This value is simply for client state.
 /// [pageToken] The page token. This is provided by the API.
-Stream<ApiV2010AccountSigningKey> listSigningKeysPaginated(
-  ClientConfig config,
-  {required String accountSid, int? pageSize, int? page, String? pageToken, RequestOptions? requestOptions}
-) async* {
-  await for (
-    final sdkPage in listSigningKeysPages(
-      config,
-      accountSid: accountSid,
-      pageSize: pageSize,
-      page: page,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  ) {
+Stream<ApiV2010AccountSigningKey> listSigningKeysPaginated(ClientConfig config,
+    {required String accountSid,
+    int? pageSize,
+    int? page,
+    String? pageToken,
+    RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in listSigningKeysPages(
+    config,
+    accountSid: accountSid,
+    pageSize: pageSize,
+    page: page,
+    pageToken: pageToken,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listSigningKeysPaginated], each with the answer it came in.
-Stream<SdkPage<ListSigningKeysResponse, ApiV2010AccountSigningKey>> listSigningKeysPages(
-  ClientConfig config,
-  {required String accountSid, int? pageSize, int? page, String? pageToken, RequestOptions? requestOptions}
-) async* {
-  var sdkResponse = await withRawResponse(
-    () => listSigningKeys(
-      config,
-      accountSid: accountSid,
-      pageSize: pageSize,
-      page: page,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  );
+Stream<SdkPage<ListSigningKeysResponse, ApiV2010AccountSigningKey>>
+    listSigningKeysPages(ClientConfig config,
+        {required String accountSid,
+        int? pageSize,
+        int? page,
+        String? pageToken,
+        RequestOptions? requestOptions}) async* {
+  var sdkResponse = await withRawResponse(() => listSigningKeys(
+        config,
+        accountSid: accountSid,
+        pageSize: pageSize,
+        page: page,
+        pageToken: pageToken,
+        requestOptions: requestOptions,
+      ));
   while (true) {
     final sdkPage = sdkResponse.data;
     final sdkItems = sdkPage.signingKeys ?? [];
@@ -118,7 +123,8 @@ Stream<SdkPage<ListSigningKeysResponse, ApiV2010AccountSigningKey>> listSigningK
       sdkNextAddress(sdkResponse.url, sdkNextUrl),
       config: config,
       operationId: "listSigningKeys",
-      fromJsonRaw: (value) => ListSigningKeysResponse.fromJson(value as Map<String, dynamic>),
+      fromJsonRaw: (value) =>
+          ListSigningKeysResponse.fromJson(value as Map<String, dynamic>),
       options: requestOptions,
     );
   }
@@ -135,13 +141,15 @@ Future<ApiV2010AccountSigningKey> fetchSigningKeys(ClientConfig config,
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^SK[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountSigningKey>('GET',
+  return (await sdkRequest<ApiV2010AccountSigningKey>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/SigningKeys'
               '/${SdkUtils.pathSegment('Sid', sid)}.json',
           config: config,
           operationId: 'fetchSigningKeys',
-          fromJsonRaw: (value) => ApiV2010AccountSigningKey.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountSigningKey.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -158,7 +166,8 @@ Future<ApiV2010AccountSigningKey> updateSigningKeys(ClientConfig config,
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^SK[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<ApiV2010AccountSigningKey>('POST',
+  return (await sdkRequest<ApiV2010AccountSigningKey>(
+          'POST',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/SigningKeys'
               '/${SdkUtils.pathSegment('Sid', sid)}.json',
@@ -166,7 +175,8 @@ Future<ApiV2010AccountSigningKey> updateSigningKeys(ClientConfig config,
           body: {'FriendlyName': SdkUtils.optional(friendlyName)},
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'updateSigningKeys',
-          fromJsonRaw: (value) => ApiV2010AccountSigningKey.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiV2010AccountSigningKey.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -182,7 +192,8 @@ Future<void> deleteSigningKeys(ClientConfig config,
   validateLength('Sid', sid, min: 34, max: 34);
   sdkValidatePattern('Sid', sid, '^SK[0-9a-fA-F]{32}\$');
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/SigningKeys'
               '/${SdkUtils.pathSegment('Sid', sid)}.json',

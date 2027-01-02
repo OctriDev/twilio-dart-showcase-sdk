@@ -11,7 +11,10 @@ const List<DartCliCommand> api20100401ConferenceCommands = [
   DartCliCommand(
     name: 'fetch-conferences',
     summary: 'Retrieves a specific conference for an account.',
-    flags: [DartCliFlag('--account-sid', required: true), DartCliFlag('--sid', required: true)],
+    flags: [
+      DartCliFlag('--account-sid', required: true),
+      DartCliFlag('--sid', required: true)
+    ],
     run: _runFetchConferences,
   ),
   DartCliCommand(
@@ -43,45 +46,45 @@ const List<DartCliCommand> api20100401ConferenceCommands = [
   ),
 ];
 
-Future<void> _runFetchConferences(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.conferences.fetch(
-      accountSid: arguments.requiredText('--account-sid'),
-      sid: arguments.requiredText('--sid'),
-    )
-  );
+Future<void> _runFetchConferences(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.conferences.fetch(
+    accountSid: arguments.requiredText('--account-sid'),
+    sid: arguments.requiredText('--sid'),
+  ));
 }
 
-Future<void> _runUpdateConferences(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.conferences.update(
-      accountSid: arguments.requiredText('--account-sid'),
-      sid: arguments.requiredText('--sid'),
-      status: arguments.optionalJson('--status', (json) => ConferenceEnumUpdateStatus.fromJson(json as String)),
-      announceUrl: arguments.optionalText('--announce-url'),
-      announceMethod: arguments.optionalJson(
-        '--announce-method',
-        (json) => UpdateConferencesRequestBodyAnnounceMethod.fromJson(json as String),
-      ),
-    )
-  );
+Future<void> _runUpdateConferences(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.conferences.update(
+    accountSid: arguments.requiredText('--account-sid'),
+    sid: arguments.requiredText('--sid'),
+    status: arguments.optionalJson('--status',
+        (json) => ConferenceEnumUpdateStatus.fromJson(json as String)),
+    announceUrl: arguments.optionalText('--announce-url'),
+    announceMethod: arguments.optionalJson(
+      '--announce-method',
+      (json) =>
+          UpdateConferencesRequestBodyAnnounceMethod.fromJson(json as String),
+    ),
+  ));
 }
 
-Future<void> _runListConferences(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.conferences.list(
-      accountSid: arguments.requiredText('--account-sid'),
-      dateCreated: arguments.optionalText('--date-created'),
-      dateCreated_: arguments.optionalText('--date-created'),
-      dateCreated_2: arguments.optionalText('--date-created'),
-      dateUpdated: arguments.optionalText('--date-updated'),
-      dateUpdated_: arguments.optionalText('--date-updated'),
-      dateUpdated_2: arguments.optionalText('--date-updated'),
-      friendlyName: arguments.optionalText('--friendly-name'),
-      status: arguments.optionalJson('--status', (json) => ConferenceEnumStatus.fromJson(json as String)),
-      pageSize: arguments.optionalInt('--page-size'),
-      page: arguments.optionalInt('--page'),
-      pageToken: arguments.optionalText('--page-token'),
-    )
-  );
+Future<void> _runListConferences(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.conferences.list(
+    accountSid: arguments.requiredText('--account-sid'),
+    dateCreated: arguments.optionalText('--date-created'),
+    dateCreated_: arguments.optionalText('--date-created'),
+    dateCreated_2: arguments.optionalText('--date-created'),
+    dateUpdated: arguments.optionalText('--date-updated'),
+    dateUpdated_: arguments.optionalText('--date-updated'),
+    dateUpdated_2: arguments.optionalText('--date-updated'),
+    friendlyName: arguments.optionalText('--friendly-name'),
+    status: arguments.optionalJson(
+        '--status', (json) => ConferenceEnumStatus.fromJson(json as String)),
+    pageSize: arguments.optionalInt('--page-size'),
+    page: arguments.optionalInt('--page'),
+    pageToken: arguments.optionalText('--page-token'),
+  ));
 }

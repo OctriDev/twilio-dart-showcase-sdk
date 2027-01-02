@@ -36,14 +36,16 @@ Future<ListCallsEventsResponse> listCallsEvents(ClientConfig config,
     validateRange('Page', page, min: 0);
   }
 
-  return (await sdkRequest<ListCallsEventsResponse>('GET',
+  return (await sdkRequest<ListCallsEventsResponse>(
+          'GET',
           '/2010-04-01/Accounts'
               '/${SdkUtils.pathSegment('AccountSid', accountSid)}/Calls'
               '/${SdkUtils.pathSegment('CallSid', callSid)}/Events.json',
           config: config,
           query: {'PageSize': pageSize, 'Page': page, 'PageToken': pageToken},
           operationId: 'listCallsEvents',
-          fromJsonRaw: (value) => ListCallsEventsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListCallsEventsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -60,54 +62,47 @@ Future<ListCallsEventsResponse> listCallsEvents(ClientConfig config,
 /// [page] The page index. This value is simply for client state.
 /// [pageToken] The page token. This is provided by the API.
 Stream<ApiV2010AccountCallCallEvent> listCallsEventsPaginated(
-  ClientConfig config,
-  {
-    required String accountSid,
-    required String callSid,
-    int? pageSize,
-    int? page,
-    String? pageToken,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in listCallsEventsPages(
-      config,
-      accountSid: accountSid,
-      callSid: callSid,
-      pageSize: pageSize,
-      page: page,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  required String accountSid,
+  required String callSid,
+  int? pageSize,
+  int? page,
+  String? pageToken,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in listCallsEventsPages(
+    config,
+    accountSid: accountSid,
+    callSid: callSid,
+    pageSize: pageSize,
+    page: page,
+    pageToken: pageToken,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listCallsEventsPaginated], each with the answer it came in.
-Stream<SdkPage<ListCallsEventsResponse, ApiV2010AccountCallCallEvent>> listCallsEventsPages(
-  ClientConfig config,
-  {
-    required String accountSid,
-    required String callSid,
-    int? pageSize,
-    int? page,
-    String? pageToken,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  var sdkResponse = await withRawResponse(
-    () => listCallsEvents(
-      config,
-      accountSid: accountSid,
-      callSid: callSid,
-      pageSize: pageSize,
-      page: page,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  );
+Stream<SdkPage<ListCallsEventsResponse, ApiV2010AccountCallCallEvent>>
+    listCallsEventsPages(
+  ClientConfig config, {
+  required String accountSid,
+  required String callSid,
+  int? pageSize,
+  int? page,
+  String? pageToken,
+  RequestOptions? requestOptions,
+}) async* {
+  var sdkResponse = await withRawResponse(() => listCallsEvents(
+        config,
+        accountSid: accountSid,
+        callSid: callSid,
+        pageSize: pageSize,
+        page: page,
+        pageToken: pageToken,
+        requestOptions: requestOptions,
+      ));
   while (true) {
     final sdkPage = sdkResponse.data;
     final sdkItems = sdkPage.events ?? [];
@@ -120,7 +115,8 @@ Stream<SdkPage<ListCallsEventsResponse, ApiV2010AccountCallCallEvent>> listCalls
       sdkNextAddress(sdkResponse.url, sdkNextUrl),
       config: config,
       operationId: "listCallsEvents",
-      fromJsonRaw: (value) => ListCallsEventsResponse.fromJson(value as Map<String, dynamic>),
+      fromJsonRaw: (value) =>
+          ListCallsEventsResponse.fromJson(value as Map<String, dynamic>),
       options: requestOptions,
     );
   }

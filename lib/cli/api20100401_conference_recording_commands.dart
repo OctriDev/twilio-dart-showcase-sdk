@@ -23,7 +23,8 @@ const List<DartCliCommand> api20100401ConferenceRecordingCommands = [
   ),
   DartCliCommand(
     name: 'update-conferences-recordings',
-    summary: 'Updates the status of a conference recording and, when pausing it, can control how the pause is recorded.',
+    summary:
+        'Updates the status of a conference recording and, when pausing it, can control how the pause is recorded.',
     flags: [
       DartCliFlag('--account-sid', required: true),
       DartCliFlag('--conference-sid', required: true),
@@ -45,7 +46,8 @@ const List<DartCliCommand> api20100401ConferenceRecordingCommands = [
   ),
   DartCliCommand(
     name: 'delete-conferences-recordings',
-    summary: 'Deletes a recording associated with a conference from the account.',
+    summary:
+        'Deletes a recording associated with a conference from the account.',
     flags: [
       DartCliFlag('--account-sid', required: true),
       DartCliFlag('--conference-sid', required: true),
@@ -55,44 +57,43 @@ const List<DartCliCommand> api20100401ConferenceRecordingCommands = [
   ),
 ];
 
-Future<void> _runListConferencesRecordings(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.conferences.recordings.list(
-      accountSid: arguments.requiredText('--account-sid'),
-      conferenceSid: arguments.requiredText('--conference-sid'),
-      dateCreated: arguments.optionalText('--date-created'),
-      dateCreated_: arguments.optionalText('--date-created'),
-      dateCreated_2: arguments.optionalText('--date-created'),
-      pageSize: arguments.optionalInt('--page-size'),
-      page: arguments.optionalInt('--page'),
-      pageToken: arguments.optionalText('--page-token'),
-    )
-  );
+Future<void> _runListConferencesRecordings(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.conferences.recordings.list(
+    accountSid: arguments.requiredText('--account-sid'),
+    conferenceSid: arguments.requiredText('--conference-sid'),
+    dateCreated: arguments.optionalText('--date-created'),
+    dateCreated_: arguments.optionalText('--date-created'),
+    dateCreated_2: arguments.optionalText('--date-created'),
+    pageSize: arguments.optionalInt('--page-size'),
+    page: arguments.optionalInt('--page'),
+    pageToken: arguments.optionalText('--page-token'),
+  ));
 }
 
-Future<void> _runUpdateConferencesRecordings(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.conferences.recordings.update(
-      accountSid: arguments.requiredText('--account-sid'),
-      conferenceSid: arguments.requiredText('--conference-sid'),
-      sid: arguments.requiredText('--sid'),
-      status: arguments.requiredJson('--status', (json) => ConferenceRecordingEnumStatus.fromJson(json as String)),
-      pauseBehavior: arguments.optionalText('--pause-behavior'),
-    )
-  );
+Future<void> _runUpdateConferencesRecordings(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.conferences.recordings.update(
+    accountSid: arguments.requiredText('--account-sid'),
+    conferenceSid: arguments.requiredText('--conference-sid'),
+    sid: arguments.requiredText('--sid'),
+    status: arguments.requiredJson('--status',
+        (json) => ConferenceRecordingEnumStatus.fromJson(json as String)),
+    pauseBehavior: arguments.optionalText('--pause-behavior'),
+  ));
 }
 
-Future<void> _runFetchConferencesRecordings(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.conferences.recordings.fetch(
-      accountSid: arguments.requiredText('--account-sid'),
-      conferenceSid: arguments.requiredText('--conference-sid'),
-      sid: arguments.requiredText('--sid'),
-    )
-  );
+Future<void> _runFetchConferencesRecordings(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.conferences.recordings.fetch(
+    accountSid: arguments.requiredText('--account-sid'),
+    conferenceSid: arguments.requiredText('--conference-sid'),
+    sid: arguments.requiredText('--sid'),
+  ));
 }
 
-Future<void> _runDeleteConferencesRecordings(DartCliArguments arguments, Twilio client) async {
+Future<void> _runDeleteConferencesRecordings(
+    DartCliArguments arguments, Twilio client) async {
   await client.conferences.recordings.delete(
     accountSid: arguments.requiredText('--account-sid'),
     conferenceSid: arguments.requiredText('--conference-sid'),

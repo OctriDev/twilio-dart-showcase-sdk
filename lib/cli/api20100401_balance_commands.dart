@@ -17,5 +17,6 @@ const List<DartCliCommand> api20100401BalanceCommands = [
 ];
 
 Future<void> _runFetchBalance(DartCliArguments arguments, Twilio client) async {
-  printAnswer(await client.balance.fetch(accountSid: arguments.requiredText('--account-sid')));
+  printAnswer(await client.balance
+      .fetch(accountSid: arguments.requiredText('--account-sid')));
 }

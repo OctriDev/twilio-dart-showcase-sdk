@@ -6,6 +6,7 @@ part of '../twilio.dart';
 class CallsNotificationsNamespace {
   final ClientConfig _config;
   CallsNotificationsNamespace(ClientConfig config) : _config = config;
+
   /// Retrieves a notification associated with a specific call. Use the account, call, and notification SIDs to identify
   /// the resource and inspect its error details, request, and response information.
   Future<ApiV2010AccountCallCallNotificationInstance> fetch(
@@ -78,5 +79,4 @@ class CallsNotificationsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

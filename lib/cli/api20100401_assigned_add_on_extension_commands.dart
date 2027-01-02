@@ -10,7 +10,8 @@ import 'output.dart';
 const List<DartCliCommand> api20100401AssignedAddOnExtensionCommands = [
   DartCliCommand(
     name: 'fetch-incoming-phone-numbers-assigned-add-ons-extensions',
-    summary: 'Retrieves an Extension for an assigned Add-on on an incoming phone number.',
+    summary:
+        'Retrieves an Extension for an assigned Add-on on an incoming phone number.',
     flags: [
       DartCliFlag('--account-sid', required: true),
       DartCliFlag('--resource-sid', required: true),
@@ -21,7 +22,8 @@ const List<DartCliCommand> api20100401AssignedAddOnExtensionCommands = [
   ),
   DartCliCommand(
     name: 'list-incoming-phone-numbers-assigned-add-ons-extensions',
-    summary: 'Lists Extensions for an assigned Add-on on an incoming phone number.',
+    summary:
+        'Lists Extensions for an assigned Add-on on an incoming phone number.',
     flags: [
       DartCliFlag('--account-sid', required: true),
       DartCliFlag('--resource-sid', required: true),
@@ -34,26 +36,24 @@ const List<DartCliCommand> api20100401AssignedAddOnExtensionCommands = [
   ),
 ];
 
-Future<void> _runFetchIncomingPhoneNumbersAssignedAddOnsExtensions(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.incomingPhoneNumbers.assignedAddOns.extensions.fetch(
-      accountSid: arguments.requiredText('--account-sid'),
-      resourceSid: arguments.requiredText('--resource-sid'),
-      assignedAddOnSid: arguments.requiredText('--assigned-add-on-sid'),
-      sid: arguments.requiredText('--sid'),
-    )
-  );
+Future<void> _runFetchIncomingPhoneNumbersAssignedAddOnsExtensions(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.incomingPhoneNumbers.assignedAddOns.extensions.fetch(
+    accountSid: arguments.requiredText('--account-sid'),
+    resourceSid: arguments.requiredText('--resource-sid'),
+    assignedAddOnSid: arguments.requiredText('--assigned-add-on-sid'),
+    sid: arguments.requiredText('--sid'),
+  ));
 }
 
-Future<void> _runListIncomingPhoneNumbersAssignedAddOnsExtensions(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.incomingPhoneNumbers.assignedAddOns.extensions.list(
-      accountSid: arguments.requiredText('--account-sid'),
-      resourceSid: arguments.requiredText('--resource-sid'),
-      assignedAddOnSid: arguments.requiredText('--assigned-add-on-sid'),
-      pageSize: arguments.optionalInt('--page-size'),
-      page: arguments.optionalInt('--page'),
-      pageToken: arguments.optionalText('--page-token'),
-    )
-  );
+Future<void> _runListIncomingPhoneNumbersAssignedAddOnsExtensions(
+    DartCliArguments arguments, Twilio client) async {
+  printAnswer(await client.incomingPhoneNumbers.assignedAddOns.extensions.list(
+    accountSid: arguments.requiredText('--account-sid'),
+    resourceSid: arguments.requiredText('--resource-sid'),
+    assignedAddOnSid: arguments.requiredText('--assigned-add-on-sid'),
+    pageSize: arguments.optionalInt('--page-size'),
+    page: arguments.optionalInt('--page'),
+    pageToken: arguments.optionalText('--page-token'),
+  ));
 }

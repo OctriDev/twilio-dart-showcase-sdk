@@ -6,6 +6,7 @@ part of '../twilio.dart';
 class MessagesFeedbackNamespace {
   final ClientConfig _config;
   MessagesFeedbackNamespace(ClientConfig config) : _config = config;
+
   /// Creates Message Feedback to record whether the recipient performed a tracked action associated with a message.
   /// Identify the account and message, then optionally provide the reported `Outcome`. The response contains the
   /// created feedback resource.
@@ -24,5 +25,4 @@ class MessagesFeedbackNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

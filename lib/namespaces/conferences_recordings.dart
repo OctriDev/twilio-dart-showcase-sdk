@@ -6,6 +6,7 @@ part of '../twilio.dart';
 class ConferencesRecordingsNamespace {
   final ClientConfig _config;
   ConferencesRecordingsNamespace(ClientConfig config) : _config = config;
+
   /// Lists recordings associated with a conference. Use the date filter to narrow results and the page parameters to
   /// navigate through the conference's recordings.
   ///
@@ -68,14 +69,13 @@ class ConferencesRecordingsNamespace {
   ///
   /// Changes the status of the recording to paused, stopped, or in-progress. Note: To use `Twilio.CURRENT`, pass it as
   /// recording sid.
-  Future<ApiV2010AccountConferenceConferenceRecording>
-      update(
-          {required String accountSid,
-          required String conferenceSid,
-          required String sid,
-          required ConferenceRecordingEnumStatus status,
-          String? pauseBehavior,
-          RequestOptions? requestOptions}) async {
+  Future<ApiV2010AccountConferenceConferenceRecording> update(
+      {required String accountSid,
+      required String conferenceSid,
+      required String sid,
+      required ConferenceRecordingEnumStatus status,
+      String? pauseBehavior,
+      RequestOptions? requestOptions}) async {
     return recordings_methods_import.updateConferencesRecordings(
       _config,
       accountSid: accountSid,
@@ -91,12 +91,11 @@ class ConferencesRecordingsNamespace {
   /// identifiers to identify the recording resource.
   ///
   /// Fetch an instance of a recording for a call
-  Future<ApiV2010AccountConferenceConferenceRecording>
-      fetch(
-          {required String accountSid,
-          required String conferenceSid,
-          required String sid,
-          RequestOptions? requestOptions}) async {
+  Future<ApiV2010AccountConferenceConferenceRecording> fetch(
+      {required String accountSid,
+      required String conferenceSid,
+      required String sid,
+      RequestOptions? requestOptions}) async {
     return recordings_methods_import.fetchConferencesRecordings(
       _config,
       accountSid: accountSid,
@@ -123,5 +122,4 @@ class ConferencesRecordingsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

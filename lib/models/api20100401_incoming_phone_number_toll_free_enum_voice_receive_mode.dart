@@ -4,24 +4,28 @@
 part of 'api20100401_incoming_phone_number_toll_free.dart';
 
 final class IncomingPhoneNumberTollFreeEnumVoiceReceiveMode {
-
   final String value;
 
   const IncomingPhoneNumberTollFreeEnumVoiceReceiveMode._(this.value);
 
-  factory IncomingPhoneNumberTollFreeEnumVoiceReceiveMode.fromJson(String value) =>
-    IncomingPhoneNumberTollFreeEnumVoiceReceiveMode._(value);
+  factory IncomingPhoneNumberTollFreeEnumVoiceReceiveMode.fromJson(
+          String value) =>
+      IncomingPhoneNumberTollFreeEnumVoiceReceiveMode._(value);
 
-  static const voice = IncomingPhoneNumberTollFreeEnumVoiceReceiveMode._('voice');
+  static const voice =
+      IncomingPhoneNumberTollFreeEnumVoiceReceiveMode._('voice');
   static const fax = IncomingPhoneNumberTollFreeEnumVoiceReceiveMode._('fax');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is IncomingPhoneNumberTollFreeEnumVoiceReceiveMode && other.value == value;
+  bool operator ==(Object other) =>
+      other is IncomingPhoneNumberTollFreeEnumVoiceReceiveMode &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

@@ -5,18 +5,20 @@ part of '../twilio.dart';
 
 class SipDomainsIpAccessControlListMappingsNamespace {
   final ClientConfig _config;
-  SipDomainsIpAccessControlListMappingsNamespace(ClientConfig config) : _config = config;
+  SipDomainsIpAccessControlListMappingsNamespace(ClientConfig config)
+      : _config = config;
+
   /// Retrieves an IP access control list mapping for a SIP domain. Use `AccountSid`, `DomainSid`, and `Sid` to identify
   /// the account, SIP domain, and mapping. Each identifier must match the 34-character format for its resource.
   ///
   /// Fetch an IpAccessControlListMapping resource.
-  Future<ApiV2010AccountSipSipDomainSipIpAccessControlListMapping>
-      fetch(
-          {required String accountSid,
-          required String domainSid,
-          required String sid,
-          RequestOptions? requestOptions}) async {
-    return ip_access_control_list_mappings_methods.fetchSipDomainsIpAccessControlListMappings(
+  Future<ApiV2010AccountSipSipDomainSipIpAccessControlListMapping> fetch(
+      {required String accountSid,
+      required String domainSid,
+      required String sid,
+      RequestOptions? requestOptions}) async {
+    return ip_access_control_list_mappings_methods
+        .fetchSipDomainsIpAccessControlListMappings(
       _config,
       accountSid: accountSid,
       domainSid: domainSid,
@@ -34,7 +36,8 @@ class SipDomainsIpAccessControlListMappingsNamespace {
       required String domainSid,
       required String sid,
       RequestOptions? requestOptions}) async {
-    return ip_access_control_list_mappings_methods.deleteSipDomainsIpAccessControlListMappings(
+    return ip_access_control_list_mappings_methods
+        .deleteSipDomainsIpAccessControlListMappings(
       _config,
       accountSid: accountSid,
       domainSid: domainSid,
@@ -47,13 +50,13 @@ class SipDomainsIpAccessControlListMappingsNamespace {
   /// the list to associate with the domain. The response includes the created mapping and its identifiers.
   ///
   /// Create a new IpAccessControlListMapping resource.
-  Future<ApiV2010AccountSipSipDomainSipIpAccessControlListMapping>
-      create(
-          {required String accountSid,
-          required String domainSid,
-          required String ipAccessControlListSid,
-          RequestOptions? requestOptions}) async {
-    return ip_access_control_list_mappings_methods.createSipDomainsIpAccessControlListMappings(
+  Future<ApiV2010AccountSipSipDomainSipIpAccessControlListMapping> create(
+      {required String accountSid,
+      required String domainSid,
+      required String ipAccessControlListSid,
+      RequestOptions? requestOptions}) async {
+    return ip_access_control_list_mappings_methods
+        .createSipDomainsIpAccessControlListMappings(
       _config,
       accountSid: accountSid,
       domainSid: domainSid,
@@ -66,15 +69,15 @@ class SipDomainsIpAccessControlListMappingsNamespace {
   /// track the requested page. The response includes mapping resources and pagination metadata.
   ///
   /// Retrieve a list of IpAccessControlListMapping resources.
-  Future<ListSipDomainsIpAccessControlListMappingsResponse>
-      list(
-          {required String accountSid,
-          required String domainSid,
-          int? pageSize,
-          int? page,
-          String? pageToken,
-          RequestOptions? requestOptions}) async {
-    return ip_access_control_list_mappings_methods.listSipDomainsIpAccessControlListMappings(
+  Future<ListSipDomainsIpAccessControlListMappingsResponse> list(
+      {required String accountSid,
+      required String domainSid,
+      int? pageSize,
+      int? page,
+      String? pageToken,
+      RequestOptions? requestOptions}) async {
+    return ip_access_control_list_mappings_methods
+        .listSipDomainsIpAccessControlListMappings(
       _config,
       accountSid: accountSid,
       domainSid: domainSid,
@@ -89,7 +92,8 @@ class SipDomainsIpAccessControlListMappingsNamespace {
   /// track the requested page. The response includes mapping resources and pagination metadata.
   ///
   /// Retrieve a list of IpAccessControlListMapping resources.
-  Stream<ApiV2010AccountSipSipDomainSipIpAccessControlListMapping> listPaginated({
+  Stream<ApiV2010AccountSipSipDomainSipIpAccessControlListMapping>
+      listPaginated({
     required String accountSid,
     required String domainSid,
     int? pageSize,
@@ -97,7 +101,8 @@ class SipDomainsIpAccessControlListMappingsNamespace {
     String? pageToken,
     RequestOptions? requestOptions,
   }) async* {
-    yield* ip_access_control_list_mappings_methods.listSipDomainsIpAccessControlListMappingsPaginated(
+    yield* ip_access_control_list_mappings_methods
+        .listSipDomainsIpAccessControlListMappingsPaginated(
       _config,
       accountSid: accountSid,
       domainSid: domainSid,
@@ -107,5 +112,4 @@ class SipDomainsIpAccessControlListMappingsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

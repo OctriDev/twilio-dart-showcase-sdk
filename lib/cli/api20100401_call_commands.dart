@@ -10,7 +10,8 @@ import 'output.dart';
 const List<DartCliCommand> api20100401CallCommands = [
   DartCliCommand(
     name: 'create-calls',
-    summary: 'Create a new outgoing call to phones, SIP-enabled endpoints or Twilio Client connections',
+    summary:
+        'Create a new outgoing call to phones, SIP-enabled endpoints or Twilio Client connections',
     flags: [
       DartCliFlag('--account-sid', required: true),
       DartCliFlag('--to', required: true),
@@ -73,19 +74,27 @@ const List<DartCliCommand> api20100401CallCommands = [
   ),
   DartCliCommand(
     name: 'delete-calls',
-    summary: 'Delete a Call record from your account. Once the record is deleted, it will no longer appear in the API and Account Portal logs.',
-    flags: [DartCliFlag('--account-sid', required: true), DartCliFlag('--sid', required: true)],
+    summary:
+        'Delete a Call record from your account. Once the record is deleted, it will no longer appear in the API and Account Portal logs.',
+    flags: [
+      DartCliFlag('--account-sid', required: true),
+      DartCliFlag('--sid', required: true)
+    ],
     run: _runDeleteCalls,
   ),
   DartCliCommand(
     name: 'fetch-calls',
     summary: 'Retrieves a specific call from an account.',
-    flags: [DartCliFlag('--account-sid', required: true), DartCliFlag('--sid', required: true)],
+    flags: [
+      DartCliFlag('--account-sid', required: true),
+      DartCliFlag('--sid', required: true)
+    ],
     run: _runFetchCalls,
   ),
   DartCliCommand(
     name: 'update-calls',
-    summary: 'Updates a call by redirecting it to new TwiML instructions or by terminating it.',
+    summary:
+        'Updates a call by redirecting it to new TwiML instructions or by terminating it.',
     flags: [
       DartCliFlag('--account-sid', required: true),
       DartCliFlag('--sid', required: true),
@@ -104,117 +113,129 @@ const List<DartCliCommand> api20100401CallCommands = [
 ];
 
 Future<void> _runCreateCalls(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.calls.create(
-      accountSid: arguments.requiredText('--account-sid'),
-      to: arguments.requiredText('--to'),
-      from: arguments.requiredText('--from'),
-      method: arguments.optionalJson('--method', (json) => CreateCallsRequestBodyMethod.fromJson(json as String)),
-      fallbackUrl: arguments.optionalText('--fallback-url'),
-      fallbackMethod: arguments.optionalJson(
-        '--fallback-method',
-        (json) => CreateCallsRequestBodyFallbackMethod.fromJson(json as String),
-      ),
-      statusCallback: arguments.optionalText('--status-callback'),
-      statusCallbackEvent: arguments.optionalList('--status-callback-event', (json) => json as String),
-      statusCallbackMethod: arguments.optionalJson(
-        '--status-callback-method',
-        (json) => CreateCallsRequestBodyStatusCallbackMethod.fromJson(json as String),
-      ),
-      sendDigits: arguments.optionalText('--send-digits'),
-      timeout: arguments.optionalInt('--timeout'),
-      record: arguments.optionalBool('--record'),
-      recordingChannels: arguments.optionalText('--recording-channels'),
-      recordingStatusCallback: arguments.optionalText('--recording-status-callback'),
-      recordingStatusCallbackMethod: arguments.optionalJson(
-        '--recording-status-callback-method',
-        (json) => CreateCallsRequestBodyRecordingStatusCallbackMethod.fromJson(json as String),
-      ),
-      recordingConfigurationId: arguments.optionalText('--recording-configuration-id'),
-      sipAuthUsername: arguments.optionalText('--sip-auth-username'),
-      sipAuthPassword: arguments.optionalText('--sip-auth-password'),
-      machineDetection: arguments.optionalText('--machine-detection'),
-      machineDetectionTimeout: arguments.optionalInt('--machine-detection-timeout'),
-      recordingStatusCallbackEvent: arguments.optionalList(
-        '--recording-status-callback-event',
-        (json) => json as String,
-      ),
-      trim: arguments.optionalText('--trim'),
-      callerId: arguments.optionalText('--caller-id'),
-      machineDetectionSpeechThreshold: arguments.optionalInt('--machine-detection-speech-threshold'),
-      machineDetectionSpeechEndThreshold: arguments.optionalInt('--machine-detection-speech-end-threshold'),
-      machineDetectionSilenceTimeout: arguments.optionalInt('--machine-detection-silence-timeout'),
-      asyncAmd: arguments.optionalText('--async-amd'),
-      asyncAmdStatusCallback: arguments.optionalText('--async-amd-status-callback'),
-      asyncAmdStatusCallbackMethod: arguments.optionalJson(
-        '--async-amd-status-callback-method',
-        (json) => CreateCallsRequestBodyAsyncAmdStatusCallbackMethod.fromJson(json as String),
-      ),
-      passports: arguments.optionalText('--passports'),
-      byoc: arguments.optionalText('--byoc'),
-      callReason: arguments.optionalText('--call-reason'),
-      callToken: arguments.optionalText('--call-token'),
-      recordingTrack: arguments.optionalText('--recording-track'),
-      timeLimit: arguments.optionalInt('--time-limit'),
-      clientNotificationUrl: arguments.optionalText('--client-notification-url'),
-      url: arguments.optionalText('--url'),
-      twiml: arguments.optionalText('--twiml'),
-      applicationSid: arguments.optionalText('--application-sid'),
-    )
-  );
+  printAnswer(await client.calls.create(
+    accountSid: arguments.requiredText('--account-sid'),
+    to: arguments.requiredText('--to'),
+    from: arguments.requiredText('--from'),
+    method: arguments.optionalJson('--method',
+        (json) => CreateCallsRequestBodyMethod.fromJson(json as String)),
+    fallbackUrl: arguments.optionalText('--fallback-url'),
+    fallbackMethod: arguments.optionalJson(
+      '--fallback-method',
+      (json) => CreateCallsRequestBodyFallbackMethod.fromJson(json as String),
+    ),
+    statusCallback: arguments.optionalText('--status-callback'),
+    statusCallbackEvent: arguments.optionalList(
+        '--status-callback-event', (json) => json as String),
+    statusCallbackMethod: arguments.optionalJson(
+      '--status-callback-method',
+      (json) =>
+          CreateCallsRequestBodyStatusCallbackMethod.fromJson(json as String),
+    ),
+    sendDigits: arguments.optionalText('--send-digits'),
+    timeout: arguments.optionalInt('--timeout'),
+    record: arguments.optionalBool('--record'),
+    recordingChannels: arguments.optionalText('--recording-channels'),
+    recordingStatusCallback:
+        arguments.optionalText('--recording-status-callback'),
+    recordingStatusCallbackMethod: arguments.optionalJson(
+      '--recording-status-callback-method',
+      (json) => CreateCallsRequestBodyRecordingStatusCallbackMethod.fromJson(
+          json as String),
+    ),
+    recordingConfigurationId:
+        arguments.optionalText('--recording-configuration-id'),
+    sipAuthUsername: arguments.optionalText('--sip-auth-username'),
+    sipAuthPassword: arguments.optionalText('--sip-auth-password'),
+    machineDetection: arguments.optionalText('--machine-detection'),
+    machineDetectionTimeout:
+        arguments.optionalInt('--machine-detection-timeout'),
+    recordingStatusCallbackEvent: arguments.optionalList(
+      '--recording-status-callback-event',
+      (json) => json as String,
+    ),
+    trim: arguments.optionalText('--trim'),
+    callerId: arguments.optionalText('--caller-id'),
+    machineDetectionSpeechThreshold:
+        arguments.optionalInt('--machine-detection-speech-threshold'),
+    machineDetectionSpeechEndThreshold:
+        arguments.optionalInt('--machine-detection-speech-end-threshold'),
+    machineDetectionSilenceTimeout:
+        arguments.optionalInt('--machine-detection-silence-timeout'),
+    asyncAmd: arguments.optionalText('--async-amd'),
+    asyncAmdStatusCallback:
+        arguments.optionalText('--async-amd-status-callback'),
+    asyncAmdStatusCallbackMethod: arguments.optionalJson(
+      '--async-amd-status-callback-method',
+      (json) => CreateCallsRequestBodyAsyncAmdStatusCallbackMethod.fromJson(
+          json as String),
+    ),
+    passports: arguments.optionalText('--passports'),
+    byoc: arguments.optionalText('--byoc'),
+    callReason: arguments.optionalText('--call-reason'),
+    callToken: arguments.optionalText('--call-token'),
+    recordingTrack: arguments.optionalText('--recording-track'),
+    timeLimit: arguments.optionalInt('--time-limit'),
+    clientNotificationUrl: arguments.optionalText('--client-notification-url'),
+    url: arguments.optionalText('--url'),
+    twiml: arguments.optionalText('--twiml'),
+    applicationSid: arguments.optionalText('--application-sid'),
+  ));
 }
 
 Future<void> _runListCalls(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.calls.list(
-      accountSid: arguments.requiredText('--account-sid'),
-      to: arguments.optionalText('--to'),
-      from: arguments.optionalText('--from'),
-      parentCallSid: arguments.optionalText('--parent-call-sid'),
-      status: arguments.optionalJson('--status', (json) => CallEnumStatus.fromJson(json as String)),
-      startTime: arguments.optionalText('--start-time'),
-      startTime_: arguments.optionalText('--start-time'),
-      startTime_2: arguments.optionalText('--start-time'),
-      endTime: arguments.optionalText('--end-time'),
-      endTime_: arguments.optionalText('--end-time'),
-      endTime_2: arguments.optionalText('--end-time'),
-      pageSize: arguments.optionalInt('--page-size'),
-      page: arguments.optionalInt('--page'),
-      pageToken: arguments.optionalText('--page-token'),
-    )
-  );
+  printAnswer(await client.calls.list(
+    accountSid: arguments.requiredText('--account-sid'),
+    to: arguments.optionalText('--to'),
+    from: arguments.optionalText('--from'),
+    parentCallSid: arguments.optionalText('--parent-call-sid'),
+    status: arguments.optionalJson(
+        '--status', (json) => CallEnumStatus.fromJson(json as String)),
+    startTime: arguments.optionalText('--start-time'),
+    startTime_: arguments.optionalText('--start-time'),
+    startTime_2: arguments.optionalText('--start-time'),
+    endTime: arguments.optionalText('--end-time'),
+    endTime_: arguments.optionalText('--end-time'),
+    endTime_2: arguments.optionalText('--end-time'),
+    pageSize: arguments.optionalInt('--page-size'),
+    page: arguments.optionalInt('--page'),
+    pageToken: arguments.optionalText('--page-token'),
+  ));
 }
 
 Future<void> _runDeleteCalls(DartCliArguments arguments, Twilio client) async {
-  await client.calls.delete(accountSid: arguments.requiredText('--account-sid'), sid: arguments.requiredText('--sid'));
+  await client.calls.delete(
+      accountSid: arguments.requiredText('--account-sid'),
+      sid: arguments.requiredText('--sid'));
 }
 
 Future<void> _runFetchCalls(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.calls.fetch(accountSid: arguments.requiredText('--account-sid'), sid: arguments.requiredText('--sid'))
-  );
+  printAnswer(await client.calls.fetch(
+      accountSid: arguments.requiredText('--account-sid'),
+      sid: arguments.requiredText('--sid')));
 }
 
 Future<void> _runUpdateCalls(DartCliArguments arguments, Twilio client) async {
-  printAnswer(
-    await client.calls.update(
-      accountSid: arguments.requiredText('--account-sid'),
-      sid: arguments.requiredText('--sid'),
-      url: arguments.optionalText('--url'),
-      method: arguments.optionalJson('--method', (json) => UpdateCallsRequestBodyMethod.fromJson(json as String)),
-      status: arguments.optionalJson('--status', (json) => CallEnumUpdateStatus.fromJson(json as String)),
-      fallbackUrl: arguments.optionalText('--fallback-url'),
-      fallbackMethod: arguments.optionalJson(
-        '--fallback-method',
-        (json) => UpdateCallsRequestBodyFallbackMethod.fromJson(json as String),
-      ),
-      statusCallback: arguments.optionalText('--status-callback'),
-      statusCallbackMethod: arguments.optionalJson(
-        '--status-callback-method',
-        (json) => UpdateCallsRequestBodyStatusCallbackMethod.fromJson(json as String),
-      ),
-      twiml: arguments.optionalText('--twiml'),
-      timeLimit: arguments.optionalInt('--time-limit'),
-    )
-  );
+  printAnswer(await client.calls.update(
+    accountSid: arguments.requiredText('--account-sid'),
+    sid: arguments.requiredText('--sid'),
+    url: arguments.optionalText('--url'),
+    method: arguments.optionalJson('--method',
+        (json) => UpdateCallsRequestBodyMethod.fromJson(json as String)),
+    status: arguments.optionalJson(
+        '--status', (json) => CallEnumUpdateStatus.fromJson(json as String)),
+    fallbackUrl: arguments.optionalText('--fallback-url'),
+    fallbackMethod: arguments.optionalJson(
+      '--fallback-method',
+      (json) => UpdateCallsRequestBodyFallbackMethod.fromJson(json as String),
+    ),
+    statusCallback: arguments.optionalText('--status-callback'),
+    statusCallbackMethod: arguments.optionalJson(
+      '--status-callback-method',
+      (json) =>
+          UpdateCallsRequestBodyStatusCallbackMethod.fromJson(json as String),
+    ),
+    twiml: arguments.optionalText('--twiml'),
+    timeLimit: arguments.optionalInt('--time-limit'),
+  ));
 }

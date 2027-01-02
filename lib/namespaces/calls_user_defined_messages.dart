@@ -6,6 +6,7 @@ part of '../twilio.dart';
 class CallsUserDefinedMessagesNamespace {
   final ClientConfig _config;
   CallsUserDefinedMessagesNamespace(ClientConfig config) : _config = config;
+
   /// Create a new User Defined Message for the given Call SID.
   Future<ApiV2010AccountCallUserDefinedMessage> create(
       {required String accountSid,
@@ -22,5 +23,4 @@ class CallsUserDefinedMessagesNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

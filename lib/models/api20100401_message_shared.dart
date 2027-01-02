@@ -6,15 +6,18 @@ part of 'api20100401_message.dart';
 class ApiV2010AccountMessage implements SdkJsonModel {
   /// The text content of the message
   final String? body;
+
   /// The number of segments that make up the complete message. SMS message bodies that exceed the [character
   /// limit](https://www.twilio.com/docs/glossary/what-sms-character-limit) are segmented and charged as multiple
   /// messages. Note: For messages sent via a Messaging Service, `num_segments` is initially `0`, since a sender hasn't
   /// yet been assigned.
   final String? numSegments;
+
   /// The direction of the message. Can be: `inbound` for incoming messages, `outbound-api` for messages created by the
   /// REST API, `outbound-call` for messages created during a call, or `outbound-reply` for messages created in response
   /// to an incoming message.
   final MessageEnumDirection? direction;
+
   /// The sender's phone number (in [E.164](https://en.wikipedia.org/wiki/E.164) format), [alphanumeric sender
   /// ID](https://www.twilio.com/docs/sms/quickstart), [Wireless
   /// SIM](https://www.twilio.com/docs/iot/wireless/programmable-wireless-send-machine-machine-sms-commands), [short
@@ -23,52 +26,68 @@ class ApiV2010AccountMessage implements SdkJsonModel {
   /// this is the number or channel address of the sender. For outgoing messages, this value is a Twilio phone number,
   /// alphanumeric sender ID, short code, or channel address from which the message is sent.
   final String? from;
+
   /// The recipient's phone number (in [E.164](https://en.wikipedia.org/wiki/E.164) format) or [channel
   /// address](https://www.twilio.com/docs/messaging/channels) (e.g. `whatsapp:+15552229999`)
   final String? to;
+
   /// The [RFC 2822](https://datatracker.ietf.org/doc/html/rfc2822#section-3.3) timestamp (in GMT) of when the Message
   /// resource was last updated
   final String? dateUpdated;
+
   /// The amount billed for the message in the currency specified by `price_unit`. The `price` is populated after the
   /// message has been sent/received, and may not be immediately availalble. View the [Pricing
   /// page](https://www.twilio.com/en-us/pricing) for more details.
   final String? price;
+
   /// The description of the `error_code` if the Message `status` is `failed` or `undelivered`. If no error was
   /// encountered, the value is `null`. The value returned in this field for a specific error cause is subject to change
   /// as Twilio improves errors. Users should not use the `error_code` and `error_message` fields programmatically.
   final String? errorMessage;
+
   /// The URI of the Message resource, relative to `https://api.twilio.com`.
   final String? uri;
+
   /// The SID of the [Account](https://www.twilio.com/docs/iam/api/account) associated with the Message resource
   final String? accountSid;
+
   /// The number of media files associated with the Message resource.
   final String? numMedia;
+
   /// The status of the Message. Possible values: `accepted`, `scheduled`, `canceled`, `queued`, `sending`, `sent`,
   /// `failed`, `delivered`, `undelivered`, `receiving`, `received`, or `read` (WhatsApp only). For more information,
   /// See [detailed descriptions](https://www.twilio.com/docs/sms/api/message-resource#message-status-values).
   final MessageEnumStatus? status;
+
   /// The SID of the [Messaging Service](https://www.twilio.com/docs/messaging/api/service-resource) associated with the
   /// Message resource. A unique default value is assigned if a Messaging Service is not used.
   final String? messagingServiceSid;
+
   /// The unique, Twilio-provided string that identifies the Message resource.
   final String? sid;
+
   /// The [RFC 2822](https://datatracker.ietf.org/doc/html/rfc2822#section-3.3) timestamp (in GMT) of when the Message
   /// was sent. For an outgoing message, this is when Twilio sent the message. For an incoming message, this is when
   /// Twilio sent the HTTP request to your incoming message webhook URL.
   final String? dateSent;
+
   /// The [RFC 2822](https://datatracker.ietf.org/doc/html/rfc2822#section-3.3) timestamp (in GMT) of when the Message
   /// resource was created
   final String? dateCreated;
+
   /// The [error code](https://www.twilio.com/docs/api/errors) returned if the Message `status` is `failed` or
   /// `undelivered`. If no error was encountered, the value is `null`. The value returned in this field for a specific
   /// error cause is subject to change as Twilio improves errors. Users should not use the `error_code` and
   /// `error_message` fields programmatically.
   final int? errorCode;
+
   /// The currency in which `price` is measured, in [ISO
   /// 4127](https://www.iso.org/iso/home/standards/currency_codes.htm) format (e.g. `usd`, `eur`, `jpy`).
   final String? priceUnit;
+
   /// The API version used to process the Message
   final String? apiVersion;
+
   /// A list of related resources identified by their URIs relative to `https://api.twilio.com`
   final Map<String, dynamic>? subresourceUris;
 
@@ -139,93 +158,133 @@ class ApiV2010AccountMessage implements SdkJsonModel {
     Object? priceUnit = sdkOmittedValue,
     Object? apiVersion = sdkOmittedValue,
     Object? subresourceUris = sdkOmittedValue,
-  }) => ApiV2010AccountMessage(
-    body: identical(body, sdkOmittedValue) ? this.body : body as String?,
-    numSegments: identical(numSegments, sdkOmittedValue) ? this.numSegments : numSegments as String?,
-    direction: identical(direction, sdkOmittedValue) ? this.direction : direction as MessageEnumDirection?,
-    from: identical(from, sdkOmittedValue) ? this.from : from as String?,
-    to: identical(to, sdkOmittedValue) ? this.to : to as String?,
-    dateUpdated: identical(dateUpdated, sdkOmittedValue) ? this.dateUpdated : dateUpdated as String?,
-    price: identical(price, sdkOmittedValue) ? this.price : price as String?,
-    errorMessage: identical(errorMessage, sdkOmittedValue) ? this.errorMessage : errorMessage as String?,
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-    accountSid: identical(accountSid, sdkOmittedValue) ? this.accountSid : accountSid as String?,
-    numMedia: identical(numMedia, sdkOmittedValue) ? this.numMedia : numMedia as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as MessageEnumStatus?,
-    messagingServiceSid: identical(
-      messagingServiceSid,
-      sdkOmittedValue,
-    ) ? this.messagingServiceSid : messagingServiceSid as String?,
-    sid: identical(sid, sdkOmittedValue) ? this.sid : sid as String?,
-    dateSent: identical(dateSent, sdkOmittedValue) ? this.dateSent : dateSent as String?,
-    dateCreated: identical(dateCreated, sdkOmittedValue) ? this.dateCreated : dateCreated as String?,
-    errorCode: identical(errorCode, sdkOmittedValue) ? this.errorCode : errorCode as int?,
-    priceUnit: identical(priceUnit, sdkOmittedValue) ? this.priceUnit : priceUnit as String?,
-    apiVersion: identical(apiVersion, sdkOmittedValue) ? this.apiVersion : apiVersion as String?,
-    subresourceUris: identical(
-      subresourceUris,
-      sdkOmittedValue,
-    ) ? this.subresourceUris : subresourceUris as Map<String, dynamic>?,
-  );
+  }) =>
+      ApiV2010AccountMessage(
+        body: identical(body, sdkOmittedValue) ? this.body : body as String?,
+        numSegments: identical(numSegments, sdkOmittedValue)
+            ? this.numSegments
+            : numSegments as String?,
+        direction: identical(direction, sdkOmittedValue)
+            ? this.direction
+            : direction as MessageEnumDirection?,
+        from: identical(from, sdkOmittedValue) ? this.from : from as String?,
+        to: identical(to, sdkOmittedValue) ? this.to : to as String?,
+        dateUpdated: identical(dateUpdated, sdkOmittedValue)
+            ? this.dateUpdated
+            : dateUpdated as String?,
+        price:
+            identical(price, sdkOmittedValue) ? this.price : price as String?,
+        errorMessage: identical(errorMessage, sdkOmittedValue)
+            ? this.errorMessage
+            : errorMessage as String?,
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+        accountSid: identical(accountSid, sdkOmittedValue)
+            ? this.accountSid
+            : accountSid as String?,
+        numMedia: identical(numMedia, sdkOmittedValue)
+            ? this.numMedia
+            : numMedia as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as MessageEnumStatus?,
+        messagingServiceSid: identical(
+          messagingServiceSid,
+          sdkOmittedValue,
+        )
+            ? this.messagingServiceSid
+            : messagingServiceSid as String?,
+        sid: identical(sid, sdkOmittedValue) ? this.sid : sid as String?,
+        dateSent: identical(dateSent, sdkOmittedValue)
+            ? this.dateSent
+            : dateSent as String?,
+        dateCreated: identical(dateCreated, sdkOmittedValue)
+            ? this.dateCreated
+            : dateCreated as String?,
+        errorCode: identical(errorCode, sdkOmittedValue)
+            ? this.errorCode
+            : errorCode as int?,
+        priceUnit: identical(priceUnit, sdkOmittedValue)
+            ? this.priceUnit
+            : priceUnit as String?,
+        apiVersion: identical(apiVersion, sdkOmittedValue)
+            ? this.apiVersion
+            : apiVersion as String?,
+        subresourceUris: identical(
+          subresourceUris,
+          sdkOmittedValue,
+        )
+            ? this.subresourceUris
+            : subresourceUris as Map<String, dynamic>?,
+      );
 
-  factory ApiV2010AccountMessage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiV2010AccountMessage(
-    body: json['body'] as String?,
-    numSegments: json['num_segments'] as String?,
-    direction: json['direction'] != null ? MessageEnumDirection.fromJson(json['direction'] as String) : null,
-    from: json['from'] as String?,
-    to: json['to'] as String?,
-    dateUpdated: json['date_updated'] as String?,
-    price: json['price'] as String?,
-    errorMessage: json['error_message'] as String?,
-    uri: json['uri'] as String?,
-    accountSid: json['account_sid'] as String?,
-    numMedia: json['num_media'] as String?,
-    status: json['status'] != null ? MessageEnumStatus.fromJson(json['status'] as String) : null,
-    messagingServiceSid: json['messaging_service_sid'] as String?,
-    sid: json['sid'] as String?,
-    dateSent: json['date_sent'] as String?,
-    dateCreated: json['date_created'] as String?,
-    errorCode: (json['error_code'] as num?)?.toInt(),
-    priceUnit: json['price_unit'] as String?,
-    apiVersion: json['api_version'] as String?,
-    subresourceUris: json['subresource_uris'] == null ? null : json['subresource_uris'] as Map<String, dynamic>,
-  ), json);
+  factory ApiV2010AccountMessage.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiV2010AccountMessage(
+            body: json['body'] as String?,
+            numSegments: json['num_segments'] as String?,
+            direction: json['direction'] != null
+                ? MessageEnumDirection.fromJson(json['direction'] as String)
+                : null,
+            from: json['from'] as String?,
+            to: json['to'] as String?,
+            dateUpdated: json['date_updated'] as String?,
+            price: json['price'] as String?,
+            errorMessage: json['error_message'] as String?,
+            uri: json['uri'] as String?,
+            accountSid: json['account_sid'] as String?,
+            numMedia: json['num_media'] as String?,
+            status: json['status'] != null
+                ? MessageEnumStatus.fromJson(json['status'] as String)
+                : null,
+            messagingServiceSid: json['messaging_service_sid'] as String?,
+            sid: json['sid'] as String?,
+            dateSent: json['date_sent'] as String?,
+            dateCreated: json['date_created'] as String?,
+            errorCode: (json['error_code'] as num?)?.toInt(),
+            priceUnit: json['price_unit'] as String?,
+            apiVersion: json['api_version'] as String?,
+            subresourceUris: json['subresource_uris'] == null
+                ? null
+                : json['subresource_uris'] as Map<String, dynamic>,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (body case final value?) 'body': value,
-    if (numSegments case final value?) 'num_segments': value,
-    if (direction case final value?) 'direction': value.toJson(),
-    if (from case final value?) 'from': value,
-    if (to case final value?) 'to': value,
-    if (dateUpdated case final value?) 'date_updated': value,
-    if (price case final value?) 'price': value,
-    if (errorMessage case final value?) 'error_message': value,
-    if (uri case final value?) 'uri': value,
-    if (accountSid case final value?) 'account_sid': value,
-    if (numMedia case final value?) 'num_media': value,
-    if (status case final value?) 'status': value.toJson(),
-    if (messagingServiceSid case final value?) 'messaging_service_sid': value,
-    if (sid case final value?) 'sid': value,
-    if (dateSent case final value?) 'date_sent': value,
-    if (dateCreated case final value?) 'date_created': value,
-    if (errorCode case final value?) 'error_code': value,
-    if (priceUnit case final value?) 'price_unit': value,
-    if (apiVersion case final value?) 'api_version': value,
-    if (subresourceUris case final value?) 'subresource_uris': value,
-  };
+        if (body case final value?) 'body': value,
+        if (numSegments case final value?) 'num_segments': value,
+        if (direction case final value?) 'direction': value.toJson(),
+        if (from case final value?) 'from': value,
+        if (to case final value?) 'to': value,
+        if (dateUpdated case final value?) 'date_updated': value,
+        if (price case final value?) 'price': value,
+        if (errorMessage case final value?) 'error_message': value,
+        if (uri case final value?) 'uri': value,
+        if (accountSid case final value?) 'account_sid': value,
+        if (numMedia case final value?) 'num_media': value,
+        if (status case final value?) 'status': value.toJson(),
+        if (messagingServiceSid case final value?)
+          'messaging_service_sid': value,
+        if (sid case final value?) 'sid': value,
+        if (dateSent case final value?) 'date_sent': value,
+        if (dateCreated case final value?) 'date_created': value,
+        if (errorCode case final value?) 'error_code': value,
+        if (priceUnit case final value?) 'price_unit': value,
+        if (apiVersion case final value?) 'api_version': value,
+        if (subresourceUris case final value?) 'subresource_uris': value,
+      };
 }
 
 /// The direction of the message. Can be: `inbound` for incoming messages, `outbound-api` for messages created by the
 /// REST API, `outbound-call` for messages created during a call, or `outbound-reply` for messages created in response
 /// to an incoming message.
 final class MessageEnumDirection {
-
   final String value;
 
   const MessageEnumDirection._(this.value);
 
-  factory MessageEnumDirection.fromJson(String value) => MessageEnumDirection._(value);
+  factory MessageEnumDirection.fromJson(String value) =>
+      MessageEnumDirection._(value);
 
   static const inbound = MessageEnumDirection._('inbound');
   static const outboundApi = MessageEnumDirection._('outbound-api');
@@ -234,24 +293,27 @@ final class MessageEnumDirection {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is MessageEnumDirection && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is MessageEnumDirection && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The status of the Message. Possible values: `accepted`, `scheduled`, `canceled`, `queued`, `sending`, `sent`,
 /// `failed`, `delivered`, `undelivered`, `receiving`, `received`, or `read` (WhatsApp only). For more information, See
 /// [detailed descriptions](https://www.twilio.com/docs/sms/api/message-resource#message-status-values).
 final class MessageEnumStatus {
-
   final String value;
 
   const MessageEnumStatus._(this.value);
 
-  factory MessageEnumStatus.fromJson(String value) => MessageEnumStatus._(value);
+  factory MessageEnumStatus.fromJson(String value) =>
+      MessageEnumStatus._(value);
 
   static const queued = MessageEnumStatus._('queued');
   static const sending = MessageEnumStatus._('sending');
@@ -269,10 +331,13 @@ final class MessageEnumStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is MessageEnumStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is MessageEnumStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
